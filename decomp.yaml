@@ -1,0 +1,19 @@
+# Metadata for decomp.dev-style tooling. This is intentionally not wired to
+# reports yet; the scaffold only verifies the input disc.
+name: Viewtiful Joe
+repo: https://github.com/braheezy/vjoe-unmasked-gc
+platform: gc
+versions:
+  - name: usa
+    fullname: Viewtiful Joe USA Rev 0
+    game_id: GVJE08
+    revision: 0
+    sha1: 7731dfedec98750cdb57fa401a19be24956e38a2
+    paths:
+      iso: Viewtiful-Joe.iso
+      main_dol: out/P-GVJE/sys/main.dol
+      build_dir: build/GVJE08
+    config:
+      project: config/GVJE08/config.yml
+      splits: config/GVJE08/splits.txt
+      symbols: config/GVJE08/symbols.txt

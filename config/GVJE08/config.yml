@@ -1,0 +1,13 @@
+name: main
+object_base: out/P-GVJE
+object: sys/main.dol
+hash: d146bb1d3ee33a3350a5c22117f64b65cd19296d
+
+splits: config/GVJE08/splits.txt
+symbols: config/GVJE08/symbols.txt
+
+# Initial state: section layout is known from the DOL header, but original
+# translation-unit splits and symbols are still being recovered.
+symbols_known: false
+fill_gaps: true
+

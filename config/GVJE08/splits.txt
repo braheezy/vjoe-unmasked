@@ -1,0 +1,47 @@
+Sections:
+	.init       type:code align:4
+	.text       type:code align:32
+	.rodata     type:rodata align:32
+	.data       type:data align:32
+	.bss        type:bss align:32
+	.sdata      type:data align:32
+	.sbss       type:bss align:32
+	.sdata2     type:rodata align:32
+
+main_data:
+	.rodata     start:0x801F6B60 end:0x8020E4A0
+	.data       start:0x8020E4A0 end:0x80257CA0
+	.bss        start:0x80257CA0 end:0x80337648
+	.sdata      start:0x80337660 end:0x80338100
+	.sbss       start:0x80338100 end:0x80338710
+	.sdata2     start:0x80338720 end:0x80339DA0
+
+unknown/pre_main:
+	.text       start:0x80003480 end:0x800E0178
+
+redhot/main_or_core:
+	.text       start:0x800E0178 end:0x800E1DF4
+
+redhot/main_sub:
+	.text       start:0x800E1DF4 end:0x800E5CC8
+
+redhot/movie:
+	.text       start:0x800E5CC8 end:0x800E8D88
+
+redhot/mvpl_sub:
+	.text       start:0x800E8D88 end:0x800F01F4
+
+unknown/game_systems:
+	.text       start:0x800F01F4 end:0x8012005C
+
+redhot/snd_seq2:
+	.text       start:0x8012005C end:0x8012426C
+
+unknown/game_or_lib:
+	.text       start:0x8012426C end:0x801B02AC
+
+runtime/sdk_msl:
+	.text       start:0x801B02AC end:0x801F6B60
+
+runtime/init:
+	.init       start:0x80003100 end:0x80003480
