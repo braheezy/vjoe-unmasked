@@ -1,0 +1,296 @@
+# Research Notes
+
+## Disc
+
+- Game ID: `GVJE08`
+- Title: `Viewtiful Joe`
+- Revision: `0`
+- ISO SHA1: `7731dfedec98750cdb57fa401a19be24956e38a2`
+- ISO SHA256:
+  `fb4ddbbd62759fbc3ddb0ce3fbba82b1c71a05c640faee3fb07c73a8b025b1b1`
+- `main.dol` SHA1: `d146bb1d3ee33a3350a5c22117f64b65cd19296d`
+
+## Toolchain Evidence
+
+### Metrowerks / CodeWarrior
+
+Reasons Metrowerks was initially assumed:
+
+- GameCube SDK and many GC decomp projects commonly use Metrowerks
+  CodeWarrior.
+- The project uses the decomp.me GC compiler pack, including GC CodeWarrior
+  `1.3.2`.
+- `runtime/sdk_msl` and startup/runtime naming strongly suggest MSL or
+  Metrowerks-linked runtime/library code is present.
+- `mwldeppc.exe` can relink the split asm/data baseline well enough for
+  `docker-diff` to pass after object-level relocation patches.
+
+This is evidence that Metrowerks/MSL code exists in the DOL. It is not proof
+that all game code was compiled with Metrowerks.
+
+### ProDG
+
+`fn_800E5E2C` from `redhot/movie` was tested in decomp.dev.
+
+The current `build/tools/compilers` pack already includes:
+
+- `build/tools/compilers/ProDG/3.5`
+- `build/tools/compilers/ProDG/3.7`
+- `build/tools/compilers/ProDG/3.9.3`
+
+Run `ninja docker-prodg-versions` to verify these under Docker/wibo.
+
+Observed:
+
+- GC Metrowerks `1.3.2` / compiler `2.4.2 build 81` with `-O3` reached about
+  84% but emitted Metrowerks-style differences:
+  - stack frame `0x10` instead of original `0x8`
+  - `rlwinm.` bit test instead of original `andi.`
+- ProDG versions `3.5` through `3.9.3` matched the function 100%.
+
+Current matched target asm:
+
+```asm
+nofralloc
+stwu r1, -0x8(r1)
+mflr r0
+stw r0, 0xc(r1)
+lwz r9, lbl_80337674@sda21(r0)
+addi r0, r9, 0xc
+cmpw r3, r0
+bne .L_800E5E5C
+lwz r0, 0xc(r9)
+andi. r9, r0, 0x2
+beq .L_800E5E5C
+lwz r3, 0x14(r3)
+bl fn_801D0E9C
+.L_800E5E5C:
+lwz r0, 0xc(r1)
+mtlr r0
+addi r1, r1, 0x8
+blr
+```
+
+Likely matching C shape:
+
+```c
+typedef unsigned int u32;
+
+extern u32* lbl_80337674;
+extern void fn_801D0E9C(void*);
+
+void fn_800E5E2C(int arg0) {
+    u32* base = lbl_80337674;
+
+    if (arg0 == (int)(base + 3) && (base[3] & 2)) {
+        fn_801D0E9C(*(void**)(arg0 + 0x14));
+    }
+}
+```
+
+Conclusion: at least this `redhot/movie` function matches ProDG better than GC
+Metrowerks. The current hypothesis is that `redhot` game code may be ProDG,
+while runtime/MSL-looking units may be Metrowerks-derived. More samples are
+needed before making project-wide assumptions.
+
+Local build status:
+
+- `src/redhot/movie.c` now contains this C implementation for `fn_800E5E2C`.
+- `src/redhot/main_or_core.c`, `src/redhot/main_sub.c`,
+  `src/redhot/mvpl_sub.c`, and `src/redhot/snd_seq2.c` are generated
+  `INCLUDE_ASM` shells backed by embedded Red Hot source-path strings. They are
+  intended as additional function-lifting targets beyond `redhot/movie`.
+- `tools/docker_link.py` compiles that function with ProDG `3.9.3` during
+  `docker-diff`.
+- Active function replacements are listed in `config/GVJE08/functions.json`.
+- `tools/add_function_replacement.py` registers one newly matched C function in
+  `config/GVJE08/functions.json` after an `INCLUDE_ASM` block has been replaced.
+- Full function-level object replacement is not implemented yet. For now, the
+  relink copies `redhot/movie.o`, patches the compiled ProDG `.text` bytes for
+  `fn_800E5E2C` into the original function range, materializes supported local
+  branch and SDA21 relocations, and links the full DOL with the existing object
+  order.
+- `ninja -v docker-diff` passes with this compiled function in the relink path.
+
+## Split Evidence
+
+Current coarse text split:
+
+- `unknown/pre_main_00_0`: `0x80003480..0x80012E44`
+- `unknown/pre_main_00_1`: `0x80012E44..0x800200EC`
+- `unknown/pre_main_01_0`: `0x800200EC..0x800300D4`
+- `unknown/pre_main_01_1`: `0x800300D4..0x80040494`
+- `unknown/pre_main_02_0`: `0x80040494..0x8004F998`
+- `unknown/pre_main_02_1`: `0x8004F998..0x80060094`
+- `unknown/pre_main_03_0`: `0x80060094..0x80070094`
+- `unknown/pre_main_03_1`: `0x80070094..0x800800A8`
+- `unknown/pre_main_04_0`: `0x800800A8..0x8008CB18`
+- `unknown/pre_main_04_1`: `0x8008CB18..0x8009A538`
+- `unknown/pre_main_05_0`: `0x8009A538..0x800AB2D0`
+- `unknown/pre_main_05_1`: `0x800AB2D0..0x800B1524`
+- `unknown/pre_main_05_2`: `0x800B1524..0x800C0264`
+- `unknown/pre_main_06`: `0x800C0264..0x800CFE14`
+- `unknown/pre_main_07`: `0x800CFE14..0x800E0178`
+- `redhot/main_or_core`: `0x800E0178..0x800E1DF4`
+- `redhot/main_sub`: `0x800E1DF4..0x800E5CC8`
+- `redhot/movie`: `0x800E5CC8..0x800E8D88`
+- `redhot/mvpl_sub`: `0x800E8D88..0x800F01F4`
+- `unknown/game_systems_0`: `0x800F01F4..0x80108C50`
+- `unknown/game_systems_1`: `0x80108C50..0x8011C894`
+- `unknown/game_systems_2`: `0x8011C894..0x8012005C`
+- `redhot/snd_seq2`: `0x8012005C..0x8012426C`
+- `unknown/game_or_lib_0_0_0`: `0x8012426C..0x80129E1C`
+- `unknown/game_or_lib_0_0_1`: `0x80129E1C..0x8013C228`
+- `unknown/game_or_lib_0_1_0`: `0x8013C228..0x8014EDB4`
+- `unknown/game_or_lib_0_1_1`: `0x8014EDB4..0x80152B30`
+- `unknown/game_or_lib_0_1_2`: `0x80152B30..0x80161128`
+- `unknown/game_or_lib_1_0`: `0x80161128..0x8017B1BC`
+- `unknown/game_or_lib_1_1`: `0x8017B1BC..0x80180030`
+- `unknown/game_or_lib_1_2_0`: `0x80180030..0x8018F740`
+- `unknown/game_or_lib_1_2_1`: `0x8018F740..0x80193110`
+- `unknown/game_or_lib_1_2_2`: `0x80193110..0x801A3D84`
+- `unknown/game_or_lib_2_0`: `0x801A3D84..0x801AA000`
+- `unknown/game_or_lib_2_1`: `0x801AA000..0x801B02AC`
+- `runtime/msl`: `0x801B02AC..0x801BD9E0`
+- `dolphin/os_exi`: `0x801BD9E0..0x801C6B10`
+- `dolphin/si_dvd`: `0x801C6B10..0x801CD8BC`
+- `dolphin/vi_ai_ar_ax_dsp_card`: `0x801CD8BC..0x801E6CFC`
+- `dolphin/gx`: `0x801E6CFC..0x801F6AB4`
+- `runtime/gpr`: `0x801F6AB4..0x801F6B60`
+- `runtime/init`: `.init 0x80003100..0x80003480`
+
+Embedded source path strings found in the DOL:
+
+- `D:/NGC/redhot/prog/aram.c` at `0x801F6BA0`
+- `D:/NGC/redhot/prog/main.c` at `0x80201CF8`
+- `D:/NGC/redhot/prog/main_sub.c` at `0x80201D30`
+- `D:/NGC/redhot/prog/movie.c` at `0x80201F70`
+- `D:/NGC/redhot/prog/mvpl_sub.c` at `0x80202104`
+- `D:/NGC/redhot/prog/snd_seq2.cpp` at `0x80205440`
+
+The `runtime/msl` / `dolphin/os_exi` boundary is based on the first function
+that references the Dolphin OS banner:
+
+- `0x801BD9E0` references `lbl_8024B680`, which contains
+  `<< Dolphin SDK - OS release build: Mar 17 2003 ... >>`.
+
+The numbered `unknown/pre_main_*` chunks are intentionally coarse anonymous
+ranges. The internal boundaries are real function starts chosen to reduce the
+large early gameplay/entity-state blobs without implying source-file identity.
+Sampled Ghidra output around `0x80012E44`, `0x800200EC`, `0x80060094`,
+`0x8009A538`, and `0x800CFE14` shows more state/action handler code, not clear
+library or SDK code.
+
+The numbered `unknown/game_or_lib_*` chunks are also anonymous ranges. The
+`0x8013C228` boundary starts a large state/cutscene-style handler. The
+`0x8014EDB4` and `0x80152B30` boundaries isolate additional large handlers.
+The `0x8017B1BC` boundary starts a very large state handler, while `0x80180030`
+starts a smaller system/menu-style handler region. The `0x8018F740` and
+`0x80193110` boundaries split that large region around major function starts.
+The `0x801A3D84` boundary starts a display/menu/GX-heavy region, and
+`0x801AA000` starts a compact display routine observed in Ghidra.
+
+The numbered `unknown/game_systems_*` chunks are anonymous ranges bounded by
+real function starts. Sampled Ghidra output suggests:
+
+- `unknown/game_systems_0`: dispatcher/spawn/entity helper code.
+- `unknown/game_systems_1`: larger state/action handlers.
+- `unknown/game_systems_2`: entity lookup/control helpers before sound code.
+
+`ninja -v split` and `ninja -v docker-diff` pass with the current coarse split
+layout. On 2026-06-21, fresh `dtk v1.7.6 dol split` attempts were killed with
+exit 137 during relocation rebuilding on both native macOS `dtk` and Linux
+`dtk` under Docker. The project is now pinned to `dtk v1.8.3`; a fresh split
+with the Dolphin/runtime split below completed successfully in about 12 seconds.
+
+`tools/split_dol.py` guards `dtk dol split` with a content hash over
+`config.yml`, `splits.txt`, `symbols.txt`, and `main.dol`. This prevents a
+timestamp-only edit from forcing a fresh split. The wrapper bootstraps its cache
+from an existing `build/GVJE08/config.json` only if that file's unit list exactly
+matches `splits.txt`.
+
+Current `.rodata` ownership is split more finely for the first high-confidence
+regions:
+
+- `main_data`: `0x801F6B60..0x801F6BD0`.
+- `unknown/pre_main_00_0`: `0x801F6BD0..0x801F7560`.
+- `unknown/pre_main_00_1`: `0x801F7560..0x801F7EAC`.
+- `unknown/pre_main_01_0`: `0x801F7EAC..0x801F88C4`.
+- `unknown/pre_main_01_1`: `0x801F88C4..0x801F96DC`.
+- `unknown/pre_main_02_0`: `0x801F96DC..0x801FA40C`.
+- `unknown/pre_main_02_1`: `0x801FA40C..0x801FB1C4`.
+- `unknown/pre_main_03_0`: `0x801FB1C4..0x801FC36C`.
+- `unknown/pre_main_03_1`: `0x801FC36C..0x801FD1F4`.
+- `unknown/pre_main_04_0`: `0x801FD1F4..0x801FDD44`.
+- `unknown/pre_main_04_1`: `0x801FDD44..0x801FE780`.
+- `unknown/pre_main_05_0`: `0x801FE780..0x801FF368`.
+- `unknown/pre_main_05_1`: `0x801FF368..0x801FF85C`.
+- `unknown/pre_main_05_2`: `0x801FF85C..0x80200544`.
+- `unknown/pre_main_06`: `0x80200544..0x80201014`.
+- `unknown/pre_main_07`: `0x80201014..0x80201A60`.
+- `redhot/main_or_core`: `0x80201A60..0x80201D30`.
+- `redhot/main_sub`: `0x80201D30..0x80201F5C`.
+- `redhot/movie`: `0x80201F5C..0x80202104`.
+- `redhot/mvpl_sub`: `0x80202104..0x802026B8`.
+- `unknown/game_systems_0`: `0x802026B8..0x8020354C`.
+- `unknown/game_systems_1`: `0x8020354C..0x80204EC8`.
+- `unknown/game_systems_2`: `0x80204EC8..0x8020525C`.
+- `redhot/snd_seq2`: `0x8020525C..0x802054C0`.
+- `unknown/game_or_lib_0_0_0`: `0x802054C0..0x802064F0`.
+- `unknown/game_or_lib_0_0_1`: `0x802064F0..0x80207E00`.
+- `unknown/game_or_lib_0_1_rodata`: `0x80207E00..0x8020A250`.
+- `unknown/game_or_lib_1_0`: `0x8020A250..0x8020C1B8`.
+- `unknown/game_or_lib_1_1`: `0x8020C1B8..0x8020C56C`.
+- `unknown/game_or_lib_1_2_0`: `0x8020C56C..0x8020D06C`.
+- `unknown/game_or_lib_1_2_1`: `0x8020D06C..0x8020D278`.
+- `unknown/game_or_lib_1_2_2`: `0x8020D278..0x8020DC20`.
+- `unknown/game_or_lib_2_0`: `0x8020DC20..0x8020DD8C`.
+- `unknown/game_or_lib_2_1`: `0x8020DD8C..0x8020E4A0`.
+
+These boundaries come from direct rodata references in the generated assembly,
+with source-path strings used as supporting evidence. `unknown/game_or_lib_0_1_rodata`
+is intentionally anonymous because the adjacent `unknown/game_or_lib_0_1_*`
+text chunks share constants across an arbitrary text boundary. `dtk` warns that
+several rodata starts are not 8-byte aligned, but the current split still
+relinks and diffs cleanly.
+
+Finer Dolphin candidate boundaries observed but not committed:
+
+- `0x801C6B10`: references the SI SDK banner.
+- `0x801C91F8`: first observed DVD-flavored code path via `dvdfs.c` sdata.
+- `0x801CD8BC`: references VI SDK data.
+- `0x801DFB04`: references DSP SDK data.
+- `0x801E6CFC`: `GXInit`, strong GX boundary.
+- `0x801F6AB4`: `__save_gpr`, compiler support stub tail.
+
+Attempting to split all of those Dolphin candidates produced valid `dtk` objects
+but made `mwldeppc.exe` segfault under Docker. Keep them as research targets;
+do not commit the finer Dolphin split until the linker/relocation path can
+handle it and `ninja -v docker-diff` passes.
+
+## Decomp.dev Workflow
+
+For first-pass function work, paste a single function body from:
+
+```text
+asm/nonmatchings/<unit>/<function>.s
+```
+
+Example:
+
+```text
+asm/nonmatchings/redhot/movie/fn_800E5E2C.s
+```
+
+The local snippets are useful for decomp.dev targets. They are not yet directly
+usable as local CodeWarrior inline asm because dtk/GAS-style labels and
+relocations do not compile inside `asm void` functions.
+
+## Open Questions
+
+- Which units are ProDG, Metrowerks, SDK library code, middleware, or hand asm?
+- Can a local ProDG toolchain be obtained and automated under Docker?
+- Should unmatched local asm be represented as standalone assembler objects
+  rather than inline `asm void` wrappers?
+- Can the `runtime/init.o` and small-data relocation object patches be replaced by
+  better split/symbol/linker-script metadata?

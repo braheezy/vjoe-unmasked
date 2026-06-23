@@ -17,6 +17,14 @@ Replacing assembly with C comes after these coarse split ranges are refined.
 - `build/GVJE08/asm/`: generated assembly objects from `ninja split`.
 - `build/tools/compilers/`: downloaded CodeWarrior compiler pack, ignored by git.
 - `tools/docker_run.sh`: amd64 Linux Docker runner for CodeWarrior tools.
+- `config/GVJE08/functions.json`: manifest of C function replacements.
+- `src/` and `asm/nonmatchings/`: early function-level decomp scaffold.
+- `tools/add_function_replacement.py`: helper for registering one lifted C
+  function in the replacement manifest.
+
+Generated `INCLUDE_ASM` shells currently exist for the source-backed Red Hot
+units `redhot/main_or_core`, `redhot/main_sub`, `redhot/movie`,
+`redhot/mvpl_sub`, and `redhot/snd_seq2`.
 
 ## Input
 
@@ -58,8 +66,10 @@ ninja split
 ```
 
 Downloads `dtk` if needed and splits the original DOL into relocatable objects.
-The normal target uses `dtk dol split --no-update` so generated config rewrites
-do not churn `config/GVJE08/splits.txt` / `config/GVJE08/symbols.txt`.
+The target runs through `tools/split_dol.py`, which hashes `config.yml`,
+`splits.txt`, `symbols.txt`, and `main.dol` so timestamp-only churn does not
+rerun `dtk dol split`. The wrapper bootstraps its cache from an existing
+`build/GVJE08/config.json` only when its unit list matches `splits.txt`.
 
 ```sh
 ninja relink
@@ -91,8 +101,44 @@ Docker equivalent:
 ninja docker-diff
 ```
 
-`docker-diff` exits nonzero while the rebuilt DOL is still mismatching. That is
-expected for now; the useful output is the first reported symbol mismatch.
+Builds the Docker relink, writes the diff config, and verifies the linked ELF
+against the original DOL. This is the current end-to-end check for replacement
+functions.
+
+Function replacements are declared in `config/GVJE08/functions.json`. Each entry
+names the split unit, function, source file, compiler family, and compiler
+version. The Docker relink compiles those functions, applies supported local
+relocations, patches them into the original split object, and then runs the
+normal link/diff path.
+
+To register a newly matched function after replacing its `INCLUDE_ASM` block
+with C:
+
+```sh
+tools/add_function_replacement.py redhot/movie fn_800E5E2C
+python3 configure.py
+ninja -v function-check
+ninja -v docker-diff
+```
+
+The helper defaults to `src/<unit>.c`, ProDG `3.9.3`, and
+`config/GVJE08/functions.json`. Use `--version 3.5`, `--version 3.7`, or
+`--force` when the target needs it.
+
+```sh
+ninja function-check
+```
+
+Runs the fast local replacement sanity check. It verifies that manifest entries
+refer to known split units, existing C definitions, generated split asm, and
+matching `asm/nonmatchings` snippets before the slower Docker relink.
+
+```sh
+ninja docker-prodg-versions
+```
+
+Verifies the bundled ProDG GameCube compiler versions under Docker/wibo. The
+downloaded compiler pack already includes ProDG `3.5`, `3.7`, and `3.9.3`.
 
 Useful overrides:
 

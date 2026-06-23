@@ -1,0 +1,11 @@
+{
+  "redhot/movie": {
+    "functions": {
+      "fn_800E5E2C": {
+        "source": "src/redhot/movie.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  }
+}

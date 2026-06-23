@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from tools.function_manifest import FunctionReplacement, load_function_replacements
+
+
+INCLUDE_ASM_RE = re.compile(r"^\s*INCLUDE_ASM\((?P<name>[A-Za-z_]\w*)\)")
+FUNCTION_NAME_RE = re.compile(r"\b(?P<name>[A-Za-z_]\w*)\s*\(")
+
+
+def load_split_units(path: Path) -> set[str]:
+    units: set[str] = set()
+    for line in path.read_text().splitlines():
+        if not line or line.startswith((" ", "\t", "#")):
+            continue
+        if not line.endswith(":"):
+            continue
+        name = line[:-1]
+        if name != "Sections":
+            units.add(name)
+    return units
+
+
+def c_function_names(path: Path) -> set[str]:
+    names: set[str] = set()
+    pending_signature = ""
+    for raw_line in path.read_text().splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            pending_signature = ""
+            continue
+        if line.startswith(("typedef ", "extern ", "asm ", "INCLUDE_ASM(")):
+            pending_signature = ""
+            continue
+        if line.endswith(";"):
+            pending_signature = ""
+            continue
+
+        pending_signature = f"{pending_signature} {line}".strip()
+        if "{" not in line:
+            continue
+
+        signature = pending_signature.split("{", 1)[0]
+        pending_signature = ""
+        if "=" in signature:
+            continue
+        match = FUNCTION_NAME_RE.search(signature)
+        if match:
+            names.add(match.group("name"))
+    return names
+
+
+def include_asm_names(path: Path) -> set[str]:
+    names: set[str] = set()
+    for line in path.read_text().splitlines():
+        match = INCLUDE_ASM_RE.match(line)
+        if match:
+            names.add(match.group("name"))
+    return names
+
+
+def validate_replacement(
+    replacement: FunctionReplacement,
+    *,
+    root: Path,
+    units: set[str],
+) -> list[str]:
+    errors: list[str] = []
+    source = root / replacement.source
+    asm_unit = root / "build" / "GVJE08" / "asm" / f"{replacement.unit}.s"
+    snippet = root / "asm" / "nonmatchings" / replacement.unit / f"{replacement.name}.s"
+
+    if replacement.unit not in units:
+        errors.append(f"{replacement.unit}.{replacement.name}: unit is not in splits.txt")
+    if replacement.compiler != "prodg":
+        errors.append(f"{replacement.unit}.{replacement.name}: unsupported compiler {replacement.compiler!r}")
+    if replacement.version not in {"3.5", "3.7", "3.9.3"}:
+        errors.append(f"{replacement.unit}.{replacement.name}: unsupported ProDG version {replacement.version!r}")
+
+    if not source.exists():
+        errors.append(f"{replacement.unit}.{replacement.name}: source missing: {replacement.source}")
+        return errors
+
+    c_names = c_function_names(source)
+    asm_names = include_asm_names(source)
+    if replacement.name not in c_names:
+        errors.append(f"{replacement.unit}.{replacement.name}: C definition missing in {replacement.source}")
+    if replacement.name in asm_names:
+        errors.append(f"{replacement.unit}.{replacement.name}: still has INCLUDE_ASM in {replacement.source}")
+
+    if not asm_unit.exists():
+        errors.append(f"{replacement.unit}.{replacement.name}: split asm missing, run `ninja -v split`")
+    elif f".fn {replacement.name}," not in asm_unit.read_text():
+        errors.append(f"{replacement.unit}.{replacement.name}: function missing in {asm_unit}")
+
+    if not snippet.exists():
+        errors.append(f"{replacement.unit}.{replacement.name}: nonmatching snippet missing: {snippet}")
+
+    return errors
+
+
+def source_unit(source: Path) -> str | None:
+    try:
+        relative = source.relative_to(Path("src"))
+    except ValueError:
+        return None
+    return relative.with_suffix("").as_posix()
+
+
+def validate_sources(
+    *,
+    root: Path,
+    replacements: list[FunctionReplacement],
+) -> list[str]:
+    errors: list[str] = []
+    manifest_names = {
+        (replacement.unit, replacement.name)
+        for replacement in replacements
+    }
+
+    for source in sorted((root / "src").glob("**/*.c")):
+        unit = source_unit(source.relative_to(root))
+        if unit is None:
+            continue
+        asm_names = include_asm_names(source)
+        for name in sorted(c_function_names(source)):
+            if name in asm_names:
+                errors.append(f"{unit}.{name}: both C definition and INCLUDE_ASM exist in {source}")
+            if (unit, name) not in manifest_names:
+                errors.append(f"{unit}.{name}: C definition missing from function manifest")
+
+    return errors
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Validate configured C function replacements.")
+    parser.add_argument("--manifest", default=Path("config/GVJE08/functions.json"), type=Path)
+    parser.add_argument("--splits", default=Path("config/GVJE08/splits.txt"), type=Path)
+    args = parser.parse_args()
+
+    root = Path.cwd()
+    replacements = load_function_replacements(args.manifest)
+    units = load_split_units(args.splits)
+
+    errors: list[str] = []
+    for replacement in replacements:
+        errors.extend(validate_replacement(replacement, root=root, units=units))
+    errors.extend(validate_sources(root=root, replacements=replacements))
+
+    if errors:
+        for error in errors:
+            print(f"error: {error}", file=sys.stderr)
+        return 1
+
+    print(f"Validated {len(replacements)} function replacement(s).")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

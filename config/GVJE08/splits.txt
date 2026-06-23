@@ -9,39 +9,180 @@ Sections:
 	.sdata2     type:rodata align:32
 
 main_data:
-	.rodata     start:0x801F6B60 end:0x8020E4A0
-	.data       start:0x8020E4A0 end:0x80257CA0
+	.rodata     start:0x801F6B60 end:0x801F6BD0
+	.data       start:0x8020E4A0 end:0x8024B010
 	.bss        start:0x80257CA0 end:0x80337648
-	.sdata      start:0x80337660 end:0x80338100
-	.sbss       start:0x80338100 end:0x80338710
+	.sdata      start:0x80337660 end:0x80337D64
+	.sbss       start:0x80338100 end:0x80338600
 	.sdata2     start:0x80338720 end:0x80339DA0
 
-unknown/pre_main:
-	.text       start:0x80003480 end:0x800E0178
+unknown/pre_main_00_0:
+	.text       start:0x80003480 end:0x80012E44
+	.rodata     start:0x801F6BD0 end:0x801F7560
+
+unknown/pre_main_00_1:
+	.text       start:0x80012E44 end:0x800200EC
+	.rodata     start:0x801F7560 end:0x801F7EAC
+
+unknown/pre_main_01_0:
+	.text       start:0x800200EC end:0x800300D4
+	.rodata     start:0x801F7EAC end:0x801F88C4
+
+unknown/pre_main_01_1:
+	.text       start:0x800300D4 end:0x80040494
+	.rodata     start:0x801F88C4 end:0x801F96DC
+
+unknown/pre_main_02_0:
+	.text       start:0x80040494 end:0x8004F998
+	.rodata     start:0x801F96DC end:0x801FA40C
+
+unknown/pre_main_02_1:
+	.text       start:0x8004F998 end:0x80060094
+	.rodata     start:0x801FA40C end:0x801FB1C4
+
+unknown/pre_main_03_0:
+	.text       start:0x80060094 end:0x80070094
+	.rodata     start:0x801FB1C4 end:0x801FC36C
+
+unknown/pre_main_03_1:
+	.text       start:0x80070094 end:0x800800A8
+	.rodata     start:0x801FC36C end:0x801FD1F4
+
+unknown/pre_main_04_0:
+	.text       start:0x800800A8 end:0x8008CB18
+	.rodata     start:0x801FD1F4 end:0x801FDD44
+
+unknown/pre_main_04_1:
+	.text       start:0x8008CB18 end:0x8009A538
+	.rodata     start:0x801FDD44 end:0x801FE780
+
+unknown/pre_main_05_0:
+	.text       start:0x8009A538 end:0x800AB2D0
+	.rodata     start:0x801FE780 end:0x801FF368
+
+unknown/pre_main_05_1:
+	.text       start:0x800AB2D0 end:0x800B1524
+	.rodata     start:0x801FF368 end:0x801FF85C
+
+unknown/pre_main_05_2:
+	.text       start:0x800B1524 end:0x800C0264
+	.rodata     start:0x801FF85C end:0x80200544
+
+unknown/pre_main_06:
+	.text       start:0x800C0264 end:0x800CFE14
+	.rodata     start:0x80200544 end:0x80201014
+
+unknown/pre_main_07:
+	.text       start:0x800CFE14 end:0x800E0178
+	.rodata     start:0x80201014 end:0x80201A60
 
 redhot/main_or_core:
 	.text       start:0x800E0178 end:0x800E1DF4
+	.rodata     start:0x80201A60 end:0x80201D30
 
 redhot/main_sub:
 	.text       start:0x800E1DF4 end:0x800E5CC8
+	.rodata     start:0x80201D30 end:0x80201F5C
 
 redhot/movie:
 	.text       start:0x800E5CC8 end:0x800E8D88
+	.rodata     start:0x80201F5C end:0x80202104
 
 redhot/mvpl_sub:
 	.text       start:0x800E8D88 end:0x800F01F4
+	.rodata     start:0x80202104 end:0x802026B8
 
-unknown/game_systems:
-	.text       start:0x800F01F4 end:0x8012005C
+unknown/game_systems_0:
+	.text       start:0x800F01F4 end:0x80108C50
+	.rodata     start:0x802026B8 end:0x8020354C
+
+unknown/game_systems_1:
+	.text       start:0x80108C50 end:0x8011C894
+	.rodata     start:0x8020354C end:0x80204EC8
+
+unknown/game_systems_2:
+	.text       start:0x8011C894 end:0x8012005C
+	.rodata     start:0x80204EC8 end:0x8020525C
 
 redhot/snd_seq2:
 	.text       start:0x8012005C end:0x8012426C
+	.rodata     start:0x8020525C end:0x802054C0
 
-unknown/game_or_lib:
-	.text       start:0x8012426C end:0x801B02AC
+unknown/game_or_lib_0_0_0:
+	.text       start:0x8012426C end:0x80129E1C
+	.rodata     start:0x802054C0 end:0x802064F0
 
-runtime/sdk_msl:
-	.text       start:0x801B02AC end:0x801F6B60
+unknown/game_or_lib_0_0_1:
+	.text       start:0x80129E1C end:0x8013C228
+	.rodata     start:0x802064F0 end:0x80207E00
+
+unknown/game_or_lib_0_1_rodata:
+	.rodata     start:0x80207E00 end:0x8020A250
+
+unknown/game_or_lib_0_1_0:
+	.text       start:0x8013C228 end:0x8014EDB4
+
+unknown/game_or_lib_0_1_1:
+	.text       start:0x8014EDB4 end:0x80152B30
+
+unknown/game_or_lib_0_1_2:
+	.text       start:0x80152B30 end:0x80161128
+
+unknown/game_or_lib_1_0:
+	.text       start:0x80161128 end:0x8017B1BC
+	.rodata     start:0x8020A250 end:0x8020C1B8
+
+unknown/game_or_lib_1_1:
+	.text       start:0x8017B1BC end:0x80180030
+	.rodata     start:0x8020C1B8 end:0x8020C56C
+
+unknown/game_or_lib_1_2_0:
+	.text       start:0x80180030 end:0x8018F740
+	.rodata     start:0x8020C56C end:0x8020D06C
+
+unknown/game_or_lib_1_2_1:
+	.text       start:0x8018F740 end:0x80193110
+	.rodata     start:0x8020D06C end:0x8020D278
+
+unknown/game_or_lib_1_2_2:
+	.text       start:0x80193110 end:0x801A3D84
+	.rodata     start:0x8020D278 end:0x8020DC20
+
+unknown/game_or_lib_2_0:
+	.text       start:0x801A3D84 end:0x801AA000
+	.rodata     start:0x8020DC20 end:0x8020DD8C
+
+unknown/game_or_lib_2_1:
+	.text       start:0x801AA000 end:0x801B02AC
+	.rodata     start:0x8020DD8C end:0x8020E4A0
+
+runtime/msl:
+	.text       start:0x801B02AC end:0x801BD9E0
+
+dolphin/os_exi:
+	.text       start:0x801BD9E0 end:0x801C6B10
+	.data       start:0x8024B010 end:0x8024DAC0
+	.sdata      start:0x80337D64 end:0x80337DD8
+
+dolphin/si_dvd:
+	.text       start:0x801C6B10 end:0x801CD8BC
+	.data       start:0x8024DAC0 end:0x8024E858
+	.sdata      start:0x80337DD8 end:0x80337E80
+
+dolphin/vi_pad_ai_ar_ax_dsp_card:
+	.text       start:0x801CD8BC end:0x801E6CFC
+	.data       start:0x8024E858 end:0x80255DE0
+	.sdata      start:0x80337E80 end:0x80337F00
+	.sbss       start:0x80338600 end:0x80338688
+
+dolphin/gx:
+	.text       start:0x801E6CFC end:0x801F6AB4
+	.data       start:0x80255DE0 end:0x80257CA0
+	.sdata      start:0x80337F00 end:0x80338100
+	.sbss       start:0x80338688 end:0x80338710
+
+runtime/gpr:
+	.text       start:0x801F6AB4 end:0x801F6B60
 
 runtime/init:
 	.init       start:0x80003100 end:0x80003480

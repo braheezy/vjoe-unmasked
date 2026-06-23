@@ -2,32 +2,86 @@
 from __future__ import annotations
 
 import argparse
+import os
 import json
 import re
 import shutil
 import struct
 import subprocess
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from tools.function_manifest import FunctionReplacement, load_function_replacements
 
 
 VERSION = "GVJE08"
-DTK_TAG = "v1.7.6"
+DTK_TAG = "v1.8.3"
 WIBO_TAG = "1.0.0"
 COMPILERS_TAG = "20251118"
 LINKER_VERSION = Path("GC") / "1.3.2"
 ASM_INSTRUCTION_RE = re.compile(
     r"/\*\s*([0-9A-F]{8})\s+[0-9A-F]{8}\s+((?:[0-9A-F]{2}\s+){3}[0-9A-F]{2})\s*\*/"
 )
+FUNCTION_HEADER_RE = re.compile(
+    r"^# \.text:0x([0-9A-F]+) \| 0x[0-9A-F]+ \| size: 0x([0-9A-F]+)$"
+)
+FUNCTION_RE = re.compile(r"^\.fn\s+([^,\s]+)")
+SYMBOL_ADDRESS_RE = re.compile(r"^(\S+) = \.\w+:0x([0-9A-F]+);")
+SDA_BASE = 0x8033F660
 
 
-def run(args: list[str | Path]) -> None:
-    subprocess.run([str(arg) for arg in args], check=True)
+def run(args: list[str | Path], *, env: dict[str, str] | None = None, check: bool = True) -> subprocess.CompletedProcess[str]:
+    merged_env = os.environ.copy()
+    if env:
+        merged_env.update(env)
+    return subprocess.run([str(arg) for arg in args], check=check, env=merged_env, text=True)
+
+
+def run_output(args: list[str | Path], *, env: dict[str, str] | None = None) -> str:
+    merged_env = os.environ.copy()
+    if env:
+        merged_env.update(env)
+    result = subprocess.run(
+        [str(arg) for arg in args],
+        check=False,
+        env=merged_env,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+    )
+    return result.stdout
 
 
 def ensure_tool(tool: str, path: Path, tag: str) -> None:
     if path.exists():
         return
     run(["python3", "tools/download_tool.py", tool, path, "--tag", tag])
+
+
+def ensure_prodg_config(path: Path) -> Path:
+    path.mkdir(parents=True, exist_ok=True)
+    sn_ini = path / "sn.ini"
+    sn_ini.write_text("assembler_name=ngcasm.exe\nopt_assembler_name=ngcasm.exe\n")
+    return path
+
+
+def print_prodg_versions(wibo: Path, compilers: Path) -> None:
+    sn_path = ensure_prodg_config(Path("build") / "prodg")
+    env = {"SN_NGC_PATH": sn_path.as_posix()}
+
+    for version in ("3.5", "3.7", "3.9.3"):
+        prodg = compilers / "ProDG" / version
+        print(f"ProDG {version}")
+        for line in run_output([wibo, prodg / "ngccc.exe", "-v"], env=env).splitlines():
+            if line.startswith("NGCCC v"):
+                print(line)
+        for line in run_output([wibo, prodg / "NgcAs.exe", "-v"], env=env).splitlines():
+            if line.startswith("ngcas version"):
+                print(line)
+                break
+        print()
 
 
 def write_linker_script(source: Path, output: Path) -> None:
@@ -73,9 +127,78 @@ def read_elf_sections(data: bytes | bytearray, source: Path) -> dict[str, dict[s
     return {str(section["name"]): section for section in sections}
 
 
+def read_elf_section_data(source: Path, section_name: str) -> bytes:
+    data = source.read_bytes()
+    sections = read_elf_sections(data, source)
+    section = sections[section_name]
+    start = int(section["offset"])
+    end = start + int(section["size"])
+    return data[start:end]
+
+
+def read_elf_symbols(source: Path, data: bytes | bytearray, sections: dict[str, dict[str, int | str]]) -> list[dict[str, int | str]]:
+    symtab = sections[".symtab"]
+    strtab = sections[".strtab"]
+    sym_offset = int(symtab["offset"])
+    sym_size = int(symtab["size"])
+    sym_entsize = int(symtab["entsize"])
+    str_data = data[int(strtab["offset"]) : int(strtab["offset"]) + int(strtab["size"])]
+    section_by_index = {
+        index: str(section["name"])
+        for index, section in enumerate(sections.values())
+    }
+
+    symbols: list[dict[str, int | str]] = []
+    for off in range(sym_offset, sym_offset + sym_size, sym_entsize):
+        name_offset, value, size, info, other, shndx = struct.unpack_from(">IIIBBH", data, off)
+        if name_offset:
+            end = str_data.index(0, name_offset)
+            name = str_data[name_offset:end].decode("ascii")
+        else:
+            name = ""
+        symbols.append(
+            {
+                "name": name,
+                "value": value,
+                "size": size,
+                "type": info & 0xF,
+                "section": section_by_index.get(shndx, ""),
+            }
+        )
+    return symbols
+
+
+def read_elf_relocations(source: Path, section_name: str) -> list[dict[str, int | str]]:
+    data = source.read_bytes()
+    sections = read_elf_sections(data, source)
+    symbols = read_elf_symbols(source, data, sections)
+    rela = sections[section_name]
+    rela_offset = int(rela["offset"])
+    rela_size = int(rela["size"])
+    rela_entsize = int(rela["entsize"])
+
+    relocations: list[dict[str, int | str]] = []
+    for off in range(rela_offset, rela_offset + rela_size, rela_entsize):
+        r_offset, r_info, r_addend = struct.unpack_from(">IIi", data, off)
+        relocations.append(
+            {
+                "offset": r_offset,
+                "type": r_info & 0xFF,
+                "symbol_index": r_info >> 8,
+                "addend": r_addend,
+                "symbol_name": str(symbols[r_info >> 8]["name"]),
+                "symbol_section": str(symbols[r_info >> 8]["section"]),
+                "symbol_value": int(symbols[r_info >> 8]["value"]),
+            }
+        )
+    return relocations
+
+
 def read_relocation_offsets(source: Path, section_name: str, relocation_types: set[int]) -> set[int]:
     data = source.read_bytes()
     sections = read_elf_sections(data, source)
+    if section_name not in sections:
+        return set()
     rela = sections[section_name]
     rela_offset = int(rela["offset"])
     rela_size = int(rela["size"])
@@ -87,6 +210,170 @@ def read_relocation_offsets(source: Path, section_name: str, relocation_types: s
         if r_info & 0xFF in relocation_types:
             offsets.add(r_offset)
     return offsets
+
+
+def read_asm_text_base(asm_path: Path) -> int:
+    for line in asm_path.read_text().splitlines():
+        match = FUNCTION_HEADER_RE.match(line)
+        if match:
+            offset = int(match.group(1), 16)
+            address = int(line.split("|")[1].strip(), 16)
+            return address - offset
+    raise ValueError(f"No .text functions found in {asm_path}")
+
+
+def read_symbol_addresses(path: Path) -> dict[str, int]:
+    symbols: dict[str, int] = {}
+    for line in path.read_text().splitlines():
+        match = SYMBOL_ADDRESS_RE.match(line)
+        if match:
+            symbols[match.group(1)] = int(match.group(2), 16)
+    return symbols
+
+
+def apply_compiled_relocations(object_path: Path, text: bytearray, symbols: dict[str, int]) -> None:
+    for relocation in read_elf_relocations(object_path, ".rela.text"):
+        offset = int(relocation["offset"])
+        relocation_type = int(relocation["type"])
+        instruction = struct.unpack_from(">I", text, offset)[0]
+
+        if relocation["symbol_section"] == ".text" and relocation_type == 11:  # R_PPC_REL14
+            target = int(relocation["symbol_value"]) + int(relocation["addend"])
+            delta = target - offset
+            instruction = (instruction & 0xFFFF0003) | (delta & 0xFFFC)
+        elif relocation_type == 109:  # R_PPC_EMB_SDA21
+            symbol_name = str(relocation["symbol_name"])
+            if symbol_name not in symbols:
+                raise ValueError(f"Unknown SDA21 symbol {symbol_name} in {object_path}")
+            delta = symbols[symbol_name] + int(relocation["addend"]) - SDA_BASE
+            instruction = (instruction & 0xFFE00000) | (13 << 16) | (delta & 0xFFFF)
+        elif relocation["symbol_section"] != ".text" and relocation_type == 10:  # R_PPC_REL24
+            continue
+        else:
+            raise ValueError(f"Unsupported local relocation type {relocation_type} in {object_path}")
+        struct.pack_into(">I", text, offset, instruction)
+
+
+def read_function_metadata(asm_path: Path) -> dict[str, dict[str, int]]:
+    metadata: dict[str, dict[str, int]] = {}
+    pending: tuple[int, int] | None = None
+    for line in asm_path.read_text().splitlines():
+        header = FUNCTION_HEADER_RE.match(line)
+        if header:
+            pending = (int(header.group(1), 16), int(header.group(2), 16))
+            continue
+        function = FUNCTION_RE.match(line)
+        if function and pending:
+            metadata[function.group(1)] = {"offset": pending[0], "size": pending[1]}
+            pending = None
+    return metadata
+
+
+def extract_c_function(source: Path, function_name: str) -> str:
+    lines = source.read_text().splitlines()
+    prefix: list[str] = []
+    for line in lines:
+        if line.startswith("INCLUDE_ASM(") or line.startswith(f"void {function_name}("):
+            break
+        if line.startswith("#include"):
+            continue
+        if line.startswith("typedef ") or line.startswith("extern "):
+            prefix.append(line)
+        elif prefix and not line.strip():
+            prefix.append(line)
+
+    start_index = next(
+        index for index, line in enumerate(lines) if line.startswith(f"void {function_name}(")
+    )
+    body: list[str] = []
+    brace_depth = 0
+    saw_open = False
+    for line in lines[start_index:]:
+        body.append(line)
+        brace_depth += line.count("{")
+        if "{" in line:
+            saw_open = True
+        brace_depth -= line.count("}")
+        if saw_open and brace_depth == 0:
+            break
+
+    return "\n".join(prefix + [""] + body) + "\n"
+
+
+def compile_prodg_function(
+    wibo: Path,
+    compilers: Path,
+    source: Path,
+    function_name: str,
+    version: str,
+    output: Path,
+) -> None:
+    prodg = compilers / "ProDG" / version
+    ensure_prodg_config(prodg)
+
+    temp_source = output.with_suffix(".c")
+    temp_source.parent.mkdir(parents=True, exist_ok=True)
+    temp_source.write_text(extract_c_function(source, function_name))
+    run(
+        [
+            wibo,
+            prodg / "ngccc.exe",
+            "-c",
+            "-O3",
+            "-o",
+            output,
+            temp_source,
+        ],
+        env={"SN_NGC_PATH": prodg.as_posix()},
+    )
+
+
+def compile_function_replacements(
+    *,
+    wibo: Path,
+    compilers: Path,
+    build_dir: Path,
+    replacements: list[FunctionReplacement],
+) -> dict[str, tuple[Path, dict[str, dict[int, bytes]], dict[str, set[int]]]]:
+    object_patches: dict[str, tuple[Path, dict[str, dict[int, bytes]], dict[str, set[int]]]] = {}
+    symbols = read_symbol_addresses(Path("config") / VERSION / "symbols.txt")
+    replacements_by_unit: dict[str, list[FunctionReplacement]] = {}
+    for replacement in replacements:
+        replacements_by_unit.setdefault(replacement.unit, []).append(replacement)
+
+    for unit, functions in replacements_by_unit.items():
+        asm_path = build_dir / "asm" / f"{unit}.s"
+        metadata = read_function_metadata(asm_path)
+        section_patches: dict[int, bytes] = {}
+        for function_config in functions:
+            function_name = function_config.name
+            if function_name not in metadata:
+                raise ValueError(f"{function_name} not found in {asm_path}")
+            if function_config.compiler != "prodg":
+                raise ValueError(f"Unsupported compiler for {function_name}: {function_config.compiler}")
+
+            compiled = build_dir / "obj" / "src" / unit / f"{function_name}.o"
+            compile_prodg_function(
+                wibo,
+                compilers,
+                function_config.source,
+                function_name,
+                function_config.version,
+                compiled,
+            )
+            text = bytearray(read_elf_section_data(compiled, ".text"))
+            expected_size = metadata[function_name]["size"]
+            if len(text) != expected_size:
+                raise ValueError(
+                    f"Unexpected {function_name} size: compiled 0x{len(text):X}, original 0x{expected_size:X}"
+                )
+            apply_compiled_relocations(compiled, text, symbols)
+            section_patches[metadata[function_name]["offset"]] = bytes(text)
+
+        object_path = Path("build") / VERSION / "obj" / f"{unit}.o"
+        patched_path = build_dir / "docker-obj" / f"{unit}.o"
+        object_patches[object_path.as_posix()] = (patched_path, {".text": section_patches}, {})
+    return object_patches
 
 
 def read_asm_instruction_patches(asm_path: Path, text_base: int, offsets: set[int]) -> dict[int, bytes]:
@@ -142,10 +429,31 @@ def patch_object(
     output.write_bytes(data)
 
 
+def add_object_patch(
+    patches: dict[str, tuple[Path, dict[str, dict[int, bytes]], dict[str, set[int]]]],
+    source_name: str,
+    patched_object: Path,
+    *,
+    section_patches: dict[str, dict[int, bytes]],
+    relocation_drops: dict[str, set[int]],
+) -> None:
+    if source_name not in patches:
+        patches[source_name] = (patched_object, section_patches, relocation_drops)
+        return
+
+    existing_object, existing_sections, existing_relocations = patches[source_name]
+    if existing_object != patched_object:
+        raise ValueError(f"Conflicting patched object path for {source_name}")
+    for section_name, section_data in section_patches.items():
+        existing_sections.setdefault(section_name, {}).update(section_data)
+    for section_name, drop_offsets in relocation_drops.items():
+        existing_relocations.setdefault(section_name, set()).update(drop_offsets)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Relink inside the amd64 Docker container.")
-    parser.add_argument("target", choices=["relink"])
-    parser.parse_args()
+    parser.add_argument("target", choices=["relink", "prodg-versions"])
+    args = parser.parse_args()
 
     build_dir = Path("build") / VERSION
     docker_tools = Path("build") / "docker-tools"
@@ -153,19 +461,23 @@ def main() -> None:
     wibo = docker_tools / "wibo"
     compilers = Path("build") / "tools" / "compilers"
 
-    ensure_tool("dtk", dtk, DTK_TAG)
     ensure_tool("wibo", wibo, WIBO_TAG)
     ensure_tool("compilers", compilers, COMPILERS_TAG)
+
+    if args.target == "prodg-versions":
+        print_prodg_versions(wibo, compilers)
+        return
+
+    ensure_tool("dtk", dtk, DTK_TAG)
 
     config_path = build_dir / "config.json"
     config = json.loads(config_path.read_text())
     objects = [unit["object"] for unit in config["units"] if unit.get("object")]
-    sdk_msl = build_dir / "obj" / "runtime" / "sdk_msl.o"
-    sdk_msl_sda21_offsets = read_relocation_offsets(sdk_msl, ".rela.text", {109})
-    sdk_msl_sda21_patches = read_asm_instruction_patches(
-        build_dir / "asm" / "runtime" / "sdk_msl.s",
-        0x801B02AC,
-        sdk_msl_sda21_offsets,
+    replacement_patches = compile_function_replacements(
+        wibo=wibo,
+        compilers=compilers,
+        build_dir=build_dir,
+        replacements=load_function_replacements(Path("config") / VERSION / "functions.json"),
     )
 
     object_patches = {
@@ -178,13 +490,36 @@ def main() -> None:
                 }
             },
             {".rela.init": {0x0A, 0x0E, 0x62}},
-        ),
-        "build/GVJE08/obj/runtime/sdk_msl.o": (
-            build_dir / "docker-obj" / "runtime" / "sdk_msl.o",
-            {".text": sdk_msl_sda21_patches},
-            {".rela.text": sdk_msl_sda21_offsets},
-        ),
+        )
     }
+    for object_name in objects:
+        source_object = Path(object_name)
+        sda21_offsets = read_relocation_offsets(source_object, ".rela.text", {109})
+        if not sda21_offsets:
+            continue
+
+        relative_object = source_object.relative_to(build_dir / "obj")
+        asm_path = build_dir / "asm" / relative_object.with_suffix(".s")
+        sda21_patches = read_asm_instruction_patches(
+            asm_path,
+            read_asm_text_base(asm_path),
+            sda21_offsets,
+        )
+        add_object_patch(
+            object_patches,
+            object_name,
+            build_dir / "docker-obj" / relative_object,
+            section_patches={".text": sda21_patches},
+            relocation_drops={".rela.text": sda21_offsets},
+        )
+    for source_name, (patched_object, section_patches, relocation_drops) in replacement_patches.items():
+        add_object_patch(
+            object_patches,
+            source_name,
+            patched_object,
+            section_patches=section_patches,
+            relocation_drops=relocation_drops,
+        )
     for source_name, (patched_object, section_patches, relocation_drops) in object_patches.items():
         patch_object(
             Path(source_name),

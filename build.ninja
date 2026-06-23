@@ -23,10 +23,8 @@ rule download_tool
   description = DOWNLOAD $tool $tag
 
 rule split_dol
-  command = build/tools/dtk-macos-arm64 dol split --no-update $in $out_dir
+  command = python3 tools/split_dol.py --dtk build/tools/dtk-macos-arm64 --config $in --out-dir $out_dir --max-memory-gb 12 --no-update
   description = SPLIT $in
-  depfile = $out_dir/dep
-  deps = gcc
 
 rule link_elf
   command = compilers="$${COMPILERS:-build/tools/compilers}"; linker="$${MWLDEPPC:-$$compilers/GC/1.3.2/mwldeppc.exe}"; wrapper="$${MW_WRAPPER:-build/tools/wibo-macos-arm64}"; test -f "$$linker" || { echo "Missing linker $$linker" >&2; exit 1; }; if test -n "$$MW_NO_WRAPPER"; then "$$linker" $ldflags -o $out @$out.rsp; else test -x "$$wrapper" || { echo "Missing wrapper $$wrapper" >&2; exit 1; }; "$$wrapper" "$$linker" $ldflags -o $out @$out.rsp; fi
@@ -50,7 +48,11 @@ rule docker_diff
   command = tools/docker_run.sh relink && python3 tools/write_diff_config.py && build/tools/dtk-macos-arm64 -L error dol diff build/GVJE08/diff_config.yml build/GVJE08/main.elf && touch $out
   description = DOCKER DIFF
 
-build build.ninja: configure configure.py | config/GVJE08/config.yml config/GVJE08/splits.txt config/GVJE08/symbols.txt config/GVJE08/checksum.sha config/GVJE08/build.sha1
+rule function_check
+  command = python3 tools/check_replacements.py --manifest $manifest --splits $splits && touch $out
+  description = CHECK function replacements
+
+build build.ninja: configure configure.py | config/GVJE08/config.yml config/GVJE08/splits.txt config/GVJE08/symbols.txt config/GVJE08/checksum.sha config/GVJE08/build.sha1 config/GVJE08/functions.json
 
 build build/GVJE08/stamps/iso.stamp: verify_iso tools/verify_iso.py config/GVJE08/checksum.sha
 
@@ -58,7 +60,7 @@ build build/GVJE08/stamps/dol.stamp: verify_dol tools/verify_dol.py config/GVJE0
 
 build build/tools/dtk-macos-arm64: download_tool tools/download_tool.py
   tool = dtk
-  tag = v1.7.6
+  tag = v1.8.3
 
 build build/tools/compilers: download_tool tools/download_tool.py
   tool = compilers
@@ -68,10 +70,10 @@ build build/tools/wibo-macos-arm64: download_tool tools/download_tool.py
   tool = wibo
   tag = 1.0.0
 
-build build/GVJE08/config.json: split_dol config/GVJE08/config.yml | build/tools/dtk-macos-arm64 config/GVJE08/splits.txt config/GVJE08/symbols.txt out/P-GVJE/sys/main.dol
+build build/GVJE08/config.json: split_dol config/GVJE08/config.yml | tools/split_dol.py build/tools/dtk-macos-arm64 config/GVJE08/splits.txt config/GVJE08/symbols.txt out/P-GVJE/sys/main.dol
   out_dir = build/GVJE08
 
-build build/GVJE08/main.elf: link_elf build/GVJE08/obj/main_data.o build/GVJE08/obj/unknown/pre_main.o build/GVJE08/obj/redhot/main_or_core.o build/GVJE08/obj/redhot/main_sub.o build/GVJE08/obj/redhot/movie.o build/GVJE08/obj/redhot/mvpl_sub.o build/GVJE08/obj/unknown/game_systems.o build/GVJE08/obj/redhot/snd_seq2.o build/GVJE08/obj/unknown/game_or_lib.o build/GVJE08/obj/runtime/sdk_msl.o build/GVJE08/obj/runtime/init.o | build/GVJE08/config.json build/GVJE08/ldscript.lcf build/tools/compilers build/tools/wibo-macos-arm64
+build build/GVJE08/main.elf: link_elf build/GVJE08/obj/main_data.o build/GVJE08/obj/unknown/pre_main_00_0.o build/GVJE08/obj/unknown/pre_main_00_1.o build/GVJE08/obj/unknown/pre_main_01_0.o build/GVJE08/obj/unknown/pre_main_01_1.o build/GVJE08/obj/unknown/pre_main_02_0.o build/GVJE08/obj/unknown/pre_main_02_1.o build/GVJE08/obj/unknown/pre_main_03_0.o build/GVJE08/obj/unknown/pre_main_03_1.o build/GVJE08/obj/unknown/pre_main_04_0.o build/GVJE08/obj/unknown/pre_main_04_1.o build/GVJE08/obj/unknown/pre_main_05_0.o build/GVJE08/obj/unknown/pre_main_05_1.o build/GVJE08/obj/unknown/pre_main_05_2.o build/GVJE08/obj/unknown/pre_main_06.o build/GVJE08/obj/unknown/pre_main_07.o build/GVJE08/obj/redhot/main_or_core.o build/GVJE08/obj/redhot/main_sub.o build/GVJE08/obj/redhot/movie.o build/GVJE08/obj/redhot/mvpl_sub.o build/GVJE08/obj/unknown/game_systems_0.o build/GVJE08/obj/unknown/game_systems_1.o build/GVJE08/obj/unknown/game_systems_2.o build/GVJE08/obj/redhot/snd_seq2.o build/GVJE08/obj/unknown/game_or_lib_0_0_0.o build/GVJE08/obj/unknown/game_or_lib_0_0_1.o build/GVJE08/obj/unknown/game_or_lib_0_1_rodata.o build/GVJE08/obj/unknown/game_or_lib_0_1_0.o build/GVJE08/obj/unknown/game_or_lib_0_1_1.o build/GVJE08/obj/unknown/game_or_lib_0_1_2.o build/GVJE08/obj/unknown/game_or_lib_1_0.o build/GVJE08/obj/unknown/game_or_lib_1_1.o build/GVJE08/obj/unknown/game_or_lib_1_2_0.o build/GVJE08/obj/unknown/game_or_lib_1_2_1.o build/GVJE08/obj/unknown/game_or_lib_1_2_2.o build/GVJE08/obj/unknown/game_or_lib_2_0.o build/GVJE08/obj/unknown/game_or_lib_2_1.o build/GVJE08/obj/runtime/msl.o build/GVJE08/obj/dolphin/os_exi.o build/GVJE08/obj/dolphin/si_dvd.o build/GVJE08/obj/dolphin/vi_pad_ai_ar_ax_dsp_card.o build/GVJE08/obj/dolphin/gx.o build/GVJE08/obj/runtime/gpr.o build/GVJE08/obj/runtime/init.o | build/GVJE08/config.json build/GVJE08/ldscript.lcf build/tools/compilers build/tools/wibo-macos-arm64
   ldflags = -lcf build/GVJE08/ldscript.lcf
 
 build build/GVJE08/main.dol: elf2dol build/GVJE08/main.elf | build/tools/dtk-macos-arm64
@@ -81,7 +83,16 @@ build build/GVJE08/stamps/diff.stamp: dol_diff build/GVJE08/main.elf | build/too
 build docker-relink: docker_ninja tools/docker_run.sh tools/docker_link.py docker/amd64/Dockerfile | build.ninja
   target = relink
 
-build build/GVJE08/stamps/docker-diff.stamp: docker_diff tools/docker_run.sh tools/docker_link.py tools/write_diff_config.py docker/amd64/Dockerfile | build.ninja build/tools/dtk-macos-arm64
+build docker-prodg-versions: docker_ninja tools/docker_run.sh tools/docker_link.py docker/amd64/Dockerfile | build.ninja
+  target = prodg-versions
+
+build build/GVJE08/stamps/function-check.stamp: function_check tools/check_replacements.py tools/function_manifest.py config/GVJE08/functions.json src/redhot/movie.c asm/nonmatchings/redhot/movie/fn_800E5E2C.s | build.ninja
+  manifest = config/GVJE08/functions.json
+  splits = config/GVJE08/splits.txt
+
+build function-check: phony build/GVJE08/stamps/function-check.stamp
+
+build build/GVJE08/stamps/docker-diff.stamp: docker_diff tools/docker_run.sh tools/docker_link.py tools/function_manifest.py tools/write_diff_config.py docker/amd64/Dockerfile config/GVJE08/functions.json src/redhot/movie.c | build.ninja build/tools/dtk-macos-arm64 build/GVJE08/stamps/function-check.stamp
 
 build docker-diff: phony build/GVJE08/stamps/docker-diff.stamp
 

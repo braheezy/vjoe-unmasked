@@ -1,6 +1,17 @@
+# Local input/extracted game files
+Viewtiful-Joe.iso
+*.iso
+out/
+orig/
+
+# Generated build output and downloaded tools
 build/
 .ninja_deps
 .ninja_log
-Viewtiful-Joe.iso
-out/
-orig/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Local OS/editor files
+.DS_Store
