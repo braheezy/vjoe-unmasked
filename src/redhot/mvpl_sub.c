@@ -1,5 +1,12 @@
 #include "include_asm.h"
 
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+extern void fn_800E36CC(void*);
+extern void fn_800E9408(void*);
+extern void fn_8019C7CC(void*);
+
 INCLUDE_ASM(fn_800E8D88)
 {
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800E8D88.s"
@@ -30,14 +37,15 @@ INCLUDE_ASM(fn_800E90A4)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800E90A4.s"
 }
 
-INCLUDE_ASM(fn_800E90EC)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800E90EC.s"
+float fn_800E90EC(void* lhs, void* rhs) {
+    float dz = *(float*)((char*)rhs + 0x8) - *(float*)((char*)lhs + 0x8);
+    float dx = *(float*)((char*)rhs + 0x0) - *(float*)((char*)lhs + 0x0);
+    return dx * dx + dz * dz;
 }
 
-INCLUDE_ASM(fn_800E9110)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800E9110.s"
+float fn_800E9110(void* lhs, void* rhs) {
+    float delta = *(float*)((char*)rhs + 4) - *(float*)((char*)lhs + 4);
+    return delta * delta;
 }
 
 INCLUDE_ASM(fn_800E9124)
@@ -70,9 +78,8 @@ INCLUDE_ASM(fn_800E93A0)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800E93A0.s"
 }
 
-INCLUDE_ASM(fn_800E93E8)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800E93E8.s"
+void fn_800E93E8(void* mvpl) {
+    fn_800E9408(mvpl);
 }
 
 INCLUDE_ASM(fn_800E9408)
@@ -100,9 +107,12 @@ INCLUDE_ASM(fn_800E9668)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800E9668.s"
 }
 
-INCLUDE_ASM(fn_800E9704)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800E9704.s"
+int fn_800E9704(void* value, void* mvpl) {
+    int result = 0;
+    if (*(void**)((char*)mvpl + 0x30C) == value) {
+        result = *(float*)((char*)mvpl + 0x64) == *(float*)((char*)mvpl + 0x2D4);
+    }
+    return result;
 }
 
 INCLUDE_ASM(fn_800E9730)
@@ -225,9 +235,8 @@ INCLUDE_ASM(fn_800EAC14)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800EAC14.s"
 }
 
-INCLUDE_ASM(fn_800EAC80)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EAC80.s"
+float fn_800EAC80(float from, float to, float step, float scale) {
+    return (((to - from) * step) / scale) + from;
 }
 
 INCLUDE_ASM(fn_800EAC94)
@@ -285,9 +294,7 @@ INCLUDE_ASM(fn_800EBA14)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800EBA14.s"
 }
 
-INCLUDE_ASM(fn_800EBAC0)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EBAC0.s"
+void fn_800EBAC0(void) {
 }
 
 INCLUDE_ASM(fn_800EBAC4)
@@ -305,24 +312,20 @@ INCLUDE_ASM(fn_800EBD30)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800EBD30.s"
 }
 
-INCLUDE_ASM(fn_800EBD70)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EBD70.s"
+void fn_800EBD70(void* mvpl) {
+    fn_8019C7CC(mvpl);
 }
 
-INCLUDE_ASM(fn_800EBD90)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EBD90.s"
+void fn_800EBD90(void* mvpl) {
+    fn_8019C7CC(mvpl);
 }
 
-INCLUDE_ASM(fn_800EBDB0)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EBDB0.s"
+void fn_800EBDB0(void* mvpl) {
+    fn_8019C7CC(mvpl);
 }
 
-INCLUDE_ASM(fn_800EBDD0)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EBDD0.s"
+void fn_800EBDD0(void* mvpl) {
+    fn_800E36CC(mvpl);
 }
 
 INCLUDE_ASM(fn_800EBDF0)
@@ -440,14 +443,12 @@ INCLUDE_ASM(fn_800EC900)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800EC900.s"
 }
 
-INCLUDE_ASM(fn_800ECB04)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800ECB04.s"
+void fn_800ECB04(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
-INCLUDE_ASM(fn_800ECB10)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800ECB10.s"
+void fn_800ECB10(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
 INCLUDE_ASM(fn_800ECB1C)
@@ -470,9 +471,9 @@ INCLUDE_ASM(fn_800ECC90)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800ECC90.s"
 }
 
-INCLUDE_ASM(fn_800ECCC8)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800ECCC8.s"
+void fn_800ECCC8(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x93) = 10;
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
 INCLUDE_ASM(fn_800ECCDC)
@@ -480,14 +481,12 @@ INCLUDE_ASM(fn_800ECCDC)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800ECCDC.s"
 }
 
-INCLUDE_ASM(fn_800ECDD8)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800ECDD8.s"
+void fn_800ECDD8(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
-INCLUDE_ASM(fn_800ECDE4)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800ECDE4.s"
+void fn_800ECDE4(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
 INCLUDE_ASM(fn_800ECDF0)
@@ -495,9 +494,8 @@ INCLUDE_ASM(fn_800ECDF0)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800ECDF0.s"
 }
 
-INCLUDE_ASM(fn_800ECE78)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800ECE78.s"
+void fn_800ECE78(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
 INCLUDE_ASM(fn_800ECE84)
@@ -510,14 +508,12 @@ INCLUDE_ASM(fn_800ED040)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800ED040.s"
 }
 
-INCLUDE_ASM(fn_800ED180)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800ED180.s"
+void fn_800ED180(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
-INCLUDE_ASM(fn_800ED18C)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800ED18C.s"
+void fn_800ED18C(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
 INCLUDE_ASM(fn_800ED198)
@@ -560,24 +556,20 @@ INCLUDE_ASM(fn_800EE260)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800EE260.s"
 }
 
-INCLUDE_ASM(fn_800EE298)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EE298.s"
+void fn_800EE298(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
+    *(u32*)((char*)mvpl + 0x8C) &= ~4;
 }
 
-INCLUDE_ASM(fn_800EE2B0)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EE2B0.s"
+void fn_800EE2B0(void) {
 }
 
-INCLUDE_ASM(fn_800EE2B4)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EE2B4.s"
+void fn_800EE2B4(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
-INCLUDE_ASM(fn_800EE2C0)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EE2C0.s"
+void fn_800EE2C0(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
 INCLUDE_ASM(fn_800EE2CC)
@@ -585,9 +577,8 @@ INCLUDE_ASM(fn_800EE2CC)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800EE2CC.s"
 }
 
-INCLUDE_ASM(fn_800EE304)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EE304.s"
+void fn_800EE304(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
 INCLUDE_ASM(fn_800EE310)
@@ -595,14 +586,12 @@ INCLUDE_ASM(fn_800EE310)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800EE310.s"
 }
 
-INCLUDE_ASM(fn_800EE348)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EE348.s"
+void fn_800EE348(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
-INCLUDE_ASM(fn_800EE354)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EE354.s"
+void fn_800EE354(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
 INCLUDE_ASM(fn_800EE360)
@@ -630,14 +619,12 @@ INCLUDE_ASM(fn_800EE918)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800EE918.s"
 }
 
-INCLUDE_ASM(fn_800EE9A8)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EE9A8.s"
+void fn_800EE9A8(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
-INCLUDE_ASM(fn_800EE9B4)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EE9B4.s"
+void fn_800EE9B4(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
 INCLUDE_ASM(fn_800EE9C0)
@@ -650,9 +637,7 @@ INCLUDE_ASM(fn_800EEA0C)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800EEA0C.s"
 }
 
-INCLUDE_ASM(fn_800EEAA8)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EEAA8.s"
+void fn_800EEAA8(void) {
 }
 
 INCLUDE_ASM(fn_800EEAAC)
@@ -670,14 +655,12 @@ INCLUDE_ASM(fn_800EECA4)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800EECA4.s"
 }
 
-INCLUDE_ASM(fn_800EECDC)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EECDC.s"
+void fn_800EECDC(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
-INCLUDE_ASM(fn_800EECE8)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EECE8.s"
+void fn_800EECE8(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
 INCLUDE_ASM(fn_800EECF4)
@@ -685,9 +668,12 @@ INCLUDE_ASM(fn_800EECF4)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800EECF4.s"
 }
 
-INCLUDE_ASM(fn_800EED2C)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EED2C.s"
+void fn_800EED2C(void* mvpl) {
+    if (*(u8*)((char*)mvpl + 0x95) == 0) {
+        u32* flags = *(u32**)((char*)mvpl + 0x304);
+        *flags &= 0xFBFFFFFF;
+    }
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
 INCLUDE_ASM(fn_800EED54)
@@ -705,14 +691,12 @@ INCLUDE_ASM(fn_800EEEBC)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800EEEBC.s"
 }
 
-INCLUDE_ASM(fn_800EEF5C)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EEF5C.s"
+void fn_800EEF5C(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
-INCLUDE_ASM(fn_800EEF68)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EEF68.s"
+void fn_800EEF68(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
 INCLUDE_ASM(fn_800EEF74)
@@ -720,9 +704,8 @@ INCLUDE_ASM(fn_800EEF74)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800EEF74.s"
 }
 
-INCLUDE_ASM(fn_800EF018)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EF018.s"
+void fn_800EF018(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
 INCLUDE_ASM(fn_800EF024)
@@ -730,19 +713,22 @@ INCLUDE_ASM(fn_800EF024)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800EF024.s"
 }
 
-INCLUDE_ASM(fn_800EF1B0)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EF1B0.s"
+void fn_800EF1B0(void* mvpl) {
+    register u8 value asm("r9") = *(u8*)((char*)mvpl + 0x91);
+    if (value != 0) {
+        return;
+    }
+    *(u8*)((char*)mvpl + 0x91) = value + 1;
+    *(u8*)((char*)mvpl + 0x277) = 0x80;
+    *(u32*)((char*)mvpl + 0x8C) |= 0x10;
 }
 
-INCLUDE_ASM(fn_800EF1DC)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EF1DC.s"
+void fn_800EF1DC(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
-INCLUDE_ASM(fn_800EF1E8)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EF1E8.s"
+void fn_800EF1E8(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
 INCLUDE_ASM(fn_800EF1F4)
@@ -750,24 +736,19 @@ INCLUDE_ASM(fn_800EF1F4)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800EF1F4.s"
 }
 
-INCLUDE_ASM(fn_800EF22C)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EF22C.s"
+void fn_800EF22C(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
-INCLUDE_ASM(fn_800EF238)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EF238.s"
+void fn_800EF238(void) {
 }
 
-INCLUDE_ASM(fn_800EF23C)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EF23C.s"
+void fn_800EF23C(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
-INCLUDE_ASM(fn_800EF248)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EF248.s"
+void fn_800EF248(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
 INCLUDE_ASM(fn_800EF254)
@@ -785,9 +766,8 @@ INCLUDE_ASM(fn_800EF2FC)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800EF2FC.s"
 }
 
-INCLUDE_ASM(fn_800EF420)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EF420.s"
+void fn_800EF420(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
 INCLUDE_ASM(fn_800EF42C)
@@ -800,9 +780,10 @@ INCLUDE_ASM(fn_800EF488)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800EF488.s"
 }
 
-INCLUDE_ASM(fn_800EF4C0)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EF4C0.s"
+void fn_800EF4C0(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x277) = 0x80;
+    *(u32*)((char*)mvpl + 0x8C) |= 0x10;
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
 INCLUDE_ASM(fn_800EF4E0)
@@ -810,14 +791,12 @@ INCLUDE_ASM(fn_800EF4E0)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800EF4E0.s"
 }
 
-INCLUDE_ASM(fn_800EF514)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EF514.s"
+void fn_800EF514(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
-INCLUDE_ASM(fn_800EF520)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EF520.s"
+void fn_800EF520(void* mvpl) {
+    fn_8019C7CC(mvpl);
 }
 
 INCLUDE_ASM(fn_800EF540)
@@ -835,14 +814,12 @@ INCLUDE_ASM(fn_800EF7A8)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800EF7A8.s"
 }
 
-INCLUDE_ASM(fn_800EFB80)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EFB80.s"
+void fn_800EFB80(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
-INCLUDE_ASM(fn_800EFB8C)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EFB8C.s"
+void fn_800EFB8C(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
 INCLUDE_ASM(fn_800EFB98)
@@ -860,17 +837,13 @@ INCLUDE_ASM(fn_800EFD2C)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800EFD2C.s"
 }
 
-INCLUDE_ASM(fn_800F01D8)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800F01D8.s"
+void fn_800F01D8(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
-INCLUDE_ASM(fn_800F01E4)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800F01E4.s"
+void fn_800F01E4(void* mvpl) {
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
-INCLUDE_ASM(fn_800F01F0)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800F01F0.s"
+void fn_800F01F0(void) {
 }

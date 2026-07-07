@@ -5,6 +5,365 @@
         "source": "src/redhot/movie.c",
         "compiler": "prodg",
         "version": "3.9.3"
+      },
+      "fn_800E5E6C": {
+        "source": "src/redhot/movie.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E666C": {
+        "source": "src/redhot/movie.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E667C": {
+        "source": "src/redhot/movie.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E6660": {
+        "source": "src/redhot/movie.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E6678": {
+        "source": "src/redhot/movie.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E67B8": {
+        "source": "src/redhot/movie.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E67C4": {
+        "source": "src/redhot/movie.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E67D0": {
+        "source": "src/redhot/movie.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E67D4": {
+        "source": "src/redhot/movie.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E6890": {
+        "source": "src/redhot/movie.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E689C": {
+        "source": "src/redhot/movie.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E68A8": {
+        "source": "src/redhot/movie.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E68AC": {
+        "source": "src/redhot/movie.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E6968": {
+        "source": "src/redhot/movie.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E6974": {
+        "source": "src/redhot/movie.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E6980": {
+        "source": "src/redhot/movie.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E6984": {
+        "source": "src/redhot/movie.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E6A40": {
+        "source": "src/redhot/movie.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E6A4C": {
+        "source": "src/redhot/movie.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E6A58": {
+        "source": "src/redhot/movie.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E6A5C": {
+        "source": "src/redhot/movie.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
+  "redhot/mvpl_sub": {
+    "functions": {
+      "fn_800ECB04": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800ECB10": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800ECDD8": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800ECDE4": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800ECE78": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800ED180": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800ED18C": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EE2B4": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EE2C0": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EE304": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EE348": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EE354": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EE9A8": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EE9B4": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EECDC": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EECE8": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EBAC0": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EE2B0": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EEAA8": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EF238": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F01F0": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EEF5C": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EEF68": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EF018": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EF1DC": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EF1E8": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EF22C": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EF23C": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EF248": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EF420": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EF514": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EFB80": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EFB8C": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F01D8": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F01E4": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800ECCC8": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EE298": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EF4C0": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E93E8": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EBD70": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EBD90": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EBDB0": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EBDD0": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EF520": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E9110": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EAC80": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E90EC": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EED2C": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E9704": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EF1B0": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
       }
     }
   }

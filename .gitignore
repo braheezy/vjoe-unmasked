@@ -9,6 +9,9 @@ build/
 .ninja_deps
 .ninja_log
 
+# Local decompilation work-in-progress
+scratch/
+
 # Python caches
 __pycache__/
 *.py[cod]

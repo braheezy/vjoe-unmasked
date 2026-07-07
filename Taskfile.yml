@@ -1,0 +1,78 @@
+version: "3"
+
+vars:
+  VERSION: '{{default "3.9.3" .VERSION}}'
+
+tasks:
+  default:
+    desc: List tasks
+    cmds:
+      - task --list
+
+  versions:
+    desc: Print versions and hashes for inputs, tools, and toolchains
+    cmds:
+      - python3 tools/versions.py
+
+  objdiff:
+    desc: Open objdiff for a function, e.g. task objdiff fn_800EC8E8
+    silent: true
+    cmds:
+      - '{{if .CLI_ARGS}}python3 tools/decomp_function.py open-objdiff "{{.CLI_ARGS}}" {{if .UNIT}}--unit "{{.UNIT}}"{{end}} --version "{{.VERSION}}" --force{{else}}true{{end}}'
+
+  fn_*:
+    desc: Internal wildcard used by task objdiff fn_800EC8E8
+    cmds:
+      - python3 tools/decomp_function.py open-objdiff "{{.ALIAS}}" {{if .UNIT}}--unit "{{.UNIT}}"{{end}} --version "{{.VERSION}}" --force
+
+  compiler-start:
+    desc: Build and start the resident compiler container
+    cmds:
+      - tools/compiler_container.sh build
+      - tools/compiler_container.sh start
+
+  compiler-stop:
+    desc: Stop the resident compiler container
+    cmds:
+      - tools/compiler_container.sh stop
+
+  objdiff-build:
+    desc: Build an existing objdiff sandbox target
+    requires:
+      vars: [UNIT, FUNC]
+    cmds:
+      - python3 tools/decomp_function.py objdiff-build "{{.UNIT}}" "{{.FUNC}}" --version "{{.VERSION}}"
+      - tools/print_scratch_paths.sh "{{.UNIT}}" "{{.FUNC}}"
+
+  try:
+    desc: Compile and byte-compare one scratch function
+    requires:
+      vars: [UNIT, FUNC]
+    cmds:
+      - python3 tools/decomp_function.py try "{{.UNIT}}" "{{.FUNC}}" --version "{{.VERSION}}"
+
+  promote:
+    desc: Promote a matched scratch function into src
+    requires:
+      vars: [UNIT, FUNC]
+    cmds:
+      - python3 tools/decomp_function.py promote "{{.UNIT}}" "{{.FUNC}}" --version "{{.VERSION}}"
+
+  candidates:
+    desc: List likely next decomp candidates for a unit
+    requires:
+      vars: [UNIT]
+    cmds:
+      - python3 tools/list_decomp_candidates.py "{{.UNIT}}"
+
+  candidate-snippets:
+    desc: List candidates with simple generated C snippets
+    requires:
+      vars: [UNIT]
+    cmds:
+      - python3 tools/list_decomp_candidates.py "{{.UNIT}}" --snippets
+
+  replacement-bytes:
+    desc: Byte-check registered replacements without full DOL diff
+    cmds:
+      - tools/compiler_container.sh exec python3 tools/check_replacement_bytes.py {{if .UNIT}}--unit "{{.UNIT}}"{{end}} {{if .FUNC}}--function "{{.FUNC}}"{{end}}

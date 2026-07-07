@@ -21,6 +21,8 @@ Replacing assembly with C comes after these coarse split ranges are refined.
 - `src/` and `asm/nonmatchings/`: early function-level decomp scaffold.
 - `tools/add_function_replacement.py`: helper for registering one lifted C
   function in the replacement manifest.
+- `tools/decomp_function.py`: scratch-first helper for iterating on one C
+  function before promoting it into `src/`.
 
 Generated `INCLUDE_ASM` shells currently exist for the source-backed Red Hot
 units `redhot/main_or_core`, `redhot/main_sub`, `redhot/movie`,
@@ -124,6 +126,62 @@ ninja -v docker-diff
 The helper defaults to `src/<unit>.c`, ProDG `3.9.3`, and
 `config/GVJE08/functions.json`. Use `--version 3.5`, `--version 3.7`, or
 `--force` when the target needs it.
+
+For normal decomp work, start in an ignored scratch file, iterate locally, then
+promote only once the function matches:
+
+```sh
+task objdiff fn_800E5E6C
+task try UNIT=redhot/movie FUNC=fn_800E5E6C
+task promote UNIT=redhot/movie FUNC=fn_800E5E6C
+ninja -v function-check
+ninja -v docker-diff
+```
+
+`task objdiff` writes the scratch C file, scratch header, notes, and objdiff
+config, builds the first target object, then opens objdiff on the sandbox
+directory. Edit the sibling scratch C file and scratch header,
+`scratch/redhot/movie/fn_800E5E6C.c` and `scratch/redhot/movie/fn_800E5E6C.h`.
+The sandbox's `build.sh` uses a resident Docker compiler container, so objdiff
+can rebuild by running `docker exec` instead of starting a new container on every
+edit.
+
+To manage that container directly:
+
+```sh
+task compiler-start
+task compiler-stop
+```
+
+If objdiff is not on `PATH` or installed as `/Applications/objdiff.app`, set the
+app path explicitly:
+
+```sh
+OBJDIFF_APP=/Applications/objdiff.app task objdiff fn_800E5E6C
+```
+
+Use `VERSION=3.7` or `VERSION=3.5` with any of these tasks when needed.
+
+For agent-driven batch selection, list unpromoted candidates by size and simple
+asm pattern:
+
+```sh
+task candidates UNIT=redhot/mvpl_sub
+task candidate-snippets UNIT=redhot/mvpl_sub
+```
+
+After promoting a batch, use the fast byte checker before running the full DOL
+diff:
+
+```sh
+ninja -v function-check
+task replacement-bytes UNIT=redhot/mvpl_sub
+ninja -v docker-diff
+```
+
+`replacement-bytes` compiles registered replacement functions and compares their
+patched `.text` bytes directly against the original split object. Use it as the
+inner agent loop; reserve `docker-diff` for final confirmation.
 
 ```sh
 ninja function-check

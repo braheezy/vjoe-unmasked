@@ -28,6 +28,7 @@ FUNCTION_HEADER_RE = re.compile(
     r"^# \.text:0x([0-9A-F]+) \| 0x[0-9A-F]+ \| size: 0x([0-9A-F]+)$"
 )
 FUNCTION_RE = re.compile(r"^\.fn\s+([^,\s]+)")
+FUNCTION_DEFINITION_RE = re.compile(r"^[A-Za-z_][\w\s\*]*\b(?P<name>[A-Za-z_]\w*)\s*\(")
 SYMBOL_ADDRESS_RE = re.compile(r"^(\S+) = \.\w+:0x([0-9A-F]+);")
 SDA_BASE = 0x8033F660
 
@@ -171,6 +172,8 @@ def read_elf_symbols(source: Path, data: bytes | bytearray, sections: dict[str, 
 def read_elf_relocations(source: Path, section_name: str) -> list[dict[str, int | str]]:
     data = source.read_bytes()
     sections = read_elf_sections(data, source)
+    if section_name not in sections:
+        return []
     symbols = read_elf_symbols(source, data, sections)
     rela = sections[section_name]
     rela_offset = int(rela["offset"])
@@ -231,7 +234,19 @@ def read_symbol_addresses(path: Path) -> dict[str, int]:
     return symbols
 
 
-def apply_compiled_relocations(object_path: Path, text: bytearray, symbols: dict[str, int]) -> None:
+def apply_compiled_relocations(
+    object_path: Path,
+    text: bytearray,
+    symbols: dict[str, int],
+    *,
+    base_address: int = 0,
+) -> None:
+    def relocation_target(relocation: dict[str, int | str]) -> int:
+        symbol_name = str(relocation["symbol_name"])
+        if symbol_name in symbols:
+            return symbols[symbol_name] + int(relocation["addend"])
+        return int(relocation["symbol_value"]) + int(relocation["addend"])
+
     for relocation in read_elf_relocations(object_path, ".rela.text"):
         offset = int(relocation["offset"])
         relocation_type = int(relocation["type"])
@@ -241,14 +256,28 @@ def apply_compiled_relocations(object_path: Path, text: bytearray, symbols: dict
             target = int(relocation["symbol_value"]) + int(relocation["addend"])
             delta = target - offset
             instruction = (instruction & 0xFFFF0003) | (delta & 0xFFFC)
+        elif relocation_type == 10:  # R_PPC_REL24
+            if relocation["symbol_section"] == ".text":
+                target = int(relocation["symbol_value"]) + int(relocation["addend"])
+                delta = target - offset
+            else:
+                target = relocation_target(relocation)
+                delta = target - (base_address + offset)
+            instruction = (instruction & 0xFC000003) | (delta & 0x03FFFFFC)
+        elif relocation_type == 4:  # R_PPC_ADDR16_LO
+            target = relocation_target(relocation)
+            struct.pack_into(">H", text, offset, target & 0xFFFF)
+            continue
+        elif relocation_type == 6:  # R_PPC_ADDR16_HA
+            target = relocation_target(relocation)
+            struct.pack_into(">H", text, offset, ((target + 0x8000) >> 16) & 0xFFFF)
+            continue
         elif relocation_type == 109:  # R_PPC_EMB_SDA21
             symbol_name = str(relocation["symbol_name"])
             if symbol_name not in symbols:
                 raise ValueError(f"Unknown SDA21 symbol {symbol_name} in {object_path}")
             delta = symbols[symbol_name] + int(relocation["addend"]) - SDA_BASE
             instruction = (instruction & 0xFFE00000) | (13 << 16) | (delta & 0xFFFF)
-        elif relocation["symbol_section"] != ".text" and relocation_type == 10:  # R_PPC_REL24
-            continue
         else:
             raise ValueError(f"Unsupported local relocation type {relocation_type} in {object_path}")
         struct.pack_into(">I", text, offset, instruction)
@@ -273,7 +302,8 @@ def extract_c_function(source: Path, function_name: str) -> str:
     lines = source.read_text().splitlines()
     prefix: list[str] = []
     for line in lines:
-        if line.startswith("INCLUDE_ASM(") or line.startswith(f"void {function_name}("):
+        definition = FUNCTION_DEFINITION_RE.match(line)
+        if line.startswith("INCLUDE_ASM(") or (definition and definition.group("name") == function_name):
             break
         if line.startswith("#include"):
             continue
@@ -283,7 +313,9 @@ def extract_c_function(source: Path, function_name: str) -> str:
             prefix.append(line)
 
     start_index = next(
-        index for index, line in enumerate(lines) if line.startswith(f"void {function_name}(")
+        index
+        for index, line in enumerate(lines)
+        if (match := FUNCTION_DEFINITION_RE.match(line)) and match.group("name") == function_name
     )
     body: list[str] = []
     brace_depth = 0
@@ -328,6 +360,31 @@ def compile_prodg_function(
     )
 
 
+def compile_prodg_source(
+    wibo: Path,
+    compilers: Path,
+    source: Path,
+    version: str,
+    output: Path,
+) -> None:
+    prodg = compilers / "ProDG" / version
+    ensure_prodg_config(prodg)
+
+    output.parent.mkdir(parents=True, exist_ok=True)
+    run(
+        [
+            wibo,
+            prodg / "ngccc.exe",
+            "-c",
+            "-O3",
+            "-o",
+            output,
+            source,
+        ],
+        env={"SN_NGC_PATH": prodg.as_posix()},
+    )
+
+
 def compile_function_replacements(
     *,
     wibo: Path,
@@ -367,7 +424,13 @@ def compile_function_replacements(
                 raise ValueError(
                     f"Unexpected {function_name} size: compiled 0x{len(text):X}, original 0x{expected_size:X}"
                 )
-            apply_compiled_relocations(compiled, text, symbols)
+            text_base = read_asm_text_base(asm_path)
+            apply_compiled_relocations(
+                compiled,
+                text,
+                symbols,
+                base_address=text_base + metadata[function_name]["offset"],
+            )
             section_patches[metadata[function_name]["offset"]] = bytes(text)
 
         object_path = Path("build") / VERSION / "obj" / f"{unit}.o"

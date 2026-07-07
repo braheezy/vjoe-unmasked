@@ -13,6 +13,7 @@ from tools.function_manifest import FunctionReplacement, load_function_replaceme
 
 INCLUDE_ASM_RE = re.compile(r"^\s*INCLUDE_ASM\((?P<name>[A-Za-z_]\w*)\)")
 FUNCTION_NAME_RE = re.compile(r"\b(?P<name>[A-Za-z_]\w*)\s*\(")
+CONTROL_KEYWORDS = {"if", "for", "while", "switch", "return", "sizeof"}
 
 
 def load_split_units(path: Path) -> set[str]:
@@ -31,10 +32,18 @@ def load_split_units(path: Path) -> set[str]:
 def c_function_names(path: Path) -> set[str]:
     names: set[str] = set()
     pending_signature = ""
+    brace_depth = 0
     for raw_line in path.read_text().splitlines():
+        if brace_depth > 0:
+            brace_depth += raw_line.count("{")
+            brace_depth -= raw_line.count("}")
+            continue
+
         line = raw_line.strip()
         if not line or line.startswith("#"):
             pending_signature = ""
+            continue
+        if raw_line[:1].isspace() and not pending_signature:
             continue
         if line.startswith(("typedef ", "extern ", "asm ", "INCLUDE_ASM(")):
             pending_signature = ""
@@ -52,8 +61,10 @@ def c_function_names(path: Path) -> set[str]:
         if "=" in signature:
             continue
         match = FUNCTION_NAME_RE.search(signature)
-        if match:
+        if match and match.group("name") not in CONTROL_KEYWORDS:
             names.add(match.group("name"))
+            brace_depth += raw_line.count("{")
+            brace_depth -= raw_line.count("}")
     return names
 
 
