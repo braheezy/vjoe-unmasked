@@ -280,6 +280,41 @@
         "source": "src/redhot/movie.c",
         "compiler": "prodg",
         "version": "3.9.3"
+      },
+      "fn_800E8310": {
+        "source": "src/redhot/movie.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E8354": {
+        "source": "src/redhot/movie.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E7120": {
+        "source": "src/redhot/movie.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E8CF0": {
+        "source": "src/redhot/movie.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E8AA4": {
+        "source": "src/redhot/movie.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E6764": {
+        "source": "src/redhot/movie.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E875C": {
+        "source": "src/redhot/movie.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
       }
     }
   },
@@ -531,6 +566,46 @@
         "version": "3.9.3"
       },
       "fn_800EF1B0": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EF4E0": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E906C": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E99CC": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EAC94": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EACCC": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EAF2C": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EBAC4": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800EBDF0": {
         "source": "src/redhot/mvpl_sub.c",
         "compiler": "prodg",
         "version": "3.9.3"

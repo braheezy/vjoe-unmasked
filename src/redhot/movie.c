@@ -8,7 +8,6 @@ extern u32* lbl_80337674;
 extern MovieStateHandler lbl_80223B04[];
 extern void fn_801D0E9C(void*);
 extern void fn_8019C444(void*);
-extern void fn_800E7120(void*);
 
 INCLUDE_ASM(movie_audio_callback)
 {
@@ -29,6 +28,7 @@ void fn_800E5E2C(int arg0) {
 }
 
 void fn_800E5E6C(void* movie) {
+    extern void fn_800E7120(void*);
     lbl_80223B04[*(u8*)((char*)movie + 0x90)](movie);
 
     if (*(int*)((char*)movie + 0x7A8) < 0) {
@@ -67,9 +67,15 @@ INCLUDE_ASM(fn_800E6680)
 #include "asm/nonmatchings/redhot/movie/fn_800E6680.s"
 }
 
-INCLUDE_ASM(fn_800E6764)
-{
-#include "asm/nonmatchings/redhot/movie/fn_800E6764.s"
+void fn_800E6764(void* movie) {
+    extern char lbl_80202004[];
+    extern char lbl_80223DCC[];
+    extern void fn_800E73B0(void*, int, void*);
+    if (*(float*)((char*)movie + 0x78) > *(float*)lbl_80202004) {
+        fn_800E73B0(movie, 0, lbl_80223DCC);
+    } else {
+        fn_800E73B0(movie, 8, lbl_80223DCC);
+    }
 }
 
 void fn_800E67B8(void* movie) {
@@ -286,9 +292,13 @@ INCLUDE_ASM(fn_800E7080)
 #include "asm/nonmatchings/redhot/movie/fn_800E7080.s"
 }
 
-INCLUDE_ASM(fn_800E7120)
-{
-#include "asm/nonmatchings/redhot/movie/fn_800E7120.s"
+void fn_800E7120(void* movie) {
+    extern void fn_801C8398(void*);
+    extern void fn_801A5F10(void*, void*, void*);
+    *(u32*)((char*)movie + 0x178) |= 4;
+    fn_801C8398(movie);
+    fn_801A5F10(movie, *(void**)((char*)movie + 0x84),
+                *(void**)((char*)movie + 0xC8));
 }
 
 INCLUDE_ASM(fn_800E7168)
@@ -366,14 +376,18 @@ INCLUDE_ASM(fn_800E80D8)
 #include "asm/nonmatchings/redhot/movie/fn_800E80D8.s"
 }
 
-INCLUDE_ASM(fn_800E8310)
-{
-#include "asm/nonmatchings/redhot/movie/fn_800E8310.s"
+void fn_800E8310(void* state) {
+    extern unsigned int fn_800E8A94(void*);
+    if (fn_800E8A94(*(void**)state)) {
+        *(u32*)((char*)state + 8) |= 1;
+    }
 }
 
-INCLUDE_ASM(fn_800E8354)
-{
-#include "asm/nonmatchings/redhot/movie/fn_800E8354.s"
+void fn_800E8354(void* state) {
+    extern void fn_800E89A0(void*);
+    *(u32*)((char*)state + 8) &= ~2;
+    fn_800E89A0(*(void**)state);
+    *(u32*)((char*)state + 4) = 2;
 }
 
 INCLUDE_ASM(fn_800E8398)
@@ -425,9 +439,17 @@ INCLUDE_ASM(fn_800E8700)
 #include "asm/nonmatchings/redhot/movie/fn_800E8700.s"
 }
 
-INCLUDE_ASM(fn_800E875C)
-{
-#include "asm/nonmatchings/redhot/movie/fn_800E875C.s"
+int fn_800E875C(void* movie) {
+    extern int fn_801CB9A8(void*);
+    extern void fn_800E87B4(void*);
+    if (!(*(u32*)((char*)movie + 0x4C) & 1)) {
+        return 0;
+    }
+    if (fn_801CB9A8(movie)) {
+        return 1;
+    }
+    fn_800E87B4(movie);
+    return 1;
 }
 
 INCLUDE_ASM(fn_800E87B4)
@@ -459,9 +481,17 @@ unsigned int fn_800E8A94(void* movie) {
     return (*(u32*)((char*)movie + 0x4C) ^ 1) & 1;
 }
 
-INCLUDE_ASM(fn_800E8AA4)
-{
-#include "asm/nonmatchings/redhot/movie/fn_800E8AA4.s"
+void fn_800E8AA4(void* movie) {
+    u32 i;
+    char* entry;
+    *(u32*)((char*)movie + 0x68) = *(u32*)((char*)movie + 0x64);
+    entry = *(char**)((char*)movie + 0x50);
+    for (i = 0; i < *(u32*)((char*)movie + 0x58); i++, entry += 0x10) {
+        if (*(u32*)(entry + 4) & 1) {
+            *(u32*)(entry + 4) &= ~2;
+            *(u32*)(entry + 0xC) = *(u32*)(entry + 8);
+        }
+    }
 }
 
 INCLUDE_ASM(fn_800E8AF4)
@@ -474,9 +504,17 @@ INCLUDE_ASM(fn_800E8C98)
 #include "asm/nonmatchings/redhot/movie/fn_800E8C98.s"
 }
 
-INCLUDE_ASM(fn_800E8CF0)
-{
-#include "asm/nonmatchings/redhot/movie/fn_800E8CF0.s"
+void fn_800E8CF0(void* value) {
+    extern void fn_800E8D88(void);
+    extern void fn_800E8D38(void*);
+    extern void fn_800E8D60(void*);
+    extern void (*lbl_803381DC)(void*);
+    extern void (*lbl_803381E0)(void*);
+    extern void* lbl_803381E4;
+    fn_800E8D88();
+    lbl_803381DC = fn_800E8D38;
+    lbl_803381E0 = fn_800E8D60;
+    lbl_803381E4 = value;
 }
 
 void fn_800E8D38(void* value) {
