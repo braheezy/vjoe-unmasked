@@ -115,9 +115,7 @@ INCLUDE_ASM(fn_800E1528)
 #include "asm/nonmatchings/redhot/main_or_core/fn_800E1528.s"
 }
 
-INCLUDE_ASM(fn_800E165C)
-{
-#include "asm/nonmatchings/redhot/main_or_core/fn_800E165C.s"
+void fn_800E165C(void) {
 }
 
 INCLUDE_ASM(fn_800E1660)
@@ -150,9 +148,7 @@ INCLUDE_ASM(main_work_alloc)
 #include "asm/nonmatchings/redhot/main_or_core/main_work_alloc.s"
 }
 
-INCLUDE_ASM(fn_800E1B18)
-{
-#include "asm/nonmatchings/redhot/main_or_core/fn_800E1B18.s"
+void fn_800E1B18(void) {
 }
 
 INCLUDE_ASM(fn_800E1B1C)

@@ -459,17 +459,22 @@ def run_in_docker(command: str, unit: str, function: str, *, version: str, build
             ["docker", "build", "--platform", "linux/amd64", "-t", image, "-f", "docker/amd64/Dockerfile", "."],
             check=True,
         )
-    return subprocess.run(
+    docker_command = [
+        "docker",
+        "run",
+        "--rm",
+        "--platform",
+        "linux/amd64",
+        "-u",
+        f"{os.getuid()}:{os.getgid()}",
+        "-v",
+        f"{Path.cwd()}:/work",
+    ]
+    shared_build = os.environ.get("VJOE_SHARED_BUILD")
+    if shared_build:
+        docker_command.extend(["-v", f"{Path(shared_build).resolve()}:/work/build"])
+    docker_command.extend(
         [
-            "docker",
-            "run",
-            "--rm",
-            "--platform",
-            "linux/amd64",
-            "-u",
-            f"{os.getuid()}:{os.getgid()}",
-            "-v",
-            f"{Path.cwd()}:/work",
             "-w",
             "/work",
             image,
@@ -480,7 +485,10 @@ def run_in_docker(command: str, unit: str, function: str, *, version: str, build
             function,
             "--version",
             version,
-        ],
+        ]
+    )
+    return subprocess.run(
+        docker_command,
         check=False,
     ).returncode
 

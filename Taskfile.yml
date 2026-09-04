@@ -76,3 +76,42 @@ tasks:
     desc: Byte-check registered replacements without full DOL diff
     cmds:
       - tools/compiler_container.sh exec python3 tools/check_replacement_bytes.py {{if .UNIT}}--unit "{{.UNIT}}"{{end}} {{if .FUNC}}--function "{{.FUNC}}"{{end}}
+
+  decomp-inventory:
+    desc: Sync asm functions into the Codex decompilation queue
+    cmds:
+      - python3 harness/decompctl.py inventory
+
+  decomp-status:
+    desc: Show Codex decompilation queue status
+    cmds:
+      - python3 harness/decompctl.py status
+
+  decomp-run:
+    desc: Claim and run one isolated Codex decompilation worker
+    cmds:
+      - python3 harness/decompctl.py run {{if .UNIT}}--unit "{{.UNIT}}"{{end}} {{if .FUNC}}--function "{{.FUNC}}"{{end}} {{if .TIMEOUT}}--agent-timeout-seconds "{{.TIMEOUT}}"{{end}}
+
+  decomp-run-many:
+    desc: Run several isolated Codex decompilation workers in parallel
+    cmds:
+      - python3 harness/decompctl.py run-many --workers "{{default "2" .WORKERS}}" {{if .UNIT}}--unit "{{.UNIT}}"{{end}} {{if .TIMEOUT}}--agent-timeout-seconds "{{.TIMEOUT}}"{{end}}
+
+  decomp-factory:
+    desc: Drain the dispatchable decompilation queue autonomously
+    cmds:
+      - python3 harness/decompctl.py factory --workers "{{default "2" .WORKERS}}" {{if .UNIT}}--unit "{{.UNIT}}"{{end}} {{if .MAX_TASKS}}--max-tasks "{{.MAX_TASKS}}"{{end}} {{if .TIMEOUT}}--agent-timeout-seconds "{{.TIMEOUT}}"{{end}}
+
+  decomp-review:
+    desc: Run a read-only Codex review for a submitted patch
+    requires:
+      vars: [UNIT, FUNC]
+    cmds:
+      - python3 harness/decompctl.py review "{{.UNIT}}" "{{.FUNC}}" {{if .TIMEOUT}}--agent-timeout-seconds "{{.TIMEOUT}}"{{end}}
+
+  decomp-recover:
+    desc: Recover interrupted factory claims for one worker owner
+    requires:
+      vars: [OWNER]
+    cmds:
+      - python3 harness/decompctl.py recover --owner "{{.OWNER}}"

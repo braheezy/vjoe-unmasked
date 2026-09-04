@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "unit", "function", "byte_check", "summary", "experiments"],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["matched", "blocked"]
+    },
+    "unit": { "type": "string" },
+    "function": { "type": "string" },
+    "byte_check": {
+      "type": "string",
+      "enum": ["MATCH", "BLOCKED", "NOT_RUN"]
+    },
+    "summary": { "type": "string" },
+    "experiments": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

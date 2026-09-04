@@ -499,9 +499,21 @@ INCLUDE_ASM(fn_800E8AF4)
 #include "asm/nonmatchings/redhot/movie/fn_800E8AF4.s"
 }
 
-INCLUDE_ASM(fn_800E8C98)
-{
-#include "asm/nonmatchings/redhot/movie/fn_800E8C98.s"
+void fn_800E8C98(void* movie) {
+    u32 i;
+    char* entry;
+
+    *(u32*)((char*)movie + 0x64) = *(u32*)((char*)movie + 0x68);
+    entry = *(char**)((char*)movie + 0x50);
+    for (i = 0; i < *(u32*)((char*)movie + 0x58); i++, entry += 0x10) {
+        u32 flags = *(u32*)(entry + 4);
+        if (flags & 1) {
+            if (flags & 2) {
+                *(u32*)(entry + 4) = flags & ~1;
+            }
+            *(u32*)(entry + 8) = *(u32*)(entry + 0xC);
+        }
+    }
 }
 
 void fn_800E8CF0(void* value) {

@@ -23,6 +23,8 @@ Replacing assembly with C comes after these coarse split ranges are refined.
   function in the replacement manifest.
 - `tools/decomp_function.py`: scratch-first helper for iterating on one C
   function before promoting it into `src/`.
+- `harness/`: coordinator CLI, worker/reviewer prompts, schemas, and queue
+  workflow for parallel Codex-assisted decompilation.
 
 Generated `INCLUDE_ASM` shells currently exist for the source-backed Red Hot
 units `redhot/main_or_core`, `redhot/main_sub`, `redhot/movie`,
@@ -182,6 +184,18 @@ ninja -v docker-diff
 `replacement-bytes` compiles registered replacement functions and compares their
 patched `.text` bytes directly against the original split object. Use it as the
 inner agent loop; reserve `docker-diff` for final confirmation.
+
+For the automated Codex software factory, see [`harness/README.md`](harness/README.md):
+
+```sh
+task decomp-factory WORKERS=2
+```
+
+The factory dispatches parallel workers, reviews their source-only patches,
+integrates approved matches serially, retries reviewer rejections within a
+limit, and runs final verification. Integration or Codex infrastructure
+failures stop the factory and quarantine the failed task for inspection;
+low-level `decompctl` commands are for inspection and recovery.
 
 ```sh
 ninja function-check

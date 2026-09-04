@@ -79,3 +79,13 @@ dtk/GAS-style labels and relocations in the generated snippets.
 - Do not assume the whole game uses one compiler. Classify by function/unit.
 - Use decomp.dev for quick compiler/codegen probes, then record findings in
   `research.md`.
+
+## Codex Worker Harness
+
+`harness/decompctl.py` is the coordinator for parallel function work. Use
+`factory --unit <unit> --workers <n>` for the automated software-factory loop.
+Workers return source-only patches and exact-match evidence under
+`build/GVJE08/harness/`; they do not update the canonical manifest or
+`TODO.md`. Review with `decompctl.py review` and integrate serially, optionally
+with `--require-review`. The `redhot/snd_seq2` lane is currently unclassified
+and must wait for a C++ compiler/worker adapter.
