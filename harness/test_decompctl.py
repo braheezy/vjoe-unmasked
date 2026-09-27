@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -9,6 +10,8 @@ from unittest.mock import patch
 from harness.decompctl import (
     Queue,
     capture_worker_result,
+    check_stale_claim_recovery,
+    configure_docker_host,
     git_blob_hash,
     integrate_submissions,
     run_many,
@@ -19,6 +22,27 @@ from harness.decompctl import (
 
 
 class DecompctlTests(unittest.TestCase):
+    def test_docker_host_uses_paperclip_host_home(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            host_home = Path(directory)
+            socket_path = host_home / ".colima" / "vjoe-gc" / "docker.sock"
+            socket_path.parent.mkdir(parents=True)
+            socket_path.touch()
+            with patch.dict(
+                os.environ,
+                {"PAPERCLIP_GITHUB_HOST_HOME": str(host_home)},
+                clear=False,
+            ):
+                os.environ.pop("DOCKER_HOST", None)
+                configure_docker_host()
+                self.assertEqual(os.environ["DOCKER_HOST"], f"unix://{socket_path}")
+
+    def test_stale_claim_recovery_uses_disposable_fixture(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            check_stale_claim_recovery(root)
+            self.assertEqual(list(root.iterdir()), [])
+
     def test_source_patch_contains_only_source_changes(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             before = Path(directory) / "before"

@@ -21,6 +21,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import uuid
 from contextlib import contextmanager, nullcontext
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -92,9 +93,16 @@ def ensure_worker_cli(command: str) -> None:
 def configure_docker_host() -> None:
     if os.environ.get("DOCKER_HOST"):
         return
-    socket_path = Path.home() / ".colima" / "vjoe-gc" / "docker.sock"
-    if socket_path.exists():
-        os.environ["DOCKER_HOST"] = f"unix://{socket_path}"
+    candidate_homes = [
+        Path(value)
+        for value in (os.environ.get("PAPERCLIP_GITHUB_HOST_HOME"), str(Path.home()))
+        if value
+    ]
+    for home in candidate_homes:
+        socket_path = home / ".colima" / "vjoe-gc" / "docker.sock"
+        if socket_path.exists():
+            os.environ["DOCKER_HOST"] = f"unix://{socket_path}"
+            return
 
 
 def owner_process_is_dead(owner: str) -> bool:
@@ -123,6 +131,157 @@ def default_worktree_root(root: Path) -> Path:
 
 def default_artifact_root(root: Path) -> Path:
     return root / "build" / VERSION / "harness" / "artifacts"
+
+
+def check_writable_directory(path: Path) -> None:
+    path.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(prefix=".decompctl-preflight-", dir=path):
+        pass
+
+
+def check_disposable_worktree(root: Path) -> dict[str, str]:
+    worktree_root = default_worktree_root(root)
+    check_writable_directory(worktree_root)
+    workspace = worktree_root / f".preflight-{os.getpid()}-{uuid.uuid4().hex}"
+    marker = workspace / ".decompctl-isolation-probe"
+    added = False
+    try:
+        completed = subprocess.run(
+            ["git", "worktree", "add", "--detach", str(workspace), "HEAD"],
+            cwd=root,
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=False,
+        )
+        if completed.returncode != 0:
+            detail = completed.stderr.strip() or completed.stdout.strip()
+            raise RuntimeError(f"disposable git worktree creation failed: {detail}")
+        added = True
+        canonical_head = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=root,
+            text=True,
+            stdout=subprocess.PIPE,
+            check=True,
+        ).stdout.strip()
+        worker_head = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=workspace,
+            text=True,
+            stdout=subprocess.PIPE,
+            check=True,
+        ).stdout.strip()
+        if worker_head != canonical_head:
+            raise RuntimeError("disposable worker HEAD differs from the canonical HEAD")
+        marker.write_text("isolated\n")
+        if (root / marker.name).exists():
+            raise RuntimeError("worker isolation marker appeared in the canonical checkout")
+        marker.unlink()
+        subprocess.run(
+            ["git", "worktree", "remove", str(workspace)],
+            cwd=root,
+            check=True,
+        )
+        added = False
+        if workspace.exists():
+            raise RuntimeError("disposable worker worktree still exists after removal")
+        return {"head": canonical_head, "path": str(worktree_root)}
+    finally:
+        if marker.exists():
+            marker.unlink()
+        if added:
+            subprocess.run(
+                ["git", "worktree", "remove", "--force", str(workspace)],
+                cwd=root,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                check=False,
+            )
+
+
+def check_stale_claim_recovery(path: Path) -> None:
+    with tempfile.TemporaryDirectory(prefix="stale-claim-", dir=path) as directory:
+        queue = Queue(Path(directory) / "queue.sqlite3")
+        try:
+            dead_pid = 999_999
+            owner = f"{socket.gethostname()}-{dead_pid}-1"
+            while not owner_process_is_dead(owner):
+                dead_pid += 1
+                owner = f"{socket.gethostname()}-{dead_pid}-1"
+            with queue.connection:
+                queue.connection.execute(
+                    """
+                    INSERT INTO tasks
+                    (unit, function, size, kind, compiler, version, status, owner,
+                     claimed_at, updated_at, attempts, worktree_path)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        "fixture/unit", "fn_fixture", 4, "tiny", "prodg", "3.9.3",
+                        "claimed", owner, "fixture", "fixture", 1,
+                        str(Path(directory) / "worker"),
+                    ),
+                )
+            recovered = queue.recover_dead_owners(reason="preflight fixture recovery")
+            row = queue.get("fixture/unit", "fn_fixture")
+            if recovered != 1 or row["status"] != "ready" or row["owner"] is not None:
+                raise RuntimeError("stale-claim recovery fixture did not return to ready")
+        finally:
+            queue.close()
+
+
+def run_preflight(
+    root: Path,
+    db_path: Path,
+    *,
+    codex: str = "codex",
+    baseline: bool = True,
+) -> dict[str, Any]:
+    required_inputs = [
+        root / "Viewtiful-Joe.iso",
+        root / "out" / "P-GVJE" / "sys" / "main.dol",
+    ]
+    missing = [
+        str(path.relative_to(root)) for path in required_inputs if not path.is_file()
+    ]
+    if missing:
+        raise RuntimeError(f"required input missing: {', '.join(missing)}")
+
+    docker_host = os.environ.get("DOCKER_HOST", "")
+    if not docker_host.startswith("unix://"):
+        raise RuntimeError("DOCKER_HOST must select the vjoe-gc Colima Unix socket")
+    docker_socket = Path(docker_host.removeprefix("unix://"))
+    if not docker_socket.exists():
+        raise RuntimeError(f"Docker socket does not exist: {docker_socket}")
+
+    ensure_worker_cli(codex)
+    check_writable_directory(db_path.parent)
+    artifact_root = default_artifact_root(root)
+    check_writable_directory(artifact_root)
+    check_stale_claim_recovery(artifact_root)
+    worktree = check_disposable_worktree(root)
+
+    subprocess.run(
+        ["docker", "info", "--format", "{{.ServerVersion}} {{.Architecture}}"],
+        cwd=root,
+        check=True,
+    )
+    subprocess.run(["ninja", "-v", "docker-prodg-versions"], cwd=root, check=True)
+    if baseline:
+        subprocess.run(["ninja", "-v", "docker-diff"], cwd=root, check=True)
+
+    return {
+        "status": "passed",
+        "docker_host": docker_host,
+        "inputs": [str(path.relative_to(root)) for path in required_inputs],
+        "queue_parent": str(db_path.parent),
+        "artifact_root": str(artifact_root),
+        "worktree_root": worktree["path"],
+        "git_head": worktree["head"],
+        "stale_claim_fixture": "recovered",
+        "baseline": "passed" if baseline else "skipped",
+    }
 
 
 def source_relpath(unit: str) -> Path:
@@ -1648,6 +1807,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--db", type=Path, help="queue database path; defaults under build/GVJE08")
     sub = parser.add_subparsers(dest="command", required=True)
 
+    preflight = sub.add_parser(
+        "preflight",
+        help="verify unattended worker prerequisites without claiming a function",
+    )
+    preflight.add_argument("--codex", default="codex")
+
     inventory = sub.add_parser("inventory", help="sync asm functions into the task ledger")
     inventory.add_argument("--unit")
 
@@ -1763,6 +1928,15 @@ def main(argv: list[str] | None = None) -> int:
     os.chdir(root)
     configure_docker_host()
     db_path = path_from_root(root, args.db or default_db(root))
+    if args.command in {"preflight", "factory"}:
+        try:
+            report = run_preflight(root, db_path, codex=args.codex)
+        except (OSError, RuntimeError, ValueError, subprocess.CalledProcessError) as error:
+            print(f"decompctl: preflight failed before function claim: {error}", file=sys.stderr)
+            return 1
+        if args.command == "preflight":
+            print_json(report)
+            return 0
     queue = Queue(db_path)
     try:
         if args.command == "inventory":
