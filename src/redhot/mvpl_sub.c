@@ -172,9 +172,16 @@ INCLUDE_ASM(fn_800E9DD0)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800E9DD0.s"
 }
 
-INCLUDE_ASM(fn_800E9E94)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800E9E94.s"
+float fn_800E9E94(float a, float b, float c, float d, float t) {
+    extern float lbl_80202254[];
+    extern float lbl_80202258[];
+    extern float lbl_8020225C[];
+    float t2 = t*t;
+    float t3 = t2*t;
+    float h1 = t3 - 2.0f*t*t + t;
+    float h2 = 2.0f*t*t*t - t*lbl_80202254[0]*t + lbl_80202258[0];
+    float h3 = t3 - t2;
+    return h2*b + h1*a + h3*d + (t*lbl_8020225C[0]*t*t + t*lbl_80202254[0]*t)*c;
 }
 
 INCLUDE_ASM(fn_800E9EF8)
