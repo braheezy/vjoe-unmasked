@@ -11,6 +11,7 @@ def snapshot(action: str = "plan") -> dict:
         "timezone": "America/Los_Angeles",
         "accounting": {
             "available": True,
+            "week_key": "2026-W40",
             "weekly_allowance_cents": 1200,
             "batch_reserve_cents": 300,
             "sources": [
@@ -108,6 +109,54 @@ class WeeklyScheduleTests(unittest.TestCase):
         result = decide(state)
         self.assertEqual(result["operations"], [])
         self.assertEqual(result["reason"], "batch verification is active")
+
+    def test_in_review_batch_suppresses_release(self) -> None:
+        state = snapshot("release")
+        state["now"] = "2026-09-30T09:00:00-07:00"
+        state["batches"] = [
+            {
+                "batch_key": "2026-W40-B01",
+                "week_key": "2026-W40",
+                "status": "in_review",
+                "intended_release_date": "2026-09-28",
+                "reserved_cost_cents": 300,
+            },
+            {
+                "batch_key": "2026-W40-B02",
+                "week_key": "2026-W40",
+                "status": "backlog",
+                "intended_release_date": "2026-09-30",
+                "reserved_cost_cents": 300,
+            },
+        ]
+        result = decide(state)
+        self.assertEqual(result["operations"], [])
+        self.assertEqual(result["reason"], "a decomp batch is active")
+
+    def test_accounting_scope_must_match_decision_week_for_every_action(self) -> None:
+        for action in ("plan", "release"):
+            for scope in ("missing", "stale"):
+                with self.subTest(action=action, scope=scope):
+                    state = snapshot(action)
+                    if scope == "missing":
+                        state["accounting"].pop("week_key")
+                    else:
+                        state["accounting"]["week_key"] = "1900-W01"
+                    with self.assertRaisesRegex(SnapshotError, "accounting week_key must be 2026-W40"):
+                        decide(state)
+
+    def test_duplicate_batch_keys_fail_closed(self) -> None:
+        state = snapshot()
+        batch = {
+            "batch_key": "2026-W40-B01",
+            "week_key": "2026-W40",
+            "status": "backlog",
+            "intended_release_date": "2026-09-28",
+            "reserved_cost_cents": 300,
+        }
+        state["batches"] = [batch, copy.deepcopy(batch)]
+        with self.assertRaisesRegex(SnapshotError, "duplicate batch_key: 2026-W40-B01"):
+            decide(state)
 
     def test_missing_allowance_fails_closed(self) -> None:
         state = snapshot()

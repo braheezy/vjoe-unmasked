@@ -26,7 +26,7 @@ MAX_WORKERS = 2
 MAX_ATTEMPTS_PER_FUNCTION = 1
 WORKER_TIMEOUT_SECONDS = 900
 ALLOWED_UNITS = ("redhot/main_or_core", "redhot/main_sub", "redhot/movie", "redhot/mvpl_sub")
-ACTIVE_BATCH_STATUSES = {"todo", "in_progress"}
+ACTIVE_BATCH_STATUSES = {"todo", "in_progress", "in_review"}
 UNFINISHED_BATCH_STATUSES = {"backlog", "todo", "in_progress", "in_review", "blocked"}
 REQUIRED_USAGE_SOURCES = {"paperclip", "harness_worker", "harness_reviewer"}
 
@@ -60,10 +60,12 @@ def week_key_for_planning(local_day: date) -> str:
     return f"{year}-W{week:02d}"
 
 
-def _accounting(snapshot: dict[str, Any]) -> tuple[int, int, int]:
+def _accounting(snapshot: dict[str, Any], week_key: str) -> tuple[int, int, int]:
     accounting = snapshot.get("accounting")
     if not isinstance(accounting, dict) or accounting.get("available") is not True:
         raise SnapshotError("allowance accounting is unavailable")
+    if accounting.get("week_key") != week_key:
+        raise SnapshotError(f"accounting week_key must be {week_key}")
 
     allowance = _integer(accounting.get("weekly_allowance_cents"), "weekly_allowance_cents", minimum=1)
     sources = accounting.get("sources")
@@ -192,7 +194,7 @@ def decide(snapshot: dict[str, Any]) -> dict[str, Any]:
     week_key = week_key_for_planning(local_day)
     result = _base_result(action, local_day, week_key)
 
-    allowance, spent, batch_reserve = _accounting(snapshot)
+    allowance, spent, batch_reserve = _accounting(snapshot, week_key)
     batches = _batches(snapshot)
     _preflight(snapshot)
     eligible, accepted_bytes, failures = _readiness(snapshot)

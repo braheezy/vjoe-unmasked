@@ -9,7 +9,8 @@ The Sunday routine uses `action: "plan"`. The Monday/Wednesday/Friday routine
 uses `action: "release"`. Both must collect fresh queue, dependency, preflight,
 outcome, batch, verification, and accounting state. The required accounting
 sources are `paperclip`, `harness_worker`, and `harness_reviewer`. Every source
-must be available, complete, priced, and scoped to the same campaign week.
+must be available, complete, priced, and scoped to the decision's exact
+`week_key`; a missing or stale accounting scope blocks both planning and release.
 The weekly allowance and per-batch cost reserve must be positive values set by
 Cid; neither has a default. Missing or unknown data exits 2 with no operations.
 
@@ -22,7 +23,8 @@ Batch issues store the emitted `week_key`, `batch_key`, intended release date,
 and reserve. Before applying an operation, the routine re-lists project issues
 and skips an existing key. Planning carries all unfinished batches into its
 three-batch capacity. Release promotes only the oldest eligible `backlog`
-batch and emits nothing while any batch or Gauge verification is active.
+batch and emits nothing while any batch is `todo`, `in_progress`, or `in_review`,
+or while Gauge verification is otherwise active.
 Intended dates remain issue metadata; only routine cron triggers schedule work.
 
 The only emitted factory command is explicitly bounded to four attempts, two
