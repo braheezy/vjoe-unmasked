@@ -16,6 +16,7 @@ from tools.docker_link import (
     apply_compiled_relocations,
     compile_prodg_source,
     ensure_tool,
+    read_asm_function_bytes,
     read_asm_text_base,
     read_elf_section_data,
     read_function_metadata,
@@ -385,8 +386,7 @@ def docker_try(unit: str, function: str, *, version: str) -> int:
     if not scratch.exists():
         raise ValueError(f"{scratch}: scratch file does not exist")
     asm_unit = split_asm_path(unit)
-    obj_unit = split_object_path(unit)
-    if not asm_unit.exists() or not obj_unit.exists():
+    if not asm_unit.exists() or not split_object_path(unit).exists():
         raise ValueError("split output missing; run `ninja -v split` first")
 
     metadata = read_function_metadata(asm_unit)
@@ -411,10 +411,7 @@ def docker_try(unit: str, function: str, *, version: str) -> int:
         base_address=text_base + metadata[function]["offset"],
     )
 
-    expected_size = metadata[function]["size"]
-    unit_text = read_elf_section_data(obj_unit, ".text")
-    start = metadata[function]["offset"]
-    expected_text = unit_text[start : start + expected_size]
+    expected_text = read_asm_function_bytes(asm_unit, function)
 
     print(f"{unit}.{function}")
     print(f"expected size: 0x{len(expected_text):X}")

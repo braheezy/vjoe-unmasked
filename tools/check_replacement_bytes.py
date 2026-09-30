@@ -8,7 +8,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tools.docker_link import (
-    ASM_INSTRUCTION_RE,
     COMPILERS_TAG,
     VERSION,
     WIBO_TAG,
@@ -16,6 +15,7 @@ from tools.docker_link import (
     compile_prodg_function,
     ensure_tool,
     read_asm_text_base,
+    read_asm_function_bytes,
     read_elf_section_data,
     read_function_metadata,
     read_symbol_addresses,
@@ -71,7 +71,7 @@ def check_replacement(replacement: FunctionReplacement) -> bool:
         base_address=text_base + start,
     )
 
-    expected = read_expected_function_bytes(asm_path, replacement.name)
+    expected = read_asm_function_bytes(asm_path, replacement.name)
     label = f"{replacement.unit}.{replacement.name}"
     if bytes(text) == expected:
         print(f"MATCH {label} size=0x{len(expected):X}", flush=True)
@@ -88,25 +88,6 @@ def check_replacement(replacement: FunctionReplacement) -> bool:
         for offset in mismatches[:12]:
             print(f"      +0x{offset:04X}: expected {expected[offset]:02X}, got {text[offset]:02X}", flush=True)
     return False
-
-
-def read_expected_function_bytes(asm_path: Path, function_name: str) -> bytes:
-    in_function = False
-    chunks: list[bytes] = []
-    for line in asm_path.read_text().splitlines():
-        if line.startswith(f".fn {function_name},"):
-            in_function = True
-            continue
-        if in_function and line.startswith(".endfn "):
-            break
-        if not in_function:
-            continue
-        match = ASM_INSTRUCTION_RE.search(line)
-        if match:
-            chunks.append(bytes.fromhex(match.group(2)))
-    if not chunks:
-        raise ValueError(f"{function_name}: no instruction bytes found in {asm_path}")
-    return b"".join(chunks)
 
 
 def main() -> int:

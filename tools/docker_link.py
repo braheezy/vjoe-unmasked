@@ -298,6 +298,26 @@ def read_function_metadata(asm_path: Path) -> dict[str, dict[str, int]]:
     return metadata
 
 
+def read_asm_function_bytes(asm_path: Path, function_name: str) -> bytes:
+    """Read the final linked instruction bytes emitted in a dtk asm function."""
+    in_function = False
+    chunks: list[bytes] = []
+    for line in asm_path.read_text().splitlines():
+        if line.startswith(f".fn {function_name},"):
+            in_function = True
+            continue
+        if in_function and line.startswith(".endfn "):
+            break
+        if not in_function:
+            continue
+        match = ASM_INSTRUCTION_RE.search(line)
+        if match:
+            chunks.append(bytes.fromhex(match.group(2)))
+    if not chunks:
+        raise ValueError(f"{function_name}: no instruction bytes found in {asm_path}")
+    return b"".join(chunks)
+
+
 def extract_c_function(source: Path, function_name: str) -> str:
     lines = source.read_text().splitlines()
     prefix: list[str] = []

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -14,6 +15,8 @@ from harness.decompctl import (
     configure_docker_host,
     git_blob_hash,
     integrate_submissions,
+    remove_worker_workspace,
+    run_worker,
     run_many,
     source_patch,
     validate_result,
@@ -332,6 +335,81 @@ class DecompctlTests(unittest.TestCase):
             )
             with patch("harness.decompctl.run_worker", return_value=2):
                 self.assertEqual(run_many(args, root, root / "queue.sqlite3"), 2)
+
+    def test_run_worker_cleans_workspace_on_every_terminal_return(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            workspace = root / "worker"
+            for result in (0, 1, 2):
+                args = argparse.Namespace()
+
+                def execute(worker_args, _root, _queue):
+                    worker_args._worker_workspace = str(workspace)
+                    return result
+
+                with patch("harness.decompctl._run_worker_without_cleanup", side_effect=execute):
+                    with patch("harness.decompctl.remove_worker_workspace") as cleanup:
+                        self.assertEqual(run_worker(args, root, object()), result)
+                        cleanup.assert_called_once_with(root, workspace)
+
+    def test_run_worker_cleans_workspace_when_execution_raises(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            workspace = root / "worker"
+            args = argparse.Namespace()
+
+            def execute(worker_args, _root, _queue):
+                worker_args._worker_workspace = str(workspace)
+                raise RuntimeError("launch failed")
+
+            with patch("harness.decompctl._run_worker_without_cleanup", side_effect=execute):
+                with patch("harness.decompctl.remove_worker_workspace") as cleanup:
+                    with self.assertRaisesRegex(RuntimeError, "launch failed"):
+                        run_worker(args, root, object())
+                    cleanup.assert_called_once_with(root, workspace)
+
+    def test_remove_worker_workspace_removes_git_registration_and_directory(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "repo"
+            workspace = Path(directory) / "worker"
+            retained_workspace = Path(directory) / "retained-worker"
+            artifact = root / "artifacts" / "result.json"
+            root.mkdir()
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            subprocess.run(["git", "config", "user.email", "test@example.invalid"], cwd=root, check=True)
+            subprocess.run(["git", "config", "user.name", "Harness Test"], cwd=root, check=True)
+            (root / "tracked.txt").write_text("baseline\n")
+            subprocess.run(["git", "add", "tracked.txt"], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-qm", "baseline"], cwd=root, check=True)
+            subprocess.run(
+                ["git", "worktree", "add", "--detach", str(workspace), "HEAD"],
+                cwd=root,
+                stdout=subprocess.DEVNULL,
+                check=True,
+            )
+            subprocess.run(
+                ["git", "worktree", "add", "--detach", str(retained_workspace), "HEAD"],
+                cwd=root,
+                stdout=subprocess.DEVNULL,
+                check=True,
+            )
+            artifact.parent.mkdir()
+            artifact.write_text('{"status":"blocked"}\n')
+
+            remove_worker_workspace(root, workspace)
+
+            self.assertFalse(workspace.exists())
+            self.assertTrue(retained_workspace.exists())
+            self.assertEqual(artifact.read_text(), '{"status":"blocked"}\n')
+            listed = subprocess.run(
+                ["git", "worktree", "list", "--porcelain"],
+                cwd=root,
+                text=True,
+                stdout=subprocess.PIPE,
+                check=True,
+            ).stdout
+            self.assertNotIn(str(workspace), listed)
+            self.assertIn(str(retained_workspace), listed)
 
 
 if __name__ == "__main__":

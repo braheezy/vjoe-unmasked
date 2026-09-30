@@ -795,6 +795,21 @@ def create_worker_workspace(root: Path, row: sqlite3.Row) -> Path:
     return workspace
 
 
+def remove_worker_workspace(root: Path, workspace: Path) -> None:
+    """Remove a worker worktree after its source patch and evidence are saved."""
+    completed = subprocess.run(
+        ["git", "worktree", "remove", "--force", str(workspace)],
+        cwd=root,
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+    )
+    if workspace.exists():
+        detail = completed.stderr.strip() or completed.stdout.strip()
+        raise RuntimeError(f"could not remove worker workspace {workspace}: {detail}")
+
+
 def source_files(root: Path, paths: set[Path] | None = None) -> dict[Path, bytes]:
     source_root = root / "src"
     if not source_root.exists():
@@ -1064,7 +1079,7 @@ def render_reviewer_prompt(
     return template.read_text().replace("{{REVIEW_CONTEXT}}", context)
 
 
-def run_worker(args: argparse.Namespace, root: Path, queue: Queue) -> int:
+def _run_worker_without_cleanup(args: argparse.Namespace, root: Path, queue: Queue) -> int:
     if args.compiler != "prodg":
         raise ValueError(
             f"no worker adapter exists for compiler {args.compiler!r}; use a dedicated lane"
@@ -1083,6 +1098,7 @@ def run_worker(args: argparse.Namespace, root: Path, queue: Queue) -> int:
         worktree_root=default_worktree_root(root),
         compiler=args.compiler,
     )
+    args._worker_workspace = str(row["worktree_path"])
     try:
         workspace = create_worker_workspace(root, row)
     except Exception as error:
@@ -1238,6 +1254,17 @@ def run_worker(args: argparse.Namespace, root: Path, queue: Queue) -> int:
     if completed.returncode != 0:
         return 2
     return 0 if result["status"] == "matched" and artifact else 1
+
+
+def run_worker(args: argparse.Namespace, root: Path, queue: Queue) -> int:
+    if hasattr(args, "_worker_workspace"):
+        delattr(args, "_worker_workspace")
+    try:
+        return _run_worker_without_cleanup(args, root, queue)
+    finally:
+        workspace = getattr(args, "_worker_workspace", None)
+        if workspace is not None:
+            remove_worker_workspace(root, Path(workspace))
 
 
 def run_many(args: argparse.Namespace, root: Path, db_path: Path) -> int:
