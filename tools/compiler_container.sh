@@ -7,7 +7,7 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 case "${1:-}" in
   build)
-    docker build --platform linux/amd64 -t "$image" -f "$root/docker/amd64/Dockerfile" "$root"
+    "$root/tools/docker_build.sh"
     ;;
   start)
     if docker ps --format '{{.Names}}' | grep -qx "$name"; then

@@ -25,6 +25,39 @@ from harness.decompctl import (
 
 
 class DecompctlTests(unittest.TestCase):
+    def test_docker_build_uses_narrow_deterministic_context(self) -> None:
+        root = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as directory:
+            fake_bin = Path(directory) / "bin"
+            fake_bin.mkdir()
+            args_file = Path(directory) / "docker-args"
+            docker = fake_bin / "docker"
+            docker.write_text(
+                "#!/bin/sh\n"
+                "printf '%s\\n' \"$@\" > \"$DOCKER_ARGS_FILE\"\n"
+            )
+            docker.chmod(0o755)
+            env = os.environ.copy()
+            env.pop("VJOE_DOCKER_IMAGE", None)
+            env["DOCKER_ARGS_FILE"] = str(args_file)
+            env["PATH"] = f"{fake_bin}:{env['PATH']}"
+
+            subprocess.run([root / "tools" / "docker_build.sh"], env=env, check=True)
+
+            self.assertEqual(
+                args_file.read_text().splitlines(),
+                [
+                    "build",
+                    "--platform",
+                    "linux/amd64",
+                    "-t",
+                    "vjoe-unmasked-gc-amd64",
+                    "-f",
+                    str(root / "docker" / "amd64" / "Dockerfile"),
+                    str(root / "docker" / "amd64"),
+                ],
+            )
+
     def test_docker_host_uses_paperclip_host_home(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             host_home = Path(directory)

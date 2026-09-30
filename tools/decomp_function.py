@@ -450,12 +450,9 @@ def docker_objdiff_build(unit: str, function: str, *, version: str) -> int:
 
 
 def run_in_docker(command: str, unit: str, function: str, *, version: str, build_image: bool) -> int:
-    image = "vjoe-unmasked-gc-amd64"
+    image = os.environ.get("VJOE_DOCKER_IMAGE", "vjoe-unmasked-gc-amd64")
     if build_image:
-        subprocess.run(
-            ["docker", "build", "--platform", "linux/amd64", "-t", image, "-f", "docker/amd64/Dockerfile", "."],
-            check=True,
-        )
+        subprocess.run(["tools/docker_build.sh"], check=True)
     docker_command = [
         "docker",
         "run",
