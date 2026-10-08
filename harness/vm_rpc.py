@@ -1,0 +1,49 @@
+"""One bounded dashboard request over SSH; coordinators run independently in the VM."""
+from __future__ import annotations
+
+import fcntl
+import json
+import os
+import sys
+from pathlib import Path
+
+from harness.dashboard import Dashboard
+from harness.dashboard_data import task_detail
+from harness.decompctl import default_db, in_build_vm
+
+
+def main() -> None:
+    root = Path("/work")
+    try:
+        if not in_build_vm() or not os.path.ismount(root / "build"):
+            raise RuntimeError("The project VM build mount is not ready. Run task vm-up.")
+        os.environ["PATH"] = str(Path.home() / ".local/bin") + os.pathsep + os.environ.get("PATH", "")
+        request = json.loads(sys.stdin.read(65536))
+        action, body = request["action"], request.get("body", {})
+        app = Dashboard(root)
+        actions = {
+            "snapshot": app.snapshot, "runs": app.runs,
+            "active": lambda: {"active": app.active()},
+            "queue-present": lambda: {"exists": default_db(root).exists()},
+            "task": lambda: task_detail(root, body["unit"], body["function"]),
+            "run": lambda: app.get_run(body["id"]),
+            "start": lambda: app.start(body), "stop": lambda: app.stop(body),
+            "mutate": lambda: app.mutate_queue(body["action"], body["body"]),
+        }
+        if action not in actions:
+            raise ValueError("Unknown VM dashboard request")
+        directory = app.directory
+        directory.mkdir(parents=True, exist_ok=True)
+        with (directory / "rpc.lock").open("a+") as lock:
+            # Serialize starts/queue edits across independent SSH processes.
+            if action in {"start", "stop", "mutate"}:
+                fcntl.flock(lock, fcntl.LOCK_EX)
+            value = actions[action]()
+        response = {"ok": True, "value": value}
+    except Exception as error:
+        response = {"ok": False, "error": str(error)}
+    print(json.dumps(response))
+
+
+if __name__ == "__main__":
+    main()

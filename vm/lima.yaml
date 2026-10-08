@@ -1,0 +1,54 @@
+# Rendered by tools/vm.py with this checkout's absolute path.
+# x86 emulation preserves the known working wibo/ProDG runtime on Apple Silicon.
+minimumLimaVersion: 2.0.0
+base:
+  - template:_images/debian-12
+vmType: qemu
+arch: x86_64
+cpus: 4
+memory: 8GiB
+disk: 60GiB
+mountType: reverse-sshfs
+mounts:
+  - location: __PROJECT_ROOT__
+    mountPoint: /work
+    writable: true
+containerd:
+  system: false
+  user: false
+ssh:
+  forwardAgent: false
+param:
+  projectRoot: __PROJECT_ROOT__
+portForwards:
+  - guestPort: 8765
+    hostPort: 8765
+    hostIP: 127.0.0.1
+  - guestPortRange: [1, 65535]
+    guestIP: 0.0.0.0
+    proto: any
+    ignore: true
+provision:
+  - mode: system
+    script: |
+      #!/bin/bash
+      set -euo pipefail
+      export DEBIAN_FRONTEND=noninteractive
+      packages=(ca-certificates curl ninja-build python3 unzip git rsync file)
+      missing=()
+      for package in "${packages[@]}"; do
+        if [[ "$(dpkg-query -W -f '${Status}' "$package" 2>/dev/null || true)" != "install ok installed" ]]; then
+          missing+=("$package")
+        fi
+      done
+      if (( ${#missing[@]} )); then
+        apt-get update
+        apt-get install -y --no-install-recommends "${missing[@]}"
+      fi
+      install -d -o "{{.User}}" -g "{{.User}}" /var/lib/vjoe /var/lib/vjoe/build
+      printf '%s\n' "$PARAM_projectRoot" > /var/lib/vjoe/project-root
+  - mode: user
+    script: |
+      #!/bin/bash
+      set -euo pipefail
+      bash /work/vm/prepare.sh

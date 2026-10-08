@@ -2,11 +2,11 @@
 
 ## Current Status
 
-- The split-asm relink baseline is stable and the full Docker DOL diff passes.
+- The split-asm relink baseline is stable and the full native DOL diff passes.
 - The function replacement pipeline is operational: ProDG-compiled C is
   patched into split objects and verified against the original DOL.
-- `config/GVJE08/functions.json` contains 148 registered replacements: 63 in
-  `redhot/movie` and 85 in `redhot/mvpl_sub`.
+- `config/GVJE08/functions.json` contains 172 registered replacements: 6 in `redhot/main_or_core`, 5 in `redhot/main_sub`, 67 in `redhot/movie`, 94 in `redhot/mvpl_sub`.
+- Game C matching is pinned to ProDG 3.9.3 with `-O3` in `config/GVJE08/compiler.json`.
 - The first verified batch added these eight `redhot/mvpl_sub` leaves:
   `fn_800EBF7C`, `fn_800EC1CC`, `fn_800EC30C`, `fn_800EC344`,
   `fn_800EC6F4`, `fn_800EC864`, `fn_800ECB1C`, and `fn_800ECC90`.
@@ -18,11 +18,11 @@
 - The latest leaf batch added `fn_800EBD30` and `fn_800EED54`.
 - The latest vector-helper batch added `fn_800E90A4`.
 - The latest angle-wrapper batch added `fn_800E9358` and `fn_800E93A0`.
-- `ninja -v function-check`, the complete `redhot/mvpl_sub` replacement-byte
-  check, and `ninja -v docker-diff` pass with the current manifest.
-- On Apple Silicon, ProDG/wibo requires an x86_64 Docker daemon. The current
-  local setup uses a separate `vjoe-gc` Colima profile; set `DOCKER_HOST` to
-  that profile's Docker socket for compiler and Docker verification commands.
+- `task vm-exec -- ninja -f build/build.ninja function-check`, the complete `redhot/mvpl_sub` replacement-byte
+  check, and `task vm-build` pass with the current manifest.
+- On Apple Silicon, factory work and ProDG/wibo run in the x86_64 Lima VM.
+  Use `task vm-up`, then `task decomp-preflight`. Compiler checks and DOL
+  verification execute directly in the guest.
 
 ## Immediate Decomp Work
 
@@ -44,12 +44,12 @@
 task candidates UNIT=redhot/mvpl_sub
 task try UNIT=redhot/mvpl_sub FUNC=fn_XXXXXXXX
 task promote UNIT=redhot/mvpl_sub FUNC=fn_XXXXXXXX
-ninja -v function-check
+task vm-exec -- ninja -f build/build.ninja function-check
 task replacement-bytes UNIT=redhot/mvpl_sub
-ninja -v docker-diff
+task vm-build
 ```
 
-Use the replacement-byte check as the inner loop and the full Docker DOL diff
+Use the replacement-byte check as the inner loop and the full native DOL diff
 as the batch-level confirmation. Keep coarse ownership conservative, and only
 refine splits or add data ownership when strings, references, or SDK evidence
 support it.

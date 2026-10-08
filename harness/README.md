@@ -4,6 +4,85 @@
 verification tools. The normal interface is one factory command; the lower
 level subcommands are for inspection and recovery.
 
+## Local dashboard
+
+```sh
+task decomp-dashboard
+# Or, without Task:
+python3 harness/dashboard.py --port 8765
+```
+
+Open **http://127.0.0.1:8765**. The server uses Python's standard library and
+plain browser JavaScript; no package installation or frontend build is needed.
+Use `PORT=8766` or `--port 8766` to choose another port.
+
+The dashboard includes:
+
+- A **Build VM** panel with live Lima status, background start/stop controls,
+  activity output, and a selectable SSH command with a Copy button. It uses the
+  same `tools/vm.py` helper as the VM tasks. Stopping preserves the VM disk.
+  The default name is `vjoe-factory`; set `VJOE_VM` when starting the dashboard
+  to manage another project VM. VM controls are available on the host running
+  Lima; the panel reports unavailable when Lima is missing.
+- A byte-weighted code treemap, inspired by [decomp.dev](https://github.com/encounter/decomp.dev),
+  with unit drill-down, function inspection, and source/assembly views.
+- Whole-executable source coverage from registered C replacements divided by
+  all `.init` and `.text` bytes in the split map. Assembly retained for a matching
+  relink contributes no source coverage. Factory inventory and ready counts are
+  separate; unclassified C++ work is shown as needing a compiler adapter.
+- Bounded factory starts, setup checks, live output, a **Copy log** button for
+  the displayed log (latest 60 KB), and persistent run history.
+- A compact **Recent batches** view of the last five VM batches, showing their
+  outcome, integration and attempt counts, and final DOL check. Select a row
+  to open its log. The factory controls also show the latest batch result.
+- **Stop after current batch**, which finishes review/integration and final
+  verification before exiting. During setup, the stop request takes effect after
+  preflight. It does not interrupt a compiler or discard a worker's current work.
+- Searchable function status, saved attempts, next experiments, and shared
+  blocker resolution with evidence. Queue edits are disabled while a coordinator
+  runs. Requeue only blocked tasks; open shared dependencies must be resolved first.
+- A source-progress chart built from real observations while the dashboard is
+  open. It starts with a single baseline rather than inventing historical data.
+
+The dashboard stays on the host and reads the guest queue over SSH. **Sync
+inventory** is explicit. Run metadata/logs and progress observations live under
+`/work/build/GVJE08/harness/dashboard/` on the VM disk. Started coordinators
+continue if the browser, SSH session, or web server is closed; reopen the
+dashboard to see their status and request a stop. Stopping the VM is disabled
+while a batch or setup check is active. When the VM is offline, batch controls
+are disabled and coverage remains visible without treating the host queue as
+the current factory queue.
+The server binds only to loopback and checks the request origin and a session
+token for changes. It serves only its own assets and specific factory views.
+
+The UI uses the existing factory's preflight, reviewer, byte checker, and DOL
+verification. Starting the dashboard does not start agents. Start the VM with
+`task vm-up` (or the VM panel), install Codex in the guest, and authenticate
+there using your ChatGPT account. **Check VM setup** checks that guest login,
+disposable worktrees, pinned compilers, and the native DOL baseline. No Docker
+daemon or login is required. Workers use
+`--dangerously-bypass-approvals-and-sandbox` inside this dedicated VM; reviewers
+retain their read-only sandbox. The guest's `~/.local/bin` is included in PATH.
+The initial controls use two workers, eight attempts total, three automatic
+attempts per function, and fifteen minutes per agent.
+
+`task vm-migrate` imports a previous host queue, attempt artifacts, and run
+history once; the dashboard also imports them before the first guest run.
+Existing guest queues are never overwritten, and the host history is preserved.
+Imported runs are labeled **Host history**; new runs are labeled **VM**.
+
+Dashboard validation:
+
+```sh
+python3 -m unittest harness.test_dashboard -v
+node harness/web/test-layout.mjs
+```
+
+HTTP tests bind a temporary loopback port and use disposable fixtures. They do
+not start agents or change the project's real queue.
+
+## Command-line factory
+
 ```sh
 task decomp-factory UNIT=redhot/mvpl_sub WORKERS=2
 ```
@@ -14,14 +93,24 @@ With no `UNIT`, the factory drains every dispatchable ProDG task:
 task decomp-factory WORKERS=2
 ```
 
+These tasks execute over SSH in the VM, including `decomp-run`,
+`decomp-run-many`, `decomp-review`, `decomp-inventory`, `decomp-status`, and
+`decomp-recover`. `task decomp-preflight` checks guest readiness. Use
+`VM=another-name` to select a different VM; set `VJOE_VM` for the dashboard.
+Run `task vm-migrate` first when carrying over a legacy host queue on the CLI.
+
 The queue database, isolated worktrees, worker event logs, result JSON, and
-patch artifacts are generated under `build/GVJE08/harness/`, which is already
-ignored by the repository.
+patch artifacts are generated under `/work/build/GVJE08/harness/` on the guest
+disk. Source-only integration updates the shared checkout. Run direct
+`python3 harness/decompctl.py ...` commands inside `/work` in the VM; direct
+host factory execution is refused.
 
 Workers are expected to run in disposable worktrees and return a structured
 result. Integration is intentionally single-writer: only `integrate` updates
-the canonical source and function manifest. The factory invokes the final
-`ninja -v docker-diff` automatically after successful integrations.
+the canonical source and function manifest. Factory/preflight commands and
+manual integration share a repository lock that is released on process exit.
+The factory invokes `python3 tools/build.py build` for the native full DOL
+diff automatically after successful integrations.
 
 That one command runs this pipeline until the lane is exhausted:
 
@@ -30,14 +119,15 @@ That one command runs this pipeline until the lane is exhausted:
 2. Worker processes claim ready tasks atomically, create isolated
    worktrees, and invoke `codex exec` with `task-result.json` as their output
    contract.
-3. Successful exact byte matches become `submitted` with source-only patches;
-   failed or incomplete workers become `blocked` with their event log and
-   evidence preserved.
+3. Successful exact byte matches become `submitted` with source-only patches.
+   Every attempt preserves scratch source, headers, notes, compiler experiments,
+   usage when reported, and its classified outcome before removing the worktree.
 4. Read-only reviewer processes inspect submissions. Approved patches are
-   integrated one at a time; rejected patches are retried up to
-   `--max-attempts`.
+   integrated one at a time. Partial codegen attempts and timeouts with a saved
+   candidate and next experiment are resumed within `--max-attempts` (default 3).
+   Rejected submissions also use that lifetime automatic retry ceiling.
 5. The coordinator runs the fast replacement check and, by default, the full
-   Docker DOL diff after the factory run.
+   native DOL diff after the factory run.
 
 An integration failure or Codex infrastructure failure is a hard stop. The
 failed task is marked `blocked`, its artifacts remain available for diagnosis,
@@ -45,7 +135,117 @@ and the factory does not keep retrying the same submission. Workers also
 serialize claims per source unit, since each unit is a monolithic C file.
 Each worker and reviewer has a 15-minute wall-clock limit by default; use
 `TIMEOUT=SECONDS` or `--agent-timeout-seconds` to change it. A timeout blocks
-that task and lets the factory continue with other independent work.
+the attempt, saves its candidate, and stops the agent process group before
+cleanup. The factory can then resume useful partial work. It prioritizes fewer
+previous attempts, so unfinished functions do not starve new work.
+
+## Experiments and resumption
+
+The single-function `try` command now snapshots C, header, and notes before
+compiling. Each experiment has `result.json`, `expected.bin`, and (after a
+successful compilation and relocation) `actual.bin` under:
+
+```text
+scratch/<unit>/<function>/experiments/<id>/
+```
+
+The JSON records compiler version/flags, hashes of source and checker inputs,
+sizes, differing-byte count, and the first 64 differing bytes. Both byte arrays
+are retained for complete inspection. A compiler/tool error or interrupted
+experiment also retains its input. The expected operand is linked assembly
+instruction bytes, so unresolved split-object relocation fields are never used
+as the oracle.
+
+Before workspace cleanup, the coordinator copies those experiments and current
+scratch files into `attempt-N.checkpoint/` beside the result and event log.
+On resumption it restores the candidate with the smallest measured byte distance
+for the current target, compiler version, and checker inputs. If no measurement
+is compatible, it restores the most recent available scratch candidate and
+requires a fresh check. Current notes, earlier results, and reviewer feedback
+are included in `<function>.resume.json`. The worker must not run `init --force`
+over restored files.
+
+The score guides search only. Submission still requires an exact match;
+integration independently recompiles the source, followed by the full DOL diff.
+Neither a saved score nor an agent's description of relocation-only differences
+can bypass those checks.
+
+Automatic resumption requires a candidate, a next experiment, and no open
+dependency. It stops after `--max-stagnant-attempts` consecutive attempts without
+a better measured candidate (default 2), or at `--max-attempts`. Infrastructure
+failures still halt the run. `--max-tasks` bounds total dispatched attempts in
+one run, including retries. Resolved dependencies or an explicit `release` can
+start a new attempt even when the automatic retry ceiling was reached.
+
+```sh
+task decomp-factory WORKERS=2 MAX_TASKS=8 MAX_ATTEMPTS=3 MAX_STAGNANT=2
+python3 harness/decompctl.py history redhot/movie fn_800E8A34
+python3 harness/decompctl.py audit
+```
+
+Each batch can optionally preserve a percentage of the weekly Codex subscription
+allowance. In the dashboard, set **Keep weekly remaining above (%)**, or use:
+
+```sh
+task decomp-factory UNIT=redhot/mvpl_sub MAX_TASKS=1000 WEEKLY_REMAINING_MIN=60
+# Inside the VM:
+python3 harness/decompctl.py factory --unit redhot/mvpl_sub --max-tasks 1000 --weekly-remaining-min 60
+```
+
+Blank means disabled: no subscription usage requests are made. When enabled,
+the coordinator reads `account/rateLimits/read` through the signed-in guest's
+Codex App Server before dispatch and every 60 seconds while workers or reviewers
+are running. It identifies the weekly window by duration, whether it appears
+as primary or secondary. At or below the configured remaining percentage, it
+stops launching agents and lets already assigned agents finish. Unreviewed
+matches remain submitted for the next batch; approved matches can still be
+integrated and checked locally. The latest reading and pause reason appear in
+the dashboard and run history. Polling and active agents can overshoot the
+threshold. If the weekly reading cannot be obtained, the batch pauses with
+**Usage unavailable**. The attempt budget still applies independently.
+
+`audit` and `history` read artifacts without updating the queue. Legacy results
+remain readable; their failure classifications are inferred from prose and are
+advisory. Older deleted scratch candidates cannot be reconstructed by this
+change. Existing blocked tasks remain blocked until explicitly released after
+their cause is investigated.
+
+## Shared blockers
+
+Batch summaries report the number of open blockers without dumping unrelated
+historical records into the run log. The dashboard shows open blockers by
+default; resolved records are under **Resolved history**. Integration failures
+identify the function, stage, and compiler diagnostic above the run log.
+
+Workers identify compiler, type, relocation, and tooling blockers with stable
+keys and a concrete next experiment. The coordinator records them in SQLite and
+links affected functions. An unresolved key prevents dispatch even after a
+manual task release. `blockers` lists the shared work by affected-function count.
+
+```sh
+python3 harness/decompctl.py blockers
+python3 harness/decompctl.py resolve-blocker tooling/relocations \
+  --evidence "Describe the verified fix, command, result, and relevant artifact here."
+```
+
+Resolution is an explicit coordinator operation after research/tooling work is
+verified. It records the finding and releases functions only when all their
+dependencies are resolved. Workers receive that finding as their next experiment
+and must recheck their candidates. This version does not automatically apply
+agent-written changes to shared build tools or infer that a prose claim resolves
+a blocker.
+
+## Validation
+
+```sh
+python3 -m unittest harness.test_experiments -v
+python3 -m unittest harness.test_decompctl -v
+```
+
+The experiment tests exercise timeout and crash recovery, restoration of a
+better candidate after a regression, stale evidence, dependency resolution,
+bounded factory retries, and the linked-byte comparison. They use temporary
+fixtures and do not launch Codex or Docker. The existing worktree test uses Git.
 
 The low-level commands remain useful for recovery:
 
@@ -70,16 +270,14 @@ The task ledger is deliberately coordinator-owned. Workers return patches and
 evidence; they do not edit the canonical checkout, `TODO.md`, or the manifest.
 This makes parallel attempts safe to review and serialize at integration time.
 
-The current ProDG path on Apple Silicon still requires the x86 Docker profile.
-The harness automatically uses the `vjoe-gc` Colima socket when it is present;
-an explicitly set `DOCKER_HOST` still takes precedence.
+On Apple Silicon, the factory uses the x86 Lima VM. Workers compile and
+byte-check locally; the VM is the only factory execution backend.
 
 For a bounded smoke run, use `--max-tasks`:
 
 ```sh
-python3 harness/decompctl.py factory --unit redhot/mvpl_sub \
-  --workers 2 --max-tasks 4
+task decomp-factory UNIT=redhot/mvpl_sub WORKERS=2 MAX_TASKS=4
 ```
 
-Use a small worker count while the compiler container and Docker emulation are
-shared. A blocked or stale claim can be returned to the queue with `release`.
+Use a small worker count while the VM CPU and memory are shared. A blocked or
+stale claim can be returned to the queue with `release` inside the VM.

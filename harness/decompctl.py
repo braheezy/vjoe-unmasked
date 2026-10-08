@@ -10,17 +10,21 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import difflib
+import fcntl
 import hashlib
 import json
 import os
+import platform
 import re
 import shutil
+import signal
 import socket
 import sqlite3
 import subprocess
 import sys
 import tempfile
 import threading
+import time
 import uuid
 from contextlib import contextmanager, nullcontext
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -32,10 +36,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tools.add_function_replacement import add_replacement
 from tools.function_manifest import load_function_replacements
 from tools.list_decomp_candidates import asm_instructions, classify, symbol_sizes
+from harness.experiments import (
+    FAILURE_KINDS, RESEARCH_KINDS, artifacts, attempt_history, audit,
+    best_candidate, classify_result, event_usage, restore_checkpoint, save_checkpoint,
+)
+from tools.decomp_progress import atomic_json
+from tools.compiler_config import DEFAULT_PRODG_VERSION, prodg_flags
+from harness.weekly_budget import WeeklyBudget
 
 
 VERSION = "GVJE08"
-DEFAULT_PRODG_VERSION = "3.9.3"
 DEFAULT_AGENT_TIMEOUT_SECONDS = 15 * 60
 STATUSES = ("ready", "claimed", "submitted", "integrated", "blocked")
 RESULT_STATUSES = {"matched", "blocked"}
@@ -72,6 +82,22 @@ def ensure_executable(command: str) -> None:
         raise ValueError(f"Codex executable not found: {command}")
 
 
+def run_agent_process(command: list[str], *, input: str, timeout: int, **kwargs) -> subprocess.CompletedProcess:
+    """Stop the agent's whole process group before archiving/removing its workspace."""
+    kwargs.pop("check", None)
+    with subprocess.Popen(command, stdin=subprocess.PIPE, start_new_session=True, **kwargs) as process:
+        try:
+            stdout, stderr = process.communicate(input=input, timeout=timeout)
+        except BaseException:
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            process.communicate()
+            raise
+        return subprocess.CompletedProcess(command, process.returncode, stdout, stderr)
+
+
 def ensure_worker_cli(command: str) -> None:
     ensure_executable(command)
     try:
@@ -84,25 +110,16 @@ def ensure_worker_cli(command: str) -> None:
         )
     except OSError as error:
         raise ValueError(f"could not inspect Codex CLI {command}: {error}") from error
-    if "--approve-for-me" not in help_result.stdout:
+    required_flag = "--dangerously-bypass-approvals-and-sandbox"
+    if required_flag not in help_result.stdout:
         raise ValueError(
-            f"Codex CLI {command} does not support --approve-for-me; refusing to claim work"
+            f"Codex CLI {command} does not support {required_flag}; refusing to claim work"
         )
 
 
-def configure_docker_host() -> None:
-    if os.environ.get("DOCKER_HOST"):
-        return
-    candidate_homes = [
-        Path(value)
-        for value in (os.environ.get("PAPERCLIP_GITHUB_HOST_HOME"), str(Path.home()))
-        if value
-    ]
-    for home in candidate_homes:
-        socket_path = home / ".colima" / "vjoe-gc" / "docker.sock"
-        if socket_path.exists():
-            os.environ["DOCKER_HOST"] = f"unix://{socket_path}"
-            return
+def in_build_vm() -> bool:
+    return (platform.system() == "Linux" and platform.machine() == "x86_64"
+            and Path("/var/lib/vjoe/project-root").is_file())
 
 
 def owner_process_is_dead(owner: str) -> bool:
@@ -131,6 +148,22 @@ def default_worktree_root(root: Path) -> Path:
 
 def default_artifact_root(root: Path) -> Path:
     return root / "build" / VERSION / "harness" / "artifacts"
+
+
+@contextmanager
+def coordinator_lock(root: Path):
+    """One factory or manual integrator may modify the canonical build at a time."""
+    path = root / "build" / VERSION / "harness" / "coordinator.lock"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a+") as stream:
+        try:
+            fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as error:
+            raise RuntimeError("another coordinator owns this repository; wait for it to finish") from error
+        try:
+            yield
+        finally:
+            fcntl.flock(stream, fcntl.LOCK_UN)
 
 
 def check_writable_directory(path: Path) -> None:
@@ -248,32 +281,23 @@ def run_preflight(
     if missing:
         raise RuntimeError(f"required input missing: {', '.join(missing)}")
 
-    docker_host = os.environ.get("DOCKER_HOST", "")
-    if not docker_host.startswith("unix://"):
-        raise RuntimeError("DOCKER_HOST must select the vjoe-gc Colima Unix socket")
-    docker_socket = Path(docker_host.removeprefix("unix://"))
-    if not docker_socket.exists():
-        raise RuntimeError(f"Docker socket does not exist: {docker_socket}")
-
     ensure_worker_cli(codex)
+    if not in_build_vm():
+        raise RuntimeError("Factory execution requires the project VM; use task decomp-preflight or task decomp-factory.")
+    subprocess.run([codex, "login", "status"], cwd=root, check=True)
     check_writable_directory(db_path.parent)
     artifact_root = default_artifact_root(root)
     check_writable_directory(artifact_root)
     check_stale_claim_recovery(artifact_root)
     worktree = check_disposable_worktree(root)
 
-    subprocess.run(
-        ["docker", "info", "--format", "{{.ServerVersion}} {{.Architecture}}"],
-        cwd=root,
-        check=True,
-    )
-    subprocess.run(["ninja", "-v", "docker-prodg-versions"], cwd=root, check=True)
+    subprocess.run([sys.executable, "tools/build.py", "versions"], cwd=root, check=True)
     if baseline:
-        subprocess.run(["ninja", "-v", "docker-diff"], cwd=root, check=True)
+        subprocess.run([sys.executable, "tools/build.py", "check"], cwd=root, check=True)
 
     return {
         "status": "passed",
-        "docker_host": docker_host,
+        "execution": "vm",
         "inputs": [str(path.relative_to(root)) for path in required_inputs],
         "queue_parent": str(db_path.parent),
         "artifact_root": str(artifact_root),
@@ -372,6 +396,26 @@ class Queue:
                 )
             if "review_path" not in columns:
                 self.connection.execute("ALTER TABLE tasks ADD COLUMN review_path TEXT")
+            for name, definition in {
+                "failure_kind": "TEXT",
+                "next_experiment": "TEXT",
+                "checkpoint_path": "TEXT",
+                "best_mismatched_bytes": "INTEGER",
+                "stagnant_attempts": "INTEGER NOT NULL DEFAULT 0",
+            }.items():
+                if name not in columns:
+                    self.connection.execute(f"ALTER TABLE tasks ADD COLUMN {name} {definition}")
+            self.connection.executescript("""
+                CREATE TABLE IF NOT EXISTS blockers (
+                    key TEXT PRIMARY KEY, kind TEXT NOT NULL, summary TEXT NOT NULL,
+                    status TEXT NOT NULL DEFAULT 'open', resolution TEXT,
+                    updated_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS task_blockers (
+                    unit TEXT NOT NULL, function TEXT NOT NULL, blocker_key TEXT NOT NULL,
+                    PRIMARY KEY (unit, function, blocker_key)
+                );
+            """)
             self.connection.commit()
 
     def close(self) -> None:
@@ -459,6 +503,8 @@ class Queue:
                 "WHERE active.unit = tasks.unit "
                 "AND active.status IN ('claimed', 'submitted')"
                 ")",
+                "NOT EXISTS (SELECT 1 FROM task_blockers t JOIN blockers b ON b.key = t.blocker_key "
+                "WHERE t.unit = tasks.unit AND t.function = tasks.function AND b.status = 'open')",
             ]
             values: list[str] = []
             if unit:
@@ -472,7 +518,7 @@ class Queue:
                 values.append(compiler)
             where = " AND ".join(clauses)
             row = self.connection.execute(
-                f"SELECT * FROM tasks WHERE {where} ORDER BY size, function LIMIT 1",
+                f"SELECT * FROM tasks WHERE {where} ORDER BY attempts, size, function LIMIT 1",
                 values,
             ).fetchone()
             if row is None:
@@ -504,6 +550,86 @@ class Queue:
             self.connection.rollback()
             raise
         return self.get(row["unit"], row["function"])
+
+    def record_experiment(self, row: sqlite3.Row, result: dict, checkpoint: Path | None,
+                          best: dict | None) -> None:
+        """Record observations separately from submission/acceptance state."""
+        kind = result["failure_kind"]
+        score = best["mismatched_bytes"] if best else None
+        previous = row["best_mismatched_bytes"]
+        improved = score is not None and (previous is None or score < previous)
+        stagnant = 0 if improved else row["stagnant_attempts"] + 1
+        dependencies = list(result.get("dependencies", []))
+        if kind in RESEARCH_KINDS and not dependencies:
+            dependencies = ["tooling/relocations" if kind == "relocation"
+                            else f"{kind}/{row['unit']}"]
+        with self.connection:
+            self.connection.execute("""
+                UPDATE tasks SET failure_kind = ?, next_experiment = ?,
+                    checkpoint_path = COALESCE(?, checkpoint_path),
+                    best_mismatched_bytes = ?, stagnant_attempts = ?
+                WHERE unit = ? AND function = ?
+            """, (kind, result["next_experiment"], str(checkpoint) if checkpoint else None,
+                  score, stagnant, row["unit"], row["function"]))
+            for key in dependencies:
+                self.connection.execute("""
+                    INSERT INTO blockers (key, kind, summary, updated_at) VALUES (?, ?, ?, ?)
+                    ON CONFLICT(key) DO UPDATE SET status = 'open', resolution = NULL,
+                        summary = excluded.summary, updated_at = excluded.updated_at
+                """, (key, kind, result["summary"], utc_now()))
+                self.connection.execute("INSERT OR IGNORE INTO task_blockers VALUES (?, ?, ?)",
+                                        (row["unit"], row["function"], key))
+
+    def blockers(self) -> list[dict]:
+        return [dict(row) for row in self.connection.execute("""
+            SELECT b.*, COUNT(t.unit) AS affected_functions FROM blockers b
+            LEFT JOIN task_blockers t ON t.blocker_key = b.key
+            GROUP BY b.key ORDER BY b.status, affected_functions DESC, b.key
+        """)]
+
+    def resolve_blocker(self, key: str, evidence: str) -> int:
+        if not evidence.strip():
+            raise ValueError("blocker resolution requires evidence")
+        with self.connection:
+            cursor = self.connection.execute("""
+                UPDATE blockers SET status = 'resolved', resolution = ?, updated_at = ?
+                WHERE key = ? AND status = 'open'
+            """, (evidence, utc_now(), key))
+            if not cursor.rowcount:
+                raise ValueError(f"no open blocker: {key}")
+            # All prerequisites must be resolved; unrelated blocked tasks stay blocked.
+            cursor = self.connection.execute("""
+                UPDATE tasks SET status = 'ready', owner = NULL, claimed_at = NULL,
+                    stagnant_attempts = 0, updated_at = ?,
+                    next_experiment = ?, last_failure = NULL
+                WHERE status = 'blocked' AND EXISTS (
+                    SELECT 1 FROM task_blockers t WHERE t.unit = tasks.unit
+                    AND t.function = tasks.function AND t.blocker_key = ?
+                ) AND NOT EXISTS (
+                    SELECT 1 FROM task_blockers t JOIN blockers b ON b.key = t.blocker_key
+                    WHERE t.unit = tasks.unit AND t.function = tasks.function AND b.status = 'open'
+                )
+            """, (utc_now(), f"Recheck the preserved candidate after resolving {key}: {evidence}", key))
+            return cursor.rowcount
+
+    def resume_candidates(self, *, unit: str | None, max_attempts: int,
+                          max_stagnant: int = 2) -> int:
+        """Retry useful partial work, with lifetime attempt and no-progress limits."""
+        with self.connection:
+            cursor = self.connection.execute("""
+                UPDATE tasks SET status = 'ready', owner = NULL, claimed_at = NULL,
+                    updated_at = ?
+                WHERE status = 'blocked' AND compiler = 'prodg'
+                    AND (? IS NULL OR unit = ?)
+                    AND failure_kind IN ('codegen', 'timeout')
+                    AND checkpoint_path IS NOT NULL AND length(trim(next_experiment)) > 0
+                    AND attempts < ? AND stagnant_attempts < ?
+                    AND NOT EXISTS (
+                        SELECT 1 FROM task_blockers t JOIN blockers b ON b.key = t.blocker_key
+                        WHERE t.unit = tasks.unit AND t.function = tasks.function AND b.status = 'open'
+                    )
+            """, (utc_now(), unit, unit, max_attempts, max_stagnant))
+            return cursor.rowcount
 
     def update_result(
         self,
@@ -603,7 +729,25 @@ class Queue:
                 (reason, utc_now(), unit, function),
             )
 
-    def recover_owner(self, owner: str, *, reason: str) -> int:
+    def recover_owner(self, owner: str, *, reason: str, root: Path | None = None) -> int:
+        if root is not None:
+            for row in self.connection.execute(
+                "SELECT * FROM tasks WHERE status = 'claimed' AND owner = ?", (owner,)
+            ).fetchall():
+                if not row["worktree_path"]:
+                    continue
+                checkpoint = save_checkpoint(root, row)
+                result = classify_result({
+                    "unit": row["unit"], "function": row["function"],
+                    "status": "blocked", "byte_check": "NOT_RUN",
+                    "summary": reason, "failure_kind": "infrastructure", "experiments": [],
+                    "next_experiment": "Recheck the preserved candidate after recovering the interrupted worker.",
+                })
+                path = artifacts(root, row["unit"], row["function"]) / f"attempt-{row['attempts']}.result.json"
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(json.dumps(result, indent=2) + "\n")
+                best = best_candidate(root, row)
+                self.record_experiment(row, result, checkpoint, best[1] if best else None)
         with self.connection:
             cursor = self.connection.execute(
                 """
@@ -633,7 +777,7 @@ class Queue:
             )
             return cursor.rowcount
 
-    def recover_dead_owners(self, *, reason: str) -> int:
+    def recover_dead_owners(self, *, reason: str, root: Path | None = None) -> int:
         owners = [
             row["owner"]
             for row in self.connection.execute(
@@ -641,7 +785,7 @@ class Queue:
             ).fetchall()
         ]
         return sum(
-            self.recover_owner(owner, reason=reason)
+            self.recover_owner(owner, reason=reason, root=root)
             for owner in owners
             if owner_process_is_dead(owner)
         )
@@ -665,6 +809,17 @@ class Queue:
         result = {status: 0 for status in STATUSES}
         result.update({row["status"]: row["count"] for row in rows})
         return result
+
+    def dispatchable_count(self, unit: str | None) -> int:
+        return self.connection.execute("""
+            SELECT COUNT(DISTINCT unit) FROM tasks WHERE status = 'ready' AND compiler = 'prodg'
+                AND (? IS NULL OR unit = ?)
+                AND NOT EXISTS (SELECT 1 FROM tasks active WHERE active.unit = tasks.unit
+                                AND active.status IN ('claimed', 'submitted'))
+                AND NOT EXISTS (SELECT 1 FROM task_blockers t JOIN blockers b ON b.key = t.blocker_key
+                                WHERE t.unit = tasks.unit AND t.function = tasks.function
+                                AND b.status = 'open')
+        """, (unit, unit)).fetchone()[0]
 
     def list_rows(
         self, *, unit: str | None, limit: int, status: str | None = None
@@ -693,7 +848,7 @@ def row_context(root: Path, row: sqlite3.Row) -> dict[str, Any]:
     commands = []
     if row["compiler"] == "prodg":
         commands = [
-            f"python3 tools/decomp_function.py init {row['unit']} {row['function']} --force",
+            f"python3 tools/decomp_function.py init {row['unit']} {row['function']}",
             f"python3 tools/decomp_function.py try {row['unit']} {row['function']} --version {row['version']}",
             f"python3 tools/decomp_function.py promote {row['unit']} {row['function']} --version {row['version']}",
         ]
@@ -705,6 +860,7 @@ def row_context(root: Path, row: sqlite3.Row) -> dict[str, Any]:
         "kind": row["kind"],
         "compiler": row["compiler"],
         "compiler_version": row["version"],
+        "compiler_flags": prodg_flags() if row["compiler"] == "prodg" else [],
         "status": row["status"],
         "owner": row["owner"],
         "attempts": row["attempts"],
@@ -716,11 +872,15 @@ def row_context(root: Path, row: sqlite3.Row) -> dict[str, Any]:
         "artifact": row["artifact_path"],
         "review_status": row["review_status"],
         "review": row["review_path"],
+        "failure_kind": row["failure_kind"],
+        "next_experiment": row["next_experiment"],
+        "history": attempt_history(root, row["unit"], row["function"], before=row["attempts"]),
+        "resume_file": str(Path("scratch") / row["unit"] / f"{row['function']}.resume.json"),
         "commands": commands,
         "rules": [
             "Use the original asm bytes as the exact-match oracle.",
             "Do not edit TODO.md, the canonical checkout, or the manifest as worker output.",
-            "Do not run the full docker-diff from a worker.",
+            "Do not run a full DOL build/diff from a worker; the coordinator owns final verification.",
             "Report blocked with the compiler mismatch and the next useful experiment.",
         ] + ([
             "This compiler lane is unclassified; do not dispatch to the ProDG worker.",
@@ -780,9 +940,8 @@ def create_worker_workspace(root: Path, row: sqlite3.Row) -> Path:
     build = root / "build"
     worker_build = workspace / "build"
     if build.exists() and not worker_build.exists():
-        # Keep host-side tools pointed at the canonical generated inputs while
-        # leaving a real mount point for Docker. run_worker passes the same
-        # path as VJOE_SHARED_BUILD to the worker's child processes.
+        # Reuse canonical generated inputs and Linux tools without copying the
+        # guest build tree into each worktree.
         worker_build.mkdir()
         for child in build.iterdir():
             (worker_build / child.name).symlink_to(child, target_is_directory=child.is_dir())
@@ -927,20 +1086,8 @@ def load_worker_baseline(
 @contextmanager
 def temporary_merge_index(root: Path, source: Path):
     """Run a three-way apply against the current worktree without staging it."""
-    git_index = subprocess.run(
-        ["git", "rev-parse", "--git-path", "index"],
-        cwd=root,
-        stdout=subprocess.PIPE,
-        text=True,
-        check=True,
-    ).stdout.strip()
-    git_index_path = Path(git_index)
-    if not git_index_path.is_absolute():
-        git_index_path = root / git_index_path
-
     with tempfile.TemporaryDirectory(prefix="decomp-merge-index-") as directory:
         temporary_index = Path(directory) / "index"
-        shutil.copy2(git_index_path, temporary_index)
         environment = os.environ.copy()
         environment["GIT_INDEX_FILE"] = str(temporary_index)
 
@@ -959,11 +1106,19 @@ def temporary_merge_index(root: Path, source: Path):
                     "update-index",
                     "--add",
                     "--cacheinfo",
-                    f"100644,{blob},{source.as_posix()}",
+                    f"{'100755' if source_path.stat().st_mode & 0o111 else '100644'},{blob},{source.as_posix()}",
                 ],
                 cwd=root,
                 env=environment,
                 check=True,
+            )
+            # --cacheinfo leaves stat fields empty. Three-way apply requires
+            # current working-tree metadata even when the blob already matches.
+            # This index contains only the assigned source; the user's index
+            # and unrelated dirty files are never refreshed or staged.
+            subprocess.run(
+                ["git", "update-index", "--refresh", "--", source.as_posix()],
+                cwd=root, env=environment, check=True,
             )
         yield environment
 
@@ -983,6 +1138,15 @@ def validate_result(result: Any, *, unit: str, function: str) -> dict[str, Any]:
         isinstance(item, str) for item in result["experiments"]
     ):
         raise ValueError("worker result must include a string-array experiments field")
+    if "failure_kind" in result and result["failure_kind"] not in FAILURE_KINDS:
+        raise ValueError("worker result has an invalid failure_kind")
+    if "next_experiment" in result and not isinstance(result["next_experiment"], str):
+        raise ValueError("next_experiment must be a string")
+    if "dependencies" in result and (not isinstance(result["dependencies"], list) or not all(
+        isinstance(key, str) and re.fullmatch(r"[A-Za-z0-9_./-]{1,160}", key)
+        for key in result["dependencies"]
+    )):
+        raise ValueError("dependencies must be an array of stable blocker keys")
     return result
 
 
@@ -1014,8 +1178,18 @@ def capture_worker_result(
     artifact_dir = default_artifact_root(root) / row["unit"] / row["function"]
     artifact_dir.mkdir(parents=True, exist_ok=True)
     attempt = row["attempts"]
+    checkpoint = save_checkpoint(root, row)
+    result = classify_result(result)
+    result["usage"] = event_usage(events_file)
+    if result["failure_kind"] == "timeout" and checkpoint and not result["next_experiment"]:
+        result["next_experiment"] = (
+            "Re-run the preserved candidate, inspect the first differing instruction, "
+            "and choose one source-shape change using the saved notes."
+        )
+    best = best_candidate(root, row)
+    queue.record_experiment(row, result, checkpoint, best[1] if best else None)
     saved_result = artifact_dir / f"attempt-{attempt}.result.json"
-    saved_result.write_text(json.dumps(result, indent=2) + "\n")
+    atomic_json(saved_result, result)
     if events_file.exists():
         destination = artifact_dir / f"attempt-{attempt}.events.jsonl"
         if events_file.resolve() != destination.resolve():
@@ -1084,8 +1258,8 @@ def _run_worker_without_cleanup(args: argparse.Namespace, root: Path, queue: Que
         raise ValueError(
             f"no worker adapter exists for compiler {args.compiler!r}; use a dedicated lane"
         )
-    if args.sandbox != "workspace-write":
-        raise ValueError("decompilation workers require --sandbox workspace-write")
+    if args.sandbox != "danger-full-access":
+        raise ValueError("VM workers require --sandbox danger-full-access")
     if args.agent_timeout_seconds < 1:
         raise ValueError("--agent-timeout-seconds must be at least 1")
     ensure_worker_cli(args.codex)
@@ -1099,6 +1273,7 @@ def _run_worker_without_cleanup(args: argparse.Namespace, root: Path, queue: Que
         compiler=args.compiler,
     )
     args._worker_workspace = str(row["worktree_path"])
+    args._worker_row = row
     try:
         workspace = create_worker_workspace(root, row)
     except Exception as error:
@@ -1111,6 +1286,7 @@ def _run_worker_without_cleanup(args: argparse.Namespace, root: Path, queue: Que
         raise
     artifact_dir = default_artifact_root(root) / row["unit"] / row["function"]
     artifact_dir.mkdir(parents=True, exist_ok=True)
+    restore_checkpoint(root, row, workspace)
     result_file = artifact_dir / f"attempt-{row['attempts']}.codex.json"
     events_file = artifact_dir / f"attempt-{row['attempts']}.codex.events.jsonl"
     try:
@@ -1132,10 +1308,7 @@ def _run_worker_without_cleanup(args: argparse.Namespace, root: Path, queue: Que
         "--ephemeral",
         "-C",
         str(workspace),
-        # Codex CLI 0.150+ uses --approve-for-me; the older -a spelling was
-        # rejected before the worker ever received its prompt. This flag
-        # selects workspace-write mode on current Codex CLI versions.
-        "--approve-for-me",
+        "--dangerously-bypass-approvals-and-sandbox",
         "--output-schema",
         str(schema),
         "--output-last-message",
@@ -1147,13 +1320,13 @@ def _run_worker_without_cleanup(args: argparse.Namespace, root: Path, queue: Que
 
     print(f"Running {row['unit']}/{row['function']} in {workspace}")
     worker_env = os.environ.copy()
-    worker_env["VJOE_SHARED_BUILD"] = str((root / "build").resolve())
     launch_error: OSError | None = None
     timed_out = False
     completed: subprocess.CompletedProcess[str] | None = None
+    started_at = time.monotonic()
     with events_file.open("w") as events:
         try:
-            completed = subprocess.run(
+            completed = run_agent_process(
                 command,
                 cwd=workspace,
                 input=render_worker_prompt(root, row),
@@ -1230,6 +1403,8 @@ def _run_worker_without_cleanup(args: argparse.Namespace, root: Path, queue: Que
         result["byte_check"] = "NOT_RUN"
         result["summary"] = f"codex exited {completed.returncode}: {result['summary']}"
 
+    result["elapsed_seconds"] = round(time.monotonic() - started_at, 3)
+
     artifact, saved_result = capture_worker_result(
         root=root,
         queue=queue,
@@ -1238,6 +1413,7 @@ def _run_worker_without_cleanup(args: argparse.Namespace, root: Path, queue: Que
         result_file=result_file,
         events_file=events_file,
     )
+    args._worker_captured = True
     print_json(
         {
             "task": f"{row['unit']}/{row['function']}",
@@ -1257,13 +1433,31 @@ def _run_worker_without_cleanup(args: argparse.Namespace, root: Path, queue: Que
 
 
 def run_worker(args: argparse.Namespace, root: Path, queue: Queue) -> int:
-    if hasattr(args, "_worker_workspace"):
-        delattr(args, "_worker_workspace")
+    for name in ("_worker_workspace", "_worker_row", "_worker_captured"):
+        if hasattr(args, name):
+            delattr(args, name)
     try:
         return _run_worker_without_cleanup(args, root, queue)
     finally:
         workspace = getattr(args, "_worker_workspace", None)
         if workspace is not None:
+            if not getattr(args, "_worker_captured", False) and hasattr(args, "_worker_row"):
+                row = args._worker_row
+                # If archiving fails, retain the worktree for recovery instead of deleting it.
+                checkpoint = save_checkpoint(root, row)
+                result = classify_result({
+                    "unit": row["unit"], "function": row["function"],
+                    "status": "blocked", "byte_check": "NOT_RUN",
+                    "failure_kind": "infrastructure",
+                    "summary": f"Worker interrupted before recording a result: {sys.exc_info()[1] or 'inspect the event log'}",
+                    "experiments": [], "next_experiment": "Recheck the preserved candidate after recovery.",
+                })
+                path = artifacts(root, row["unit"], row["function"]) / f"attempt-{row['attempts']}.result.json"
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(json.dumps(result, indent=2) + "\n")
+                queue.record_experiment(row, result, checkpoint, None)
+                queue.update_result(unit=row["unit"], function=row["function"], status="blocked",
+                                    result_path=path, failure=result["summary"])
             remove_worker_workspace(root, Path(workspace))
 
 
@@ -1274,6 +1468,9 @@ def run_many(args: argparse.Namespace, root: Path, db_path: Path) -> int:
     def run_one(index: int) -> int:
         worker_args = argparse.Namespace(**vars(args))
         worker_args.function = None
+        budget = getattr(args, "_weekly_budget", None)
+        if budget is not None and budget.stop_requested.is_set():
+            return 0
         base_owner = args.owner or default_owner()
         worker_args.owner = f"{base_owner}-{index + 1}"
         queue = Queue(db_path)
@@ -1292,8 +1489,13 @@ def run_many(args: argparse.Namespace, root: Path, db_path: Path) -> int:
                 print(f"decompctl: worker failed before producing a result: {error}", file=sys.stderr)
                 return 2
         finally:
+            if hasattr(worker_args, "_worker_row"):
+                with dispatch_lock:
+                    dispatched[0] += 1
             queue.close()
 
+    dispatch_lock = threading.Lock()
+    dispatched = [0]
     results: list[int] = []
     executor = ThreadPoolExecutor(max_workers=args.workers)
     futures = [executor.submit(run_one, index) for index in range(args.workers)]
@@ -1314,6 +1516,7 @@ def run_many(args: argparse.Namespace, root: Path, db_path: Path) -> int:
             recovery_queue.recover_owner(
                 f"{base_owner}-{index + 1}",
                 reason="recovered after interrupted worker run",
+                root=root,
             )
             for index in range(args.workers)
         )
@@ -1322,6 +1525,7 @@ def run_many(args: argparse.Namespace, root: Path, db_path: Path) -> int:
         return 130
     else:
         executor.shutdown(wait=True)
+    args._dispatched_count = dispatched[0]
     if any(result == 2 for result in results):
         return 2
     return 0 if results and all(result == 0 for result in results) else 1
@@ -1345,6 +1549,9 @@ def review_submissions(
         return 0, 0
 
     def review_one(row: sqlite3.Row) -> int:
+        budget = getattr(args, "_weekly_budget", None)
+        if budget is not None and budget.stop_requested.is_set():
+            return 0
         review_args = argparse.Namespace(
             unit=row["unit"],
             function=row["function"],
@@ -1403,6 +1610,12 @@ def integrate_submissions(
                     integrated += 1
                 except Exception as error:
                     failures += 1
+                    args._failure_detail = {
+                        "task": f"{row['unit']}/{row['function']}",
+                        "stage": getattr(error, "stage", "Integration"),
+                        "message": str(error), "artifact": row["artifact_path"],
+                        "diagnostic": getattr(error, "diagnostic", None),
+                    }
                     queue.update_result(
                         unit=row["unit"],
                         function=row["function"],
@@ -1447,6 +1660,23 @@ def integrate_submissions(
 
 
 def run_factory(args: argparse.Namespace, root: Path, db_path: Path) -> int:
+    minimum = getattr(args, "weekly_remaining_min", None)
+    if minimum is None:
+        return _run_factory(args, root, db_path)
+    stop_file = getattr(args, "stop_file", None)
+    status_path = (Path(stop_file).parent / "weekly-budget.json" if stop_file
+                   else root / "build" / VERSION / "harness" / "weekly-budget.json")
+    budget = WeeklyBudget(args.codex, root, minimum, status_path)
+    args._weekly_budget = budget
+    try:
+        budget.start()
+        return _run_factory(args, root, db_path)
+    finally:
+        budget.close()
+        del args._weekly_budget
+
+
+def _run_factory(args: argparse.Namespace, root: Path, db_path: Path) -> int:
     if args.workers < 1:
         raise ValueError("--workers must be at least 1")
     if args.max_tasks < 0:
@@ -1455,10 +1685,12 @@ def run_factory(args: argparse.Namespace, root: Path, db_path: Path) -> int:
         raise ValueError("--max-attempts must be at least 1")
     if args.agent_timeout_seconds < 1:
         raise ValueError("--agent-timeout-seconds must be at least 1")
+    if getattr(args, "max_stagnant_attempts", 2) < 1:
+        raise ValueError("--max-stagnant-attempts must be at least 1")
 
     queue = Queue(db_path)
     recovered_claims = queue.recover_dead_owners(
-        reason="recovered claim from interrupted factory process"
+        reason="recovered claim from interrupted factory process", root=root,
     )
     queue.sync(root, args.unit)
     queue.close()
@@ -1466,13 +1698,18 @@ def run_factory(args: argparse.Namespace, root: Path, db_path: Path) -> int:
     integrated = 0
     rounds = 0
     retried = 0
+    resumed = 0
     review_failures = 0
     integration_failures = 0
     halted_reason: str | None = None
     interrupted = False
+    stopped = False
+    stop_reason: str | None = None
+    budget = getattr(args, "_weekly_budget", None)
+    args._failure_detail = None
 
     while True:
-        if not args.skip_review:
+        if not args.skip_review and not (budget and budget.stop_requested.is_set()):
             batch_review_failures, batch_review_infrastructure_failures = review_submissions(
                 args, root, db_path
             )
@@ -1497,11 +1734,24 @@ def run_factory(args: argparse.Namespace, root: Path, db_path: Path) -> int:
             )
             break
 
+        if budget is not None and budget.stop_requested.is_set():
+            stopped = True
+            stop_reason = budget.snapshot()["stop_reason"]
+            break
+        stop_file = getattr(args, "stop_file", None)
+        if stop_file and Path(stop_file).exists():
+            stopped = True
+            stop_reason = "user requested stop"
+            break
         if args.max_tasks and dispatched >= args.max_tasks:
             break
 
         queue = Queue(db_path)
-        ready = queue.counts(args.unit, compiler="prodg")["ready"]
+        resumed += queue.resume_candidates(
+            unit=args.unit, max_attempts=args.max_attempts,
+            max_stagnant=getattr(args, "max_stagnant_attempts", 2),
+        )
+        ready = queue.dispatchable_count(args.unit)
         queue.close()
         if ready == 0:
             break
@@ -1520,6 +1770,7 @@ def run_factory(args: argparse.Namespace, root: Path, db_path: Path) -> int:
             sandbox=args.sandbox,
             approval=args.approval,
             agent_timeout_seconds=args.agent_timeout_seconds,
+            _weekly_budget=budget,
         )
         worker_exit = run_many(worker_args, root, db_path)
         if worker_exit == 130:
@@ -1532,11 +1783,11 @@ def run_factory(args: argparse.Namespace, root: Path, db_path: Path) -> int:
                 file=sys.stderr,
             )
             break
-        dispatched += batch_size
+        dispatched += getattr(worker_args, "_dispatched_count", batch_size)
         rounds += 1
 
     if not interrupted and halted_reason is None:
-        if not args.skip_review:
+        if not args.skip_review and not (budget and budget.stop_requested.is_set()):
             batch_review_failures, batch_review_infrastructure_failures = review_submissions(
                 args, root, db_path
             )
@@ -1551,16 +1802,23 @@ def run_factory(args: argparse.Namespace, root: Path, db_path: Path) -> int:
             retried += batch_retried
             integration_failures += batch_failures
 
+    if budget is not None:
+        budget.close()
+        if budget.stop_requested.is_set():
+            stopped = True
+            stop_reason = budget.snapshot()["stop_reason"]
     final_check = "interrupted" if interrupted else (halted_reason or "skipped")
     if integrated and not interrupted and halted_reason is None and not args.skip_final_check:
         subprocess.run([sys.executable, "tools/check_replacements.py"], cwd=root, check=True)
-        final = subprocess.run(["ninja", "-v", "docker-diff"], cwd=root, check=False)
+        final_command = [sys.executable, "tools/build.py", "build"]
+        final = subprocess.run(final_command, cwd=root, check=False)
         final_check = "passed" if final.returncode == 0 else "failed"
 
     queue = Queue(db_path)
     queue.sync(root, args.unit)
     counts = queue.counts(args.unit)
     dispatchable = queue.counts(args.unit, compiler="prodg")
+    open_blocker_count = sum(blocker["status"] == "open" for blocker in queue.blockers())
     queue.close()
     print_json(
         {
@@ -1570,11 +1828,17 @@ def run_factory(args: argparse.Namespace, root: Path, db_path: Path) -> int:
             "recovered_claims": recovered_claims,
             "integrated_this_run": integrated,
             "retried_after_review": retried,
+            "resumed_partial_attempts": resumed,
+            "open_blocker_count": open_blocker_count,
             "rounds": rounds,
             "interrupted": interrupted,
+            "stopped": stopped,
+            "stop_reason": stop_reason,
+            "weekly_budget": budget.snapshot() if budget is not None else None,
             "review_failures": review_failures,
             "integration_failures": integration_failures,
             "halted_reason": halted_reason,
+            "failure": args._failure_detail,
             "final_check": final_check,
         }
     )
@@ -1585,7 +1849,7 @@ def run_factory(args: argparse.Namespace, root: Path, db_path: Path) -> int:
         if (
             halted_reason is None
             and not integration_failures
-            and not counts["submitted"]
+            and (not counts["submitted"] or (budget is not None and budget.stop_requested.is_set()))
             and final_check != "failed"
         )
         else 1
@@ -1631,7 +1895,7 @@ def run_review(args: argparse.Namespace, root: Path, queue: Queue) -> int:
     completed: subprocess.CompletedProcess[str] | None = None
     with events_file.open("w") as events:
         try:
-            completed = subprocess.run(
+            completed = run_agent_process(
                 command,
                 cwd=root,
                 input=render_reviewer_prompt(root, row, artifact),
@@ -1720,6 +1984,30 @@ def run_review(args: argparse.Namespace, root: Path, queue: Queue) -> int:
     return 0 if review["approved"] else 1
 
 
+class IntegrationError(RuntimeError):
+    def __init__(self, stage: str, message: str):
+        self.diagnostic = message
+        if "dereferencing pointer to incomplete type" in message:
+            message = "A struct definition is missing from the compiler input."
+        super().__init__(message)
+        self.stage = stage
+
+
+def integration_command(command: list[str], *, stage: str, **kwargs) -> None:
+    """Keep compiler diagnostics in the log and expose the useful line to the UI."""
+    result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                            text=True, check=False, **kwargs)
+    if result.stdout:
+        print(result.stdout, end="" if result.stdout.endswith("\n") else "\n", flush=True)
+    if result.returncode:
+        lines = [line.strip() for line in result.stdout.splitlines() if line.strip()]
+        diagnostic = next((line for line in lines if any(word in line.lower() for word in (
+            "error:", "dereferencing", "undefined", "diff ", "conflict", "does not match index",
+            "unsupported", "unknown", "not found", "no such file",
+        ))), lines[-1] if lines else f"Command exited {result.returncode}")
+        raise IntegrationError(stage, diagnostic)
+
+
 def integrate(args: argparse.Namespace, root: Path, queue: Queue) -> int:
     row = queue.get(args.unit, args.function)
     if row["status"] != "submitted":
@@ -1752,24 +2040,25 @@ def integrate(args: argparse.Namespace, root: Path, queue: Queue) -> int:
     manifest_backup = manifest.read_bytes()
     applied = False
     source = Path(row_context(root, row)["source"])
+    source_backup = (root / source).read_bytes()
     three_way = load_worker_baseline(root, row, artifact) is not None
     apply_flags = ["--3way"] if three_way else []
     try:
         apply_context = temporary_merge_index(root, source) if three_way else nullcontext(None)
         with apply_context as apply_environment:
-            subprocess.run(
+            integration_command(
                 ["git", "apply", "--check", *apply_flags, str(artifact)],
+                stage="Check source patch",
                 cwd=root,
                 env=apply_environment,
-                check=True,
             )
-            subprocess.run(
+            applied = True
+            integration_command(
                 ["git", "apply", *apply_flags, str(artifact)],
+                stage="Apply source patch",
                 cwd=root,
                 env=apply_environment,
-                check=True,
             )
-        applied = True
         add_replacement(
             manifest_path=Path("config") / VERSION / "functions.json",
             splits_path=Path("config") / VERSION / "splits.txt",
@@ -1780,8 +2069,9 @@ def integrate(args: argparse.Namespace, root: Path, queue: Queue) -> int:
             version=row["version"],
             force=False,
         )
-        subprocess.run([sys.executable, "configure.py"], cwd=root, check=True)
-        subprocess.run(
+        configure_command = [sys.executable, "configure.py"]
+        integration_command(configure_command, cwd=root, stage="Configure build")
+        integration_command(
             [
                 sys.executable,
                 "tools/check_replacements.py",
@@ -1790,37 +2080,27 @@ def integrate(args: argparse.Namespace, root: Path, queue: Queue) -> int:
                 "--splits",
                 f"config/{VERSION}/splits.txt",
             ],
+            stage="Validate replacement manifest",
             cwd=root,
-            check=True,
         )
         if args.byte_check:
-            subprocess.run(
-                [
-                    "tools/compiler_container.sh",
-                    "exec",
-                    "python3",
-                    "tools/check_replacement_bytes.py",
+            byte_command = [sys.executable, "tools/build.py", "replacement-bytes"]
+            integration_command(
+                byte_command + [
                     "--unit",
                     args.unit,
                     "--function",
                     args.function,
                 ],
+                stage="Compile and check promoted source",
                 cwd=root,
-                check=True,
             )
     except Exception:
         manifest.write_bytes(manifest_backup)
         if applied:
-            rollback_context = (
-                temporary_merge_index(root, source) if three_way else nullcontext(None)
-            )
-            with rollback_context as rollback_environment:
-                subprocess.run(
-                    ["git", "apply", "-R", *apply_flags, str(artifact)],
-                    cwd=root,
-                    env=rollback_environment,
-                    check=False,
-                )
+            # Restore the exact pre-integration contents, including existing
+            # edits, even if three-way apply wrote a partial/conflicted file.
+            (root / source).write_bytes(source_backup)
         raise
 
     queue.update_result(unit=args.unit, function=args.function, status="integrated")
@@ -1867,7 +2147,7 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument(
         "--agent-timeout-seconds", type=int, default=DEFAULT_AGENT_TIMEOUT_SECONDS
     )
-    run.add_argument("--sandbox", choices=["read-only", "workspace-write"], default="workspace-write")
+    run.add_argument("--sandbox", choices=["danger-full-access"], default="danger-full-access")
     run.add_argument("--approval", choices=["never", "on-request"], default="never")
 
     run_many = sub.add_parser("run-many", help="run several isolated Codex workers in parallel")
@@ -1880,7 +2160,7 @@ def build_parser() -> argparse.ArgumentParser:
     run_many.add_argument(
         "--agent-timeout-seconds", type=int, default=DEFAULT_AGENT_TIMEOUT_SECONDS
     )
-    run_many.add_argument("--sandbox", choices=["read-only", "workspace-write"], default="workspace-write")
+    run_many.add_argument("--sandbox", choices=["danger-full-access"], default="danger-full-access")
     run_many.add_argument("--approval", choices=["never", "on-request"], default="never")
 
     factory = sub.add_parser(
@@ -1890,14 +2170,20 @@ def build_parser() -> argparse.ArgumentParser:
     factory.add_argument("--owner", default=None)
     factory.add_argument("--workers", type=int, default=2)
     factory.add_argument("--max-tasks", type=int, default=0, help="stop after this many attempts; 0 means drain the lane")
-    factory.add_argument("--max-attempts", type=int, default=3, help="retry limit after reviewer rejection")
+    factory.add_argument("--max-attempts", type=int, default=3, help="lifetime attempt ceiling for automatic retries")
+    factory.add_argument("--max-stagnant-attempts", type=int, default=2,
+                         help="stop automatic retries after this many attempts without a better measured candidate")
+    factory.add_argument("--stop-file", type=Path,
+                         help="finish the current batch and final verification when this file exists")
+    factory.add_argument("--weekly-remaining-min", type=float,
+                         help="optional weekly subscription percent to preserve; checked every minute")
     factory.add_argument("--codex", default="codex")
     factory.add_argument("--model")
     factory.add_argument(
         "--agent-timeout-seconds", type=int, default=DEFAULT_AGENT_TIMEOUT_SECONDS,
         help="hard wall-clock limit for each worker or reviewer Codex process",
     )
-    factory.add_argument("--sandbox", choices=["read-only", "workspace-write"], default="workspace-write")
+    factory.add_argument("--sandbox", choices=["danger-full-access"], default="danger-full-access")
     factory.add_argument("--approval", choices=["never", "on-request"], default="never")
     factory.add_argument("--skip-review", action="store_true")
     factory.add_argument("--skip-byte-check", action="store_true")
@@ -1946,6 +2232,15 @@ def build_parser() -> argparse.ArgumentParser:
     recover_selector.add_argument("--failure-prefix")
     recover.add_argument("--reason", default="recovered after interrupted worker run")
 
+    sub.add_parser("audit", help="summarize saved attempt outcomes without changing the queue")
+    history = sub.add_parser("history", help="show durable experiments and reviews for a function")
+    history.add_argument("unit")
+    history.add_argument("function")
+    sub.add_parser("blockers", help="list shared research/tooling blockers and affected functions")
+    resolve = sub.add_parser("resolve-blocker", help="record verified findings and release dependent functions")
+    resolve.add_argument("key")
+    resolve.add_argument("--evidence", required=True)
+
     return parser
 
 
@@ -1953,14 +2248,28 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     root = args.root.resolve()
     os.chdir(root)
-    configure_docker_host()
+    if args.command == "audit":
+        print_json(audit(root))
+        return 0
+    if args.command == "history":
+        print_json({"unit": args.unit, "function": args.function,
+                    "attempts": attempt_history(root, args.unit, args.function)})
+        return 0
+    if not in_build_vm():
+        print("Factory commands run in the project VM; use task decomp-* or task vm-ssh.", file=sys.stderr)
+        return 1
     db_path = path_from_root(root, args.db or default_db(root))
     if args.command in {"preflight", "factory"}:
         try:
-            report = run_preflight(root, db_path, codex=args.codex)
+            with coordinator_lock(root):
+                report = run_preflight(root, db_path, codex=args.codex)
+                if args.command == "factory":
+                    return run_factory(args, root, db_path)
         except (OSError, RuntimeError, ValueError, subprocess.CalledProcessError) as error:
-            print(f"decompctl: preflight failed before function claim: {error}", file=sys.stderr)
+            print(f"decompctl: {args.command} failed: {error}", file=sys.stderr)
             return 1
+        except KeyboardInterrupt:
+            return 130
         if args.command == "preflight":
             print_json(report)
             return 0
@@ -1995,12 +2304,17 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "context":
             print_json(row_context(root, queue.get(args.unit, args.function)))
             return 0
+        if args.command == "blockers":
+            print_json({"blockers": queue.blockers()})
+            return 0
+        if args.command == "resolve-blocker":
+            released = queue.resolve_blocker(args.key, args.evidence)
+            print_json({"key": args.key, "released": released})
+            return 0
         if args.command == "run":
             return run_worker(args, root, queue)
         if args.command == "run-many":
             return run_many(args, root, db_path)
-        if args.command == "factory":
-            return run_factory(args, root, db_path)
         if args.command == "review":
             return run_review(args, root, queue)
         if args.command == "submit":
@@ -2029,7 +2343,8 @@ def main(argv: list[str] | None = None) -> int:
             print_json({"task": f"{args.unit}/{args.function}", "status": "submitted", "artifact": str(artifact)})
             return 0
         if args.command == "integrate":
-            return integrate(args, root, queue)
+            with coordinator_lock(root):
+                return integrate(args, root, queue)
         if args.command == "release":
             queue.get(args.unit, args.function)
             queue.release(args.unit, args.function, reason=args.reason)
@@ -2046,7 +2361,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "recover":
             if args.owner:
-                recovered = queue.recover_owner(args.owner, reason=args.reason)
+                recovered = queue.recover_owner(args.owner, reason=args.reason, root=root)
                 print_json({"owner": args.owner, "recovered": recovered})
             else:
                 recovered = queue.recover_failure(args.failure_prefix, reason=args.reason)

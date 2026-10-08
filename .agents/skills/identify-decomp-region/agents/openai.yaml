@@ -1,0 +1,4 @@
+interface:
+  display_name: "Identify decomp region"
+  short_description: "Research a region and choose coarse named units"
+  default_prompt: "Use $identify-decomp-region to investigate the specified binary portion deeply and determine an evidenced coarse split and useful unit names."

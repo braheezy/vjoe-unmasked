@@ -1,5 +1,9 @@
 # Research Notes
 
+Current execution uses the x86 Linux Lima VM and `task vm-build`. Docker
+references below record earlier experiments; those execution paths have been
+removed. The shared native compiler/linker implementation is `tools/relink.py`.
+
 ## Disc
 
 - Game ID: `GVJE08`
@@ -11,6 +15,31 @@
 - `main.dol` SHA1: `d146bb1d3ee33a3350a5c22117f64b65cd19296d`
 
 ## Toolchain Evidence
+
+### Selected game C compiler
+
+The selected game C matching configuration is **ProDG 3.9.3, `-O3`**, using
+`ngccc.exe` from the pinned compiler pack. `-c` selects compile-only operation.
+The authoritative values are in `config/GVJE08/compiler.json`; compiler calls,
+worker defaults, promotion defaults, and experiment records consume those values.
+
+Selection evidence as of 2026-10-08 UTC: all 172 registered functions use
+ProDG 3.9.3, and the native full DOL comparison passed after integrating them.
+The saved experiment archive contains 116 unique records using `-c -O3` and
+version 3.9.3: 29 matches, 84 differences, and 3 compilation errors. These
+experiments are separate from the total registered function count.
+
+The early recorded compiler comparison used Metrowerks compiler 2.4.2 build 81
+(`GC/1.3.2`) on `redhot/movie.fn_800E5E2C`; it reached about 84%. ProDG 3.5,
+3.7, and 3.9.3 each matched that sample. This supports the move to ProDG while
+leaving the precise historical ProDG release ambiguous. Normal matching now
+uses the selected 3.9.3 configuration consistently. Differences on individual
+functions are preserved as search evidence; they do not automatically change
+the compiler decision.
+
+This choice covers game C matching. `redhot/snd_seq2` is C++ and remains
+unclassified. Runtime/MSL and Dolphin SDK compiler configurations remain research
+questions. The use of the Metrowerks linker is a separate build decision.
 
 ### Metrowerks / CodeWarrior
 
@@ -38,7 +67,7 @@ The current `build/tools/compilers` pack already includes:
 - `build/tools/compilers/ProDG/3.7`
 - `build/tools/compilers/ProDG/3.9.3`
 
-Run `ninja docker-prodg-versions` to verify these under Docker/wibo.
+Run `task vm-versions` to verify these under wibo inside the VM.
 
 Observed:
 
@@ -100,7 +129,7 @@ Local build status:
   `src/redhot/mvpl_sub.c`, and `src/redhot/snd_seq2.c` are generated
   `INCLUDE_ASM` shells backed by embedded Red Hot source-path strings. They are
   intended as additional function-lifting targets beyond `redhot/movie`.
-- `tools/docker_link.py` compiles that function with ProDG `3.9.3` during
+- `tools/relink.py` compiles that function with ProDG `3.9.3` during
   `docker-diff`.
 - Active function replacements are listed in `config/GVJE08/functions.json`.
 - `tools/add_function_replacement.py` registers one newly matched C function in
@@ -202,6 +231,29 @@ layout. On 2026-06-21, fresh `dtk v1.7.6 dol split` attempts were killed with
 exit 137 during relocation rebuilding on both native macOS `dtk` and Linux
 `dtk` under Docker. The project is now pinned to `dtk v1.8.3`; a fresh split
 with the Dolphin/runtime split below completed successfully in about 12 seconds.
+
+On 2026-10-04, a cold x86 Linux Lima build reproduced the excessive allocation
+in v1.8.3: relocation rebuilding requested 103079215104 bytes. The startup
+clear boundary `0x80338710` is outside the DOL sections. `Tracker::apply` creates
+a label with `section: Some(SectionIndex::MAX)` when this absolute target has no
+symbol; `ObjSymbols::add_direct` then expands its section table to 2^32 entries.
+Declaring `lbl_80338710 = ABS:0x80338710` in `symbols.txt` avoids that path. A
+fresh split with the canonical configuration and the existing 12 GiB process
+limit completed in 6.4 seconds and wrote 44 objects. No splitter upgrade or
+larger VM was required. The existing startup relocation patches still apply;
+`write_diff_config.py` already omits this linker boundary from symbol comparison.
+
+The Lima cold build then compiled all 154 registered ProDG replacements,
+relinked with GC/1.3.2 CodeWarrior, and passed the full DOL diff. The resulting
+`build/GVJE08/main.dol` has SHA1
+`d146bb1d3ee33a3350a5c22117f64b65cd19296d`, identical to the original. `task
+vm-check` also passed the ISO/header and extracted DOL checksum checks.
+The native scratch check for `redhot/movie.fn_800E5E6C` with ProDG 3.9.3
+returned `MATCH` (0x64 bytes). Stopping and restarting the VM preserved the
+build outputs; the incremental `task vm-build` passed after the mount was
+restored. The VM uses Debian 12 x86_64, QEMU, 4 CPUs, and 8 GiB RAM. It shares
+the checkout at `/work` and binds guest-local `/var/lib/vjoe/build` over
+`/work/build`. No Docker daemon is involved in these checks.
 
 `tools/split_dol.py` guards `dtk dol split` with a content hash over
 `config.yml`, `splits.txt`, `symbols.txt`, and `main.dol`. This prevents a

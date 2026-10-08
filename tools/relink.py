@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import platform
 import os
 import json
 import re
@@ -14,6 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tools.function_manifest import FunctionReplacement, load_function_replacements
+from tools.compiler_config import prodg_flags
 
 
 VERSION = "GVJE08"
@@ -318,25 +320,40 @@ def read_asm_function_bytes(asm_path: Path, function_name: str) -> bytes:
     return b"".join(chunks)
 
 
+def c_declarations(text: str) -> list[str]:
+    """Collect complete top-level declarations and type definitions around asm stubs."""
+    structural = re.sub(
+        r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'',
+        lambda match: re.sub(r"[^\n]", " ", match.group()),
+        text, flags=re.DOTALL,
+    ).splitlines()
+    declarations, pending = [], []
+    depth = 0
+    for line, code in zip(text.splitlines(), structural):
+        declaration = re.match(r"^\s*(?:typedef|extern)\b", code)
+        type_definition = (re.match(r"^\s*(?:struct|union|enum)\b", code)
+                           and "(" not in code.split("{", 1)[0])
+        if depth == 0 and not pending and (declaration or type_definition):
+            pending.append(line)
+        elif pending:
+            pending.append(line)
+        depth += code.count("{") - code.count("}")
+        if pending and depth == 0 and ";" in code:
+            declarations.append("\n".join(pending))
+            pending = []
+    return declarations
+
+
 def extract_c_function(source: Path, function_name: str) -> str:
     lines = source.read_text().splitlines()
-    prefix: list[str] = []
-    for line in lines:
-        definition = FUNCTION_DEFINITION_RE.match(line)
-        if line.startswith("INCLUDE_ASM(") or (definition and definition.group("name") == function_name):
-            break
-        if line.startswith("#include"):
-            continue
-        if line.startswith("typedef ") or line.startswith("extern "):
-            prefix.append(line)
-        elif prefix and not line.strip():
-            prefix.append(line)
-
     start_index = next(
         index
         for index, line in enumerate(lines)
         if (match := FUNCTION_DEFINITION_RE.match(line)) and match.group("name") == function_name
+        and not re.match(r"^\s*(?:extern|typedef)\b", line)
+        and not line.rstrip().endswith(";")
     )
+    prefix = c_declarations("\n".join(lines[:start_index]))
     body: list[str] = []
     brace_depth = 0
     saw_open = False
@@ -370,8 +387,7 @@ def compile_prodg_function(
         [
             wibo,
             prodg / "ngccc.exe",
-            "-c",
-            "-O3",
+            *prodg_flags(),
             "-o",
             output,
             temp_source,
@@ -395,8 +411,7 @@ def compile_prodg_source(
         [
             wibo,
             prodg / "ngccc.exe",
-            "-c",
-            "-O3",
+            *prodg_flags(),
             "-o",
             output,
             source,
@@ -454,7 +469,7 @@ def compile_function_replacements(
             section_patches[metadata[function_name]["offset"]] = bytes(text)
 
         object_path = Path("build") / VERSION / "obj" / f"{unit}.o"
-        patched_path = build_dir / "docker-obj" / f"{unit}.o"
+        patched_path = build_dir / "replacement-obj" / f"{unit}.o"
         object_patches[object_path.as_posix()] = (patched_path, {".text": section_patches}, {})
     return object_patches
 
@@ -534,14 +549,17 @@ def add_object_patch(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Relink inside the amd64 Docker container.")
+    parser = argparse.ArgumentParser(description="Relink with wibo and the pinned GameCube compilers.")
     parser.add_argument("target", choices=["relink", "prodg-versions"])
+    parser.add_argument("--tools-dir", type=Path, default=Path("build/native-tools"))
     args = parser.parse_args()
+    if platform.system() != "Linux" or platform.machine() not in ("x86_64", "amd64"):
+        parser.error("Relinking requires x86 Linux; use task vm-build on the host.")
 
     build_dir = Path("build") / VERSION
-    docker_tools = Path("build") / "docker-tools"
-    dtk = docker_tools / "dtk"
-    wibo = docker_tools / "wibo"
+    native_tools = args.tools_dir
+    dtk = native_tools / "dtk"
+    wibo = native_tools / "wibo"
     compilers = Path("build") / "tools" / "compilers"
 
     ensure_tool("wibo", wibo, WIBO_TAG)
@@ -565,7 +583,7 @@ def main() -> None:
 
     object_patches = {
         "build/GVJE08/obj/runtime/init.o": (
-            build_dir / "docker-obj" / "runtime" / "init.o",
+            build_dir / "replacement-obj" / "runtime" / "init.o",
             {
                 ".init": {
                     0x08: bytes.fromhex("3c4080346042f660"),
@@ -591,7 +609,7 @@ def main() -> None:
         add_object_patch(
             object_patches,
             object_name,
-            build_dir / "docker-obj" / relative_object,
+            build_dir / "replacement-obj" / relative_object,
             section_patches={".text": sda21_patches},
             relocation_drops={".rela.text": sda21_offsets},
         )
@@ -618,7 +636,7 @@ def main() -> None:
     elf = build_dir / "main.elf"
     dol = build_dir / "main.dol"
     linker = compilers / LINKER_VERSION / "mwldeppc.exe"
-    ldscript = build_dir / "docker.ldscript.lcf"
+    ldscript = build_dir / "relink.ldscript.lcf"
     write_linker_script(Path(config["ldscript"]), ldscript)
 
     run([wibo, linker, "-lcf", ldscript, "-o", elf, f"@{rsp}"])

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Viewtiful Joe · Decomp Factory</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Factory overview"><span class="brand-mark">VJ</span><span>UNMASKED<span class="brand-divider"> / </span><span class="brand-sub">FACTORY</span></span></a>
+    <div class="connection"><span class="live-dot" id="connection-dot"></span><span id="connection">Connecting</span><span class="version">GVJE08</span></div>
+  </header>
+  <main>
+    <div class="page-heading"><div><p class="eyebrow">VIEWTIFUL JOE <span>GAMECUBE · US</span></p><h1>Every function, a little closer.</h1><p class="subtitle">Source coverage, compiler experiments, and the work in flight.</p></div><button class="button quiet" id="refresh">↻ Refresh</button></div>
+    <div id="error" class="notice error" role="alert" hidden></div>
+    <div id="toast" class="notice" role="status" hidden></div>
+    <section class="stats" aria-label="Decompilation progress">
+      <article class="stat"><span class="stat-label">SOURCE COVERAGE</span><strong id="coverage">—</strong><div class="meter"><span id="coverage-meter"></span></div><small id="coverage-caption">Reading registered replacements…</small></article>
+      <article class="stat"><span class="stat-label">FUNCTIONS IN C</span><strong id="matched">—</strong><small id="matched-caption">Across the entire executable</small></article>
+      <article class="stat"><span class="stat-label">READY FOR THE FACTORY</span><strong id="ready">—</strong><small id="inventory-caption">Current function inventory</small></article>
+      <article class="stat"><span class="stat-label">NEED ATTENTION</span><strong class="amber" id="blocked">—</strong><small id="blocked-caption">Blocked functions</small></article>
+    </section>
+    <div class="workspace">
+      <div class="main-column">
+        <section class="panel map-panel" aria-labelledby="map-heading">
+          <div class="panel-heading"><div><p class="eyebrow">THE EXECUTABLE</p><h2 id="map-heading">Code map</h2></div><div class="map-breadcrumb"><button class="text-button" id="map-home">main.dol</button><span id="map-selection"></span></div></div>
+          <div class="map-help"><span id="map-caption">Area represents code size. Select a unit to explore its functions.</span><span id="map-bytes" class="mono"></span></div>
+          <div class="map-wrap"><svg id="treemap" viewBox="0 0 1100 350" aria-label="Code size and source coverage by unit" role="group"></svg><div id="map-tooltip" class="map-tooltip" hidden></div></div>
+          <div class="legend"><span><i class="integrated"></i>In C</span><span><i class="claimed"></i>Working</span><span><i class="submitted"></i>In review</span><span><i class="blocked"></i>Blocked</span><span><i class="ready"></i>Assembly</span><span class="legend-note">Unit fill shows source coverage</span></div>
+        </section>
+        <section class="panel work-panel" aria-label="Factory work">
+          <div class="tabs" role="tablist" aria-label="Factory views"><button id="tab-functions" role="tab" aria-selected="true" aria-controls="view-functions" data-tab="functions">Functions <span id="function-count"></span></button><button id="tab-blockers" role="tab" aria-selected="false" aria-controls="view-blockers" data-tab="blockers" tabindex="-1">Shared blockers <span id="blocker-count"></span></button><button id="tab-runs" role="tab" aria-selected="false" aria-controls="view-runs" data-tab="runs" tabindex="-1">Run log</button></div>
+          <div id="view-functions" role="tabpanel" aria-labelledby="tab-functions">
+            <div class="filters"><label class="search"><span class="sr-only">Search functions or units</span><input id="search" type="search" placeholder="Search function, unit, or address…" autocomplete="off"></label><label><span class="sr-only">Function status</span><select id="status-filter"><option value="all">All statuses</option><option value="integrated">In C</option><option value="ready">Ready</option><option value="claimed">Working</option><option value="submitted">In review</option><option value="blocked">Blocked</option><option value="unclassified">Needs compiler</option><option value="unscaffolded">Outside inventory</option></select></label><label class="checkbox"><input type="checkbox" id="inventory-only" checked> Factory inventory</label></div>
+            <div class="table-scroll"><table><thead><tr><th scope="col">Function / unit</th><th scope="col">Status</th><th scope="col"><button id="sort-size" class="text-button">Size ↓</button></th><th scope="col">Attempts</th><th scope="col" class="detail-col"><span class="sr-only">Details</span></th></tr></thead><tbody id="functions-body"><tr><td colspan="5" class="empty">Loading function inventory…</td></tr></tbody></table></div>
+            <div class="pagination"><span id="page-info"></span><div><button class="button quiet small" id="page-prev" aria-label="Previous page">←</button><button class="button quiet small" id="page-next" aria-label="Next page">→</button></div></div>
+          </div>
+          <div id="view-blockers" role="tabpanel" aria-labelledby="tab-blockers" hidden><div id="blockers-list" class="blockers-list"></div></div>
+          <div id="view-runs" role="tabpanel" aria-labelledby="tab-runs" hidden><div class="run-toolbar"><label for="run-select">Run</label><select id="run-select"><option value="">No dashboard runs yet</option></select><button class="button quiet small" id="copy-run-log" disabled>Copy log</button></div><div id="run-summary" class="run-summary"></div><p id="run-error" class="notice error run-error" role="alert" hidden></p><pre id="run-log" class="log" tabindex="0">Start a bounded run to see its output here.</pre><p class="panel-footnote">Live output · latest 60 KB · closing this page does not stop a run</p></div>
+        </section>
+      </div>
+      <aside class="side-column">
+        <section class="panel vm-panel" aria-labelledby="vm-heading">
+          <div class="panel-heading"><h2 id="vm-heading">Build VM</h2><span class="badge" id="vm-status" role="status">Checking</span></div>
+          <p class="vm-name mono" id="vm-name">vjoe-factory</p>
+          <div class="vm-actions"><button class="button" id="vm-start" disabled>Start VM</button><button class="button quiet" id="vm-stop" disabled>Stop VM</button></div>
+          <div class="vm-ssh"><div class="vm-ssh-heading"><label for="vm-ssh-command">SSH command</label><button class="text-button" id="vm-copy" disabled>Copy</button></div><textarea id="vm-ssh-command" class="mono" rows="3" readonly spellcheck="false" placeholder="Available after the VM is created"></textarea></div>
+          <p id="vm-message" class="vm-message" role="status">Reading Lima status…</p>
+          <p id="vm-error" class="vm-error" role="alert" hidden></p>
+          <details class="vm-activity" id="vm-activity" hidden><summary>VM activity</summary><pre id="vm-log" class="log" tabindex="0"></pre></details>
+        </section>
+        <section class="panel controls" aria-labelledby="control-heading"><div class="panel-heading"><h2 id="control-heading">Run the factory</h2><span class="badge" id="run-status">Idle</span></div><p class="control-description">Choose a lane and a bounded batch. Work runs in the build VM; matches are reviewed, integrated, and verified.</p>
+          <form id="run-form"><fieldset id="run-fields"><label>Source unit<select id="run-unit" name="unit"><option value="">All supported units</option></select></label><div class="field-grid"><label>Workers<input name="workers" id="workers" type="number" min="1" max="4" value="2" required></label><label>Attempt budget<input name="max_tasks" id="max-tasks" type="number" min="1" max="1000" value="8" required></label></div><label>Keep weekly remaining above (%)<input id="weekly-remaining-min" type="number" min="0" max="100" step="1" placeholder="Optional, e.g. 60" aria-describedby="weekly-budget-help"></label><p id="weekly-budget-help" class="budget-help">Blank disables. Checked every minute; active agents finish.</p><details><summary>Run limits</summary><div class="field-grid"><label>Tries / function<input id="max-attempts" type="number" min="1" max="20" value="3" required></label><label>Minutes / agent<input id="timeout" type="number" min="1" max="120" value="15" required></label></div></details></fieldset><button class="button primary" id="start-run" type="submit"><span>▶</span> Start batch</button></form>
+          <button class="button stop" id="stop-run" hidden>Stop after current batch</button><p id="run-message" class="control-note">The attempt budget includes retries.</p><p id="weekly-budget-status" class="control-note" role="status" hidden></p><div class="utility-actions"><button class="text-button" id="check-setup">Check VM setup</button><span>·</span><button class="text-button" id="sync-inventory">Sync inventory</button></div>
+        </section>
+        <section class="panel batch-history" aria-labelledby="batch-history-heading"><div class="panel-heading"><h2 id="batch-history-heading">Recent batches</h2><span class="muted mono">Last 5</span></div><ol id="recent-batches" class="batch-list"><li class="empty">Reading batch history…</li></ol></section>
+        <section class="panel lanes" aria-labelledby="lanes-heading"><div class="panel-heading"><h2 id="lanes-heading">Factory lanes</h2><span class="muted mono" id="lane-count"></span></div><div id="lanes-list"><p class="empty">Reading units…</p></div></section>
+        <section class="panel trend" aria-labelledby="trend-heading"><div class="panel-heading"><h2 id="trend-heading">Source progress</h2></div><div id="progress-chart" class="progress-chart"></div><p id="progress-caption" class="panel-footnote">History begins when this dashboard opens.</p></section>
+        <p class="sidebar-note">Coverage counts registered C replacements. Retained assembly keeps the game buildable, but doesn’t count toward source progress.</p>
+      </aside>
+    </div>
+    <footer><span>UNMASKED / LOCAL FACTORY</span><span id="last-updated">Waiting for factory state</span></footer>
+  </main>
+  <dialog id="function-dialog" aria-labelledby="detail-title"><div class="dialog-heading"><div><p class="eyebrow" id="detail-unit"></p><h2 id="detail-title">Function</h2></div><button class="button quiet" id="close-detail" aria-label="Close function details">✕</button></div><div id="detail-content"></div></dialog>
+  <dialog id="resolve-dialog" aria-labelledby="resolve-title"><form id="resolve-form"><div class="dialog-heading"><h2 id="resolve-title">Resolve shared blocker</h2><button class="button quiet" type="button" id="close-resolve" aria-label="Close resolution form">✕</button></div><p id="resolve-key" class="mono"></p><label>Verified finding<textarea id="resolution-evidence" rows="5" required placeholder="Describe the fix or finding, the verification command, and its result."></textarea></label><p class="muted">Affected functions return to the queue when all their blockers are resolved.</p><button class="button primary" type="submit">Record resolution</button><p id="resolve-error" role="alert"></p></form></dialog>
+</body>
+</html>

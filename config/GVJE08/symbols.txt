@@ -1,3 +1,6 @@
+# The startup BSS-clear end is outside any DOL section. Declare it explicitly
+# so dtk v1.8.3 does not create a section-index UINT_MAX label during a fresh split.
+lbl_80338710 = ABS:0x80338710; // type:label scope:global
 __start = .init:0x80003100; // type:function size:0x148 scope:global
 fn_80003248 = .init:0x80003248; // type:function size:0x6C
 fn_800032B4 = .init:0x800032B4; // type:function size:0x40

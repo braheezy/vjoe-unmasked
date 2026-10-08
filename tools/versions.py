@@ -78,20 +78,16 @@ def main() -> int:
 
     print("Local tools:")
     for path in (
-        ROOT / "build" / "docker-tools" / "dtk",
-        ROOT / "build" / "docker-tools" / "wibo",
-        ROOT / "build" / "tools" / "dtk",
-        ROOT / "build" / "tools" / "wibo",
+        ROOT / "build" / "native-tools" / "dtk",
+        ROOT / "build" / "native-tools" / "wibo",
     ):
         print_hash(path)
     print()
 
-    print("Host commands:")
+    print("Commands:")
     for command in (
-        ["task", "--version"],
         ["ninja", "--version"],
-        ["docker", "--version"],
-        ["objdiff", "--version"],
+        ["codex", "--version"],
         ["python3", "--version"],
     ):
         print(f"  {' '.join(command)}: {command_version(command)}")

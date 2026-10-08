@@ -9,9 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tools.check_replacements import c_function_names, include_asm_names, load_split_units
 from tools.function_manifest import load_raw_manifest, write_raw_manifest
-
-
-SUPPORTED_PRODG = {"3.5", "3.7", "3.9.3"}
+from tools.compiler_config import DEFAULT_PRODG_VERSION, SUPPORTED_PRODG
 
 
 def default_source(unit: str) -> Path:
@@ -75,7 +73,7 @@ def main() -> int:
     parser.add_argument("function", help="function name, for example fn_800E5E2C")
     parser.add_argument("--source", type=Path, help="C source path; defaults to src/<unit>.c")
     parser.add_argument("--compiler", default="prodg", choices=["prodg"])
-    parser.add_argument("--version", default="3.9.3", choices=sorted(SUPPORTED_PRODG))
+    parser.add_argument("--version", default=DEFAULT_PRODG_VERSION, choices=sorted(SUPPORTED_PRODG))
     parser.add_argument("--manifest", default=Path("config/GVJE08/functions.json"), type=Path)
     parser.add_argument("--splits", default=Path("config/GVJE08/splits.txt"), type=Path)
     parser.add_argument("--force", action="store_true", help="update an existing manifest entry")
@@ -97,7 +95,7 @@ def main() -> int:
         return 1
 
     print(f"Registered {args.unit}.{args.function} in {args.manifest}.")
-    print("Run `python3 configure.py && ninja -v function-check && ninja -v docker-diff`.")
+    print("Run `python3 tools/build.py build`.")
     return 0
 
 

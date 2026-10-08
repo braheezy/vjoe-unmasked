@@ -13,14 +13,20 @@ to produce a byte-exact C replacement and a useful evidence record.
 
 1. Read `AGENTS.md` and the relevant parts of `research.md`.
 2. Inspect the original function in the `asm` path and nearby callers/callees.
-3. Use `python3 tools/decomp_function.py init ... --force` to create scratch C.
-4. Iterate on the scratch C and run the project’s single-function `try` check.
+3. Read the `resume_file` and task history when present. Existing scratch C and
+   its header are the preserved candidate; do not overwrite them with `init`.
+   Run `python3 tools/decomp_function.py init ...` only when scratch C is absent.
+4. Recheck a restored candidate before editing it, using the assigned compiler
+   version. Start with `next_experiment` and review feedback. Iterate on scratch
+   C using the single-function `try` check. Each check saves source, header,
+   byte differences, and compiler metadata under `scratch/<unit>/<function>/experiments/`.
+   Keep notes current after each useful experiment so a timeout loses little work.
 5. Treat exact instruction bytes as the success criterion. Preserve compiler,
    ABI, register, stack, branch, and relocation behavior.
 6. When the scratch function matches, promote it in this isolated workspace so
    the source contains the replacement. The coordinator owns the canonical
    manifest update, so do not include manifest or TODO changes in your result.
-7. Do not run the full `docker-diff`; that is an integration-stage operation.
+7. Do not run the full DOL build/diff; the coordinator handles final verification.
 
 ## Boundaries
 
@@ -32,6 +38,17 @@ to produce a byte-exact C replacement and a useful evidence record.
 - If the compiler mismatch is scheduling- or register-sensitive, try changing
   source shape, declaration order, temporary lifetime, and prototype details
   before changing the inferred behavior.
+- Keep the assigned compiler version for submission. Report a compiler blocker
+  if evidence points to another family/version; integration uses the task's version.
+- The selected game C configuration is `config/GVJE08/compiler.json`. The
+  context includes the exact `compiler_flags`; the scratch helper and canonical
+  integration use the same settings. Keep them fixed during ordinary matching.
+- Treat prior results and similarity scores as search evidence. Recompile and
+  compare against the current linked asm bytes before declaring a match.
+- When a shared type, compiler assumption, relocation operation, or tool needs
+  work outside this function, report a dependency with a stable key such as
+  `types/redhot/player` or `tooling/relocations`. State the evidence and a concrete
+  experiment to resolve it. Do not repeat attempts that depend on the same missing fact.
 
 ## Final response
 
@@ -41,3 +58,8 @@ Return only JSON conforming to `harness/schemas/task-result.json`:
 - `byte_check` is `MATCH` for success, otherwise `BLOCKED` or `NOT_RUN`.
 - `summary` briefly records the implementation and evidence.
 - `experiments` lists the most useful failed or successful codegen probes.
+- `failure_kind` is `none` for a match, otherwise `codegen`, `compiler`, `types`,
+  `relocation`, `tooling`, `infrastructure`, `timeout`, or `unknown`.
+- `next_experiment` names one specific untried change and what its result would
+  establish; use an empty string for a completed match.
+- `dependencies` is an array of stable blocker keys, empty when no shared work is needed.

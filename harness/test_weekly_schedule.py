@@ -24,7 +24,7 @@ def snapshot(action: str = "plan") -> dict:
             "available": True,
             "passed": True,
             "checks": {
-                "docker": True,
+                "vm": True,
                 "compiler": True,
                 "input": True,
                 "queue": True,

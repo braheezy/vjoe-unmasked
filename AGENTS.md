@@ -17,27 +17,43 @@ ProDG codegen exactly in decomp.dev.
   - `config/GVJE08/splits.txt`
   - `config/GVJE08/symbols.txt`
 - The relink baseline uses split asm/data objects and currently passes:
-  - `ninja -v docker-diff`
-- The Docker path is the reliable path on Apple Silicon. It uses amd64 emulation
-  through Docker/Colima and runs CodeWarrior tools under `wibo`.
+  - `task vm-build`
+- The Lima build VM is the local Linux environment: `task vm-up`, then
+  `task vm-build` or `task vm-check`. It runs the compiler and linker directly
+  under `wibo`, without Docker. Source is shared at `/work`; build output lives
+  on the VM disk at `/var/lib/vjoe/build`, mounted over `/work/build`.
 - `main.elf` is the linker output; `dtk elf2dol` converts it to `main.dol`.
 
 ## Important Commands
 
+VM access and build:
+
 ```sh
-python3 configure.py
-ninja setup
-ninja split
-ninja -v docker-relink
-ninja -v docker-diff
+task vm-up
+task vm-build
+task vm-check
+task vm-ssh
+# Inside /work in the VM:
+python3 tools/build.py build
+ninja -f build/build.ninja diff
 ```
 
-Use `docker-diff` for meaningful verification. Host relink depends on wrapper
-availability and is less important for this machine.
+The native build uses the same relocation fixes and replacement compiler as
+`tools/relink.py`. Its generated Ninja graph stays inside `build/`, and
+all compilers execute directly on x86 Linux. The graph is generated at
+`build/build.ninja`. The host dashboard and `task decomp-*` worker commands dispatch
+over SSH. Coordinators, Codex workers, reviewers, queues, artifacts, and worker
+worktrees run in the VM. Workers use the guest's Codex login and bypass approvals
+and the Codex sandbox inside this dedicated VM; reviewers remain read-only.
+Only integrated source and manifest changes are shared back into `/work`.
+
+Factory work runs in this project VM. On the host use `task decomp-*`; inside
+`/work` use `python3 harness/decompctl.py ...`. Direct host factory execution
+is refused. Use `task vm-build` for full DOL verification.
 
 ## Known Relink Patches
 
-`tools/docker_link.py` patches copied Docker-only objects before linking:
+`tools/relink.py` patches copied objects before linking:
 
 - `runtime/init.o`: preserves original startup immediates for `_SDA2_BASE_` and
   the second BSS clear end.
@@ -49,8 +65,8 @@ availability and is less important for this machine.
   into copied split objects.
 
 These patches are part of the current matching asm baseline. Do not remove them
-unless replacing them with a better systemic fix and proving `docker-diff`
-still passes.
+unless replacing them with a better systemic fix and proving that the native
+full DOL diff still passes.
 
 ## Include-Asm Scaffold
 
@@ -62,7 +78,7 @@ There is an initial include-asm scaffold for `redhot/movie`:
 - `tools/make_include_asm_unit.py`
 - `config/GVJE08/functions.json`
 
-`fn_800E5E2C` is active in the Docker relink through the manifest. The current
+`fn_800E5E2C` is active in the native relink through the manifest. The current
 replacement system compiles that function with ProDG, applies local relocations
 and supported SDA21 relocations from the compiled object, and patches the
 compiled bytes into a copied `redhot/movie.o`. This is a bridge toward a cleaner
@@ -75,17 +91,49 @@ dtk/GAS-style labels and relocations in the generated snippets.
 
 - Keep generated/build output out of git unless intentionally changing
   checked-in scaffold files.
-- Prefer narrow changes and verify with `ninja -v docker-diff`.
+- Prefer narrow changes and verify with `task vm-build`.
 - Do not assume the whole game uses one compiler. Classify by function/unit.
 - Use decomp.dev for quick compiler/codegen probes, then record findings in
   `research.md`.
 
+## Selected Compiler
+
+Game C matching uses **ProDG 3.9.3 with `-O3`**, selected in
+`config/GVJE08/compiler.json`. Scratch compilation, experiment records, workers,
+promotion defaults, and canonical relinking read this shared configuration.
+Keep it fixed during normal function matching. Investigate concrete compiler
+evidence before changing it; a difficult source-shape mismatch alone is not a
+reason to switch versions. The choice is supported by the integrated exact
+matches, and does not establish the compiler for runtime/SDK code or C++.
+
+## Region Identification
+
+Use the project skill `$identify-decomp-region` at
+`.agents/skills/identify-decomp-region/SKILL.md` for a deep standalone session
+that determines an evidenced coarse division and useful names for a specified
+portion. It writes a durable report and split proposal under `research/regions/`.
+This research runs independently of the function-matching factory. Applying
+splits when requested includes preserving existing function history and a
+passing full native DOL comparison.
+
 ## Codex Worker Harness
 
 `harness/decompctl.py` is the coordinator for parallel function work. Use
-`factory --unit <unit> --workers <n>` for the automated software-factory loop.
+`task decomp-factory UNIT=<unit> WORKERS=<n>` from the host, or
+`factory --unit <unit> --workers <n>` inside `/work`, for the automated loop.
 Workers return source-only patches and exact-match evidence under
 `build/GVJE08/harness/`; they do not update the canonical manifest or
 `TODO.md`. Review with `decompctl.py review` and integrate serially, optionally
 with `--require-review`. The `redhot/snd_seq2` lane is currently unclassified
 and must wait for a C++ compiler/worker adapter.
+
+Workers must read their task's `scratch/<unit>/<function>.resume.json` when
+present and recheck restored candidates before editing or promoting. Do not
+overwrite restored scratch with `init --force`. The single-function `try`
+command snapshots compiler experiments automatically; keep scratch notes
+current between experiments. Return a failure category, concrete next
+experiment, and stable dependency keys for shared blockers. The coordinator
+archives scratch and experiment records before removing worktrees and bounds
+automatic retries by attempts and measured progress. Research/tooling blockers
+require a verified finding recorded through `resolve-blocker` before affected
+functions are dispatched again.

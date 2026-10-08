@@ -2,12 +2,14 @@
 from __future__ import annotations
 
 import argparse
+import platform
+import subprocess
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from tools.docker_link import (
+from tools.relink import (
     COMPILERS_TAG,
     VERSION,
     WIBO_TAG,
@@ -44,8 +46,8 @@ def check_replacement(replacement: FunctionReplacement) -> bool:
     if replacement.name not in metadata:
         raise ValueError(f"{replacement.unit}.{replacement.name}: missing from {asm_path}")
 
-    docker_tools = Path("build") / "docker-tools"
-    wibo = docker_tools / "wibo"
+    native_tools = Path("build/native-tools")
+    wibo = native_tools / "wibo"
     compilers = Path("build") / "tools" / "compilers"
     ensure_tool("wibo", wibo, WIBO_TAG)
     ensure_tool("compilers", compilers, COMPILERS_TAG)
@@ -96,6 +98,8 @@ def main() -> int:
     parser.add_argument("--unit")
     parser.add_argument("--function")
     args = parser.parse_args()
+    if platform.system() != "Linux" or platform.machine() not in ("x86_64", "amd64"):
+        parser.error("Byte checks require x86 Linux; use task replacement-bytes on the host.")
 
     replacements = selected_replacements(
         load_function_replacements(args.manifest),
@@ -108,7 +112,14 @@ def main() -> int:
 
     ok = True
     for replacement in replacements:
-        ok = check_replacement(replacement) and ok
+        try:
+            ok = check_replacement(replacement) and ok
+        except subprocess.CalledProcessError:
+            print(f"ERROR {replacement.unit}/{replacement.name}: compiler failed; see diagnostics above.", file=sys.stderr)
+            return 1
+        except (OSError, ValueError) as error:
+            print(f"ERROR {replacement.unit}/{replacement.name}: {error}", file=sys.stderr)
+            return 1
     return 0 if ok else 1
 
 

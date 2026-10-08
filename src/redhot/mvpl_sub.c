@@ -69,9 +69,17 @@ INCLUDE_ASM(fn_800E9254)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800E9254.s"
 }
 
-INCLUDE_ASM(fn_800E92EC)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800E92EC.s"
+float fn_800E92EC(void* lhs, void* rhs) {
+    extern const float lbl_802021BC[];
+    extern float fn_800E91BC(void*, void*);
+    extern float fn_800E9CF8(float, float);
+    float origin[3];
+    float first;
+    origin[0] = lbl_802021BC[0];
+    origin[1] = lbl_802021BC[0];
+    origin[2] = lbl_802021BC[0];
+    first = fn_800E91BC(origin, lhs);
+    return fn_800E9CF8(first, fn_800E91BC(origin, rhs));
 }
 
 float fn_800E9358(void* lhs, void* rhs, float a, float b) {
@@ -162,9 +170,16 @@ INCLUDE_ASM(fn_800E9CF8)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800E9CF8.s"
 }
 
-INCLUDE_ASM(fn_800E9D5C)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800E9D5C.s"
+void fn_800E9D5C(float* start, float* end, float* out, float distance) {
+    extern void fn_801C8C84(float*, float*, float*);
+    extern void fn_800EA3D0(float*, float*);
+    extern void fn_801C8CA8(float*, float*, float);
+    extern void fn_801C8C60(float*, float*, float*);
+    float delta[3];
+    fn_801C8C84(end, start, delta);
+    fn_800EA3D0(delta, delta);
+    fn_801C8CA8(delta, delta, distance);
+    fn_801C8C60(delta, start, out);
 }
 
 INCLUDE_ASM(fn_800E9DD0)
@@ -184,9 +199,15 @@ float fn_800E9E94(float a, float b, float c, float d, float t) {
     return h2*b + h1*a + h3*d + (t*lbl_8020225C[0]*t*t + t*lbl_80202254[0]*t)*c;
 }
 
-INCLUDE_ASM(fn_800E9EF8)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800E9EF8.s"
+extern const float lbl_80202260[];
+
+extern const float lbl_80202264[];
+
+void fn_800E9EF8(float* a, float* b, float* c, float* out, float t) {
+    float scale = (lbl_80202260[0] - t) * lbl_80202264[0];
+    out[0] = scale * ((b[0] - a[0]) + (c[0] - b[0]));
+    out[1] = scale * ((b[1] - a[1]) + (c[1] - b[1]));
+    out[2] = scale * ((b[2] - a[2]) + (c[2] - b[2]));
 }
 
 INCLUDE_ASM(fn_800E9F74)
@@ -204,9 +225,18 @@ INCLUDE_ASM(fn_800EA2D4)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800EA2D4.s"
 }
 
-INCLUDE_ASM(fn_800EA358)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EA358.s"
+float fn_800EA358(float value) {
+    extern float fn_800E9F74(float, int);
+    extern float lbl_802022A0[];
+    extern float lbl_802022A4[];
+    value = fn_800E9F74(value, 8);
+    while (value >= lbl_802022A0[0]) {
+        value -= lbl_802022A0[0];
+    }
+    while (value <= lbl_802022A4[0]) {
+        value += lbl_802022A0[0];
+    }
+    return value;
 }
 
 INCLUDE_ASM(fn_800EA3D0)
@@ -249,9 +279,19 @@ INCLUDE_ASM(fn_800EAA5C)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800EAA5C.s"
 }
 
-INCLUDE_ASM(fn_800EAC14)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EAC14.s"
+extern float fn_800E90A4(float*, float*);
+
+extern float func_801B5900(float);
+
+int fn_800EAC14(float* point, float radius) {
+    u8* base = lbl_802C6280;
+    int result;
+    if (!(lbl_803381B0[0xa70 / 4] & 0x08001000)) {
+        result = func_801B5900(fn_800E90A4((float*)(base + 0x19c), point)) > radius;
+    } else {
+        result = 0;
+    }
+    return result;
 }
 
 float fn_800EAC80(float from, float to, float step, float scale) {
@@ -399,9 +439,20 @@ INCLUDE_ASM(fn_800EC008)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800EC008.s"
 }
 
-INCLUDE_ASM(fn_800EC154)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EC154.s"
+void fn_800EC154(void* object) {
+    extern const float lbl_8020238C[];
+    extern const float lbl_80202390[];
+    extern const float lbl_80202394[];
+    float* value = (float*)((char*)object + 0x7c);
+    u8* timer = (u8*)object + 0x277;
+    *value += *(float*)((char*)lbl_803381B0 + 0x52484) * lbl_8020238C[0];
+    if (*value >= lbl_80202390[0]) {
+        *value = lbl_80202394[0];
+    }
+    *timer -= 8;
+    if (*timer <= 7) {
+        fn_8019C7CC(object);
+    }
 }
 
 void fn_800EC1CC(void* mvpl) {

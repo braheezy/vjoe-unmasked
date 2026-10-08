@@ -4,6 +4,8 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import platform
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -12,8 +14,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tools.add_function_replacement import add_replacement, default_source
 from tools.check_replacements import include_asm_names
-from tools.docker_link import (
+from tools.decomp_progress import begin_experiment, finish_experiment
+from tools.compiler_config import DEFAULT_PRODG_VERSION, SUPPORTED_PRODG
+from tools.relink import (
     apply_compiled_relocations,
+    c_declarations,
     compile_prodg_source,
     ensure_tool,
     read_asm_function_bytes,
@@ -27,7 +32,16 @@ from tools.docker_link import (
 VERSION = "GVJE08"
 WIBO_TAG = "1.0.0"
 COMPILERS_TAG = "20251118"
-SUPPORTED_PRODG = {"3.5", "3.7", "3.9.3"}
+
+
+def native_toolchain() -> bool:
+    return platform.system() == "Linux" and platform.machine() in ("x86_64", "amd64")
+
+
+def compiler_tools() -> Path:
+    return Path("build/native-tools")
+
+
 FUNCTION_DEFINITION_RE = __import__("re").compile(r"^[A-Za-z_][\w\s\*]*\b(?P<name>[A-Za-z_]\w*)\s*\(")
 
 
@@ -92,42 +106,31 @@ def resolve_unit(function: str, unit: str | None = None) -> str:
 
 
 def read_prefix(source: Path, function: str) -> list[str]:
-    prefix: list[str] = []
-    seen_declarations: set[str] = set()
-    for line in source.read_text().splitlines():
-        definition = FUNCTION_DEFINITION_RE.match(line)
-        if line.startswith("INCLUDE_ASM(") or (definition and definition.group("name") == function):
-            break
-        if line.startswith("#include"):
-            continue
-        if line.startswith("typedef ") or line.startswith("extern "):
-            if line in seen_declarations:
-                continue
-            seen_declarations.add(line)
-            prefix.append(line)
-        elif prefix and not line.strip():
-            prefix.append(line)
-    return prefix
+    lines = source.read_text().splitlines()
+    end = next((i for i, line in enumerate(lines)
+                if line.strip() == f"INCLUDE_ASM({function})"
+                or (match := FUNCTION_DEFINITION_RE.match(line)) and match.group("name") == function
+                and not line.lstrip().startswith("extern ")), len(lines))
+    # Declarations can occur between assembly stubs, immediately before a function.
+    return list(dict.fromkeys(c_declarations("\n".join(lines[:end]))))
 
 
 def dedupe_scratch_header_declarations(header: Path) -> None:
     if not header.exists():
         return
-
-    lines = header.read_text().splitlines()
-    seen_declarations: set[str] = set()
-    filtered: list[str] = []
-    changed = False
-    for line in lines:
-        if line.startswith("typedef ") or line.startswith("extern "):
-            if line in seen_declarations:
-                changed = True
-                continue
-            seen_declarations.add(line)
-        filtered.append(line)
-
+    text = header.read_text()
+    seen, cursor, changed = set(), 0, False
+    for declaration in c_declarations(text):
+        offset = text.index(declaration, cursor)
+        key = " ".join(declaration.split())
+        if key in seen:
+            text = text[:offset] + text[offset + len(declaration):]
+            cursor, changed = offset, True
+        else:
+            seen.add(key)
+            cursor = offset + len(declaration)
     if changed:
-        header.write_text("\n".join(filtered) + "\n")
+        header.write_text(text)
         print(f"Removed duplicate declarations from {header}")
 
 
@@ -198,8 +201,8 @@ def write_scratch(unit: str, function: str, *, force: bool) -> None:
                 f"```sh",
                 f"python3 tools/decomp_function.py try {unit} {function}",
                 f"python3 tools/decomp_function.py promote {unit} {function}",
-                f"ninja -v function-check",
-                f"ninja -v docker-diff",
+                "ninja -f build/build.ninja function-check",
+                "python3 tools/build.py build",
                 f"```",
                 "",
             ]
@@ -255,7 +258,6 @@ def write_objdiff_sandbox(unit: str, function: str, *, version: str, force: bool
                 "set -euo pipefail",
                 'root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)"',
                 'cd "$root"',
-                'export VJOE_USE_COMPILER_CONTAINER=1',
                 f'python3 tools/decomp_function.py objdiff-build "{unit}" "{function}" --version "{version}"',
                 "",
             ]
@@ -366,6 +368,19 @@ def promote(unit: str, function: str, *, compiler: str, version: str, force: boo
     scratch = scratch_path(unit, function)
     src = source_path(unit)
     c_function = extract_function_text(scratch, function)
+    header = scratch_header_path(unit, function)
+    declarations = c_declarations(header.read_text() if header.exists() else "")
+    declarations += c_declarations(scratch.read_text())
+    normalize = lambda declaration: " ".join(declaration.split())
+    existing = {normalize(declaration) for declaration in read_prefix(src, function)}
+    needed = []
+    for declaration in declarations:
+        key = normalize(declaration)
+        if key not in existing:
+            needed.append(declaration)
+            existing.add(key)
+    if needed:
+        c_function = "\n\n".join(needed) + "\n\n" + c_function
     replace_include_asm(src, function, c_function)
     add_replacement(
         manifest_path=Path("config") / VERSION / "functions.json",
@@ -381,37 +396,44 @@ def promote(unit: str, function: str, *, compiler: str, version: str, force: boo
     print(f"Registered {unit}.{function} in config/{VERSION}/functions.json")
 
 
-def docker_try(unit: str, function: str, *, version: str) -> int:
+def native_try(unit: str, function: str, *, version: str) -> int:
     scratch = scratch_path(unit, function)
     if not scratch.exists():
         raise ValueError(f"{scratch}: scratch file does not exist")
     asm_unit = split_asm_path(unit)
     if not asm_unit.exists() or not split_object_path(unit).exists():
-        raise ValueError("split output missing; run `ninja -v split` first")
+        command = "python3 tools/build.py build"
+        raise ValueError(f"split output missing; run `{command}` first")
 
     metadata = read_function_metadata(asm_unit)
     if function not in metadata:
         raise ValueError(f"{function}: not found in {asm_unit}")
 
     build_dir = Path("build") / VERSION
-    docker_tools = Path("build") / "docker-tools"
-    wibo = docker_tools / "wibo"
+    native_tools = compiler_tools()
+    wibo = native_tools / "wibo"
     compilers = Path("build") / "tools" / "compilers"
-    ensure_tool("wibo", wibo, WIBO_TAG)
-    ensure_tool("compilers", compilers, COMPILERS_TAG)
-
-    compiled = build_dir / "obj" / "scratch" / unit / f"{function}.o"
-    compile_prodg_source(wibo, compilers, scratch, version, compiled)
-    compiled_text = bytearray(read_elf_section_data(compiled, ".text"))
-    text_base = read_asm_text_base(asm_unit)
-    apply_compiled_relocations(
-        compiled,
-        compiled_text,
-        read_symbol_addresses(Path("config") / VERSION / "symbols.txt"),
-        base_address=text_base + metadata[function]["offset"],
-    )
-
     expected_text = read_asm_function_bytes(asm_unit, function)
+    experiment = begin_experiment(Path.cwd(), unit, function, version, expected_text)
+    try:
+        ensure_tool("wibo", wibo, WIBO_TAG)
+        ensure_tool("compilers", compilers, COMPILERS_TAG)
+        # The object belongs to this experiment, avoiding collisions with other attempts.
+        compiled = experiment / f"{function}.o"
+        compile_prodg_source(wibo, compilers, scratch, version, compiled)
+        compiled_text = bytearray(read_elf_section_data(compiled, ".text"))
+        text_base = read_asm_text_base(asm_unit)
+        apply_compiled_relocations(
+            compiled,
+            compiled_text,
+            read_symbol_addresses(Path("config") / VERSION / "symbols.txt"),
+            base_address=text_base + metadata[function]["offset"],
+        )
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        finish_experiment(experiment, error=str(error))
+        raise
+    finish_experiment(experiment, bytes(compiled_text))
+    print(f"experiment: {experiment.relative_to(Path.cwd()) / 'result.json'}")
 
     print(f"{unit}.{function}")
     print(f"expected size: 0x{len(expected_text):X}")
@@ -435,13 +457,13 @@ def docker_try(unit: str, function: str, *, version: str) -> int:
     return 1
 
 
-def docker_objdiff_build(unit: str, function: str, *, version: str) -> int:
+def native_objdiff_build(unit: str, function: str, *, version: str) -> int:
     scratch = scratch_path(unit, function)
     if not scratch.exists():
         raise ValueError(f"{scratch}: scratch file does not exist")
     build_dir = Path("build") / VERSION
-    docker_tools = Path("build") / "docker-tools"
-    wibo = docker_tools / "wibo"
+    native_tools = compiler_tools()
+    wibo = native_tools / "wibo"
     compilers = Path("build") / "tools" / "compilers"
     ensure_tool("wibo", wibo, WIBO_TAG)
     ensure_tool("compilers", compilers, COMPILERS_TAG)
@@ -449,82 +471,47 @@ def docker_objdiff_build(unit: str, function: str, *, version: str) -> int:
     return 0
 
 
-def run_in_docker(command: str, unit: str, function: str, *, version: str, build_image: bool) -> int:
-    image = os.environ.get("VJOE_DOCKER_IMAGE", "vjoe-unmasked-gc-amd64")
-    if build_image:
-        subprocess.run(["tools/docker_build.sh"], check=True)
-    docker_command = [
-        "docker",
-        "run",
-        "--rm",
-        "--platform",
-        "linux/amd64",
-        "-u",
-        f"{os.getuid()}:{os.getgid()}",
-        "-v",
-        f"{Path.cwd()}:/work",
-    ]
-    shared_build = os.environ.get("VJOE_SHARED_BUILD")
-    if shared_build:
-        docker_command.extend(["-v", f"{Path(shared_build).resolve()}:/work/build"])
-    docker_command.extend(
-        [
-            "-w",
-            "/work",
-            image,
-            "python3",
-            "tools/decomp_function.py",
-            command,
-            unit,
-            function,
-            "--version",
-            version,
-        ]
-    )
-    return subprocess.run(
-        docker_command,
-        check=False,
-    ).returncode
+def run_guest_helper(command: str, unit: str, function: str, *, version: str) -> int:
+    from tools.vm import ssh
+    try:
+        ssh(os.environ.get("VJOE_VM", "vjoe-factory"),
+            ["python3", "tools/decomp_function.py", command, unit, function, "--version", version])
+        return 0
+    except subprocess.CalledProcessError as error:
+        return error.returncode
 
 
-def run_in_compiler_container(command: str, unit: str, function: str, *, version: str, build_image: bool) -> int:
-    helper = Path("tools") / "compiler_container.sh"
-    if build_image:
-        subprocess.run([helper, "build"], check=True)
-    subprocess.run([helper, "start"], check=True)
-    return subprocess.run(
-        [
-            helper,
-            "exec",
-            "python3",
-            "tools/decomp_function.py",
-            command,
-            unit,
-            function,
-            "--version",
-            version,
-        ],
-        check=False,
-    ).returncode
+def run_try(unit: str, function: str, *, version: str) -> int:
+    if native_toolchain():
+        return native_try(unit, function, version=version)
+    return run_guest_helper("try", unit, function, version=version)
 
 
-def run_try_in_docker(unit: str, function: str, *, version: str) -> int:
-    return run_in_docker("_docker_try", unit, function, version=version, build_image=True)
-
-
-def run_objdiff_build_in_docker(unit: str, function: str, *, version: str, build_image: bool) -> int:
-    return run_in_compiler_container(
-        "_docker_objdiff_build",
-        unit,
-        function,
-        version=version,
-        build_image=build_image,
-    )
+def run_objdiff_build(unit: str, function: str, *, version: str) -> int:
+    if native_toolchain():
+        return native_objdiff_build(unit, function, version=version)
+    result = run_guest_helper("objdiff-build", unit, function, version=version)
+    if result:
+        return result
+    # The compiler runs in the guest; the desktop GUI reads these two objects
+    # from a local cache. Canonical guest build output remains on the VM disk.
+    from tools.vm import ssh_config
+    name = os.environ.get("VJOE_VM", "vjoe-factory")
+    config = ssh_config(name)
+    for path in (objdiff_target_path(unit, function), split_object_path(unit)):
+        completed = subprocess.run(
+            ["ssh", "-F", str(config), "-o", "BatchMode=yes", "-o", "ConnectTimeout=5",
+             f"lima-{name}", shlex.join(["cat", "/work/" + path.as_posix()])],
+            stdout=subprocess.PIPE, check=True,
+        )
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(completed.stdout)
+    return 0
 
 
 def open_objdiff(unit: str, function: str, *, version: str, force: bool) -> int:
     write_objdiff_sandbox(unit, function, version=version, force=force)
-    build_result = run_objdiff_build_in_docker(unit, function, version=version, build_image=True)
+    build_result = run_objdiff_build(unit, function, version=version)
     if build_result != 0:
         return build_result
     sandbox = Path("scratch") / unit / function
@@ -545,42 +532,31 @@ def main() -> int:
     try_parser = subparsers.add_parser("try", help="compile and compare a scratch C file")
     try_parser.add_argument("unit")
     try_parser.add_argument("function")
-    try_parser.add_argument("--version", default="3.9.3", choices=sorted(SUPPORTED_PRODG))
+    try_parser.add_argument("--version", default=DEFAULT_PRODG_VERSION, choices=sorted(SUPPORTED_PRODG))
 
     objdiff_parser = subparsers.add_parser("setup-objdiff", help="create an objdiff sandbox for one scratch function")
     objdiff_parser.add_argument("unit")
     objdiff_parser.add_argument("function")
-    objdiff_parser.add_argument("--version", default="3.9.3", choices=sorted(SUPPORTED_PRODG))
+    objdiff_parser.add_argument("--version", default=DEFAULT_PRODG_VERSION, choices=sorted(SUPPORTED_PRODG))
     objdiff_parser.add_argument("--force", action="store_true")
 
     objdiff_build_parser = subparsers.add_parser("objdiff-build", help="compile one objdiff sandbox target object")
     objdiff_build_parser.add_argument("unit")
     objdiff_build_parser.add_argument("function")
-    objdiff_build_parser.add_argument("--version", default="3.9.3", choices=sorted(SUPPORTED_PRODG))
-    objdiff_build_parser.add_argument("--build-image", action="store_true")
+    objdiff_build_parser.add_argument("--version", default=DEFAULT_PRODG_VERSION, choices=sorted(SUPPORTED_PRODG))
 
     open_objdiff_parser = subparsers.add_parser("open-objdiff", help="set up, build, and open objdiff for one function")
     open_objdiff_parser.add_argument("function")
     open_objdiff_parser.add_argument("--unit")
-    open_objdiff_parser.add_argument("--version", default="3.9.3", choices=sorted(SUPPORTED_PRODG))
+    open_objdiff_parser.add_argument("--version", default=DEFAULT_PRODG_VERSION, choices=sorted(SUPPORTED_PRODG))
     open_objdiff_parser.add_argument("--force", action="store_true")
 
     promote_parser = subparsers.add_parser("promote", help="copy matched scratch C into src and register it")
     promote_parser.add_argument("unit")
     promote_parser.add_argument("function")
     promote_parser.add_argument("--compiler", default="prodg", choices=["prodg"])
-    promote_parser.add_argument("--version", default="3.9.3", choices=sorted(SUPPORTED_PRODG))
+    promote_parser.add_argument("--version", default=DEFAULT_PRODG_VERSION, choices=sorted(SUPPORTED_PRODG))
     promote_parser.add_argument("--force", action="store_true")
-
-    docker_parser = subparsers.add_parser("_docker_try", help=argparse.SUPPRESS)
-    docker_parser.add_argument("unit")
-    docker_parser.add_argument("function")
-    docker_parser.add_argument("--version", default="3.9.3", choices=sorted(SUPPORTED_PRODG))
-
-    docker_objdiff_parser = subparsers.add_parser("_docker_objdiff_build", help=argparse.SUPPRESS)
-    docker_objdiff_parser.add_argument("unit")
-    docker_objdiff_parser.add_argument("function")
-    docker_objdiff_parser.add_argument("--version", default="3.9.3", choices=sorted(SUPPORTED_PRODG))
 
     args = parser.parse_args()
     try:
@@ -588,17 +564,12 @@ def main() -> int:
             write_scratch(args.unit, args.function, force=args.force)
             return 0
         if args.command == "try":
-            return run_try_in_docker(args.unit, args.function, version=args.version)
+            return run_try(args.unit, args.function, version=args.version)
         if args.command == "setup-objdiff":
             write_objdiff_sandbox(args.unit, args.function, version=args.version, force=args.force)
             return 0
         if args.command == "objdiff-build":
-            return run_objdiff_build_in_docker(
-                args.unit,
-                args.function,
-                version=args.version,
-                build_image=args.build_image,
-            )
+            return run_objdiff_build(args.unit, args.function, version=args.version)
         if args.command == "open-objdiff":
             return open_objdiff(
                 resolve_unit(args.function, args.unit),
@@ -609,11 +580,7 @@ def main() -> int:
         if args.command == "promote":
             promote(args.unit, args.function, compiler=args.compiler, version=args.version, force=args.force)
             return 0
-        if args.command == "_docker_try":
-            return docker_try(args.unit, args.function, version=args.version)
-        if args.command == "_docker_objdiff_build":
-            return docker_objdiff_build(args.unit, args.function, version=args.version)
-    except (ValueError, subprocess.CalledProcessError) as error:
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
     raise AssertionError(args.command)

@@ -2,9 +2,10 @@
 
 GameCube decomp scaffold for Viewtiful Joe.
 
-The current scaffold verifies the expected disc/DOL, splits `main.dol` into
-coarse assembly objects with `dtk`, and has the first relink targets wired up.
-Replacing assembly with C comes after these coarse split ranges are refined.
+The project verifies the expected disc/DOL, splits `main.dol` into coarse
+assembly objects with `dtk`, and runs a function-matching factory in the local
+build VM. Region identification is a separate research skill; functions can be
+matched before their original source-file identities are recovered.
 
 ## Layout
 
@@ -15,9 +16,11 @@ Replacing assembly with C comes after these coarse split ranges are refined.
 - `config/GVJE08/checksum.sha`: expected ISO SHA-1/SHA-256.
 - `out/`: local WIT extraction output, ignored by git.
 - `build/GVJE08/asm/`: generated assembly objects from `ninja split`.
-- `build/tools/compilers/`: downloaded CodeWarrior compiler pack, ignored by git.
-- `tools/docker_run.sh`: amd64 Linux Docker runner for CodeWarrior tools.
+- `build/tools/compilers/`: pinned compiler pack, ignored by git.
+- `tools/relink.py`: native Linux compiler, relocation patching, and linker driver.
 - `config/GVJE08/functions.json`: manifest of C function replacements.
+- `config/GVJE08/compiler.json`: selected game C compiler and flags.
+- `.agents/skills/identify-decomp-region/`: standalone region research skill.
 - `src/` and `asm/nonmatchings/`: early function-level decomp scaffold.
 - `tools/add_function_replacement.py`: helper for registering one lifted C
   function in the replacement manifest.
@@ -30,6 +33,26 @@ Generated `INCLUDE_ASM` shells currently exist for the source-backed Red Hot
 units `redhot/main_or_core`, `redhot/main_sub`, `redhot/movie`,
 `redhot/mvpl_sub`, and `redhot/snd_seq2`.
 
+## Compiler and region research
+
+Game C matching is pinned to **ProDG 3.9.3 with `-O3`**. The shared compiler
+configuration supplies the defaults and flags for scratch compilation, workers,
+experiment records, promotion, and canonical integration. Explicit version
+overrides remain available for targeted research. Runtime/SDK and C++ compiler
+settings remain separate research questions.
+
+From a Codex session opened in this project, invoke the standalone skill with a
+portion to investigate:
+
+```text
+Use $identify-decomp-region on unknown/pre_main_00_0. Investigate the whole
+portion deeply and determine a coarse split with useful names and evidence.
+```
+
+The skill writes a report and split proposal under `research/regions/`. Ask it
+to apply the division when that is desired. This research is independent of
+factory batches; existing function matching can continue on prepared units.
+
 ## Input
 
 By default, the build expects the ISO here:
@@ -38,189 +61,164 @@ By default, the build expects the ISO here:
 Viewtiful-Joe.iso
 ```
 
-You can override that path per command:
-
-```sh
-ISO_PATH=/path/to/Viewtiful-Joe.iso ninja setup
-```
+Keep the ISO and extracted DOL at their expected paths so factory preflight
+can validate them.
 
 ## Commands
 
+### Local Linux build VM
+
+The local Lima VM runs the pinned compilers and linker directly. Install `lima`, `qemu`, and `go-task` with Homebrew if needed:
+
+```sh
+brew install lima qemu go-task
+task vm-up
+task vm-build
+task vm-check
+task vm-ssh
+```
+
+`vm-build` compiles all registered C replacements, applies the existing object
+relocation fixes, relinks `main.elf`, converts it to `main.dol`, and runs the
+full DOL diff. `vm-check` also verifies the ISO and original DOL checksums.
+The ISO and extracted DOL must already be present as described above.
+
+The Debian 12 VM uses x86 emulation on Apple Silicon to preserve the known
+working wibo/ProDG runtime. First startup downloads the OS and installs tools;
+later starts reuse its disk and installed packages. Emulation makes cold builds
+slower than native x86 hardware. Only this project directory is shared, at `/work`.
+Source edits appear on the host immediately. `/work/build` is a bind mount of
+`/var/lib/vjoe/build` on the VM disk, so Linux tools, objects, Ninja state, and
+factory state do not overwrite the host's build directory. The initial
+startup can seed the pinned compiler pack from the host cache; split objects
+are rebuilt from the original DOL.
+
+Inside an SSH session:
+
+```sh
+cd /work
+python3 tools/build.py build
+python3 tools/build.py check
+python3 tools/build.py versions
+python3 tools/build.py replacement-bytes --unit redhot/movie
+python3 tools/decomp_function.py try redhot/movie fn_800E5E6C --version 3.9.3
+```
+
+The single-function `try` and `objdiff-build` commands run the compiler directly
+on x86 Linux. The native Ninja graph is `build/build.ninja`; the host
+build directory remains independent. Use `ninja -f build/build.ninja diff` for
+incremental checks after the first build.
+
+Host helpers:
+
+```sh
+task vm-exec -- uname -m
+task vm-versions
+task vm-status
+task vm-ssh-config  # prints the plain ssh command
+task vm-down       # preserves the VM disk
+```
+
+The default VM name is `vjoe-factory`; override it with `VM=another-name` on
+any VM task. `vm-up` reapplies the build mount after a restart. Configuration
+lives in `vm/lima.yaml`, with the checkout path rendered automatically.
+Changing VM resources or provisioning for an existing instance requires
+`limactl edit vjoe-factory`; stopping it does not recreate it.
+
+The management dashboard runs on the host at port 8765 and dispatches batches
+over SSH. `task decomp-factory`, worker/review tasks, inventory, and status also
+run inside the VM. Install Codex in the guest and authenticate there with your
+ChatGPT account before running `task decomp-preflight`. Workers use bypass mode
+inside this dedicated VM. Compiling, byte comparisons, and the final DOL diff
+run directly on Linux.
+
+If this checkout has a previous host queue, `task vm-migrate` copies its ledger,
+attempt evidence, and history into the VM once. The dashboard also does this
+before its first run. It preserves the host data and never overwrites an
+existing guest queue. Factory commands require this project VM.
+
+### Native build commands
+
+Inside `/work` in the VM:
+
 ```sh
 python3 configure.py
+ninja -f build/build.ninja setup
+ninja -f build/build.ninja split
+ninja -f build/build.ninja relink
+ninja -f build/build.ninja diff
 ```
 
-Regenerates `build.ninja` from `config/GVJE08/config.yml`.
+Configuration produces only the native Linux graph at `build/build.ninja`.
+`setup` verifies the ISO and extracted DOL. `split` uses a content cache for the
+split map, symbols, and original DOL. `relink` compiles registered replacements,
+applies the supported relocation fixes, links the ELF with the pinned
+CodeWarrior linker under wibo, and converts it to a DOL. `diff` verifies the
+linked ELF against the original DOL.
+
+Function replacements live in `config/GVJE08/functions.json`; each names the
+unit, function, source, compiler family, and version. After replacing an
+`INCLUDE_ASM` block with a byte-matched C function, register it inside the VM:
 
 ```sh
-ninja setup
+python3 tools/add_function_replacement.py redhot/movie fn_800E5E2C
+python3 tools/build.py build
 ```
 
-Verifies the ISO header, revision, checksum, useful GameCube offsets, and the
-extracted `main.dol` checksum.
+### Single-function work
 
-```sh
-ninja
-```
-
-Runs the default verification target.
-
-```sh
-ninja split
-```
-
-Downloads `dtk` if needed and splits the original DOL into relocatable objects.
-The target runs through `tools/split_dol.py`, which hashes `config.yml`,
-`splits.txt`, `symbols.txt`, and `main.dol` so timestamp-only churn does not
-rerun `dtk dol split`. The wrapper bootstraps its cache from an existing
-`build/GVJE08/config.json` only when its unit list matches `splits.txt`.
-
-```sh
-ninja relink
-```
-
-Downloads the CodeWarrior compiler pack and `wibo` if needed, links the split
-objects into `build/GVJE08/main.elf`, and converts it to `build/GVJE08/main.dol`.
-The default linker is `build/tools/compilers/GC/1.3.2/mwldeppc.exe`.
-
-On Apple Silicon without Rosetta, use Docker's amd64 emulation:
-
-```sh
-ninja docker-relink
-```
-
-This expects Docker to point at an amd64 Linux daemon, for example Colima
-started with `--arch x86_64`, and Docker must be able to find Homebrew CLI
-plugins such as `buildx`.
-
-```sh
-ninja diff
-```
-
-Runs `dtk dol diff` against the linked ELF.
-
-Docker equivalent:
-
-```sh
-ninja docker-diff
-```
-
-Builds the Docker relink, writes the diff config, and verifies the linked ELF
-against the original DOL. This is the current end-to-end check for replacement
-functions.
-
-Function replacements are declared in `config/GVJE08/functions.json`. Each entry
-names the split unit, function, source file, compiler family, and compiler
-version. The Docker relink compiles those functions, applies supported local
-relocations, patches them into the original split object, and then runs the
-normal link/diff path.
-
-To register a newly matched function after replacing its `INCLUDE_ASM` block
-with C:
-
-```sh
-tools/add_function_replacement.py redhot/movie fn_800E5E2C
-python3 configure.py
-ninja -v function-check
-ninja -v docker-diff
-```
-
-The helper defaults to `src/<unit>.c`, ProDG `3.9.3`, and
-`config/GVJE08/functions.json`. Use `--version 3.5`, `--version 3.7`, or
-`--force` when the target needs it.
-
-For normal decomp work, start in an ignored scratch file, iterate locally, then
-promote only once the function matches:
+From the host:
 
 ```sh
 task objdiff fn_800E5E6C
 task try UNIT=redhot/movie FUNC=fn_800E5E6C
 task promote UNIT=redhot/movie FUNC=fn_800E5E6C
-ninja -v function-check
-ninja -v docker-diff
+task replacement-bytes UNIT=redhot/movie
+task vm-build
 ```
 
-`task objdiff` writes the scratch C file, scratch header, notes, and objdiff
-config, builds the first target object, then opens objdiff on the sandbox
-directory. Edit the sibling scratch C file and scratch header,
-`scratch/redhot/movie/fn_800E5E6C.c` and `scratch/redhot/movie/fn_800E5E6C.h`.
-The sandbox's `build.sh` uses a resident Docker compiler container, so objdiff
-can rebuild by running `docker exec` instead of starting a new container on every
-edit.
+Scratch source is shared with the guest. `try` compiles and compares in the VM.
+The desktop objdiff helper compiles in the VM, copies the target and original
+objects into a host cache, and opens the local GUI. Its generated `build.sh`
+also rebuilds over SSH. Set `OBJDIFF_APP=/Applications/objdiff.app` if needed.
+Use `VM=another-name` and `VERSION=3.7` or `VERSION=3.5` to select the VM and
+assigned compiler version.
 
-To manage that container directly:
+`promote` replaces the assigned source function and registers it in the
+manifest. Factory workers promote only in their disposable guest worktree;
+the coordinator serializes canonical integration and final verification.
 
-```sh
-task compiler-start
-task compiler-stop
-```
-
-If objdiff is not on `PATH` or installed as `/Applications/objdiff.app`, set the
-app path explicitly:
-
-```sh
-OBJDIFF_APP=/Applications/objdiff.app task objdiff fn_800E5E6C
-```
-
-Use `VERSION=3.7` or `VERSION=3.5` with any of these tasks when needed.
-
-For agent-driven batch selection, list unpromoted candidates by size and simple
-asm pattern:
+List potential work with:
 
 ```sh
 task candidates UNIT=redhot/mvpl_sub
 task candidate-snippets UNIT=redhot/mvpl_sub
 ```
 
-After promoting a batch, use the fast byte checker before running the full DOL
-diff:
-
-```sh
-ninja -v function-check
-task replacement-bytes UNIT=redhot/mvpl_sub
-ninja -v docker-diff
-```
-
-`replacement-bytes` compiles registered replacement functions and compares their
-patched `.text` bytes directly against the original split object. Use it as the
-inner agent loop; reserve `docker-diff` for final confirmation.
-
 For the automated Codex software factory, see [`harness/README.md`](harness/README.md):
+
+Start the local management dashboard with `task decomp-dashboard` and open
+**http://127.0.0.1:8765**. It shows a code treemap, whole-game source coverage,
+function attempts, shared blockers, and bounded factory run controls. It needs
+no frontend dependencies or build step. Starting it does not launch agents.
+Start the VM, authenticate Codex there, then use **Check VM setup** and start a
+batch. Queue state, attempt history, logs, and stop requests come from the VM.
 
 ```sh
 task decomp-factory WORKERS=2
 ```
 
-The factory dispatches parallel workers, reviews their source-only patches,
-integrates approved matches serially, retries reviewer rejections within a
-limit, and runs final verification. Integration or Codex infrastructure
-failures stop the factory and quarantine the failed task for inspection;
-low-level `decompctl` commands are for inspection and recovery.
+The factory dispatches parallel workers, preserves compiler experiments and
+partial candidates, resumes useful attempts within explicit limits, reviews
+source-only patches, and integrates approved matches serially before final
+verification. Shared compiler/type/tooling blockers are tracked separately.
+Integration or Codex infrastructure failures stop the factory and retain the
+failed task's evidence. See the harness README for `audit`, `history`, and
+`blockers` commands and dependency resolution.
 
-```sh
-ninja function-check
-```
-
-Runs the fast local replacement sanity check. It verifies that manifest entries
-refer to known split units, existing C definitions, generated split asm, and
-matching `asm/nonmatchings` snippets before the slower Docker relink.
-
-```sh
-ninja docker-prodg-versions
-```
-
-Verifies the bundled ProDG GameCube compiler versions under Docker/wibo. The
-downloaded compiler pack already includes ProDG `3.5`, `3.7`, and `3.9.3`.
-
-Useful overrides:
-
-```sh
-COMPILERS=/path/to/compilers ninja relink
-MWLDEPPC=/path/to/mwldeppc.exe ninja relink
-MW_WRAPPER=/path/to/wibo ninja relink
-MW_NO_WRAPPER=1 ninja relink
-VJOE_DOCKER_IMAGE=my-image-name ninja docker-relink
-```
+Fast replacement checks run with `task replacement-bytes`; use
+`task vm-build` for final DOL verification. `task vm-versions` verifies the
+pinned ProDG 3.5, 3.7, and 3.9.3 compilers inside the guest.
 
 ## Known Disc
 

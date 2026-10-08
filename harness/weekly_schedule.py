@@ -123,7 +123,7 @@ def _preflight(snapshot: dict[str, Any]) -> None:
     if preflight.get("passed") is not True:
         raise SnapshotError("preflight did not pass")
     checks = preflight.get("checks")
-    required = {"docker", "compiler", "input", "queue", "artifacts", "baseline_diff"}
+    required = {"vm", "compiler", "input", "queue", "artifacts", "baseline_diff"}
     if not isinstance(checks, dict) or set(checks) != required or not all(checks.values()):
         raise SnapshotError("preflight checks are incomplete or failed")
 
