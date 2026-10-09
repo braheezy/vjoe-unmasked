@@ -76,7 +76,7 @@ def main() -> int:
     splits_path = Path(config["splits"])
     symbols_path = Path(config["symbols"])
     dol_path = Path(config["object_base"]) / config["object"]
-    inputs = [args.config, splits_path, symbols_path, dol_path]
+    inputs = [args.config, splits_path, symbols_path, dol_path, args.dtk]
     digest = input_digest(inputs)
     stamp = stamp_path(args.out_dir)
 

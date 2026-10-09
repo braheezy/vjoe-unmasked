@@ -1,0 +1,7 @@
+{
+  "url": "https://raw.githubusercontent.com/doldecomp/dolsdk2001/master/src/ax/AXAux.c",
+  "retrieved_at": "2026-10-08T05:34:47.611954+00:00",
+  "content_sha256": "24191cb43b6ff4bca140e77dee9c05bb26da5cd747e87b40e8d24626a9ab56f1",
+  "comparison": "Both callback setters assign the callback and context globals. GVJE08 uses two small-data stores followed by blr at 0x801D3F18 and 0x801D3F24. The split assembly shows r0 SDA21 placeholders; the original linked stores use r13. This supports AXRegisterAuxACallback and AXRegisterAuxBCallback identities; it does not establish the exact SDK revision or compiler.",
+  "header_url": "https://raw.githubusercontent.com/doldecomp/dolsdk2001/master/include/dolphin/ax.h"
+}

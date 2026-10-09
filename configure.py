@@ -72,7 +72,7 @@ def write_build_ninja(version: str, *, output: Path = Path("build/build.ninja"))
         "  description = DOWNLOAD $tool $tag", "",
         "rule split_dol",
         f"  command = python3 tools/split_dol.py --dtk {q(dtk)} --config $in --out-dir $out_dir --max-memory-gb 12 --no-update",
-        "  description = SPLIT $in", "",
+        "  description = SPLIT $in", "  restat = 1", "",
         "rule link_elf",
         "  command = python3 tools/relink.py relink",
         "  description = RELINK $out", "",

@@ -43,6 +43,7 @@ from harness.experiments import (
 from tools.decomp_progress import atomic_json
 from tools.compiler_config import DEFAULT_PRODG_VERSION, prodg_flags
 from harness.weekly_budget import WeeklyBudget
+from harness.agent_roles import role_arguments
 
 
 VERSION = "GVJE08"
@@ -82,12 +83,25 @@ def ensure_executable(command: str) -> None:
         raise ValueError(f"Codex executable not found: {command}")
 
 
-def run_agent_process(command: list[str], *, input: str, timeout: int, **kwargs) -> subprocess.CompletedProcess:
+def run_agent_process(command: list[str], *, input: str, timeout: int,
+                      abort_event: threading.Event | None = None, **kwargs) -> subprocess.CompletedProcess:
     """Stop the agent's whole process group before archiving/removing its workspace."""
     kwargs.pop("check", None)
     with subprocess.Popen(command, stdin=subprocess.PIPE, start_new_session=True, **kwargs) as process:
         try:
-            stdout, stderr = process.communicate(input=input, timeout=timeout)
+            deadline = time.monotonic() + timeout
+            pending_input = input
+            while True:
+                if abort_event is not None and abort_event.is_set():
+                    raise RuntimeError("agent interrupted by factory shutdown")
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise subprocess.TimeoutExpired(command, timeout)
+                try:
+                    stdout, stderr = process.communicate(input=pending_input, timeout=min(1, remaining))
+                    break
+                except subprocess.TimeoutExpired:
+                    pending_input = None
         except BaseException:
             try:
                 os.killpg(process.pid, signal.SIGKILL)
@@ -416,6 +430,8 @@ class Queue:
                     PRIMARY KEY (unit, function, blocker_key)
                 );
             """)
+            from harness.blockers import ensure_schema
+            ensure_schema(self.connection)
             self.connection.commit()
 
     def close(self) -> None:
@@ -498,11 +514,6 @@ class Queue:
         try:
             clauses = [
                 "status = 'ready'",
-                "NOT EXISTS ("
-                "SELECT 1 FROM tasks AS active "
-                "WHERE active.unit = tasks.unit "
-                "AND active.status IN ('claimed', 'submitted')"
-                ")",
                 "NOT EXISTS (SELECT 1 FROM task_blockers t JOIN blockers b ON b.key = t.blocker_key "
                 "WHERE t.unit = tasks.unit AND t.function = tasks.function AND b.status = 'open')",
             ]
@@ -575,22 +586,44 @@ class Queue:
                 self.connection.execute("""
                     INSERT INTO blockers (key, kind, summary, updated_at) VALUES (?, ?, ?, ?)
                     ON CONFLICT(key) DO UPDATE SET status = 'open', resolution = NULL,
+                        generation = blockers.generation + CASE WHEN blockers.status = 'resolved' THEN 1 ELSE 0 END,
                         summary = excluded.summary, updated_at = excluded.updated_at
                 """, (key, kind, result["summary"], utc_now()))
                 self.connection.execute("INSERT OR IGNORE INTO task_blockers VALUES (?, ?, ?)",
                                         (row["unit"], row["function"], key))
 
     def blockers(self) -> list[dict]:
-        return [dict(row) for row in self.connection.execute("""
+        blockers = [dict(row) for row in self.connection.execute("""
             SELECT b.*, COUNT(t.unit) AS affected_functions FROM blockers b
             LEFT JOIN task_blockers t ON t.blocker_key = b.key
             GROUP BY b.key ORDER BY b.status, affected_functions DESC, b.key
         """)]
+        for blocker in blockers:
+            latest = self.connection.execute("""
+                SELECT * FROM blocker_investigations WHERE blocker_key = ? AND generation = ?
+                ORDER BY created_at DESC, rowid DESC LIMIT 1
+            """, (blocker["key"], blocker["generation"])).fetchone()
+            blocker["investigation"] = dict(latest) if latest else None
+        return blockers
 
-    def resolve_blocker(self, key: str, evidence: str) -> int:
+    def resolve_blocker(self, key: str, evidence: str, *, investigation_id: str | None = None,
+                        generation: int | None = None, verified_identity: set | None = None) -> int:
         if not evidence.strip():
             raise ValueError("blocker resolution requires evidence")
+        self.connection.execute("BEGIN IMMEDIATE")
         with self.connection:
+            if generation is not None:
+                blocker = self.connection.execute("SELECT generation FROM blockers WHERE key = ?", (key,)).fetchone()
+                if not blocker or blocker["generation"] != generation:
+                    raise ValueError("Blocker changed during verification")
+            if verified_identity is not None:
+                rows = self.connection.execute("""
+                    SELECT t.* FROM tasks t JOIN task_blockers l USING (unit, function)
+                    WHERE l.blocker_key = ? AND t.status = 'blocked'
+                """, (key,)).fetchall()
+                identity = {(t["unit"], t["function"], t["attempts"], t["checkpoint_path"]) for t in rows}
+                if identity != verified_identity:
+                    raise ValueError("New evidence arrived during verification; retry against the latest candidates")
             cursor = self.connection.execute("""
                 UPDATE blockers SET status = 'resolved', resolution = ?, updated_at = ?
                 WHERE key = ? AND status = 'open'
@@ -610,7 +643,13 @@ class Queue:
                     WHERE t.unit = tasks.unit AND t.function = tasks.function AND b.status = 'open'
                 )
             """, (utc_now(), f"Recheck the preserved candidate after resolving {key}: {evidence}", key))
-            return cursor.rowcount
+            released = cursor.rowcount
+            if investigation_id:
+                self.connection.execute("""
+                    UPDATE blocker_investigations SET state = 'resolved', summary = ?, updated_at = ?
+                    WHERE id = ?
+                """, (evidence, utc_now(), investigation_id))
+            return released
 
     def resume_candidates(self, *, unit: str | None, max_attempts: int,
                           max_stagnant: int = 2) -> int:
@@ -812,10 +851,8 @@ class Queue:
 
     def dispatchable_count(self, unit: str | None) -> int:
         return self.connection.execute("""
-            SELECT COUNT(DISTINCT unit) FROM tasks WHERE status = 'ready' AND compiler = 'prodg'
+            SELECT COUNT(*) FROM tasks WHERE status = 'ready' AND compiler = 'prodg'
                 AND (? IS NULL OR unit = ?)
-                AND NOT EXISTS (SELECT 1 FROM tasks active WHERE active.unit = tasks.unit
-                                AND active.status IN ('claimed', 'submitted'))
                 AND NOT EXISTS (SELECT 1 FROM task_blockers t JOIN blockers b ON b.key = t.blocker_key
                                 WHERE t.unit = tasks.unit AND t.function = tasks.function
                                 AND b.status = 'open')
@@ -1264,26 +1301,30 @@ def _run_worker_without_cleanup(args: argparse.Namespace, root: Path, queue: Que
         raise ValueError("--agent-timeout-seconds must be at least 1")
     ensure_worker_cli(args.codex)
     owner = args.owner or default_owner()
-    queue.sync(root, args.unit)
-    row = queue.claim(
-        unit=args.unit,
-        function=args.function,
-        owner=owner,
-        worktree_root=default_worktree_root(root),
-        compiler=args.compiler,
-    )
-    args._worker_workspace = str(row["worktree_path"])
-    args._worker_row = row
-    try:
-        workspace = create_worker_workspace(root, row)
-    except Exception as error:
-        queue.update_result(
-            unit=row["unit"],
-            function=row["function"],
-            status="blocked",
-            failure=f"could not create worker workspace: {error}",
+    # Snapshot canonical source only between serial integrations. Once created,
+    # the worktree and its baseline blob are independent of subsequent merges.
+    with getattr(args, "_source_lock", nullcontext()):
+        budget = getattr(args, "_weekly_budget", None)
+        halt = getattr(args, "_halt_event", None)
+        stop_file = getattr(args, "stop_file", None)
+        if ((budget and budget.stop_requested.is_set()) or (halt and halt.is_set())
+                or (stop_file and Path(stop_file).exists())):
+            return 0
+        queue.sync(root, args.unit)
+        row = queue.claim(
+            unit=args.unit, function=args.function, owner=owner,
+            worktree_root=default_worktree_root(root), compiler=args.compiler,
         )
-        raise
+        args._worker_workspace = str(row["worktree_path"])
+        args._worker_row = row
+        try:
+            workspace = create_worker_workspace(root, row)
+        except Exception as error:
+            queue.update_result(
+                unit=row["unit"], function=row["function"], status="blocked",
+                failure=f"could not create worker workspace: {error}",
+            )
+            raise
     artifact_dir = default_artifact_root(root) / row["unit"] / row["function"]
     artifact_dir.mkdir(parents=True, exist_ok=True)
     restore_checkpoint(root, row, workspace)
@@ -1314,8 +1355,7 @@ def _run_worker_without_cleanup(args: argparse.Namespace, root: Path, queue: Que
         "--output-last-message",
         str(result_file),
     ]
-    if args.model:
-        command.extend(["--model", args.model])
+    command.extend(role_arguments(root, "decomp_worker", args.model))
     command.append("-")
 
     print(f"Running {row['unit']}/{row['function']} in {workspace}")
@@ -1335,6 +1375,7 @@ def _run_worker_without_cleanup(args: argparse.Namespace, root: Path, queue: Que
                 stderr=subprocess.STDOUT,
                 env=worker_env,
                 timeout=args.agent_timeout_seconds,
+                abort_event=getattr(args, "_abort_event", None),
                 check=False,
             )
         except subprocess.TimeoutExpired:
@@ -1458,12 +1499,19 @@ def run_worker(args: argparse.Namespace, root: Path, queue: Queue) -> int:
                 queue.record_experiment(row, result, checkpoint, None)
                 queue.update_result(unit=row["unit"], function=row["function"], status="blocked",
                                     result_path=path, failure=result["summary"])
-            remove_worker_workspace(root, Path(workspace))
+            retain = (getattr(args, "_retain_workspace", False)
+                      and getattr(args, "_worker_captured", False)
+                      and queue.get(args.unit or args._worker_row["unit"],
+                                    args._worker_row["function"])["status"] == "submitted")
+            if not retain:
+                with getattr(args, "_source_lock", nullcontext()):
+                    remove_worker_workspace(root, Path(workspace))
 
 
 def run_many(args: argparse.Namespace, root: Path, db_path: Path) -> int:
     if args.workers < 1:
         raise ValueError("--workers must be at least 1")
+    args._source_lock = getattr(args, "_source_lock", threading.RLock())
 
     def run_one(index: int) -> int:
         worker_args = argparse.Namespace(**vars(args))
@@ -1478,9 +1526,8 @@ def run_many(args: argparse.Namespace, root: Path, db_path: Path) -> int:
             try:
                 return run_worker(worker_args, root, queue)
             except ValueError as error:
-                # With per-unit serialization, another worker may already own
-                # the only ready task in a lane. That worker is simply idle;
-                # malformed configuration and launch failures remain fatal.
+                # Another worker may have claimed the last ready function.
+                # Malformed configuration and launch failures remain fatal.
                 if str(error) == "no ready task matches the requested filters":
                     return 0
                 print(f"decompctl: worker setup failed: {error}", file=sys.stderr)
@@ -1687,173 +1734,69 @@ def _run_factory(args: argparse.Namespace, root: Path, db_path: Path) -> int:
         raise ValueError("--agent-timeout-seconds must be at least 1")
     if getattr(args, "max_stagnant_attempts", 2) < 1:
         raise ValueError("--max-stagnant-attempts must be at least 1")
+    if getattr(args, "max_blocker_investigations", 2) < 0:
+        raise ValueError("--max-blocker-investigations cannot be negative")
+    if getattr(args, "blocker_timeout_seconds", 1800) < 1:
+        raise ValueError("--blocker-timeout-seconds must be at least 1")
 
     queue = Queue(db_path)
     recovered_claims = queue.recover_dead_owners(
         reason="recovered claim from interrupted factory process", root=root,
     )
     queue.sync(root, args.unit)
+    from harness.blockers import recover_investigations, EXPECTED_DOL_SHA1
+    restored_blocker_fix = recover_investigations(queue, root)
     queue.close()
-    dispatched = 0
-    integrated = 0
-    rounds = 0
-    retried = 0
-    resumed = 0
-    review_failures = 0
-    integration_failures = 0
-    halted_reason: str | None = None
-    interrupted = False
-    stopped = False
-    stop_reason: str | None = None
-    budget = getattr(args, "_weekly_budget", None)
+    if restored_blocker_fix:
+        integration_command([sys.executable, "tools/check_replacements.py"], cwd=root,
+                            stage="Validate recovered blocker baseline")
+        integration_command([sys.executable, "tools/check_replacement_bytes.py"], cwd=root,
+                            stage="Compile recovered blocker baseline")
+        integration_command([sys.executable, "tools/build.py", "build"], cwd=root,
+                            stage="Verify recovered blocker baseline")
+        if hashlib.sha1((root / "build/GVJE08/main.dol").read_bytes()).hexdigest() != EXPECTED_DOL_SHA1:
+            raise ValueError("Recovered blocker baseline has a DOL checksum mismatch")
     args._failure_detail = None
-
-    while True:
-        if not args.skip_review and not (budget and budget.stop_requested.is_set()):
-            batch_review_failures, batch_review_infrastructure_failures = review_submissions(
-                args, root, db_path
-            )
-            review_failures += batch_review_failures
-            if batch_review_infrastructure_failures:
-                halted_reason = "review infrastructure failure"
-                print(
-                    "decompctl: halting factory after review infrastructure failure",
-                    file=sys.stderr,
-                )
-                break
-        batch_integrated, batch_retried, batch_failures = integrate_submissions(args, root, db_path)
-        integrated += batch_integrated
-        retried += batch_retried
-        integration_failures += batch_failures
-        if batch_failures:
-            halted_reason = "integration failure"
-            print(
-                "decompctl: halting factory after integration failure; "
-                "the failed artifact is blocked for inspection",
-                file=sys.stderr,
-            )
-            break
-
-        if budget is not None and budget.stop_requested.is_set():
-            stopped = True
-            stop_reason = budget.snapshot()["stop_reason"]
-            break
-        stop_file = getattr(args, "stop_file", None)
-        if stop_file and Path(stop_file).exists():
-            stopped = True
-            stop_reason = "user requested stop"
-            break
-        if args.max_tasks and dispatched >= args.max_tasks:
-            break
-
-        queue = Queue(db_path)
-        resumed += queue.resume_candidates(
-            unit=args.unit, max_attempts=args.max_attempts,
-            max_stagnant=getattr(args, "max_stagnant_attempts", 2),
-        )
-        ready = queue.dispatchable_count(args.unit)
-        queue.close()
-        if ready == 0:
-            break
-        ensure_worker_cli(args.codex)
-        batch_size = min(args.workers, ready)
-        if args.max_tasks:
-            batch_size = min(batch_size, args.max_tasks - dispatched)
-        worker_args = argparse.Namespace(
-            unit=args.unit,
-            function=None,
-            owner=args.owner,
-            workers=batch_size,
-            compiler="prodg",
-            codex=args.codex,
-            model=args.model,
-            sandbox=args.sandbox,
-            approval=args.approval,
-            agent_timeout_seconds=args.agent_timeout_seconds,
-            _weekly_budget=budget,
-        )
-        worker_exit = run_many(worker_args, root, db_path)
-        if worker_exit == 130:
-            interrupted = True
-            break
-        if worker_exit == 2:
-            halted_reason = "worker infrastructure failure"
-            print(
-                "decompctl: halting factory after worker infrastructure failure",
-                file=sys.stderr,
-            )
-            break
-        dispatched += getattr(worker_args, "_dispatched_count", batch_size)
-        rounds += 1
-
-    if not interrupted and halted_reason is None:
-        if not args.skip_review and not (budget and budget.stop_requested.is_set()):
-            batch_review_failures, batch_review_infrastructure_failures = review_submissions(
-                args, root, db_path
-            )
-            review_failures += batch_review_failures
-            if batch_review_infrastructure_failures:
-                halted_reason = "review infrastructure failure"
-        if halted_reason is None:
-            batch_integrated, batch_retried, batch_failures = integrate_submissions(
-                args, root, db_path
-            )
-            integrated += batch_integrated
-            retried += batch_retried
-            integration_failures += batch_failures
-
+    from harness.pipeline import run_pipeline
+    progress = run_pipeline(args, root, db_path)
+    budget = getattr(args, "_weekly_budget", None)
     if budget is not None:
         budget.close()
         if budget.stop_requested.is_set():
-            stopped = True
-            stop_reason = budget.snapshot()["stop_reason"]
-    final_check = "interrupted" if interrupted else (halted_reason or "skipped")
-    if integrated and not interrupted and halted_reason is None and not args.skip_final_check:
-        subprocess.run([sys.executable, "tools/check_replacements.py"], cwd=root, check=True)
-        final_command = [sys.executable, "tools/build.py", "build"]
-        final = subprocess.run(final_command, cwd=root, check=False)
-        final_check = "passed" if final.returncode == 0 else "failed"
-
+            progress.update(stopped=True, stop_reason=budget.snapshot()["stop_reason"])
+    final_check = ("interrupted" if progress["interrupted"] else
+                   progress["halted_reason"] or "skipped")
+    if ((progress["integrated_this_run"] or progress.get("blockers_resolved")
+         or getattr(args, "_blocker_rollback", False)) and not progress["interrupted"]
+            and progress["halted_reason"] is None and not args.skip_final_check):
+        print("decompctl: verifying final DOL", flush=True)
+        try:
+            integration_command([sys.executable, "tools/check_replacements.py"],
+                                cwd=root, stage="Validate final replacements")
+            integration_command([sys.executable, "tools/build.py", "build"],
+                                cwd=root, stage="Final DOL verification")
+            final_check = "passed"
+        except Exception as error:
+            final_check = "failed"
+            args._failure_detail = {"task": "Final build", "stage": getattr(error, "stage", "Final build"),
+                                   "message": str(error), "diagnostic": getattr(error, "diagnostic", None)}
     queue = Queue(db_path)
-    queue.sync(root, args.unit)
-    counts = queue.counts(args.unit)
-    dispatchable = queue.counts(args.unit, compiler="prodg")
-    open_blocker_count = sum(blocker["status"] == "open" for blocker in queue.blockers())
-    queue.close()
-    print_json(
-        {
-            "counts": counts,
-            "dispatchable": dispatchable,
-            "dispatched": dispatched,
-            "recovered_claims": recovered_claims,
-            "integrated_this_run": integrated,
-            "retried_after_review": retried,
-            "resumed_partial_attempts": resumed,
-            "open_blocker_count": open_blocker_count,
-            "rounds": rounds,
-            "interrupted": interrupted,
-            "stopped": stopped,
-            "stop_reason": stop_reason,
-            "weekly_budget": budget.snapshot() if budget is not None else None,
-            "review_failures": review_failures,
-            "integration_failures": integration_failures,
-            "halted_reason": halted_reason,
-            "failure": args._failure_detail,
-            "final_check": final_check,
-        }
-    )
-    if interrupted:
+    try:
+        queue.sync(root, args.unit)
+        counts = queue.counts(args.unit)
+        dispatchable = queue.counts(args.unit, compiler="prodg")
+        open_blocker_count = sum(b["status"] == "open" for b in queue.blockers())
+    finally:
+        queue.close()
+    print_json({**progress, "counts": counts, "dispatchable": dispatchable,
+                "recovered_claims": recovered_claims, "open_blocker_count": open_blocker_count,
+                "weekly_budget": budget.snapshot() if budget is not None else None,
+                "failure": args._failure_detail, "final_check": final_check})
+    if progress["interrupted"]:
         return 130
-    return (
-        0
-        if (
-            halted_reason is None
-            and not integration_failures
-            and (not counts["submitted"] or (budget is not None and budget.stop_requested.is_set()))
-            and final_check != "failed"
-        )
-        else 1
-    )
+    return (0 if (progress["halted_reason"] is None and not progress["integration_failures"]
+                  and (not counts["submitted"] or (budget and budget.stop_requested.is_set()))
+                  and final_check != "failed") else 1)
 
 
 def run_review(args: argparse.Namespace, root: Path, queue: Queue) -> int:
@@ -1872,13 +1815,14 @@ def run_review(args: argparse.Namespace, root: Path, queue: Queue) -> int:
     review_file = artifact_dir / f"attempt-{row['attempts']}.review.json"
     events_file = artifact_dir / f"attempt-{row['attempts']}.review.events.jsonl"
     schema = root / "harness" / "schemas" / "review-result.json"
+    review_root = Path(getattr(args, "workspace", root))
     command = [
         args.codex,
         "exec",
         "--json",
         "--ephemeral",
         "-C",
-        str(root),
+        str(review_root),
         "-s",
         args.sandbox,
         "--output-schema",
@@ -1886,8 +1830,7 @@ def run_review(args: argparse.Namespace, root: Path, queue: Queue) -> int:
         "--output-last-message",
         str(review_file),
     ]
-    if args.model:
-        command.extend(["--model", args.model])
+    command.extend(role_arguments(root, "reviewer", args.model))
     command.append("-")
 
     print(f"Reviewing {row['unit']}/{row['function']} from {artifact}")
@@ -1897,12 +1840,13 @@ def run_review(args: argparse.Namespace, root: Path, queue: Queue) -> int:
         try:
             completed = run_agent_process(
                 command,
-                cwd=root,
+                cwd=review_root,
                 input=render_reviewer_prompt(root, row, artifact),
                 text=True,
                 stdout=events,
                 stderr=subprocess.STDOUT,
                 timeout=args.agent_timeout_seconds,
+                abort_event=getattr(args, "_abort_event", None),
                 check=False,
             )
         except subprocess.TimeoutExpired:
@@ -2179,6 +2123,10 @@ def build_parser() -> argparse.ArgumentParser:
                          help="optional weekly subscription percent to preserve; checked every minute")
     factory.add_argument("--codex", default="codex")
     factory.add_argument("--model")
+    factory.add_argument("--max-blocker-investigations", type=int, default=2,
+                         help="maximum specialist sessions per batch; 0 disables automatic investigation")
+    factory.add_argument("--blocker-timeout-seconds", type=int, default=1800,
+                         help="wall-clock limit for each specialist/review/verification stage")
     factory.add_argument(
         "--agent-timeout-seconds", type=int, default=DEFAULT_AGENT_TIMEOUT_SECONDS,
         help="hard wall-clock limit for each worker or reviewer Codex process",
@@ -2237,6 +2185,8 @@ def build_parser() -> argparse.ArgumentParser:
     history.add_argument("unit")
     history.add_argument("function")
     sub.add_parser("blockers", help="list shared research/tooling blockers and affected functions")
+    investigate_parser = sub.add_parser("investigate-blocker", help="queue an explicit retry of a shared blocker investigation")
+    investigate_parser.add_argument("key")
     resolve = sub.add_parser("resolve-blocker", help="record verified findings and release dependent functions")
     resolve.add_argument("key")
     resolve.add_argument("--evidence", required=True)
@@ -2307,8 +2257,14 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "blockers":
             print_json({"blockers": queue.blockers()})
             return 0
+        if args.command == "investigate-blocker":
+            from harness.blockers import retry_investigation
+            with coordinator_lock(root):
+                print_json(retry_investigation(queue, args.key))
+            return 0
         if args.command == "resolve-blocker":
-            released = queue.resolve_blocker(args.key, args.evidence)
+            with coordinator_lock(root):
+                released = queue.resolve_blocker(args.key, args.evidence)
             print_json({"key": args.key, "released": released})
             return 0
         if args.command == "run":

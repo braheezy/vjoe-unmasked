@@ -9,9 +9,27 @@ extern void fn_8019C7CC(void*);
 extern u32* lbl_803381B0;
 extern u8 lbl_802C6280[];
 
-INCLUDE_ASM(fn_800E8D88)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800E8D88.s"
+extern char lbl_80202104[];
+
+extern char lbl_80202124[];
+
+extern char lbl_80202148[];
+
+extern void debug_panic(char*, int, char*, ...);
+
+typedef struct Arena { unsigned int count; unsigned int used; void* next; void* end; } Arena;
+
+void fn_800E8D88(Arena* arena, void* end) {
+    if ((unsigned int)arena & 31) {
+        debug_panic(lbl_80202104, 99, lbl_80202124);
+    }
+    if ((unsigned int)end & 31) {
+        debug_panic(lbl_80202104, 100, lbl_80202148);
+    }
+    arena->count = 0;
+    arena->next = (char*)arena + 32;
+    arena->end = end;
+    arena->used = 32;
 }
 
 INCLUDE_ASM(fn_800E8E18)
@@ -54,19 +72,47 @@ float fn_800E9110(void* lhs, void* rhs) {
     return delta * delta;
 }
 
-INCLUDE_ASM(fn_800E9124)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800E9124.s"
+extern float func_801B56C8(float, float);
+
+extern const float lbl_80202198[], lbl_8020219C[], lbl_802021A0[];
+
+float fn_800E9124(float* lhs, float* rhs) {
+    float angle = func_801B56C8(rhs[1] - lhs[1], rhs[2] - lhs[2]);
+    while (angle >= lbl_80202198[0]) angle -= lbl_8020219C[0];
+    while (angle <= lbl_802021A0[0]) angle += lbl_8020219C[0];
+    return angle;
 }
 
-INCLUDE_ASM(fn_800E91BC)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800E91BC.s"
+float fn_800E91BC(void* lhs, void* rhs) {
+    extern float func_801B56C8(float, float);
+    extern const float lbl_802021A4[];
+    extern const float lbl_802021A8[];
+    extern const float lbl_802021AC[];
+    float angle = func_801B56C8(*(float*)((char*)rhs + 0) - *(float*)((char*)lhs + 0),
+                                *(float*)((char*)rhs + 8) - *(float*)((char*)lhs + 8));
+    while (angle >= lbl_802021A4[0]) {
+        angle -= lbl_802021A8[0];
+    }
+    while (angle <= lbl_802021AC[0]) {
+        angle += lbl_802021A8[0];
+    }
+    return angle;
 }
 
-INCLUDE_ASM(fn_800E9254)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800E9254.s"
+float fn_800E9254(void* lhs, void* rhs) {
+    extern const float lbl_802021B0[];
+    extern const float lbl_802021B4[];
+    extern const float lbl_802021B8[];
+    float dx = *(float*)((char*)rhs + 0) - *(float*)((char*)lhs + 0);
+    float dy = *(float*)((char*)rhs + 4) - *(float*)((char*)lhs + 4);
+    float angle = func_801B56C8(dy, dx);
+    while (angle >= lbl_802021B0[0]) {
+        angle -= lbl_802021B4[0];
+    }
+    while (angle <= lbl_802021B8[0]) {
+        angle += lbl_802021B4[0];
+    }
+    return angle;
 }
 
 float fn_800E92EC(void* lhs, void* rhs) {
@@ -107,9 +153,20 @@ INCLUDE_ASM(fn_800E94BC)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800E94BC.s"
 }
 
-INCLUDE_ASM(fn_800E9510)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800E9510.s"
+float fn_800E9510(void* lhs, void* rhs) {
+    extern float fn_800E91BC(void*, void*);
+    extern const float lbl_80202204[];
+    extern const float lbl_80202208[];
+    extern const float lbl_8020220C[];
+    float angle = fn_800E91BC((char*)lhs + 0x60, (char*)rhs + 0x60) -
+                  *(float*)((char*)lhs + 0x70);
+    while (angle >= lbl_80202204[0]) {
+        angle -= lbl_80202208[0];
+    }
+    while (angle <= lbl_8020220C[0]) {
+        angle += lbl_80202208[0];
+    }
+    return angle;
 }
 
 INCLUDE_ASM(fn_800E95A8)
@@ -117,9 +174,19 @@ INCLUDE_ASM(fn_800E95A8)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800E95A8.s"
 }
 
-INCLUDE_ASM(fn_800E9668)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800E9668.s"
+void fn_800E9668(void* object, float* input) {
+    typedef struct Vector { float x, y, z; } Vector;
+    extern void fn_800F89C4(float*, void*);
+    extern void fn_801C8A50(float*, float*, float*);
+    float result[3];
+    float matrix[12];
+    Vector rotation;
+    rotation = *(Vector*)((char*)object + 0x6c);
+    fn_800F89C4(matrix, &rotation);
+    fn_801C8A50(matrix, input, result);
+    *(float*)((char*)object + 0x60) += result[0];
+    *(float*)((char*)object + 0x64) += result[1];
+    *(float*)((char*)object + 0x68) += result[2];
 }
 
 int fn_800E9704(void* value, void* mvpl) {
@@ -135,9 +202,19 @@ INCLUDE_ASM(fn_800E9730)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800E9730.s"
 }
 
-INCLUDE_ASM(fn_800E9938)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800E9938.s"
+void* fn_800E9938(void* value, int slot) {
+    extern int fn_800EA708(void**, int, int);
+    void* objects[256];
+    int count = fn_800EA708(objects, 0x2003, 0x80);
+    short i;
+    for (i = 0; i < count; i++) {
+        void* object = objects[i];
+        if (slot == 0 && *(void**)((char*)object + 0x30c) == value)
+            return object;
+        if (slot == 1 && *(void**)((char*)object + 0x314) == value)
+            return object;
+    }
+    return 0;
 }
 
 void* fn_800E99CC(void* value, void* mvpl, int slot) {
@@ -220,9 +297,19 @@ INCLUDE_ASM(fn_800EA148)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800EA148.s"
 }
 
-INCLUDE_ASM(fn_800EA2D4)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EA2D4.s"
+float fn_800EA2D4(float value) {
+    extern float fn_800E9F74(float, int);
+    extern float lbl_80202294[];
+    extern float lbl_80202298[];
+    extern float lbl_8020229C[];
+    value = fn_800E9F74(value, 8);
+    while (value >= lbl_80202294[0]) {
+        value -= lbl_80202298[0];
+    }
+    while (value <= lbl_8020229C[0]) {
+        value += lbl_80202298[0];
+    }
+    return value;
 }
 
 float fn_800EA358(float value) {
@@ -254,9 +341,22 @@ INCLUDE_ASM(fn_800EA56C)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800EA56C.s"
 }
 
-INCLUDE_ASM(fn_800EA58C)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EA58C.s"
+extern const float lbl_802022C8[];
+void fn_800EA58C(void* obj, int direction, float* timer, int count, float limit) {
+    *timer += *(float*)((char*)lbl_803381B0 + 0x52484);
+    if (*timer > limit) {
+        *timer = lbl_802022C8[0];
+        *(u8*)((char*)obj + 0x2bf) = 1;
+        *(u8*)((char*)obj + 0x2ac) = 0;
+        if (direction == 0)
+            ++*(signed char*)((char*)obj + 0x2b4);
+        else
+            --*(signed char*)((char*)obj + 0x2b4);
+        if (*(signed char*)((char*)obj + 0x2b4) >= count)
+            *(signed char*)((char*)obj + 0x2b4) = 0;
+        if (*(signed char*)((char*)obj + 0x2b4) < 0)
+            *(signed char*)((char*)obj + 0x2b4) = count - 1;
+    }
 }
 
 INCLUDE_ASM(fn_800EA618)
@@ -310,9 +410,24 @@ void fn_800EACCC(void* mvpl) {
     fn_800FE8C0(mvpl, 1, 0);
 }
 
-INCLUDE_ASM(fn_800EAD04)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EAD04.s"
+void fn_800EAD04(void* mvpl) {
+    u8* global = lbl_802C6280;
+    switch (*(u8*)((char*)mvpl + 0x95)) {
+    case 0:
+        if (*(u8*)((char*)lbl_803381B0 + 0x5244E) == 0)
+            fn_8019C7CC(mvpl);
+        break;
+    case 1:
+        if (!(lbl_803381B0[0xA70 / 4] & 0x08000000))
+            fn_8019C7CC(mvpl);
+        break;
+    case 2:
+        break;
+    case 3:
+        if (global[0x10E4] != 0)
+            fn_8019C7CC(mvpl);
+        break;
+    }
 }
 
 INCLUDE_ASM(fn_800EAD94)
@@ -595,9 +710,20 @@ void fn_800ECDE4(void* mvpl) {
     *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
-INCLUDE_ASM(fn_800ECDF0)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800ECDF0.s"
+void fn_800ECDF0(void* mvpl) {
+    typedef void (*Handler)(void*);
+    extern Handler lbl_802255A8[];
+    extern Handler lbl_802255B8[];
+    switch (*(u8*)((char*)mvpl + 0x94)) {
+    case 0x1b:
+    case 0x24:
+        lbl_802255A8[*(u8*)((char*)mvpl + 0x90)](mvpl);
+        break;
+    case 0x2c:
+    case 0x5b:
+        lbl_802255B8[*(u8*)((char*)mvpl + 0x90)](mvpl);
+        break;
+    }
 }
 
 void fn_800ECE78(void* mvpl) {
@@ -739,9 +865,14 @@ INCLUDE_ASM(fn_800EE754)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800EE754.s"
 }
 
-INCLUDE_ASM(fn_800EE918)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EE918.s"
+void fn_800EE918(void* object) {
+    extern u32 fn_8019D630(void);
+    extern float fn_8019D704(void);
+    if ((u8)(fn_8019D630() % 3) == 0) {
+        *(float*)((char*)object + 0x60) += fn_8019D704() * *(float*)((char*)object + 0xa8);
+        *(float*)((char*)object + 0x64) += fn_8019D704() * *(float*)((char*)object + 0xa8);
+        *(float*)((char*)object + 0x68) += fn_8019D704() * *(float*)((char*)object + 0xa8);
+    }
 }
 
 void fn_800EE9A8(void* mvpl) {
@@ -757,9 +888,18 @@ INCLUDE_ASM(fn_800EE9C0)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800EE9C0.s"
 }
 
-INCLUDE_ASM(fn_800EEA0C)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EEA0C.s"
+void fn_800EEA0C(void* mvpl) {
+    extern void* fn_800F47C8(int, int, int, int, float, int, float, float, float, int, int);
+    extern const float lbl_80202588[];
+    extern const float lbl_8020258C[];
+    void* child = fn_800F47C8(-1, 0x40003, 0xB6, 0, lbl_8020258C[0], 0xFF,
+                            *(float*)((char*)mvpl + 0x60),
+                            *(float*)((char*)mvpl + 0x64) - lbl_80202588[0],
+                            *(float*)((char*)mvpl + 0x68), 0x1000202, 0);
+    *(void**)((char*)mvpl + 0x808) = child;
+    **(u32**)((char*)mvpl + 0x304) |= 0x04000000;
+    **(u32**)((char*)child + 0x304) &= ~0x04000000;
+    *(u8*)((char*)mvpl + 0x90) = 1;
 }
 
 void fn_800EEAA8(void) {

@@ -5,7 +5,14 @@
 - The split-asm relink baseline is stable and the full native DOL diff passes.
 - The function replacement pipeline is operational: ProDG-compiled C is
   patched into split objects and verified against the original DOL.
-- `config/GVJE08/functions.json` contains 172 registered replacements: 6 in `redhot/main_or_core`, 5 in `redhot/main_sub`, 67 in `redhot/movie`, 94 in `redhot/mvpl_sub`.
+- The last fully verified baseline contains 192 registered replacements: 6 in `redhot/main_or_core`, 5 in `redhot/main_sub`, 87 in `redhot/movie`, 94 in `redhot/mvpl_sub`. See the dashboard for subsequent batch progress.
+- Factory matching, review, and serial integration now overlap. Different
+  functions in the same source unit can run concurrently, and canonical
+  replacement compiles reuse verified cached objects. The 192-function warm
+  relink reused every object and took 18 seconds; unchanged builds skip relinking.
+- Compiler-local literal relocations are supported. Five preserved `movie`
+  candidates passed review, exact canonical byte checks, and the full native DOL
+  comparison after recovery; the three shared relocation blockers are resolved.
 - Game C matching is pinned to ProDG 3.9.3 with `-O3` in `config/GVJE08/compiler.json`.
 - The first verified batch added these eight `redhot/mvpl_sub` leaves:
   `fn_800EBF7C`, `fn_800EC1CC`, `fn_800EC30C`, `fn_800EC344`,

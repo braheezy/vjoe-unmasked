@@ -16,6 +16,30 @@ removed. The shared native compiler/linker implementation is `tools/relink.py`.
 
 ## Toolchain Evidence
 
+### Local literal relocation support
+
+The native replacement bridge now resolves compiler-local `.rodata` constants
+using the original split object's data and relocation references for the target
+function. Eligible literals are relocation-free 4/8-byte objects. Exact contents
+must identify one original symbol address; missing or ambiguous matches fail.
+The mapper does not copy expected instruction operands or ignore byte differences.
+The original data object remains in the relink, preserving constant addresses.
+
+This addresses the shared `tooling/relocations/local-rodata`, `anonymous-rodata`,
+and `constant-pool` blockers. On 2026-10-08 UTC, the preserved candidates for
+`redhot/movie.fn_800E67D8`, `fn_800E68B0`, `fn_800E6A60`, `fn_800E6BF8`, and
+`fn_800E6CB8` each passed the ordinary scratch byte check with ProDG 3.9.3
+`-c -O3`. These checks use the same relocation implementation as canonical
+promotion checks and full relinking.
+
+All five were subsequently reviewed and integrated, with helper declarations
+made consistent with the existing `fn_800E7168` signature. The full native DOL
+comparison passed with 180 registered replacements. Recovery batch
+`2d94b41ce3754242abd5d685a683a4df` records the final successful build; batch
+`b22f92b6214242e4ba6608714779d017` records the first two integrations and the
+prototype issue caught by review. All three shared relocation blockers are
+resolved with the preserved scratch recheck evidence.
+
 ### Selected game C compiler
 
 The selected game C matching configuration is **ProDG 3.9.3, `-O3`**, using
@@ -142,6 +166,15 @@ Local build status:
 - `ninja -v docker-diff` passes with this compiled function in the relink path.
 
 ## Split Evidence
+
+### Standalone region identification
+
+- [unknown/game_systems_2 decision](research/regions/game_systems_2.md): all 22
+  functions are accounted for as one general entity lookup helper, 17 upgrade
+  shop functions, and four audio AUX effect control functions. A concrete split
+  fragment is saved beside the report. The audio responsibility continues into
+  the beginning of the existing `redhot/snd_seq2` container. These are proposed
+  reconstructed names; canonical splits have not been changed.
 
 Current coarse text split:
 

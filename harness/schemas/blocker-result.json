@@ -1,0 +1,11 @@
+{
+  "type": "object", "additionalProperties": false,
+  "required": ["key", "status", "summary", "evidence", "input_needed"],
+  "properties": {
+    "key": {"type": "string"},
+    "status": {"type": "string", "enum": ["fix_proposed", "unresolved", "needs_input"]},
+    "summary": {"type": "string"},
+    "evidence": {"type": "array", "items": {"type": "string"}},
+    "input_needed": {"type": ["string", "null"]}
+  }
+}

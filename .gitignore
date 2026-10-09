@@ -8,6 +8,16 @@ orig/
 build/
 .ninja_deps
 .ninja_log
+*.TMP
+
+# Reproducible region research dumps and compiler output.
+# Keep reports, split proposals, scripts, probe sources, and compact findings.
+/research/regions/**/artifacts/inventory.json
+/research/regions/**/artifacts/*.s
+/research/regions/**/artifacts/*.bin
+/research/regions/**/artifacts/*.o
+/research/regions/**/artifacts/*.elf
+/research/regions/**/artifacts/*.dol
 
 # Local decompilation work-in-progress
 scratch/

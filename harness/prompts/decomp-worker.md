@@ -45,6 +45,13 @@ to produce a byte-exact C replacement and a useful evidence record.
   integration use the same settings. Keep them fixed during ordinary matching.
 - Treat prior results and similarity scores as search evidence. Recompile and
   compare against the current linked asm bytes before declaring a match.
+- Preserve existing helper declarations, including parameter order. Matching
+  register assignments do not make conflicting C function types compatible.
+- Ordinary `try` supports compiler-local float literals in `.rodata`: it maps
+  exact 4/8-byte contents to a unique original constant referenced by this
+  function. Use literal C expressions when they reproduce the original codegen.
+  Missing or ambiguous mappings are tooling errors; never patch expected
+  instruction immediates by hand or treat a diagnostic override as a match.
 - When a shared type, compiler assumption, relocation operation, or tool needs
   work outside this function, report a dependency with a stable key such as
   `types/redhot/player` or `tooling/relocations`. State the evidence and a concrete

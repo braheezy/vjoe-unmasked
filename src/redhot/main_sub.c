@@ -177,9 +177,28 @@ INCLUDE_ASM(fn_800E3114)
 #include "asm/nonmatchings/redhot/main_sub/fn_800E3114.s"
 }
 
-INCLUDE_ASM(fn_800E3164)
-{
-#include "asm/nonmatchings/redhot/main_sub/fn_800E3164.s"
+extern unsigned char lbl_802C6020[];
+
+extern unsigned char lbl_802C6040[];
+
+extern unsigned char lbl_802C1340[];
+
+extern unsigned char lbl_802C3020[];
+
+extern void fn_801C15C0(void *, void *, int);
+
+extern void fn_801C2F4C(void *);
+
+void fn_800E3164(void) {
+    int i;
+    unsigned char *buffer;
+    fn_801C15C0(lbl_802C6020, lbl_802C6040, 4);
+    buffer = lbl_802C3020;
+    for (i = 0; i < 4; i++, buffer += 0x1000) {
+        *(void **)(lbl_802C1340 + i * 0x338) = buffer;
+        *(int *)(lbl_802C1340 + i * 0x338 + 4) = 0;
+        fn_801C2F4C(lbl_802C1340 + i * 0x338 + 0x330);
+    }
 }
 
 INCLUDE_ASM(fn_800E31E4)
@@ -347,9 +366,28 @@ INCLUDE_ASM(fn_800E50A4)
 #include "asm/nonmatchings/redhot/main_sub/fn_800E50A4.s"
 }
 
-INCLUDE_ASM(fn_800E5104)
+extern unsigned int lbl_803381B4;
+
+extern int fn_800E58E8(void *, int);
+
+extern int fn_800E518C(void *, int);
+
+int fn_800E5104(int arg)
 {
-#include "asm/nonmatchings/redhot/main_sub/fn_800E5104.s"
+    int result = 0;
+    unsigned char *p = lbl_80337674 + 12;
+    int count = 1;
+    do {
+        if (*(unsigned int *)p & 1) {
+            if (lbl_803381B4 & 0x1000) {
+                if (fn_800E58E8(p, arg) == 0) result++;
+            } else {
+                if (fn_800E518C(p, arg) == 0) result++;
+            }
+        }
+        p += 24;
+    } while (--count);
+    return result;
 }
 
 INCLUDE_ASM(fn_800E518C)

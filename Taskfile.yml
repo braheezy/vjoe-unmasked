@@ -148,7 +148,7 @@ tasks:
   decomp-factory:
     desc: Drain the dispatchable decompilation queue autonomously
     cmds:
-      - python3 tools/vm.py --name "{{default "vjoe-factory" .VM}}" exec -- python3 harness/decompctl.py factory --workers "{{default "2" .WORKERS}}" {{if .UNIT}}--unit "{{.UNIT}}"{{end}} {{if .MAX_TASKS}}--max-tasks "{{.MAX_TASKS}}"{{end}} {{if .MAX_ATTEMPTS}}--max-attempts "{{.MAX_ATTEMPTS}}"{{end}} {{if .MAX_STAGNANT}}--max-stagnant-attempts "{{.MAX_STAGNANT}}"{{end}} {{if .TIMEOUT}}--agent-timeout-seconds "{{.TIMEOUT}}"{{end}} {{if .WEEKLY_REMAINING_MIN}}--weekly-remaining-min "{{.WEEKLY_REMAINING_MIN}}"{{end}}
+      - python3 tools/vm.py --name "{{default "vjoe-factory" .VM}}" exec -- python3 harness/decompctl.py factory --workers "{{default "2" .WORKERS}}" {{if .UNIT}}--unit "{{.UNIT}}"{{end}} {{if .MAX_TASKS}}--max-tasks "{{.MAX_TASKS}}"{{end}} {{if .MAX_ATTEMPTS}}--max-attempts "{{.MAX_ATTEMPTS}}"{{end}} {{if .MAX_STAGNANT}}--max-stagnant-attempts "{{.MAX_STAGNANT}}"{{end}} {{if .MAX_BLOCKERS}}--max-blocker-investigations "{{.MAX_BLOCKERS}}"{{end}} {{if .BLOCKER_TIMEOUT}}--blocker-timeout-seconds "{{.BLOCKER_TIMEOUT}}"{{end}} {{if .TIMEOUT}}--agent-timeout-seconds "{{.TIMEOUT}}"{{end}} {{if .WEEKLY_REMAINING_MIN}}--weekly-remaining-min "{{.WEEKLY_REMAINING_MIN}}"{{end}}
 
   decomp-dashboard:
     desc: Open the local factory dashboard server

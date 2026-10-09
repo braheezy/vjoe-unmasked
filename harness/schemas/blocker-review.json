@@ -1,0 +1,9 @@
+{
+  "type": "object", "additionalProperties": false,
+  "required": ["key", "approved", "summary", "issues"],
+  "properties": {
+    "key": {"type": "string"}, "approved": {"type": "boolean"},
+    "summary": {"type": "string"},
+    "issues": {"type": "array", "items": {"type": "string"}}
+  }
+}

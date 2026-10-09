@@ -63,6 +63,11 @@ is refused. Use `task vm-build` for full DOL verification.
 - ProDG replacement functions: materializes supported compiled-object
   relocations, including local branches and SDA21 loads, before patching bytes
   into copied split objects.
+- Compiler-local `.rodata` literals: maps relocation-free 4/8-byte constants
+  by exact contents to uniquely addressed constants referenced by the original
+  function. Scratch checks, promoted-source checks, and relinking use the same
+  mapping. Missing or ambiguous addresses remain errors; instruction comparisons
+  are never masked. Existing split data objects retain the original constants.
 
 These patches are part of the current matching asm baseline. Do not remove them
 unless replacing them with a better systemic fix and proving that the native
@@ -127,6 +132,13 @@ Workers return source-only patches and exact-match evidence under
 with `--require-review`. The `redhot/snd_seq2` lane is currently unclassified
 and must wait for a C++ compiler/worker adapter.
 
+The factory pipelines matching, read-only review, and serial integration.
+Different functions in one source unit may be claimed concurrently. Worktree
+creation and canonical integration share a source lock; reviews inspect each
+worker's saved checkout. Preserve the per-function baseline blobs used for
+three-way merges. `--workers` counts matching slots; a separate reviewer pool
+uses `max(1, workers // 2)` slots.
+
 Workers must read their task's `scratch/<unit>/<function>.resume.json` when
 present and recheck restored candidates before editing or promoting. Do not
 overwrite restored scratch with `init --force`. The single-function `try`
@@ -137,3 +149,27 @@ archives scratch and experiment records before removing worktrees and bounds
 automatic retries by attempts and measured progress. Research/tooling blockers
 require a verified finding recorded through `resolve-blocker` before affected
 functions are dispatched again.
+
+## Focused Agent Roles
+
+Project roles live in `.codex/agents/*.toml`. These files define both native
+Codex subagents and the factory's top-level agent sessions; edit the model and
+reasoning effort there. Matching uses `decomp_worker`; function review uses
+`reviewer`; shared investigations use `blocker_specialist` and an independent
+`blocker_reviewer`. `region_researcher` invokes the identification skill in a
+standalone research session, outside the function factory.
+
+The harness owns concurrency, persistence, source locks, and budget admission.
+Factory agent sessions disable nested delegation so extra children cannot bypass
+slot limits. Interactive Codex sessions can delegate to the project roles when
+the user asks. Do not spawn extra agents merely because role files exist.
+
+Shared blockers automatically receive one investigation per unresolved occurrence.
+One specialist runs alongside matching/review, with at most two specialist jobs
+per batch by default. Unsuccessful investigations preserve findings and wait for
+an explicit retry; budget pauses preserve pending review/verification. Only the
+serial coordinator applies independently reviewed fixes after exact scratch,
+promoted-source, and private/canonical full DOL checks. Source/header/tooling
+fixes are permitted within the supplied scope; compiler pins, split layouts,
+original inputs, and the harness are outside automatic specialist edit scope.
+Changes to those decisions require a concrete finding for the user.

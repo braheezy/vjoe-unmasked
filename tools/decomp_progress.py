@@ -52,7 +52,8 @@ def begin_experiment(root: Path, unit: str, function: str, version: str,
     inputs = {}
     for relative in ("tools/decomp_function.py", "tools/relink.py",
                      "tools/decomp_progress.py", "tools/compiler_config.py",
-                     "config/GVJE08/compiler.json", "config/GVJE08/symbols.txt"):
+                     "config/GVJE08/compiler.json", "config/GVJE08/symbols.txt",
+                     f"build/GVJE08/obj/{unit}.o"):
         path = root / relative
         if path.is_file():
             inputs[relative] = digest(path.read_bytes())

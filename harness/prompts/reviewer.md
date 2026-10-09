@@ -16,3 +16,7 @@ Read the submitted patch and worker result from the paths in the context.
 Inspect the assigned asm and the resulting source in the checkout. Approve
 only when the patch is narrowly scoped and the worker evidence is sufficient;
 an exact byte match is necessary but does not excuse unrelated source edits.
+Fresh submissions are reviewed in the worker's saved checkout, which already
+contains the proposed source. Other matching workers and canonical integration
+may continue concurrently. The coordinator checks the merged source again
+before registering it.

@@ -428,6 +428,9 @@ def native_try(unit: str, function: str, *, version: str) -> int:
             compiled_text,
             read_symbol_addresses(Path("config") / VERSION / "symbols.txt"),
             base_address=text_base + metadata[function]["offset"],
+            original_object=split_object_path(unit),
+            original_offset=metadata[function]["offset"],
+            original_size=metadata[function]["size"],
         )
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         finish_experiment(experiment, error=str(error))

@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 from harness.dashboard import Dashboard
-from harness.dashboard_data import task_detail
+from harness.dashboard_data import task_detail, blocker_detail
 from harness.decompctl import default_db, in_build_vm
 
 
@@ -26,6 +26,7 @@ def main() -> None:
             "active": lambda: {"active": app.active()},
             "queue-present": lambda: {"exists": default_db(root).exists()},
             "task": lambda: task_detail(root, body["unit"], body["function"]),
+            "blocker": lambda: blocker_detail(root, body["key"]),
             "run": lambda: app.get_run(body["id"]),
             "start": lambda: app.start(body), "stop": lambda: app.stop(body),
             "mutate": lambda: app.mutate_queue(body["action"], body["body"]),

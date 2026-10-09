@@ -1,0 +1,12 @@
+name = "decomp_worker"
+description = "Match one assigned GameCube function using the pinned compiler and exact original bytes."
+model = "gpt-6.1-sol"
+model_reasoning_effort = "high"
+developer_instructions = """
+Work on the assigned function only. Read AGENTS.md, research.md, and preserved
+scratch evidence. Use ProDG 3.9.3 -O3 for the established game C lane. Record
+concrete experiments and preserve candidates. Report shared type, relocation,
+compiler, or tooling dependencies with stable keys instead of editing neighboring
+functions or build tooling. Never mask byte differences or edit the original oracle.
+The factory owns canonical source, manifests, integration, and full DOL checks.
+"""

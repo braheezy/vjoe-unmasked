@@ -110,6 +110,9 @@ class Dashboard:
                     record["summary"]["failure"] = failure_detail(text_file(path.parent / "output.log", 60000, tail=True))
             if record.get("options", {}).get("weekly_remaining_min") is not None:
                 record["weekly_budget"] = read_json(path.parent / "weekly-budget.json")
+            pipeline = read_json(path.parent / "pipeline.json")
+            if pipeline:
+                record["pipeline"] = pipeline
             result.append(record)
         return sorted(result, key=lambda r: r["created_at"], reverse=True)[:30]
 
@@ -167,6 +170,8 @@ class Dashboard:
                        "max_tasks": integer(body.get("max_tasks", 8), "Attempt budget", 1, 1000),
                        "max_attempts": integer(body.get("max_attempts", 3), "Attempts per function", 1, 20),
                        "agent_timeout_seconds": integer(body.get("agent_timeout_seconds", 900), "Worker time limit", 30, 7200),
+                       "max_blocker_investigations": integer(body.get("max_blocker_investigations", 2), "Specialist sessions", 0, 20),
+                       "blocker_timeout_seconds": integer(body.get("blocker_timeout_seconds", 1800), "Specialist time limit", 30, 7200),
                        "unit": body.get("unit") or None}
             if body.get("weekly_remaining_min") is not None:
                 options["weekly_remaining_min"] = integer(
@@ -249,6 +254,12 @@ class Dashboard:
                         if not isinstance(key, str) or not isinstance(evidence, str) or not evidence.strip():
                             raise ValueError("A blocker key and resolution evidence are required")
                         result = {"released": queue.resolve_blocker(key, evidence)}
+                    elif action == "investigate":
+                        from harness.blockers import retry_investigation
+                        key = body.get("key")
+                        if not isinstance(key, str) or not key.strip():
+                            raise ValueError("A blocker key is required")
+                        result = retry_investigation(queue, key)
                     else:
                         raise ValueError("Unknown action")
                 finally:
@@ -302,6 +313,11 @@ class Handler(BaseHTTPRequestHandler):
                 self.json(self.app.vm.request("task", body) if self.app.remote else task_detail(self.app.root, body["unit"], body["function"]))
             elif parsed.path == "/api/run":
                 self.json(self.app.get_run(query.get("id", [""])[0]))
+            elif parsed.path == "/api/blocker":
+                from harness.dashboard_data import blocker_detail
+                body = {"key": query.get("key", [""])[0]}
+                self.json(self.app.vm.request("blocker", body) if self.app.remote
+                          else blocker_detail(self.app.root, body["key"]))
             elif parsed.path in {"/", "/index.html", "/app.js", "/layout.js", "/style.css"}:
                 path = STATIC / ("index.html" if parsed.path == "/" else parsed.path[1:])
                 self.send(200, path.read_bytes(), mimetypes.guess_type(path.name)[0] or "text/plain")
@@ -332,6 +348,7 @@ class Handler(BaseHTTPRequestHandler):
                        "/api/vm/stop": lambda b: self.app.vm.change("down"),
                        "/api/queue/sync": lambda b: self.app.mutate_queue("sync", b),
                        "/api/task/release": lambda b: self.app.mutate_queue("release", b),
+                       "/api/blocker/investigate": lambda b: self.app.mutate_queue("investigate", b),
                        "/api/blocker/resolve": lambda b: self.app.mutate_queue("resolve", b)}
             action = actions.get(urlsplit(self.path).path)
             if not action:

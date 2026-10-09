@@ -13,6 +13,7 @@ let selectedRun = '', pending = false, connected = false, polling = false, mapSi
 let runLog = '', runLogId = '';
 let batchHistorySignature = '';
 let detailTask = null, detailRequest = 0, mapItems = [];
+let blockerRequest = 0;
 let vmState = null, vmPending = '', vmConnected = false, vmPolling = false, vmRequestError = '';
 const PAGE_SIZE = 12;
 
@@ -81,8 +82,15 @@ function runOutcome(run) {
 
 function runDetails(run) {
   const summary = run.summary, details = [];
+  if (['starting', 'running'].includes(run.status) && run.pipeline) {
+    const pipeline = run.pipeline;
+    details.push(`${count(pipeline.matching)} working · ${count(pipeline.reviewing)} reviewing · ${count(pipeline.integrating)} integrating`);
+    if (pipeline.investigating) details.push('1 blocker specialist active');
+    details.push(`${count(pipeline.integrated)} integrated`);
+  }
   if (Number.isInteger(summary?.integrated_this_run)) details.push(`${count(summary.integrated_this_run)} integrated`);
   if (Number.isInteger(summary?.dispatched)) details.push(`${count(summary.dispatched)} attempts`);
+  if (summary?.blockers_resolved) details.push(`${count(summary.blockers_resolved)} shared blockers resolved`);
   const usageDetails = weeklyBudgetDetails(run);
   if (usageDetails) details.push(usageDetails);
   if (summary?.halted_reason) details.push(summary.halted_reason);
@@ -207,7 +215,7 @@ function renderSummary() {
   $('inventory-caption').textContent = `${count(total.inventory_functions)} functions in the factory inventory`;
   $('blocked').textContent = count(total.statuses.blocked);
   const blockers = state.blockers.filter(b => b.status === 'open').length;
-  $('blocked-caption').textContent = `${blockers} open shared blocker${blockers === 1 ? '' : 's'} · inspect failed attempts`;
+  $('blocked-caption').textContent = `${blockers} shared blocker${blockers === 1 ? '' : 's'} · specialists investigate during batches`;
   $('function-count').textContent = count(total.inventory_functions);
   $('blocker-count').textContent = blockers;
   $('last-updated').textContent = `Updated ${new Date(state.updated_at).toLocaleTimeString()}`;
@@ -278,7 +286,13 @@ function renderFunctions() {
 function renderBlockers() {
   const historyOpen = $('blockers-list').querySelector('.resolved-history')?.open;
   const open = state.blockers.filter(b => b.status === 'open'), resolved = state.blockers.filter(b => b.status !== 'open');
-  const card = b => `<article class="blocker"><div class="blocker-heading"><h3>${escape(b.key)}</h3><span class="badge ${b.status === 'open' ? 'blocked' : 'integrated'}">${escape(b.status)}</span></div><p>${escape(b.summary)}</p>${b.resolution ? `<p><strong>Finding:</strong> ${escape(b.resolution)}</p>` : ''}<div class="blocker-heading"><small>${b.functions.length} affected function${b.functions.length === 1 ? '' : 's'} · ${escape(b.kind)}</small>${b.status === 'open' ? `<button class="button quiet small" style="font-size:11px" data-resolve="${escape(b.key)}" ${busy() ? 'disabled' : ''}>Record resolution</button>` : ''}</div></article>`;
+  const labels = {queued:'Queued', investigating:'Investigating', awaiting_review:'Awaiting review', reviewing:'Reviewing', awaiting_verification:'Awaiting verification', verifying:'Verifying', resolved:'Resolved', exhausted:'Investigation paused', needs_input:'Needs your input'};
+  const card = b => {
+    const job = b.investigation;
+    const status = b.status === 'resolved' ? 'Resolved' : labels[job?.state] || 'Queued for next batch';
+    const retry = b.status === 'open' && ['exhausted','needs_input'].includes(job?.state);
+    return `<article class="blocker"><div class="blocker-heading"><h3>${escape(b.key)}</h3><span class="badge ${b.status === 'open' ? 'blocked' : 'integrated'}">${escape(status)}</span></div><p>${escape(b.summary)}</p>${job?.summary ? `<p><strong>Investigation:</strong> ${escape(job.summary)}</p>` : ''}${job?.input_needed ? `<p><strong>Input needed:</strong> ${escape(job.input_needed)}</p>` : ''}${b.resolution ? `<p><strong>Finding:</strong> ${escape(b.resolution)}</p>` : ''}<div class="blocker-heading"><small>${b.functions.length} affected function${b.functions.length === 1 ? '' : 's'} · ${escape(b.kind)}</small><div><button class="button quiet small" data-blocker-log="${escape(b.key)}">View investigation</button>${retry ? `<button class="button quiet small" data-investigate="${escape(b.key)}" ${busy() ? 'disabled' : ''}>Retry investigation</button>` : ''}</div></div>${b.status === 'open' ? `<details><summary class="muted">Manual resolution</summary><p class="muted">Use after independently fixing and verifying this blocker.</p><button class="button quiet small" data-resolve="${escape(b.key)}" ${busy() ? 'disabled' : ''}>Record verified finding</button></details>` : ''}</article>`;
+  };
   $('blockers-list').innerHTML = (open.length ? open.map(card).join('')
     : '<p class="empty">No open shared blockers. Individual failed attempts are available under Functions → Blocked.</p>')
     + (resolved.length ? `<details class="resolved-history" ${historyOpen ? 'open' : ''}><summary>Resolved history (${resolved.length})</summary>${resolved.map(card).join('')}</details>` : '');
@@ -400,6 +414,8 @@ $('function-dialog').addEventListener('close', () => {detailRequest++; detailTas
 $('run-form').addEventListener('submit', async event => {
   event.preventDefault();
   const options = {kind:'factory', unit:$('run-unit').value, workers:Number($('workers').value), max_tasks:Number($('max-tasks').value), max_attempts:Number($('max-attempts').value), agent_timeout_seconds:Number($('timeout').value) * 60};
+  options.max_blocker_investigations = Number($('max-blocker-investigations').value);
+  options.blocker_timeout_seconds = Number($('blocker-timeout').value) * 60;
   if ($('weekly-remaining-min').value !== '') options.weekly_remaining_min = Number($('weekly-remaining-min').value);
   const result = await action('/api/run/start', options, 'Factory batch started.');
   if (result) {selectedRun = result.id; setTab('runs');}
@@ -429,7 +445,33 @@ $('copy-run-log').addEventListener('click', async () => {
     notify('Run log selected. Press Ctrl+C or ⌘C to copy.');
   }
 });
-$('blockers-list').addEventListener('click', event => {const button = event.target.closest('[data-resolve]'); if (!button) return; $('resolve-key').textContent = button.dataset.resolve; $('resolution-evidence').value = ''; $('resolve-error').textContent = ''; $('resolve-dialog').showModal();});
+$('blockers-list').addEventListener('click', async event => {
+  const inspect = event.target.closest('[data-blocker-log]');
+  if (inspect) {
+    const request = ++blockerRequest;
+    $('blocker-title').textContent = inspect.dataset.blockerLog;
+    $('blocker-log').textContent = 'Loading investigation…';
+    $('blocker-dialog').showModal();
+    try {
+      const detail = await api(`/api/blocker?key=${encodeURIComponent(inspect.dataset.blockerLog)}`);
+      if (request !== blockerRequest) return;
+      const job = detail.blocker.investigation;
+      $('blocker-log').textContent = [job?.summary, job?.input_needed, detail.result ? JSON.stringify(detail.result, null, 2) : '', detail.patch, detail.log].filter(Boolean).join('\n\n');
+    } catch (error) { if (request === blockerRequest) $('blocker-log').textContent = error.message; }
+    return;
+  }
+  const retry = event.target.closest('[data-investigate]');
+  if (retry) { await action('/api/blocker/investigate', {key:retry.dataset.investigate}, result => result.message); return; }
+  const button = event.target.closest('[data-resolve]');
+  if (!button) return;
+  $('resolve-key').textContent = button.dataset.resolve; $('resolution-evidence').value = ''; $('resolve-error').textContent = ''; $('resolve-dialog').showModal();
+});
+$('close-blocker').addEventListener('click', () => $('blocker-dialog').close());
+$('blocker-dialog').addEventListener('close', () => { blockerRequest++; });
+$('copy-blocker-log').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('blocker-log').textContent); notify('Investigation log copied.'); }
+  catch { notify('Clipboard unavailable. Select the investigation text to copy it.'); }
+});
 $('close-resolve').addEventListener('click', () => $('resolve-dialog').close());
 $('resolve-form').addEventListener('submit', async event => {
   event.preventDefault();

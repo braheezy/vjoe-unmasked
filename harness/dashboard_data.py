@@ -47,10 +47,39 @@ def read_ledger(root: Path) -> tuple[dict, list[dict], list[dict]]:
         tasks = {(row["unit"], row["function"]): dict(row)
                  for row in connection.execute("SELECT * FROM tasks")} if "tasks" in tables else {}
         blockers = [dict(row) for row in connection.execute("SELECT * FROM blockers")] if "blockers" in tables else []
+        if "blocker_investigations" in tables:
+            for blocker in blockers:
+                latest = connection.execute("""
+                    SELECT * FROM blocker_investigations WHERE blocker_key = ? AND generation = ?
+                    ORDER BY created_at DESC, rowid DESC LIMIT 1
+                """, (blocker["key"], blocker.get("generation", 0))).fetchone()
+                blocker["investigation"] = dict(latest) if latest else None
         links = [dict(row) for row in connection.execute("SELECT * FROM task_blockers")] if "task_blockers" in tables else []
         return tasks, blockers, links
     finally:
         connection.close()
+
+
+def blocker_detail(root: Path, key: str) -> dict:
+    _, blockers, _ = read_ledger(root)
+    blocker = next((b for b in blockers if b["key"] == key), None)
+    if blocker is None:
+        raise ValueError("Unknown blocker")
+    job = blocker.get("investigation")
+    if not job:
+        return {"blocker": blocker, "log": "Investigation will be queued when a batch runs."}
+    if not re.fullmatch(r"[a-f0-9]{32}", job["id"]):
+        raise ValueError("Invalid investigation ID")
+    directory = root / "build/GVJE08/harness/blockers" / job["id"]
+    logs = []
+    for name in ("specialist.events.jsonl", "review.events.jsonl", "verification.log"):
+        content = text_file(directory / name, 20000, tail=True)
+        if content:
+            logs.append(f"{name}\n{content}")
+    result = read_json(directory / "specialist.json")
+    return {"blocker": blocker, "log": "\n\n".join(logs) or "Waiting for the specialist session.",
+            "result": result, "review": read_json(directory / "review.json"),
+            "patch": text_file(directory / "fix.patch", 40000)}
 
 
 def coordinator_busy(root: Path) -> bool:

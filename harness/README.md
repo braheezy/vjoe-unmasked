@@ -121,9 +121,11 @@ That one command runs this pipeline until the lane is exhausted:
    contract.
 3. Successful exact byte matches become `submitted` with source-only patches.
    Every attempt preserves scratch source, headers, notes, compiler experiments,
-   usage when reported, and its classified outcome before removing the worktree.
-4. Read-only reviewer processes inspect submissions. Approved patches are
-   integrated one at a time. Partial codegen attempts and timeouts with a saved
+   usage when reported, and its classified outcome. Successful submissions keep
+   their worktree until review finishes.
+4. Read-only reviewer processes inspect each worker's saved source snapshot
+   while matching workers continue. Approved patches are integrated one at a
+   time, with a fresh canonical byte check. Partial codegen attempts and timeouts with a saved
    candidate and next experiment are resumed within `--max-attempts` (default 3).
    Rejected submissions also use that lifetime automatic retry ceiling.
 5. The coordinator runs the fast replacement check and, by default, the full
@@ -131,8 +133,27 @@ That one command runs this pipeline until the lane is exhausted:
 
 An integration failure or Codex infrastructure failure is a hard stop. The
 failed task is marked `blocked`, its artifacts remain available for diagnosis,
-and the factory does not keep retrying the same submission. Workers also
-serialize claims per source unit, since each unit is a monolithic C file.
+and the factory does not keep retrying the same submission. Different functions
+in the same source unit can run concurrently. Claims remain atomic per function;
+worktree snapshots and canonical integration share a source lock. Source patches
+retain their exact baseline blobs for three-way merging.
+
+`--workers` controls matching slots. Reviews have a separate pool of
+`max(1, workers // 2)` slots, so two matching workers can run alongside one
+reviewer. New matching work pauses when the pending submission count reaches
+twice the matching slot count (at least two). In-flight workers reserve attempts
+against `--max-tasks`; an unclaimed slot does not consume the budget. Manual stop
+drains assigned work and reviews; the weekly quota floor stops new matching and
+reviews while preserving submissions for the next batch. The dashboard shows
+live matching, review, integration, and integrated counts.
+
+Canonical replacement compiles use an object cache keyed by extracted C,
+compiler flags, source path, wibo, and the contents of the selected compiler
+toolchain. Per-key locks, atomic publication, and object hashes protect reuse.
+Relocations and exact byte checks still run against current inputs. The full
+relink prints how many objects were reused or compiled. Ninja's split rule uses
+`restat`, and the split input digest includes DTK, so an unchanged split does
+not trigger another full relink.
 Each worker and reviewer has a 15-minute wall-clock limit by default; use
 `TIMEOUT=SECONDS` or `--agent-timeout-seconds` to change it. A timeout blocks
 the attempt, saves its candidate, and stops the agent process group before
@@ -228,12 +249,79 @@ python3 harness/decompctl.py resolve-blocker tooling/relocations \
   --evidence "Describe the verified fix, command, result, and relevant artifact here."
 ```
 
-Resolution is an explicit coordinator operation after research/tooling work is
-verified. It records the finding and releases functions only when all their
-dependencies are resolved. Workers receive that finding as their next experiment
-and must recheck their candidates. This version does not automatically apply
-agent-written changes to shared build tools or infer that a prose claim resolves
-a blocker.
+During a batch, shared blockers are queued automatically for a dedicated
+specialist. Functions depending on them remain parked while unrelated matching
+continues. One specialist runs at a time, with two investigation jobs per batch
+by default. Each occurrence receives one automatic attempt; unresolved findings
+are retained rather than repeatedly consuming subscription usage. The dashboard
+shows Queued, Investigating, Reviewing, Verifying, Resolved, Investigation paused,
+or Needs your input. **View investigation** opens evidence, the patch, and logs.
+**Retry investigation** queues an explicit retry for the next batch.
+
+The specialist works in an isolated checkout with private generated build
+outputs. It can change Python tooling, shared headers, and declarations in
+affected C units. An independent read-only reviewer examines the patch. The
+serial coordinator merges it against current source in another fresh checkout,
+restores all affected candidates, runs exact scratch checks, promotes candidates
+there to check real source extraction, compiles all registered replacements, and
+requires the complete original DOL SHA1. Only the proposed shared fix is applied
+to canonical source, followed by canonical replacement checks and another full
+DOL comparison. Normal workers still own function promotion. Rejected canonical
+changes are restored; compiler pins, splits, original inputs, and harness edits
+are outside the automatic fix scope.
+
+All agents use the guest's existing ChatGPT Codex authentication. Specialist and
+review admission obey the same optional weekly floor. Assigned agents save their
+work; a proposal paused before review resumes on the next batch. Local verification
+can finish without further model usage. Specialist sessions are separate from
+the function attempt budget and have their own visible limits under **Run limits**:
+
+```sh
+python3 harness/decompctl.py factory --max-tasks 32 --max-blocker-investigations 2 --blocker-timeout-seconds 1800
+python3 harness/decompctl.py investigate-blocker types/redhot/movie/example
+task decomp-factory MAX_TASKS=32 MAX_BLOCKERS=2 BLOCKER_TIMEOUT=1800
+```
+
+Set `--max-blocker-investigations 0` to disable specialist admission. The timeout
+bounds each specialist/reviewer process and the complete verification stage.
+Investigations and their immutable evidence directories live under
+`build/GVJE08/harness/blockers/<id>/`; an interrupted agent does not restart
+blindly. Pending review and verification survive batch changes. A blocker
+reopened after verified resolution starts a new occurrence.
+
+Manual resolution remains available for an independently verified fix. It
+records the finding and releases functions only when all dependencies are
+resolved. Worker prose alone never counts as automatic resolution.
+
+### Role and model configuration
+
+`.codex/agents/*.toml` is the shared definition for native Codex subagents and
+factory sessions. The initial choices, available in the guest model catalog, are:
+
+| Role | Model | Reasoning |
+| --- | --- | --- |
+| `decomp_worker` | `gpt-6.1-sol` | high |
+| `reviewer` | `gpt-6-luna` | high |
+| `blocker_specialist` | `gpt-6.1-sol` | xhigh |
+| `blocker_reviewer` | `gpt-6.1-sol` | high |
+| `region_researcher` | `gpt-6.1-sol` | xhigh |
+
+These are starting choices, not measured throughput winners. Edit `model` and
+`model_reasoning_effort` in a role file. Explicit CLI `--model` overrides role
+model selection for that run. The harness applies role instructions and settings
+to `codex exec` directly and disables nested spawning to enforce its slot limits.
+Interactive Codex can spawn the same custom roles from `.codex/agents/` with a
+two-child concurrency cap in `.codex/config.toml`. For example:
+
+```text
+Use region_researcher to identify unknown/game_systems_3 with the project skill.
+```
+
+Region research remains standalone; it is not automatically scheduled by the
+function factory and does not apply splits without an explicit request.
+
+See the [official custom-agent documentation](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agents)
+for interactive Codex role configuration.
 
 ## Validation
 

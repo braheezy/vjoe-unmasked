@@ -1,0 +1,328 @@
+"""Keep matching slots busy while reviews and serial integration progress."""
+from __future__ import annotations
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+import threading
+import time
+
+from tools.decomp_progress import atomic_json
+
+
+def run_pipeline(args, root: Path, db_path: Path) -> dict:
+    # Import lazily: decompctl exposes the existing worker/reviewer/integrator
+    # entry points and imports this scheduler only when starting a factory.
+    from harness.decompctl import (
+        Queue, default_owner, run_worker, run_review, integrate_submissions,
+        remove_worker_workspace, utc_now,
+    )
+    from harness.blockers import enqueue_investigations, pending_jobs, investigate, verify_fix
+
+    source_lock = threading.RLock()
+    halt_event = threading.Event()
+    abort_event = threading.Event()
+    wake = threading.Event()
+    budget = getattr(args, "_weekly_budget", None)
+    stop_file = getattr(args, "stop_file", None)
+    status_path = (Path(stop_file).parent if stop_file else
+                   root / "build/GVJE08/harness") / "pipeline.json"
+    reviewer_limit = max(1, args.workers // 2)
+    pending_limit = max(2, args.workers * 2)
+    worker_pool = ThreadPoolExecutor(max_workers=args.workers)
+    reviewer_pool = ThreadPoolExecutor(max_workers=reviewer_limit)
+    integration_pool = ThreadPoolExecutor(max_workers=1)
+    specialist_pool = ThreadPoolExecutor(max_workers=1)
+    specialist = None
+    specialist_limit = getattr(args, "max_blocker_investigations", 2)
+    specialist_args = argparse.Namespace(**vars(args))
+    specialist_args._source_lock = source_lock
+    specialist_args._halt_event = halt_event
+    specialist_args._abort_event = abort_event
+    specialist_args.stop_file = stop_file
+    workers, reviews = {}, {}
+    integration = None
+    retained = set()
+    queue = Queue(db_path)
+    progress = dict(dispatched=0, integrated_this_run=0, retried_after_review=0,
+                    resumed_partial_attempts=0, review_failures=0, integration_failures=0,
+                    rounds=0, interrupted=False, stopped=False, stop_reason=None,
+                    halted_reason=None)
+    progress.update(blocker_investigations=0, blockers_resolved=0, blocker_fixes_rejected=0)
+    metrics = dict(worker_limit=args.workers, reviewer_limit=reviewer_limit,
+                   pending_limit=pending_limit, peak_matching=0,
+                   worker_seconds=0.0, review_seconds=0.0, integration_seconds=0.0)
+    last_status = None
+    sequence = 0
+    owner = args.owner or default_owner()
+
+    def stop_requested():
+        if budget is not None and budget.stop_requested.is_set():
+            progress.update(stopped=True, stop_reason=budget.snapshot()["stop_reason"])
+            return True
+        if stop_file and Path(stop_file).exists():
+            progress.update(stopped=True, stop_reason="user requested stop")
+            return True
+        return False
+
+    def halt(reason):
+        if progress["halted_reason"] is None:
+            progress["halted_reason"] = reason
+            print(f"decompctl: halting factory after {reason}; active work will be saved", flush=True)
+        halt_event.set()
+
+    def match(worker_args):
+        started = time.monotonic()
+        worker_queue = Queue(db_path)
+        code = 2
+        try:
+            code = run_worker(worker_args, root, worker_queue)
+        except ValueError as error:
+            if str(error) == "no ready task matches the requested filters":
+                code = 0
+            else:
+                print(f"decompctl: worker setup failed: {error}", flush=True)
+        except Exception as error:
+            print(f"decompctl: worker failed: {error}", flush=True)
+        finally:
+            worker_queue.close()
+        workspace = getattr(worker_args, "_worker_workspace", None)
+        saved = getattr(worker_args, "_worker_captured", False)
+        return (int(hasattr(worker_args, "_worker_row")), code,
+                time.monotonic() - started, Path(workspace) if saved and workspace else None)
+
+    def review(row):
+        if budget is not None and budget.stop_requested.is_set():
+            return None, 0.0
+        review_queue = Queue(db_path)
+        workspace = Path(row["worktree_path"]) if row["worktree_path"] else None
+        review_args = argparse.Namespace(
+            unit=row["unit"], function=row["function"], codex=args.codex, model=args.model,
+            sandbox="read-only", approval="never", agent_timeout_seconds=args.agent_timeout_seconds,
+            workspace=workspace if workspace and workspace.exists() else root,
+            _abort_event=abort_event,
+        )
+        started = time.monotonic()
+        try:
+            code = run_review(review_args, root, review_queue)
+        except Exception as error:
+            print(f"decompctl: review failed for {row['unit']}/{row['function']}: {error}", flush=True)
+            code = 2
+        finally:
+            review_queue.close()
+        # Fresh workers retain their promoted checkout for a consistent review.
+        # Archived submissions from an earlier run use the canonical checkout.
+        if workspace and workspace.exists():
+            with source_lock:
+                remove_worker_workspace(root, workspace)
+        return code, time.monotonic() - started
+
+    def merge():
+        with source_lock:
+            started = time.monotonic()
+            result = integrate_submissions(args, root, db_path)
+            if result[2]:
+                # Close admission before a worker waiting on this lock can
+                # snapshot and claim after a failed canonical integration.
+                halt_event.set()
+            return result, time.monotonic() - started
+
+    def merge_blocker(job):
+        with source_lock:
+            started = time.monotonic()
+            accepted = verify_fix(specialist_args, root, db_path, job)
+            if getattr(specialist_args, "_blocker_rollback", False):
+                args._blocker_rollback = True
+            return {"blocker_resolved": accepted}, time.monotonic() - started
+
+    def submit(pool, function, *parameters):
+        future = pool.submit(function, *parameters)
+        future.add_done_callback(lambda _: wake.set())
+        return future
+
+    def record_worker(future):
+        claimed, code, elapsed, workspace = future.result()
+        progress["dispatched"] += claimed
+        metrics["worker_seconds"] += elapsed
+        if workspace:
+            retained.add(workspace)
+        if code == 2 and not progress["interrupted"]:
+            halt("worker infrastructure failure")
+
+    def record_review(future):
+        code, elapsed = future.result()
+        metrics["review_seconds"] += elapsed
+        if code == 1:
+            progress["review_failures"] += 1
+        elif code == 2 and not progress["interrupted"]:
+            halt("review infrastructure failure")
+
+    def record_integration(future):
+        result, elapsed = future.result()
+        if isinstance(result, dict):
+            progress["blockers_resolved"] += int(result["blocker_resolved"])
+            progress["blocker_fixes_rejected"] += int(not result["blocker_resolved"])
+            metrics["integration_seconds"] += elapsed
+            return
+        integrated, retried, failures = result
+        progress["integrated_this_run"] += integrated
+        progress["retried_after_review"] += retried
+        progress["integration_failures"] += failures
+        metrics["integration_seconds"] += elapsed
+        if failures:
+            halt("integration failure" if args._failure_detail else "review retry limit")
+
+    def publish(submitted):
+        nonlocal last_status
+        metrics["peak_matching"] = max(metrics["peak_matching"], len(workers))
+        state = dict(matching=len(workers), reviewing=len(reviews), integrating=int(integration is not None),
+                     investigating=int(specialist is not None),
+                     blocker_investigations=progress["blocker_investigations"],
+                     blockers_resolved=progress["blockers_resolved"],
+                     pending=submitted, dispatched=progress["dispatched"],
+                     integrated=progress["integrated_this_run"], **metrics)
+        if state != last_status:
+            atomic_json(status_path, {**state, "updated_at": utc_now()})
+            last_status = state
+
+    try:
+        while True:
+            wake.clear()
+            stop = stop_requested()
+            if specialist is not None and specialist.done():
+                specialist.result()
+                specialist = None
+            for future in list(workers):
+                if not future.done():
+                    continue
+                record_worker(future)
+                del workers[future]
+            for future in list(reviews):
+                if not future.done():
+                    continue
+                record_review(future)
+                del reviews[future]
+            if integration is not None and integration.done():
+                record_integration(integration)
+                integration = None
+
+            rows = queue.list_rows(unit=args.unit, limit=100000, status="submitted")
+            reviews_allowed = not halt_event.is_set() and not (budget and budget.stop_requested.is_set())
+            if reviews_allowed and not args.skip_review:
+                reviewing = set(reviews.values())
+                for row in rows:
+                    key = row["unit"], row["function"]
+                    if len(reviews) >= reviewer_limit:
+                        break
+                    if row["review_status"] == "unreviewed" and key not in reviewing:
+                        reviews[submit(reviewer_pool, review, row)] = key
+            blocker_proposals = pending_jobs(queue, args.unit, states=("awaiting_verification",))
+            if not halt_event.is_set() and integration is None and blocker_proposals:
+                integration = submit(integration_pool, merge_blocker, blocker_proposals[0])
+            elif not halt_event.is_set() and integration is None and any(
+                args.skip_review or row["review_status"] in {"approved", "rejected"} for row in rows
+            ):
+                integration = submit(integration_pool, merge)
+
+            ready = 0
+            if not stop and not halt_event.is_set():
+                if specialist_limit:
+                    enqueue_investigations(queue, args.unit)
+                jobs = pending_jobs(queue, args.unit)
+                if specialist is None and progress["blocker_investigations"] < specialist_limit and jobs:
+                    specialist = submit(specialist_pool, investigate, specialist_args, root, db_path, jobs[0])
+                    progress["blocker_investigations"] += 1
+                progress["resumed_partial_attempts"] += queue.resume_candidates(
+                    unit=args.unit, max_attempts=args.max_attempts,
+                    max_stagnant=getattr(args, "max_stagnant_attempts", 2),
+                )
+                ready = queue.dispatchable_count(args.unit)
+                # In-flight workers reserve attempts before they claim. The
+                # actual counter advances only for successfully claimed tasks.
+                allowance = (args.max_tasks - progress["dispatched"] - len(workers)
+                             if args.max_tasks else args.workers)
+                capacity = min(args.workers - len(workers), ready, allowance)
+                if len(rows) >= pending_limit:
+                    capacity = 0
+                if capacity > 0:
+                    progress["rounds"] += 1
+                for _ in range(max(0, capacity)):
+                    sequence += 1
+                    worker_args = argparse.Namespace(
+                        unit=args.unit, function=None, owner=f"{owner}-{sequence}", compiler="prodg",
+                        codex=args.codex, model=args.model, sandbox=args.sandbox, approval=args.approval,
+                        agent_timeout_seconds=args.agent_timeout_seconds, stop_file=stop_file,
+                        _weekly_budget=budget, _source_lock=source_lock, _halt_event=halt_event,
+                        _retain_workspace=True,
+                        _abort_event=abort_event,
+                    )
+                    workers[submit(worker_pool, match, worker_args)] = worker_args
+            publish(len(rows))
+            if not workers and not reviews and integration is None and specialist is None:
+                # A budget pause or infrastructure failure retains unreviewed
+                # submissions. Manual stop and attempt exhaustion drain reviews.
+                if (stop or halt_event.is_set() or ready == 0
+                        or (args.max_tasks and progress["dispatched"] >= args.max_tasks)):
+                    break
+            wake.wait(timeout=1)
+    except KeyboardInterrupt:
+        progress["interrupted"] = True
+        halt_event.set()
+        abort_event.set()
+    except Exception as error:
+        args._failure_detail = {"task": "Factory", "stage": "Pipeline",
+                               "message": str(error), "diagnostic": str(error)}
+        halt("pipeline infrastructure failure")
+    finally:
+        # Assigned agents finish and save results. No new claim/review is admitted
+        # after a stop; never discard a candidate merely because a quota was hit.
+        worker_pool.shutdown(wait=True)
+        reviewer_pool.shutdown(wait=True)
+        specialist_pool.shutdown(wait=True)
+        integration_pool.shutdown(wait=True)
+        if specialist is not None and not specialist.cancelled():
+            try:
+                specialist.result()
+            except Exception as error:
+                print(f"decompctl: specialist cleanup failed: {error}", flush=True)
+                halt("specialist cleanup failure")
+        # An interruption can leave completions unconsumed by the main loop.
+        for future in workers:
+            if not future.cancelled():
+                try:
+                    record_worker(future)
+                except Exception as error:
+                    print(f"decompctl: worker cleanup failed: {error}", flush=True)
+        for future in reviews:
+            if not future.cancelled():
+                try:
+                    record_review(future)
+                except Exception as error:
+                    print(f"decompctl: review cleanup failed: {error}", flush=True)
+        if integration is not None and not integration.cancelled():
+            try:
+                record_integration(integration)
+            except Exception as error:
+                print(f"decompctl: integration cleanup failed: {error}", flush=True)
+        for workspace in retained:
+            if workspace.exists():
+                try:
+                    remove_worker_workspace(root, workspace)
+                except Exception as error:
+                    print(f"decompctl: retained workspace cleanup failed: {error}", flush=True)
+                    halt("workspace cleanup failure")
+        stop_requested()
+        pending = len(queue.list_rows(unit=args.unit, limit=100000, status="submitted"))
+        queue.close()
+    progress["pipeline"] = {**metrics, "worker_seconds": round(metrics["worker_seconds"], 2),
+                            "review_seconds": round(metrics["review_seconds"], 2),
+                            "integration_seconds": round(metrics["integration_seconds"], 2)}
+    atomic_json(status_path, {**metrics, "matching": 0, "reviewing": 0,
+                             "investigating": 0,
+                             "blocker_investigations": progress["blocker_investigations"],
+                             "blockers_resolved": progress["blockers_resolved"],
+                             "integrating": 0, "pending": pending,
+                             "dispatched": progress["dispatched"],
+                             "integrated": progress["integrated_this_run"],
+                             "updated_at": utc_now()})
+    return progress

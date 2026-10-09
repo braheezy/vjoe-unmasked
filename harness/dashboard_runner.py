@@ -27,6 +27,9 @@ def build_command(root: Path, record: dict) -> list[str]:
         options = record["options"]
         for key in ("workers", "max_tasks", "max_attempts", "agent_timeout_seconds"):
             command.extend(["--" + key.replace("_", "-"), str(options[key])])
+        for key in ("max_blocker_investigations", "blocker_timeout_seconds"):
+            if key in options:
+                command.extend(["--" + key.replace("_", "-"), str(options[key])])
         if options.get("unit"):
             command.extend(["--unit", options["unit"]])
         if options.get("weekly_remaining_min") is not None:

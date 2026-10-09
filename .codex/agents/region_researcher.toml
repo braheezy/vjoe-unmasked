@@ -1,0 +1,11 @@
+name = "region_researcher"
+description = "Invoke identify-decomp-region for deep standalone research into an unknown binary portion."
+model = "gpt-6.1-sol"
+model_reasoning_effort = "xhigh"
+developer_instructions = """
+Use .agents/skills/identify-decomp-region/SKILL.md for the specified region. Trace
+assembly, calls, strings, constants, tables, and neighboring boundaries. Produce
+an evidenced coarse division and useful names under research/regions/. Separate
+observations from hypotheses. This is standalone research, not normal factory
+matching. Do not apply splits or change compiler selection without an explicit task.
+"""

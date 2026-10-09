@@ -250,7 +250,38 @@ INCLUDE_ASM(fn_800E1C04)
 #include "asm/nonmatchings/redhot/main_or_core/fn_800E1C04.s"
 }
 
-INCLUDE_ASM(fn_800E1D5C)
-{
-#include "asm/nonmatchings/redhot/main_or_core/fn_800E1D5C.s"
+extern int fn_801CBF40(void);
+
+extern void fn_800E1C04(void);
+
+extern void fn_801CEE98(int);
+
+extern void fn_801CECFC(void);
+
+extern void fn_801CE00C(void);
+
+extern void fn_801EA14C(void);
+
+extern void fn_801EA2BC(void);
+
+extern void fn_801CFD0C(unsigned int);
+
+extern void fn_801C1BD8(int, int, int);
+
+void fn_800E1D5C(void) {
+    if (!(lbl_803381B4[0] & 0x200) ||
+        (fn_801CBF40() == 1 && !(lbl_803381B4[0] & 0x2000000))) {
+        fn_800E1C04();
+    } else {
+        fn_801CEE98(1);
+        fn_801CECFC();
+        fn_801CE00C();
+        fn_801EA14C();
+        fn_801EA2BC();
+        fn_801CFD0C(0xf0000000);
+        if (lbl_803381B4[0] & 0x2000000)
+            fn_801C1BD8(1, 0, 1);
+        else
+            fn_801C1BD8(1, 0, 0);
+    }
 }

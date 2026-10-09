@@ -71,6 +71,9 @@ def check_replacement(replacement: FunctionReplacement) -> bool:
         text,
         read_symbol_addresses(Path("config") / VERSION / "symbols.txt"),
         base_address=text_base + start,
+        original_object=obj_path,
+        original_offset=start,
+        original_size=expected_size,
     )
 
     expected = read_asm_function_bytes(asm_path, replacement.name)

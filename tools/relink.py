@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 import argparse
+import fcntl
+import hashlib
+from functools import lru_cache
 import platform
 import os
 import json
@@ -10,6 +13,7 @@ import shutil
 import struct
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -33,6 +37,17 @@ FUNCTION_RE = re.compile(r"^\.fn\s+([^,\s]+)")
 FUNCTION_DEFINITION_RE = re.compile(r"^[A-Za-z_][\w\s\*]*\b(?P<name>[A-Za-z_]\w*)\s*\(")
 SYMBOL_ADDRESS_RE = re.compile(r"^(\S+) = \.\w+:0x([0-9A-F]+);")
 SDA_BASE = 0x8033F660
+COMPILE_CACHE_COUNTS = {"hits": 0, "misses": 0}
+
+
+@lru_cache(maxsize=256)
+def _tool_digest(path: str, size: int, mtime_ns: int) -> str:
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def tool_digest(path: Path) -> str:
+    stat = path.stat()
+    return _tool_digest(str(path.resolve()), stat.st_size, stat.st_mtime_ns)
 
 
 def run(args: list[str | Path], *, env: dict[str, str] | None = None, check: bool = True) -> subprocess.CompletedProcess[str]:
@@ -66,7 +81,9 @@ def ensure_tool(tool: str, path: Path, tag: str) -> None:
 def ensure_prodg_config(path: Path) -> Path:
     path.mkdir(parents=True, exist_ok=True)
     sn_ini = path / "sn.ini"
-    sn_ini.write_text("assembler_name=ngcasm.exe\nopt_assembler_name=ngcasm.exe\n")
+    content = "assembler_name=ngcasm.exe\nopt_assembler_name=ngcasm.exe\n"
+    if not sn_ini.exists() or sn_ini.read_text() != content:
+        sn_ini.write_text(content)
     return path
 
 
@@ -242,14 +259,32 @@ def apply_compiled_relocations(
     symbols: dict[str, int],
     *,
     base_address: int = 0,
+    original_object: Path | None = None,
+    original_offset: int = 0,
+    original_size: int = 0,
 ) -> None:
+    relocations = read_elf_relocations(object_path, ".rela.text")
+    local_rodata = [r for r in relocations
+                    if r["symbol_section"] == ".rodata"
+                    and str(r["symbol_name"]) not in symbols]
+    literal_targets = {}
+    if local_rodata:
+        if original_object is None or original_size <= 0:
+            raise ValueError(f"Local .rodata requires original function context: {object_path}")
+        literal_targets = map_local_rodata(
+            object_path, local_rodata, original_object, original_offset, original_size, symbols,
+        )
+
     def relocation_target(relocation: dict[str, int | str]) -> int:
         symbol_name = str(relocation["symbol_name"])
+        if relocation["symbol_section"] == ".rodata" and symbol_name not in symbols:
+            offset = int(relocation["symbol_value"]) + int(relocation["addend"])
+            return literal_targets[offset]
         if symbol_name in symbols:
             return symbols[symbol_name] + int(relocation["addend"])
         return int(relocation["symbol_value"]) + int(relocation["addend"])
 
-    for relocation in read_elf_relocations(object_path, ".rela.text"):
+    for relocation in relocations:
         offset = int(relocation["offset"])
         relocation_type = int(relocation["type"])
         instruction = struct.unpack_from(">I", text, offset)[0]
@@ -283,6 +318,60 @@ def apply_compiled_relocations(
         else:
             raise ValueError(f"Unsupported local relocation type {relocation_type} in {object_path}")
         struct.pack_into(">I", text, offset, instruction)
+
+
+def map_local_rodata(
+    compiled: Path,
+    relocations: list[dict[str, int | str]],
+    original: Path,
+    function_offset: int,
+    function_size: int,
+    addresses: dict[str, int],
+) -> dict[int, int]:
+    """Reuse evidenced original literals; never infer addresses from expected opcodes.
+
+    Only relocation-free 4/8-byte constants referenced by this original function
+    are eligible. Equal bytes must identify exactly one linked address. This
+    preserves the original data objects while compiling literal C expressions.
+    """
+    pool = read_elf_section_data(compiled, ".rodata")
+    if read_elf_relocations(compiled, ".rela.rodata"):
+        raise ValueError(f"Relocatable local .rodata is not a literal pool: {compiled}")
+    offsets = sorted({int(r["symbol_value"]) + int(r["addend"]) for r in relocations})
+    original_data = original.read_bytes()
+    sections = read_elf_sections(original_data, original)
+    original_symbols = read_elf_symbols(original, original_data, sections)
+    original_pool = read_elf_section_data(original, ".rodata")
+    data_relocations = read_elf_relocations(original, ".rela.rodata")
+    references = [r for r in read_elf_relocations(original, ".rela.text")
+                  if function_offset <= int(r["offset"]) < function_offset + function_size
+                  and r["symbol_section"] == ".rodata"]
+    mapped = {}
+    for index, offset in enumerate(offsets):
+        end = offsets[index + 1] if index + 1 < len(offsets) else len(pool)
+        width = end - offset
+        if offset < 0 or end > len(pool) or width not in {4, 8}:
+            raise ValueError(f"Unsupported local literal extent .rodata+0x{offset:X}: {compiled}")
+        literal = pool[offset:end]
+        candidates = set()
+        for reference in references:
+            symbol = original_symbols[int(reference["symbol_index"])]
+            name = str(symbol["name"])
+            start = int(symbol["value"])
+            if (int(reference["addend"]) != 0 or int(symbol["size"]) != width
+                    or name not in addresses or start + width > len(original_pool)):
+                continue
+            if any(start <= int(r["offset"]) < start + width for r in data_relocations):
+                continue
+            if original_pool[start:start + width] == literal:
+                candidates.add(addresses[name])
+        if len(candidates) != 1:
+            raise ValueError(
+                f"Local .rodata+0x{offset:X} ({literal.hex()}): "
+                f"expected one original literal address, found {len(candidates)} in {original}"
+            )
+        mapped[offset] = candidates.pop()
+    return mapped
 
 
 def read_function_metadata(asm_path: Path) -> dict[str, dict[str, int]]:
@@ -382,18 +471,48 @@ def compile_prodg_function(
 
     temp_source = output.with_suffix(".c")
     temp_source.parent.mkdir(parents=True, exist_ok=True)
-    temp_source.write_text(extract_c_function(source, function_name))
-    run(
-        [
-            wibo,
-            prodg / "ngccc.exe",
-            *prodg_flags(),
-            "-o",
-            output,
-            temp_source,
-        ],
-        env={"SN_NGC_PATH": prodg.as_posix()},
-    )
+    code = extract_c_function(source, function_name)
+    if not temp_source.exists() or temp_source.read_text() != code:
+        temp_source.write_text(code)
+    flags = prodg_flags()
+    inputs = {
+        "schema": 1, "source": code, "source_path": temp_source.as_posix(),
+        "cwd": str(Path.cwd()), "version": version, "flags": flags,
+        "wibo": tool_digest(wibo),
+        "toolchain": {path.relative_to(prodg).as_posix(): tool_digest(path)
+                      for path in sorted(prodg.rglob("*")) if path.is_file()},
+    }
+    key = hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()
+    cache = Path("build") / VERSION / "compiler-cache"
+    cache.mkdir(parents=True, exist_ok=True)
+    cached_object = cache / f"{key}.o"
+    receipt = cache / f"{key}.json"
+    # Identical inputs may be requested concurrently. Publish complete objects
+    # and receipts only after successful compilation; corrupt objects are misses.
+    with (cache / f"{key}.lock").open("a+") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        valid = False
+        try:
+            saved = json.loads(receipt.read_text())
+            valid = (isinstance(saved, dict) and saved.get("key") == key and
+                     hashlib.sha256(cached_object.read_bytes()).hexdigest() == saved.get("object_sha256"))
+        except (OSError, ValueError):
+            pass
+        if valid:
+            COMPILE_CACHE_COUNTS["hits"] += 1
+        else:
+            with tempfile.TemporaryDirectory(prefix="compile-", dir=cache) as directory:
+                candidate = Path(directory) / output.name
+                run([wibo, prodg / "ngccc.exe", *flags, "-o", candidate, temp_source],
+                    env={"SN_NGC_PATH": prodg.as_posix()})
+                digest = hashlib.sha256(candidate.read_bytes()).hexdigest()
+                candidate.replace(cached_object)
+                temporary_receipt = Path(directory) / "receipt.json"
+                temporary_receipt.write_text(json.dumps({"key": key, "object_sha256": digest,
+                                                       "function": function_name, "version": version}) + "\n")
+                temporary_receipt.replace(receipt)
+            COMPILE_CACHE_COUNTS["misses"] += 1
+        shutil.copy2(cached_object, output)
 
 
 def compile_prodg_source(
@@ -465,6 +584,9 @@ def compile_function_replacements(
                 text,
                 symbols,
                 base_address=text_base + metadata[function_name]["offset"],
+                original_object=build_dir / "obj" / f"{unit}.o",
+                original_offset=metadata[function_name]["offset"],
+                original_size=expected_size,
             )
             section_patches[metadata[function_name]["offset"]] = bytes(text)
 
@@ -580,6 +702,8 @@ def main() -> None:
         build_dir=build_dir,
         replacements=load_function_replacements(Path("config") / VERSION / "functions.json"),
     )
+    print(f"Replacement compiler cache: {COMPILE_CACHE_COUNTS['hits']} reused, "
+          f"{COMPILE_CACHE_COUNTS['misses']} compiled", flush=True)
 
     object_patches = {
         "build/GVJE08/obj/runtime/init.o": (
