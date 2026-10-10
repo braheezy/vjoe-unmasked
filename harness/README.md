@@ -350,6 +350,28 @@ Each worker still produces a successful exact byte match as a prerequisite;
 the factory does not promote semantic guesses. Failed or incomplete workers
 become `blocked` with their event log and evidence preserved.
 
+### Retrying a failed review
+
+A worker match and a completed review are separate stages. A reviewer process
+failure preserves the patch and does not require rematching the function. The
+pipeline retries a failed reviewer once; review sessions have a separate counter
+from function attempts. If review still cannot complete, the matched patch stays
+blocked for an explicit retry, with its actual process diagnostic and logs.
+
+The function dialog shows saved matched C (or the saved patch) even when an old
+imported attempt has no scratch checkpoint. **Retry review** queues the preserved
+match for the next batch, including while another batch is running. This request
+does not change the active coordinator's task ownership. The next batch restores
+it to review without spending a function attempt. The reviewer sees a fresh
+isolated checkout with the patch applied and a new promoted-source byte receipt.
+Legacy patches can be reconstructed only when they replace exactly the assigned
+assembly block; unrelated/multiple-hunk edits are not silently reconstructed.
+Integration still requires approval, a fresh canonical byte check, and the final
+full DOL comparison. Prior patches and failed reviewer receipts remain archived.
+
+`decompctl.py release UNIT FUNCTION` also preserves a matched patch by queueing
+review retry. Ordinary incomplete functions still return to the matching queue.
+
 `run-many` currently dispatches only the ProDG C lane. `redhot/snd_seq2` is
 classified as `unclassified` because the project research identifies it as C++;
 it remains visible in the queue but is not claimed by the default worker.

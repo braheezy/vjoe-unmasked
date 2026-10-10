@@ -44,6 +44,7 @@ from tools.decomp_progress import atomic_json
 from tools.compiler_config import DEFAULT_PRODG_VERSION, prodg_flags
 from harness.weekly_budget import WeeklyBudget
 from harness.agent_roles import role_arguments
+from harness.review_recovery import review_retry_available, prepare_review_workspace, review_diagnostic
 
 
 VERSION = "GVJE08"
@@ -416,6 +417,8 @@ class Queue:
                 "checkpoint_path": "TEXT",
                 "best_mismatched_bytes": "INTEGER",
                 "stagnant_attempts": "INTEGER NOT NULL DEFAULT 0",
+                "focused_run_id": "TEXT",
+                "review_attempts": "INTEGER NOT NULL DEFAULT 0",
             }.items():
                 if name not in columns:
                     self.connection.execute(f"ALTER TABLE tasks ADD COLUMN {name} {definition}")
@@ -544,7 +547,7 @@ class Queue:
                 UPDATE tasks
                 SET status = 'claimed', owner = ?, claimed_at = ?, attempts = attempts + 1,
                     updated_at = ?, worktree_path = ?, review_status = 'unreviewed',
-                    review_path = NULL, last_failure = NULL
+                    review_path = NULL, review_attempts = 0, last_failure = NULL
                 WHERE unit = ? AND function = ?
                 """,
                 (
@@ -721,7 +724,7 @@ class Queue:
             self.connection.execute(
                 """
                 UPDATE tasks
-                SET review_status = ?, review_path = ?, updated_at = ?
+                SET review_status = ?, review_path = ?, last_failure = NULL, updated_at = ?
                 WHERE unit = ? AND function = ?
                 """,
                 (status, str(review_path), utc_now(), unit, function),
@@ -754,6 +757,18 @@ class Queue:
                 """,
                 (reason, utc_now(), unit, function),
             )
+
+    def retry_review(self, root: Path, unit: str, function: str) -> None:
+        row = self.get(unit, function)
+        if not review_retry_available(root, row):
+            raise ValueError("No preserved matched patch is available for a review retry")
+        with self.connection:
+            self.connection.execute("""
+                UPDATE tasks SET status = 'submitted', owner = NULL, claimed_at = NULL,
+                    review_status = 'unreviewed', review_path = NULL, review_attempts = 0,
+                    last_failure = NULL, updated_at = ?
+                WHERE unit = ? AND function = ? AND status = 'blocked'
+            """, (utc_now(), unit, function))
 
     def quarantine_submitted(self, unit: str, function: str, *, reason: str) -> None:
         """Stop retrying a submitted artifact while retaining its evidence."""
@@ -930,6 +945,12 @@ def print_json(value: Any) -> None:
 
 
 def create_worker_workspace(root: Path, row: sqlite3.Row) -> Path:
+    from harness.source_lock import source_lock
+    with source_lock(root):
+        return _create_worker_workspace(root, row)
+
+
+def _create_worker_workspace(root: Path, row: sqlite3.Row) -> Path:
     workspace = Path(row["worktree_path"])
     if workspace.exists():
         return workspace
@@ -947,7 +968,7 @@ def create_worker_workspace(root: Path, row: sqlite3.Row) -> Path:
     )
 
     baseline_diff = subprocess.run(
-        ["git", "diff", "--binary"],
+        ["git", "diff", "HEAD", "--binary"],
         cwd=root,
         check=True,
         stdout=subprocess.PIPE,
@@ -1283,6 +1304,11 @@ def render_reviewer_prompt(
             "task": row_context(root, row),
             "artifact": str(artifact),
             "worker_result": row["result_path"],
+            "recovery_byte_check": str(artifact.with_suffix(".bytecheck.json"))
+                if artifact.with_suffix(".bytecheck.json").exists() else None,
+            "scratch_experiments": str(path_from_root(root, row["worktree_path"] or root)
+                / "scratch" / row["unit"] / row["function"] / "experiments"),
+            "preserved_checkpoint": row["checkpoint_path"],
         },
         indent=2,
         sort_keys=True,
@@ -1355,7 +1381,7 @@ def _run_worker_without_cleanup(args: argparse.Namespace, root: Path, queue: Que
         "--output-last-message",
         str(result_file),
     ]
-    command.extend(role_arguments(root, "decomp_worker", args.model))
+    command.extend(role_arguments(root, getattr(args, "_agent_role", "decomp_worker"), args.model))
     command.append("-")
 
     print(f"Running {row['unit']}/{row['function']} in {workspace}")
@@ -1746,6 +1772,8 @@ def _run_factory(args: argparse.Namespace, root: Path, db_path: Path) -> int:
     queue.sync(root, args.unit)
     from harness.blockers import recover_investigations, EXPECTED_DOL_SHA1
     restored_blocker_fix = recover_investigations(queue, root)
+    from harness.review_recovery import consume_review_retries
+    recovered_reviews = consume_review_retries(root, queue, args.unit)
     queue.close()
     if restored_blocker_fix:
         integration_command([sys.executable, "tools/check_replacements.py"], cwd=root,
@@ -1759,6 +1787,7 @@ def _run_factory(args: argparse.Namespace, root: Path, db_path: Path) -> int:
     args._failure_detail = None
     from harness.pipeline import run_pipeline
     progress = run_pipeline(args, root, db_path)
+    progress["recovered_reviews"] = recovered_reviews
     budget = getattr(args, "_weekly_budget", None)
     if budget is not None:
         budget.close()
@@ -1800,22 +1829,50 @@ def _run_factory(args: argparse.Namespace, root: Path, db_path: Path) -> int:
 
 
 def run_review(args: argparse.Namespace, root: Path, queue: Queue) -> int:
+    args._review_created_workspace = None
+    try:
+        return _run_review(args, root, queue)
+    except Exception as error:
+        queue.update_result(unit=args.unit, function=args.function, status="blocked",
+                            failure=f"Could not complete saved-match review: {error}")
+        raise
+    finally:
+        workspace = args._review_created_workspace
+        if workspace is not None and workspace.exists():
+            with getattr(args, "_source_lock", nullcontext()):
+                remove_worker_workspace(root, workspace)
+
+
+def _run_review(args: argparse.Namespace, root: Path, queue: Queue) -> int:
     ensure_executable(args.codex)
     if args.agent_timeout_seconds < 1:
         raise ValueError("--agent-timeout-seconds must be at least 1")
     row = queue.get(args.unit, args.function)
     if row["status"] != "submitted":
         raise ValueError(f"{args.unit}/{args.function} is {row['status']}, expected submitted")
+    review_root = prepare_review_workspace(args, root, queue, row)
+    row = queue.get(args.unit, args.function)
     artifact = path_from_root(root, row["artifact_path"])
     if not artifact.exists():
         raise ValueError(f"patch artifact does not exist: {artifact}")
 
     artifact_dir = default_artifact_root(root) / row["unit"] / row["function"]
     artifact_dir.mkdir(parents=True, exist_ok=True)
+    budget = getattr(args, "_weekly_budget", None)
+    if budget is not None and budget.stop_requested.is_set():
+        return 0
+    review_number = row["review_attempts"] + 1
+    with queue.connection:
+        queue.connection.execute("UPDATE tasks SET review_attempts = ? WHERE unit = ? AND function = ?",
+                                 (review_number, row["unit"], row["function"]))
     review_file = artifact_dir / f"attempt-{row['attempts']}.review.json"
     events_file = artifact_dir / f"attempt-{row['attempts']}.review.events.jsonl"
+    for previous in (review_file, events_file):
+        if previous.exists():
+            archived = artifact_dir / f"attempt-{row['attempts']}.review-before-{uuid.uuid4().hex}.{previous.suffix.lstrip('.')}"
+            shutil.copy2(previous, archived)
+    review_file.unlink(missing_ok=True)
     schema = root / "harness" / "schemas" / "review-result.json"
-    review_root = Path(getattr(args, "workspace", root))
     command = [
         args.codex,
         "exec",
@@ -1894,6 +1951,11 @@ def run_review(args: argparse.Namespace, root: Path, queue: Queue) -> int:
         review["summary"] = f"codex exited {completed.returncode}: {review['summary']}"
         review_file.write_text(json.dumps(review, indent=2) + "\n")
 
+    if timed_out or missing_review or invalid_review or (completed is not None and completed.returncode):
+        diagnostic = review_diagnostic(events_file)
+        if diagnostic:
+            review["summary"] = f"Review could not complete: {diagnostic}"
+            review_file.write_text(json.dumps(review, indent=2) + "\n")
     review_infrastructure_failure = (
         invalid_review
         or missing_review
@@ -1905,7 +1967,7 @@ def run_review(args: argparse.Namespace, root: Path, queue: Queue) -> int:
         queue.update_result(
             unit=row["unit"],
             function=row["function"],
-            status="blocked",
+            status="submitted" if review_number < 2 else "blocked",
             failure=review["summary"],
         )
     else:
@@ -1918,13 +1980,14 @@ def run_review(args: argparse.Namespace, root: Path, queue: Queue) -> int:
     print_json(
         {
             "task": f"{row['unit']}/{row['function']}",
-            "status": "blocked" if review_infrastructure_failure else review_status,
+            "status": ("review_retry_pending" if review_infrastructure_failure and review_number < 2 else
+                       "blocked" if review_infrastructure_failure else review_status),
             "review": str(review_file),
             "issues": review["issues"],
         }
     )
     if review_infrastructure_failure:
-        return 2
+        return 3 if review_number < 2 else 2
     return 0 if review["approved"] else 1
 
 
@@ -1953,6 +2016,12 @@ def integration_command(command: list[str], *, stage: str, **kwargs) -> None:
 
 
 def integrate(args: argparse.Namespace, root: Path, queue: Queue) -> int:
+    from harness.source_lock import source_lock
+    with source_lock(root):
+        return _integrate(args, root, queue)
+
+
+def _integrate(args: argparse.Namespace, root: Path, queue: Queue) -> int:
     row = queue.get(args.unit, args.function)
     if row["status"] != "submitted":
         raise ValueError(f"{args.unit}/{args.function} is {row['status']}, expected submitted")
@@ -2272,7 +2341,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "run-many":
             return run_many(args, root, db_path)
         if args.command == "review":
-            return run_review(args, root, queue)
+            with coordinator_lock(root):
+                return run_review(args, root, queue)
         if args.command == "submit":
             row = queue.get(args.unit, args.function)
             if row["status"] not in {"claimed", "blocked"}:
@@ -2302,7 +2372,11 @@ def main(argv: list[str] | None = None) -> int:
             with coordinator_lock(root):
                 return integrate(args, root, queue)
         if args.command == "release":
-            queue.get(args.unit, args.function)
+            row = queue.get(args.unit, args.function)
+            if review_retry_available(root, row):
+                from harness.review_recovery import queue_review_retry
+                print_json(queue_review_retry(root, row))
+                return 0
             queue.release(args.unit, args.function, reason=args.reason)
             print_json({"task": f"{args.unit}/{args.function}", "status": "ready"})
             return 0

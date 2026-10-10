@@ -40,6 +40,11 @@ to produce a byte-exact C replacement and a useful evidence record.
   before changing the inferred behavior.
 - Keep the assigned compiler version for submission. Report a compiler blocker
   if evidence points to another family/version; integration uses the task's version.
+- For a stubborn source-shape or register-allocation mismatch, consider the
+  project skill `.agents/skills/decomp-permuter/SKILL.md`. Its setup/run/report/check
+  commands let you test explicit hypotheses and bounded local permutations.
+  Use one compiler job within your matching slot, preserve improved candidates
+  and evidence, and return to the ordinary scratch byte check before promotion.
 - The selected game C configuration is `config/GVJE08/compiler.json`. The
   context includes the exact `compiler_flags`; the scratch helper and canonical
   integration use the same settings. Keep them fixed during ordinary matching.

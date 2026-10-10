@@ -16,6 +16,36 @@ removed. The shared native compiler/linker implementation is `tools/relink.py`.
 
 ## Toolchain Evidence
 
+### Legacy movie candidate recovery
+
+The old `fn_800E8700`, `fn_800E8A34`, and `fn_800E5DC4` attempts compared
+relocated candidate instructions against unresolved split-object bytes. Recovery
+uses the current original-assembly oracle with ProDG 3.9.3 `-O3`; it does not
+normalize away or ignore operand differences. Lost worktrees require source
+reconstruction from archived experiments rather than trusting historical scores.
+
+`fn_800E77E0` retained a narrowly scoped exact-match patch. Its first recovered
+review incorrectly attributed previously integrated checkout changes to that
+patch. Review instructions now make the submitted patch the scope authority;
+checkout-wide diffs against HEAD are not evidence of worker edits. VM worktree
+creation also includes staged and unstaged changes when capturing the current
+baseline. Necessary ABI declaration corrections remain part of review.
+
+Fresh recovery patches, scratch comparison records, reviews, and baseline blobs
+are preserved under `build/GVJE08/harness/artifacts/redhot/movie/` and their
+isolated recovery worktrees.
+
+All four recovered functions passed fresh scratch checks, independent review,
+and canonical promoted-source checks on 2026-10-09 UTC. Recovery also corrected
+the existing return declarations for `fn_800E8A34`, the count declaration for
+`fn_800E77E0`, and `fn_800E5DC4`'s helper signatures and output-size type to
+agree with the already recovered callees. Comparison receipts are explicitly
+attached to recovery patches; normal review context now supplies the current
+experiment directory and preserved checkpoint. `fn_800E7168` is outside this
+recovery scope.
+The full native DOL comparison passed with 229 registered replacements after
+these four integrations.
+
 ### Local literal relocation support
 
 The native replacement bridge now resolves compiler-local `.rodata` constants
@@ -173,8 +203,10 @@ Local build status:
   functions are accounted for as one general entity lookup helper, 17 upgrade
   shop functions, and four audio AUX effect control functions. A concrete split
   fragment is saved beside the report. The audio responsibility continues into
-  the beginning of the existing `redhot/snd_seq2` container. These are proposed
-  reconstructed names; canonical splits have not been changed.
+  the beginning of the existing `redhot/snd_seq2` container. The reconstructed
+  entity lookup and upgrade shop units are applied and scaffolded (18 factory
+  functions); the audio division remains proposed. Full native DOL comparison
+  passed after applying the game units.
 
 Current coarse text split:
 

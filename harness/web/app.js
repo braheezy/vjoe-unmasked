@@ -52,11 +52,11 @@ async function action(path, body, message) {
   finally { pending = false; renderControls(); }
 }
 
-function activeRun() { return state?.runs.find(run => ['starting','running'].includes(run.status)); }
+function activeRun() { return state?.runs.find(run => run.kind !== 'focused' && ['starting','running'].includes(run.status)); }
 function busy() { return pending || !state || !connected || state.factory_available === false || state.coordinator_busy || Boolean(activeRun()); }
 
 function recentBatches() {
-  return (state?.runs || []).filter(run => run.kind === 'factory' && run.execution !== 'host').slice(0, 5);
+  return (state?.runs || []).filter(run => ['factory','focused'].includes(run.kind) && run.execution !== 'host').slice(0, 5);
 }
 
 function weeklyBudget(run) { return run?.summary?.weekly_budget || run?.weekly_budget; }
@@ -76,6 +76,7 @@ function runOutcome(run) {
   const stopReason = run.summary?.stop_reason || weeklyBudget(run)?.stop_reason;
   if (stopReason === 'weekly budget reached') return {label: 'Budget reached', className: 'blocked'};
   if (stopReason === 'weekly usage unavailable') return {label: 'Usage unavailable', className: 'blocked'};
+  if (run.kind === 'focused' && run.summary?.final_check === 'blocked') return {label:'Still blocked', className:'blocked'};
   if (run.summary?.final_check === 'passed' || (run.kind === 'preflight' && run.status === 'completed' && run.exit_code === 0)) return {label: 'Succeeded', className: 'integrated'};
   return {label: run.status === 'stopped' ? 'Stopped' : 'Completed', className: ''};
 }
@@ -84,12 +85,14 @@ function runDetails(run) {
   const summary = run.summary, details = [];
   if (['starting', 'running'].includes(run.status) && run.pipeline) {
     const pipeline = run.pipeline;
-    details.push(`${count(pipeline.matching)} working · ${count(pipeline.reviewing)} reviewing · ${count(pipeline.integrating)} integrating`);
+    if (run.kind === 'focused') details.push(`${pipeline.stage} · attempt ${pipeline.attempt}/${pipeline.attempt_limit}`);
+    else details.push(`${count(pipeline.matching)} working · ${count(pipeline.reviewing)} reviewing · ${count(pipeline.integrating)} integrating`);
     if (pipeline.investigating) details.push('1 blocker specialist active');
     details.push(`${count(pipeline.integrated)} integrated`);
   }
   if (Number.isInteger(summary?.integrated_this_run)) details.push(`${count(summary.integrated_this_run)} integrated`);
   if (Number.isInteger(summary?.dispatched)) details.push(`${count(summary.dispatched)} attempts`);
+  if (run.kind === 'focused') details.push(`Dedicated · ${run.options.model || 'stronger model'} · ${run.options.reasoning_effort || 'xhigh'}`);
   if (summary?.blockers_resolved) details.push(`${count(summary.blockers_resolved)} shared blockers resolved`);
   const usageDetails = weeklyBudgetDetails(run);
   if (usageDetails) details.push(usageDetails);
@@ -108,7 +111,7 @@ function runDetails(run) {
 function renderBatchHistory() {
   const runs = recentBatches(), unavailable = !connected || state?.factory_available === false;
   const html = !state ? '<li class="empty">Reading batch history…</li>' : runs.length ? runs.map((run, index) => {
-    const outcome = runOutcome(run), details = runDetails(run), unit = run.options?.unit || 'All units';
+    const outcome = runOutcome(run), details = runDetails(run), unit = (run.options?.unit || 'All units') + (run.kind === 'focused' ? '/' + run.options.function : '');
     return `<li><button class="batch-row" data-batch-run="${escape(run.id)}" ${unavailable ? 'disabled' : ''} title="${escape(`${unit} · ${details}. Open run log.`)}"><span class="batch-row-heading"><time datetime="${escape(run.created_at)}">${escape(date(run.created_at))}</time>${index === 0 ? '<span class="batch-latest">Latest</span>' : ''}<span class="badge ${outcome.className}">${escape(outcome.label)}</span></span><span class="batch-row-details">${escape(unit)} · ${escape(details)}</span><span class="sr-only">Open run log</span></button></li>`;
   }).join('') : `<li class="empty">${state.factory_available === false ? 'Start the VM to load batch history.' : 'No batches yet. Your last five will appear here.'}</li>`;
   if (html !== batchHistorySignature) {
@@ -158,7 +161,7 @@ function renderVM() {
   $('vm-status').textContent = names[status] || status;
   $('vm-status').className = `badge ${status === 'running' ? 'integrated' : ['starting','stopping'].includes(status) ? 'claimed' : ['unavailable','broken'].includes(status) ? 'blocked' : ''}`;
   $('vm-start').disabled = locked || vmState?.status === 'running';
-  $('vm-stop').disabled = locked || !vmState?.exists || vmState?.status === 'stopped' || state?.coordinator_busy || Boolean(activeRun());
+  $('vm-stop').disabled = locked || !vmState?.exists || vmState?.status === 'stopped' || state?.coordinator_busy || Boolean(state?.runs.some(r => ['starting','running'].includes(r.status)));
   $('vm-start').textContent = status === 'starting' ? 'Starting…' : 'Start VM';
   $('vm-stop').textContent = status === 'stopping' ? 'Stopping…' : 'Stop VM';
   const command = vmState?.ssh_command || '';
@@ -311,7 +314,7 @@ function setTab(tab) {
 async function renderRuns() {
   if (!state) return;
   if (!selectedRun || !state.runs.some(r => r.id === selectedRun)) selectedRun = state.runs[0]?.id || '';
-  const options = state.runs.map(r => `<option value="${r.id}">${escape(date(r.created_at))} · ${r.kind === 'preflight' ? 'Setup check' : escape(r.options.unit || 'All units')} · ${escape(r.status)}${r.execution === 'host' ? ' · host history' : ' · VM'}</option>`).join('');
+  const options = state.runs.map(r => `<option value="${r.id}">${escape(date(r.created_at))} · ${r.kind === 'preflight' ? 'Setup check' : escape((r.options.unit || 'All units') + (r.kind === 'focused' ? '/' + r.options.function + ' · Dedicated' : ''))} · ${escape(r.status)}${r.execution === 'host' ? ' · host history' : ' · VM'}</option>`).join('');
   $('run-select').innerHTML = options || '<option value="">No dashboard runs yet</option>';
   $('run-select').value = selectedRun;
   $('copy-run-log').disabled = !selectedRun || runLogId !== selectedRun || !runLog;
@@ -322,6 +325,8 @@ async function renderRuns() {
     if (requested !== selectedRun) return;
     const outcome = runOutcome(run);
     $('run-summary').innerHTML = `<span class="badge ${outcome.className}">${escape(outcome.label)}</span><span>${run.execution === 'host' ? 'Host history' : 'Build VM'}</span><span>${escape(runDetails(run))}</span>`;
+    $('stop-selected-run').hidden = !['starting','running'].includes(run.status) || !['factory','focused'].includes(run.kind);
+    $('stop-selected-run').disabled=pending || run.stop_requested;
     const failure = run.summary?.failure;
     $('run-error').hidden = !failure;
     $('run-error').textContent = failure ? `${failure.task} · ${failure.stage}: ${failure.message}` : '';
@@ -345,9 +350,24 @@ async function openFunction(unit, name) {
     const detail = await api(`/api/task?unit=${encodeURIComponent(unit)}&function=${encodeURIComponent(name)}`);
     if (request !== detailRequest) return;
     const f = detail.task, comparison = detail.comparison;
-    $('detail-content').innerHTML = `<div class="detail-meta">${badge(f.status)}<span>0x${f.address.toString(16).toUpperCase()}</span><span>${formatBytes(f.size)}</span><span>${escape(f.compiler)}</span><span>${f.attempts} attempts</span>${f.status === 'blocked' && f.in_inventory ? `<button class="button quiet" id="release-task" ${busy() || f.open_dependencies.length ? 'disabled' : ''}>Return to queue</button>` : ''}</div>${f.last_failure ? `<div class="notice error">${escape(f.last_failure)}</div>` : ''}${f.next_experiment ? `<p class="muted"><strong>Next experiment:</strong> ${escape(f.next_experiment)}</p>` : ''}${comparison ? `<div class="comparison">Best saved experiment: <span class="mono">${comparison.mismatched_bytes} differing bytes</span> · ${comparison.actual_size} / ${comparison.expected_size} bytes · ProDG ${escape(comparison.compiler_version)}<br><small>Historical search evidence. A fresh check is required before integration.</small></div>` : ''}<div class="code-columns"><section><h3>ORIGINAL ASSEMBLY</h3><pre tabindex="0">${escape(detail.assembly || 'No assembly listing is available for this function.')}</pre></section><section><h3>${escape(detail.source_label.toUpperCase())}</h3><pre tabindex="0">${escape(detail.source || 'No candidate has been saved. New attempts preserve their source and compiler experiments.')}</pre></section></div><h3>Attempt history</h3>${detail.history.length ? detail.history.slice().reverse().map(a => `<article class="attempt"><div class="attempt-header"><strong>Attempt ${a.attempt}</strong><span class="badge ${a.status === 'matched' ? 'integrated' : 'blocked'}">${escape(a.status)}</span><span class="muted">${escape(a.failure_kind === 'none' ? 'exact match reported' : a.failure_kind)}</span></div><p>${escape(a.summary)}</p>${a.next_experiment ? `<p><strong>Next:</strong> ${escape(a.next_experiment)}</p>` : ''}${a.experiments?.length ? `<ul>${a.experiments.map(e => `<li>${escape(e)}</li>`).join('')}</ul>` : ''}${a.review?.summary ? `<p><strong>Review:</strong> ${escape(a.review.summary)}</p>` : ''}</article>`).join('') : '<p class="empty">No attempts recorded for this function.</p>'}${detail.log ? `<details><summary>Latest worker log</summary><pre class="log">${escape(detail.log)}</pre></details>` : ''}`;
+    $('detail-content').innerHTML = `<div class="detail-meta">${badge(f.status)}<span>0x${f.address.toString(16).toUpperCase()}</span><span>${formatBytes(f.size)}</span><span>${escape(f.compiler)}</span><span>${f.attempts} attempts</span>${f.status === 'blocked' && f.in_inventory ? `<button class="button quiet" id="release-task" ${(busy() && !f.can_retry_review) || f.open_dependencies.length || f.review_retry_pending ? 'disabled' : ''}>${f.review_retry_pending ? 'Review retry queued' : f.can_retry_review ? 'Retry review' : 'Return to queue'}</button>` : ''}</div>${f.last_failure ? `<div class="notice error">${escape(f.last_failure)}</div>` : ''}${f.next_experiment ? `<p class="muted"><strong>Next experiment:</strong> ${escape(f.next_experiment)}</p>` : ''}${comparison ? `<div class="comparison">Best saved experiment: <span class="mono">${comparison.mismatched_bytes} differing bytes</span> · ${comparison.actual_size} / ${comparison.expected_size} bytes · ProDG ${escape(comparison.compiler_version)}<br><small>Historical search evidence. A fresh check is required before integration.</small></div>` : ''}<div class="code-columns"><section><h3>ORIGINAL ASSEMBLY</h3><pre tabindex="0">${escape(detail.assembly || 'No assembly listing is available for this function.')}</pre></section><section><h3>${escape(detail.source_label.toUpperCase())}</h3><pre tabindex="0">${escape(detail.source || 'No candidate has been saved. New attempts preserve their source and compiler experiments.')}</pre></section></div>${f.can_retry_review ? '<p class="muted">A matched source patch is preserved. Retry review reuses it without spending another function attempt. The saved match will be reviewed in the next batch; you can queue it while this batch runs.</p>' : ''}<h3>Attempt history</h3>${detail.history.length ? detail.history.slice().reverse().map(a => `<article class="attempt"><div class="attempt-header"><strong>Attempt ${a.attempt}</strong><span class="badge ${a.status === 'matched' ? 'integrated' : 'blocked'}">${escape(a.status)}</span><span class="muted">${escape(a.failure_kind === 'none' ? 'exact match reported' : a.failure_kind)}</span></div><p>${escape(a.summary)}</p>${a.next_experiment ? `<p><strong>Next:</strong> ${escape(a.next_experiment)}</p>` : ''}${a.experiments?.length ? `<ul>${a.experiments.map(e => `<li>${escape(e)}</li>`).join('')}</ul>` : ''}${a.review?.summary ? `<p><strong>Review:</strong> ${escape(a.review.summary)}</p>` : ''}</article>`).join('') : '<p class="empty">No attempts recorded for this function.</p>'}${detail.log ? `<details><summary>Latest worker log</summary><pre class="log">${escape(detail.log)}</pre></details>` : ''}${detail.review_log ? `<details><summary>Latest reviewer log</summary><pre class="log">${escape(detail.review_log)}</pre></details>` : ''}`;
+    const focus = state?.runs.find(r => r.kind === 'focused' && r.options.unit === unit && r.options.function === name && ['starting','running'].includes(r.status));
+    if (focus) {
+      const button = document.createElement('button'); button.className='button quiet'; button.textContent='View dedicated attempt';
+      button.onclick=() => {selectedRun=focus.id; $('function-dialog').close(); setTab('runs');};
+      $('detail-content').prepend(button);
+    } else if (f.status === 'blocked' && f.in_inventory && f.compiler === 'prodg') {
+      const panel=document.createElement('section'); panel.className='focus-controls';
+      panel.innerHTML='<h3>Dedicated attempt</h3><p class="muted">A stronger model investigates this function using its saved candidate, history, and compiler experiments. It can work alongside a batch; integration waits for the batch to finish.</p><div class="focus-fields"><label>New attempts <input id="focus-attempts" type="number" min="1" max="20" value="2"></label><label>Minutes per attempt <input id="focus-minutes" type="number" min="1" max="120" value="30"></label><button class="button" id="start-focus">Launch dedicated attempt</button></div>';
+      $('detail-content').prepend(panel);
+      $('start-focus').disabled=pending || !connected || state?.factory_available === false;
+      $('start-focus').onclick=async () => {
+        const result=await action('/api/run/start', {kind:'focused',unit,function:name,max_attempts:Number($('focus-attempts').value),agent_timeout_seconds:Number($('focus-minutes').value)*60}, 'Dedicated attempt started.');
+        if(result){selectedRun=result.id; $('function-dialog').close(); setTab('runs');}
+      };
+    }
     $('release-task')?.addEventListener('click', async () => {
-      const result = await action('/api/task/release', {unit, function:name}, 'Function returned to the queue.');
+      const result = await action('/api/task/release', {unit, function:name}, result => result.message);
       if (result) openFunction(unit, name);
     });
   } catch (error) { $('detail-content').textContent = error.message; }
@@ -483,3 +503,5 @@ refresh();
 refreshVM();
 setInterval(() => {if (!document.hidden) {refresh(); refreshVM();}}, 3000);
 document.addEventListener('visibilitychange', () => {if (!document.hidden) {refresh(); refreshVM();}});
+
+$('stop-selected-run').addEventListener('click', () => {if(selectedRun) action('/api/run/stop', {id:selectedRun}, result=>result.message);});

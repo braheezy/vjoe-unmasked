@@ -100,9 +100,18 @@ unknown/game_systems_1:
 	.text       start:0x80108C50 end:0x8011C894
 	.rodata     start:0x8020354C end:0x80204EC8
 
+# Reconstructed responsibilities; see research/regions/game_systems_2.md.
+game/entity_lookup:
+	.text       start:0x8011C894 end:0x8011C8E8
+
+game/upgrade_shop:
+	.text       start:0x8011C8E8 end:0x8011FD08
+	.rodata     start:0x80204EC8 end:0x802051A8
+
+# Audio remainder awaits complete boundaries and compiler classification.
 unknown/game_systems_2:
-	.text       start:0x8011C894 end:0x8012005C
-	.rodata     start:0x80204EC8 end:0x8020525C
+	.text       start:0x8011FD08 end:0x8012005C
+	.rodata     start:0x802051A8 end:0x8020525C
 
 redhot/snd_seq2:
 	.text       start:0x8012005C end:0x8012426C

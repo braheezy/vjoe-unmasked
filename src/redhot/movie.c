@@ -44,9 +44,26 @@ void movie_audio_callback(u32* audio) {
     }
 }
 
-INCLUDE_ASM(fn_800E5DC4)
-{
-#include "asm/nonmatchings/redhot/movie/fn_800E5DC4.s"
+extern void* fn_800E8564(void*);
+
+extern void* fn_800E842C(void*, u32*);
+
+extern void func_801BEECC(void*, unsigned int);
+
+extern void fn_801D0EE0(void*, unsigned int);
+
+void fn_800E5DC4(void) {
+    u32* base = lbl_80337674 + 3;
+    u32 value;
+    void* object;
+
+    if (fn_800E8564((void*)base[2]) != 0) {
+        object = fn_800E842C((void*)base[2], &value);
+        if (object != 0) {
+            func_801BEECC(object, value);
+            fn_801D0EE0(object, value);
+        }
+    }
 }
 
 void fn_800E5E2C(int arg0) {
@@ -278,9 +295,13 @@ void fn_800E6980(void) {
 void fn_800E6984(void) {
 }
 
-INCLUDE_ASM(fn_800E6988)
-{
-#include "asm/nonmatchings/redhot/movie/fn_800E6988.s"
+void fn_800E6988(void* movie) {
+    extern char lbl_80224498[], lbl_80224578[], lbl_8022457C[], lbl_8022473C[];
+    extern void fn_800E7168(void*, int, int, float, float, int, void*, void*, int, void*, void*, void*, int);
+    fn_800E7168(movie, 7, 5, -9.0f, 1.0f, 4,
+        lbl_80224498, lbl_80224578, 8, lbl_8022457C, lbl_8022473C,
+        *(void**)((char*)movie + 0x250), 2);
+    *(u32*)((char*)movie + 0x8C) &= ~0x100;
 }
 
 void fn_800E6A14(void* movie) {
@@ -461,9 +482,13 @@ done:
     return object;
 }
 
-INCLUDE_ASM(fn_800E6EAC)
-{
-#include "asm/nonmatchings/redhot/movie/fn_800E6EAC.s"
+void* fn_800E6EAC(int a, int b, int c, int d, float e, int f, float g, float h, float i, void* j) {
+    struct Params { int a,b,c,d; float e; int f; float xyz[3]; int k; u8 l,m,n,o; } p = {a,b,c,d,e,f,{g,h,i},0,0,0,0,0};
+    extern void* fn_80117EB4(short);
+    extern void* fn_800E6D78(void*, void*, void*, void*);
+    extern u8* lbl_803381B0;
+    void* result = fn_80117EB4((short)c);
+    return fn_800E6D78(&p, result, lbl_803381B0+0xcbc,j);
 }
 
 extern u8 *lbl_803381B0;
@@ -548,14 +573,125 @@ INCLUDE_ASM(fn_800E7168)
 #include "asm/nonmatchings/redhot/movie/fn_800E7168.s"
 }
 
-INCLUDE_ASM(fn_800E73B0)
-{
-#include "asm/nonmatchings/redhot/movie/fn_800E73B0.s"
+void fn_800E73B0(void* movie, int count, void* positions) {
+    typedef struct Particle73 {
+        u32 flags;
+        float x, y, z;
+    } Particle73;
+    typedef struct Pool73 {
+        u8 pad[0x660];
+        Particle73* items[8];
+    } Pool73;
+    extern const float lbl_8020205C[];
+    extern void fn_800E77E0(void*, unsigned int, int);
+    extern int fn_8019D630(void);
+    u8* m = movie;
+    u8* sub = m + 0xcc;
+    u8* parent = *(u8**)(m + 0x250);
+    Pool73* pool = *(Pool73**)(m + 0x770);
+    float offset;
+    int mode;
+    short i;
+    u32 n = count;
+
+    if (*(float*)(m + 0x78) > *lbl_8020205C)
+        n = 0;
+    if (*(u32*)(parent + 0x178) & 0x4000000)
+        fn_800E77E0(m, n, 0);
+    else
+        fn_800E77E0(m, n, 1);
+    if (*(u32*)(lbl_803381B0 + 0xa80) & 2)
+        *(float*)(m + 0x104) = 0.1f;
+
+    if (m[0x91] == 0) {
+        {
+            u8* g = lbl_803381B0;
+            *(float*)(g + 0x52428) = *lbl_8020205C;
+            if (*(u32*)(g + 0xa74) & 0x20000000)
+                *(float*)(g + 0x52428) = 3.0f;
+        }
+        offset = 0.0f;
+        if ((*(u32*)(lbl_803381B0 + 0xc8c) & 0xffff0000) == 0x09020000 &&
+            (*(u32*)(lbl_803381B0 + 0xa70) & 0x8000000))
+            offset = 40.0f;
+        if (*(u32*)(lbl_803381B0 + 0xa74) & 0x20000000)
+            offset = 50.0f;
+        mode = 0;
+        if (*(u32*)(parent + 0x174) & 0x200)
+            mode = 1;
+        if (*(u32*)(parent + 0x174) & 0x400)
+            mode = 2;
+        i = 0;
+        if ((u32)i < n) {
+            do {
+                Particle73* p = pool->items[i];
+                if (p->flags & 1) {
+                    switch (mode) {
+                    case 0:
+                        if (*(short*)(m + 0x9c) != 0) {
+                            p->x = *(float*)((u8*)positions + i * 12);
+                            p->y = *(float*)((u8*)positions + i * 12 + 4) + offset;
+                            p->z = *(float*)((u8*)positions + i * 12 + 8);
+                        }
+                        p->x += *(float*)(lbl_803381B0 + 0x52478) * 0.0f *
+                            *(float*)(sub + 0x38) * *(float*)(lbl_803381B0 + 0x52428);
+                        p->y += *(float*)(lbl_803381B0 + 0x52478) * 0.5f *
+                            *(float*)(sub + 0x38) * *(float*)(lbl_803381B0 + 0x52428);
+                        p->z += *(float*)(lbl_803381B0 + 0x52478) * -4.0f *
+                            *(float*)(sub + 0x38) * *(float*)(lbl_803381B0 + 0x52428);
+                        if (p->z < -300.0f) {
+                            p->z = 300.0f;
+                            p->y = *(float*)((u8*)positions + i * 12 + 4) + -10.0f + offset;
+                        }
+                        break;
+                    case 1:
+                        p->y += *(float*)(lbl_803381B0 + 0x52478) * 100.0f *
+                            *(float*)(sub + 0x38);
+                        if (p->y > 400.0f) {
+                            p->z = (signed char)((signed char)fn_8019D630() % 50);
+                            p->y = -fn_8019D630();
+                        }
+                        break;
+                    case 2:
+                        p->y -= *(float*)(lbl_803381B0 + 0x52478) * 100.0f *
+                            *(float*)(sub + 0x38);
+                        if (p->y < -200.0f) {
+                            p->z = (signed char)((signed char)fn_8019D630() % 50);
+                            p->y = fn_8019D630() + 100.0f;
+                        }
+                        break;
+                    }
+                }
+                i++;
+            } while ((u32)i < n);
+        }
+        *(short*)(m + 0x9c) = mode;
+    }
 }
 
-INCLUDE_ASM(fn_800E77E0)
-{
-#include "asm/nonmatchings/redhot/movie/fn_800E77E0.s"
+typedef signed short s16;
+
+typedef struct {
+    char pad[0x660];
+    u32* entries[1];
+} EntryTable;
+
+void fn_800E77E0(void* movie, u32 count, int set) {
+    EntryTable* base;
+    s16 i;
+
+    base = *(EntryTable**)((char*)movie + 0x770);
+    for (i = 0; i < count; i++) {
+        u32* entry = base->entries[i];
+
+        if (entry != 0) {
+            if (set == 0) {
+                *entry &= ~1;
+            } else {
+                *entry |= 1;
+            }
+        }
+    }
 }
 
 void fn_800E7838(void) {
@@ -830,9 +966,69 @@ int fn_800E7F68(void* arg) {
     return 1;
 }
 
-INCLUDE_ASM(fn_800E80D8)
-{
-#include "asm/nonmatchings/redhot/movie/fn_800E80D8.s"
+extern void fn_801F5128(void*, void*, int, int, unsigned int, void*);
+
+extern void func_801B89C8();
+
+extern int fn_8012272C(void);
+
+typedef struct MovieAudioEntry {
+    u32 size;
+    unsigned short index, pad;
+    char* data;
+} MovieAudioEntry;
+
+int fn_800E80D8(void* arg) {
+    char* p = arg;
+    char* input;
+    u32 size;
+    MovieAudioEntry* entry;
+    void* out;
+    if (!((*(u32*)(p + 8))&4)) {
+        input=(char*)(*(u32*)(p + 0xf8));
+        fn_801F5128((void*)(*(u32*)(p + 0xf4)),input,*(u8*)(p+0x48),(*(unsigned short*)(p + 0xba)),(*(u32*)(p + 0xc0)),p+0xc4);
+        size=(*(u32*)(p + 0xc8))-(u32)input;
+        if ((*(u32*)(p + 0x100))+((size+31)&~31)>(*(u32*)(p + 0xfc))+(*(u32*)(p + 0x10c))) {
+            if ((*(u32*)(p + 0x108))) {
+                func_801B89C8((void*)(*(u32*)(p + 0xfc)),(void*)(*(u32*)(p + 0x104)),(*(u32*)(p + 0x108)));
+                (*(u32*)(p + 0x104))=(*(u32*)(p + 0xfc));
+                (*(u32*)(p + 0x100))=(*(u32*)(p + 0xfc))+(*(u32*)(p + 0x108));
+            } else (*(u32*)(p + 0x100))=(*(u32*)(p + 0xfc));
+        }
+        func_801B89C8((void*)(*(u32*)(p + 0x100)),input,size);
+        if ((*(unsigned short*)(p + 0x68))!=(*(u32*)(p + 0x28))-1) {
+            entry=(MovieAudioEntry*)(p+0x118)+(unsigned short)((*(unsigned short*)(p + 0x68))%3);
+            entry->size=(size+(*(u32*)(p + 0x108)))&~31;
+            entry->index=(*(unsigned short*)(p + 0x68));
+            entry->data=(char*)((*(u32*)(p + 0x108))?(*(u32*)(p + 0x104)):(*(u32*)(p + 0x100)));
+            (*(u32*)(p + 0x100))+=size;
+            (*(u32*)(p + 0x104))=(u32)(entry->data+entry->size);
+            (*(u32*)(p + 0x108))=(*(u32*)(p + 0x100))-(*(u32*)(p + 0x104));
+        } else {
+            entry=(MovieAudioEntry*)(p+0x118)+(unsigned short)((*(unsigned short*)(p + 0x68))%3);
+            entry->size=(size+(*(u32*)(p + 0x108))+31)&~31;
+            entry->index=(*(unsigned short*)(p + 0x68));
+            entry->data=(char*)((*(u32*)(p + 0x108))?(*(u32*)(p + 0x104)):(*(u32*)(p + 0x100)));
+            out=entry->data+size+(*(u32*)(p + 0x108));
+            do {
+                *(char*)out = 0;
+                size++;
+                out = (char*)out + 1;
+            } while ((size + (*(u32*)(p + 0x108))) & 31);
+        }
+        if (!fn_8012272C()) {
+            out=entry->data;
+            size=entry->size;
+            if (size) do {
+                int average=(((short*)out)[0]+((short*)out)[1])>>1;
+                ((short*)out)[0]=average;
+                ((short*)out)[1]=average;
+                out=(short*)out+2;
+                size-=4;
+            } while(size);
+        }
+    }
+    return 1;
 }
 
 void fn_800E8310(void* state) {
@@ -878,9 +1074,60 @@ unsigned int fn_800E8424(void* movie) {
     return *(unsigned short*)((char*)movie + 0x8E);
 }
 
-INCLUDE_ASM(fn_800E842C)
-{
-#include "asm/nonmatchings/redhot/movie/fn_800E842C.s"
+typedef struct Movie842C {
+    char pad0[8];
+    u32 flags;
+    char padc[0x1c];
+    u32 count;
+    char pad2c[0x38];
+    unsigned short frame;
+    char pad66[0x4e];
+    u32 cursor;
+    char padb8[0x58];
+    void* fallback;
+    u32 fallbackSize;
+    /* Array views of size/data words in three records with 12-byte stride. */
+    union {
+        u32 sizes[9];
+        struct {
+            char pad[8];
+            void* data[9];
+        } payload;
+    } entries;
+} Movie842C;
+
+void* fn_800E842C(void* movie, u32* output) {
+    char* m = movie;
+    Movie842C* state = movie;
+    void* result = state->fallback;
+    int i;
+
+    *output = state->fallbackSize;
+    if (!(state->flags & 2)) return result;
+    if (state->flags & 4) return result;
+    if (state->cursor >= state->count) return result;
+    if ((u32)state->cursor > state->frame + 1u) return result;
+    if (*(u32*)(m + 0x13c)) return result;
+
+    for (i = 0; i < 3; i++) {
+        if (state->cursor == *(short*)(m + 0x11c + i * 12)) break;
+    }
+    if (i < 3) {
+        state->cursor = state->cursor + 1;
+        *output = state->entries.sizes[i * 3];
+        return state->entries.payload.data[i * 3];
+    }
+    if ((u32)state->cursor < state->frame) {
+        state->cursor = state->frame;
+        for (i = 0; i < 3; i++) {
+            if (*(int*)(m + 0xb4) == *(short*)(m + 0x11c + i * 12)) break;
+        }
+        if (i >= 3) return result;
+        state->cursor += 1;
+        *output = state->entries.sizes[i * 3];
+        return state->entries.payload.data[i * 3];
+    }
+    return result;
 }
 
 void* fn_800E8564(void* movie) {
@@ -945,14 +1192,23 @@ void fn_800E8690(void* arg0) {
     if (arg0) lbl_803381E0(arg0);
 }
 
-INCLUDE_ASM(fn_800E8700)
-{
-#include "asm/nonmatchings/redhot/movie/fn_800E8700.s"
+extern int fn_801C94EC(void*, void*);
+
+int fn_800E8700(void* movie) {
+    unsigned int flags;
+    void* value;
+    if (!fn_801C94EC(*(void**)((char*)movie + 0x3c), movie)) return 0;
+    flags = *(unsigned int*)((char*)movie + 0x4c);
+    value = *(void**)((char*)movie + 0x34);
+    flags |= 1;
+    *(void* volatile*)((char*)movie + 0x40) = value;
+    *(volatile unsigned int*)((char*)movie + 0x4c) = flags;
+    return 1;
 }
 
 int fn_800E875C(void* movie) {
     extern int fn_801CB9A8(void*);
-    extern void fn_800E87B4(void*);
+    extern int fn_800E87B4(void*);
     if (!(*(u32*)((char*)movie + 0x4C) & 1)) {
         return 0;
     }
@@ -963,16 +1219,40 @@ int fn_800E875C(void* movie) {
     return 1;
 }
 
-INCLUDE_ASM(fn_800E87B4)
-{
-#include "asm/nonmatchings/redhot/movie/fn_800E87B4.s"
+int fn_800E87B4(void* movie) {
+    extern int fn_801C9870(void*, void*, u32, u32, void (*)(int, void*), int);
+    extern void dvd_read_callback(int, void*);
+    extern void debug_printf(char*, ...);
+    extern char lbl_802020A0[];
+    u32 flags = *(u32*)((char*)movie + 0x4c);
+    u32* entry;
+    void* buffer;
+    u32 size;
+    u32 offset;
+    u32 total;
+    if (!(flags & 1)) return 0;
+    if (flags & 2) return 0;
+    entry = *(u32**)((char*)movie + 0x50) + *(u32*)((char*)movie + 0x60) * 4;
+    if (entry[1] & 1) return 0;
+    size = *(u32*)((char*)movie + 0x5c);
+    offset = *(u32*)((char*)movie + 0x44);
+    total = *(u32*)((char*)movie + 0x40);
+    buffer = (void*)entry[0];
+    if (size + offset > total) {
+        size = total - offset;
+        size = (size + 31) & ~31;
+    }
+    *(u32*)((char*)movie + 0x48) = size;
+    if (fn_801C9870(movie, buffer, size, offset, dvd_read_callback, 2)) return 1;
+    debug_printf(lbl_802020A0);
+    return 0;
 }
 
 void dvd_read_callback(int result, void* arg) {
     extern void debug_printf(char*, ...);
     extern char lbl_802020BC[], lbl_802020D0[], lbl_802020E0[], lbl_802020EC[], lbl_802020F8[];
-    extern void fn_800E8A34(void*);
-    extern void fn_800E87B4(void*);
+    extern int fn_800E8A34(void*);
+    extern int fn_800E87B4(void*);
     u32* movie = arg;
     u32* entry;
     if (result != movie[18]) {
@@ -1013,13 +1293,21 @@ int fn_800E89A0(void* movie) {
 }
 
 void fn_800E8A10(void* movie, void* value) {
-    extern void fn_800E8A34(void*);
+    extern int fn_800E8A34(void*);
     fn_800E8A34(value);
 }
 
-INCLUDE_ASM(fn_800E8A34)
-{
-#include "asm/nonmatchings/redhot/movie/fn_800E8A34.s"
+extern int fn_801C9628(void*);
+
+int fn_800E8A34(void* movie) {
+    unsigned int* flags = (unsigned int*)((char*)movie + 0x4c);
+    if (!(*flags & 1)) return 1;
+    if (fn_801C9628(movie)) {
+        *flags &= ~1;
+        return 1;
+    } else {
+        return 0;
+    }
 }
 
 unsigned int fn_800E8A94(void* movie) {

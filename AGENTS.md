@@ -152,6 +152,13 @@ functions are dispatched again.
 
 ## Focused Agent Roles
 
+For stubborn game C candidates, use `$decomp-permuter` at
+`.agents/skills/decomp-permuter/SKILL.md`. Its VM helper prepares a local upstream
+permuter session, runs bounded structured/random source searches, and exposes
+scores, diffs, and exact-byte receipts. Invoke it within an assigned function
+session when useful; it is not a separate factory lane. Preserve useful findings
+in scratch notes and keep the ordinary review/integration checks.
+
 Project roles live in `.codex/agents/*.toml`. These files define both native
 Codex subagents and the factory's top-level agent sessions; edit the model and
 reasoning effort there. Matching uses `decomp_worker`; function review uses
@@ -173,3 +180,14 @@ promoted-source, and private/canonical full DOL checks. Source/header/tooling
 fixes are permitted within the supplied scope; compiler pins, split layouts,
 original inputs, and the harness are outside automatic specialist edit scope.
 Changes to those decisions require a concrete finding for the user.
+
+## Dedicated attempts
+
+The dashboard function detail can launch a dedicated run on one blocked ProDG
+function while a batch is active. `.codex/agents/decomp_focus.toml` selects its
+stronger model and reasoning effort. Its budget counts new attempts rather than
+the function’s lifetime attempts. `harness/focused.py` reserves the canonical task,
+uses a private ledger for its workers and reviewers, and restores ordinary attempt
+history/checkpoints. Source snapshots share an interprocess lock with new batches.
+Integration waits for the batch coordinator, requires review and exact bytes, and
+verifies the full DOL. Stop finishes the current attempt and preserves its work.

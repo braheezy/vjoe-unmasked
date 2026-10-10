@@ -19,7 +19,8 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
     )
     from harness.blockers import enqueue_investigations, pending_jobs, investigate, verify_fix
 
-    source_lock = threading.RLock()
+    from harness.source_lock import source_lock as shared_source_lock
+    source_lock = shared_source_lock(root)
     halt_event = threading.Event()
     abort_event = threading.Event()
     wake = threading.Event()
@@ -101,6 +102,8 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
             sandbox="read-only", approval="never", agent_timeout_seconds=args.agent_timeout_seconds,
             workspace=workspace if workspace and workspace.exists() else root,
             _abort_event=abort_event,
+            _source_lock=source_lock,
+            _weekly_budget=budget,
         )
         started = time.monotonic()
         try:
@@ -154,6 +157,9 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
         metrics["review_seconds"] += elapsed
         if code == 1:
             progress["review_failures"] += 1
+        elif code == 3:
+            progress["review_failures"] += 1
+            print("decompctl: review interrupted; retrying the saved match without a new function attempt", flush=True)
         elif code == 2 and not progress["interrupted"]:
             halt("review infrastructure failure")
 

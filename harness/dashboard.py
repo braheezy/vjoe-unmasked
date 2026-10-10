@@ -98,11 +98,20 @@ class Dashboard:
                 continue
             if record.get("status") in {"starting", "running"}:
                 pid = record.get("pid") or read_json(path.parent / "launch.json").get("pid")
+                focused_pid = None
+                if record.get("kind") == "focused":
+                    pid_file = path.parent / "focused.pid"
+                    if pid_file.exists():
+                        focused_pid = int(pid_file.read_text().strip())
                 age = (datetime.now(timezone.utc) - datetime.fromisoformat(record["created_at"])).total_seconds()
                 boot_path = Path("/proc/sys/kernel/random/boot_id")
                 rebooted = record.get("boot_id") and boot_path.exists() and record["boot_id"] != boot_path.read_text().strip()
-                if rebooted or (pid and not process_exists(pid)) or (not pid and age > 30):
+                if rebooted or (pid and not process_exists(pid) and not process_exists(focused_pid)) or (not pid and age > 30):
                     record = {**record, "status": "interrupted"}
+                    if record.get("kind") == "focused":
+                        from harness.focused import recover
+                        recover(self.root, record["id"], record["options"]["unit"], record["options"]["function"])
+                        atomic_json(path, record)
             record["stop_requested"] = (path.parent / "stop").exists()
             if record.get("summary"):
                 record["summary"] = current_run_summary(record["summary"])
@@ -161,10 +170,15 @@ class Dashboard:
             self.cached = None
             return result
         with self.lock:
-            if self.active():
-                raise Conflict("A factory or setup check is already running")
             kind = body.get("kind", "factory")
-            if kind not in {"factory", "preflight"}:
+            runs = self.runs()
+            live = [r for r in runs if r["status"] in {"starting", "running"}]
+            if kind == "focused":
+                if any(r["kind"] == "focused" for r in live):
+                    raise Conflict("A dedicated attempt is already running; open its log or stop it first")
+            elif any(r["kind"] != "focused" for r in live) or coordinator_busy(self.root):
+                raise Conflict("A factory or setup check is already running")
+            if kind not in {"factory", "preflight", "focused"}:
                 raise ValueError("Unknown run type")
             options = {"workers": integer(body.get("workers", 2), "Workers", 1, 4),
                        "max_tasks": integer(body.get("max_tasks", 8), "Attempt budget", 1, 1000),
@@ -181,14 +195,28 @@ class Dashboard:
                          and u["name"] != "redhot/snd_seq2"}
             if options["unit"] is not None and options["unit"] not in available:
                 raise ValueError("Choose a supported ProDG C unit")
+            if kind == "focused":
+                from harness.agent_roles import load_role
+                role = load_role(self.root, "decomp_focus")
+                if not role.get("model"):
+                    raise ValueError("Configure the dedicated model in .codex/agents/decomp_focus.toml")
+                options.update(function=body.get("function"),
+                    max_attempts=integer(body.get("max_attempts", 2), "Dedicated attempts", 1, 20),
+                    agent_timeout_seconds=integer(body.get("agent_timeout_seconds", 1800), "Dedicated time limit", 30, 7200),
+                    model=role.get("model"), reasoning_effort=role.get("model_reasoning_effort"))
+                if not options["unit"] or not isinstance(options["function"], str):
+                    raise ValueError("Choose a blocked function")
             run_id = uuid.uuid4().hex
             directory = run_directory(self.root, run_id)
             directory.mkdir(parents=True)
             record = {"id": run_id, "kind": kind, "options": options, "status": "starting", "created_at": utc_now()}
             if Path("/proc/sys/kernel/random/boot_id").exists():
                 record.update(execution="vm", boot_id=Path("/proc/sys/kernel/random/boot_id").read_text().strip())
-            atomic_json(directory / "run.json", record)
+            if kind == "focused":
+                from harness.focused import reserve
+                reserve(self.root, run_id, options["unit"], options["function"])
             try:
+                atomic_json(directory / "run.json", record)
                 with (directory / "output.log").open("ab") as log:
                     child = subprocess.Popen(
                         [sys.executable, "-u", "-m", "harness.dashboard_runner", "--root", str(self.root), "--run-id", run_id],
@@ -198,6 +226,9 @@ class Dashboard:
                 atomic_json(directory / "launch.json", {"pid": child.pid})
                 threading.Thread(target=child.wait, daemon=True).start()
             except OSError as error:
+                if kind == "focused":
+                    from harness.focused import recover
+                    recover(self.root, run_id, options["unit"], options["function"])
                 record.update(status="failed", error=str(error), ended_at=utc_now())
                 atomic_json(directory / "run.json", record)
                 raise
@@ -218,7 +249,7 @@ class Dashboard:
             return self.vm.request("stop", body)
         with self.lock:
             record = self.get_run(body.get("id"))
-            if record["kind"] != "factory" or record["status"] not in {"starting", "running"}:
+            if record["kind"] not in {"factory", "focused"} or record["status"] not in {"starting", "running"}:
                 raise Conflict("No active factory run to stop")
             (run_directory(self.root, record["id"]) / "stop").touch()
             return {"message": "Stop requested. The current batch and verification will finish first."}
@@ -229,6 +260,26 @@ class Dashboard:
             self.cached = None
             return result
         with self.lock:
+            if action == "release":
+                # A deferred review request does not change queue/source ownership
+                # and can safely be written while a factory owns the coordinator.
+                from harness.review_recovery import review_retry_available, queue_review_retry
+                queue = Queue(default_db(self.root))
+                try:
+                    unit, name = body.get("unit"), body.get("function")
+                    row = queue.get(unit, name)
+                    if review_retry_available(self.root, row):
+                        linked = queue.connection.execute("""
+                            SELECT 1 FROM task_blockers l JOIN blockers b ON b.key = l.blocker_key
+                            WHERE l.unit = ? AND l.function = ? AND b.status = 'open'
+                        """, (unit, name)).fetchone()
+                        if linked:
+                            raise Conflict("Resolve this function's shared blocker before retrying review")
+                        result = queue_review_retry(self.root, row)
+                        self.cached = None
+                        return result
+                finally:
+                    queue.close()
             if self.active():
                 raise Conflict("Wait for the current run to finish before changing the queue")
             with coordinator_lock(self.root):
@@ -247,8 +298,13 @@ class Dashboard:
                         open_keys = {b["key"] for b in queue.blockers() if b["status"] == "open"}
                         if open_keys & set(task["dependencies"]):
                             raise Conflict("Resolve this function's shared blockers first")
-                        queue.release(unit, name, reason="Released from local dashboard")
-                        result = {"message": "Function returned to the queue"}
+                        from harness.review_recovery import review_retry_available
+                        if review_retry_available(self.root, row):
+                            queue.retry_review(self.root, unit, name)
+                            result = {"message": "Saved match queued for review; no new decomp attempt is needed"}
+                        else:
+                            queue.release(unit, name, reason="Released from local dashboard")
+                            result = {"message": "Function returned to the queue"}
                     elif action == "resolve":
                         key, evidence = body.get("key"), body.get("evidence")
                         if not isinstance(key, str) or not isinstance(evidence, str) or not evidence.strip():

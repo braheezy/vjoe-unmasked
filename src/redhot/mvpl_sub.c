@@ -973,9 +973,21 @@ INCLUDE_ASM(fn_800EED98)
 #include "asm/nonmatchings/redhot/mvpl_sub/fn_800EED98.s"
 }
 
-INCLUDE_ASM(fn_800EEEBC)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EEEBC.s"
+void fn_800EEEBC(void* mvpl) {
+    extern const float lbl_802025C8[];
+    switch (*(u8*)((char*)mvpl + 0x91)) {
+    case 0:
+        *(short*)((char*)mvpl + 0x9e) = 0;
+        break;
+    case 1:
+        *(float*)((char*)mvpl + 0x74) -= lbl_802025C8[0];
+        *(float*)((char*)mvpl + 0x60) += *(float*)((char*)mvpl + 0x7ac);
+        *(float*)((char*)mvpl + 0x64) += *(float*)((char*)mvpl + 0x7b0);
+        *(float*)((char*)mvpl + 0x68) += *(float*)((char*)mvpl + 0x7b4);
+        if ((*(short*)((char*)mvpl + 0x9e))++ >= *(short*)((char*)mvpl + 0x9c))
+            fn_8019C7CC(mvpl);
+        break;
+    }
 }
 
 void fn_800EEF5C(void* mvpl) {

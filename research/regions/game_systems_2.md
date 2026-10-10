@@ -20,11 +20,25 @@ actual function start, and the three ranges cover the original text scope
 without gaps or overlaps. The concrete replacement stanza is
 [game_systems_2.splits.txt](game_systems_2.splits.txt).
 
-**Status: proposed, not applied.** The identification was performed alongside
-an active factory batch. No canonical splits, symbol names, source units,
-replacement manifest, or task history were changed. No new factory jobs or
-blocker records were created. No build was run for this proposal; a future
-application requires the normal full native DOL comparison.
+**Status: game sections applied; audio division remains proposed.**
+
+On 2026-10-09 PDT, `game/entity_lookup` (1 function) and
+`game/upgrade_shop` (17 functions) were applied to the canonical splits and
+scaffolded under `src/game/` and `asm/nonmatchings/game/`. The 18 functions
+were admitted to the factory queue using the pinned ProDG 3.9.3 `-O3` game C
+baseline. This is a working compiler hypothesis, not new proof of the original
+compiler. No functions were promoted to matched C by this operation.
+
+The four audio functions and their `.rodata` remain in the unscaffolded
+`unknown/game_systems_2` remainder pending complete audio boundaries and
+compiler classification. The full native DOL comparison passed both before
+and after applying the game split. Existing replacements and task histories
+were preserved; the former unknown container had no source or task history
+to migrate. Application waited for the running batch's coordinator lock.
+
+The guarded application script is
+[apply_game_units.py](game_systems_2/artifacts/apply_game_units.py).
+Its local result receipt is `build/GVJE08/harness/game-units-promotion.json`.
 
 ## Inputs and method
 

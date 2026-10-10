@@ -203,6 +203,12 @@ def task_detail(root: Path, unit: str, name: str) -> dict:
     source = ""
     source_label = "No saved candidate"
     comparison = None
+    ledger, _, _ = read_ledger(root)
+    row = ledger.get((unit, name))
+    from harness.review_recovery import review_retry_available, matched_patch, replacement_from_patch
+    task["can_retry_review"] = bool(row and review_retry_available(root, row))
+    request = read_json(directory / "review-retry.json")
+    task["review_retry_pending"] = request.get("state") == "queued"
     if task["registered"]:
         replacement = next(e for e in load_function_replacements(root / "config/GVJE08/functions.json")
                            if e.unit == unit and e.name == name)
@@ -228,8 +234,19 @@ def task_detail(root: Path, unit: str, name: str) -> dict:
                         source = candidate
                         source_label = f"Best saved experiment · attempt {attempt['attempt']}"
     last_log = ""
+    if not source and row:
+        patch = matched_patch(root, row)
+        if patch:
+            try:
+                source = replacement_from_patch(patch.read_text(), unit, name)
+                source_label = "Saved matched C · preserved patch"
+            except ValueError:
+                source = text_file(patch)
+                source_label = "Saved matched patch"
     if history:
         number = history[-1]["attempt"]
         last_log = text_file(directory / f"attempt-{number}.events.jsonl", tail=True)
+    review_log = text_file(directory / f"attempt-{history[-1]['attempt']}.review.events.jsonl", tail=True) if history else ""
     return {"task": task, "history": history, "assembly": assembly, "source": source,
-            "source_label": source_label, "comparison": comparison, "log": last_log}
+            "source_label": source_label, "comparison": comparison, "log": last_log,
+            "review_log": review_log}
