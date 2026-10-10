@@ -68,6 +68,9 @@ is refused. Use `task vm-build` for full DOL verification.
   function. Scratch checks, promoted-source checks, and relinking use the same
   mapping. Missing or ambiguous addresses remain errors; instruction comparisons
   are never masked. Existing split data objects retain the original constants.
+  For direct `lfs`/`lfd` loads, infer literal width from the compiled instruction,
+  not the distance to the next pool entry. Accept only zero-filled alignment
+  padding; preserve exact content checks for original symbols that include it.
 
 These patches are part of the current matching asm baseline. Do not remove them
 unless replacing them with a better systemic fix and proving that the native
@@ -191,3 +194,4 @@ uses a private ledger for its workers and reviewers, and restores ordinary attem
 history/checkpoints. Source snapshots share an interprocess lock with new batches.
 Integration waits for the batch coordinator, requires review and exact bytes, and
 verifies the full DOL. Stop finishes the current attempt and preserves its work.
+

@@ -338,6 +338,22 @@ def map_local_rodata(
     if read_elf_relocations(compiled, ".rela.rodata"):
         raise ValueError(f"Relocatable local .rodata is not a literal pool: {compiled}")
     offsets = sorted({int(r["symbol_value"]) + int(r["addend"]) for r in relocations})
+    # ProDG can pad a float before a double or at the end of an 8-aligned
+    # section. Direct floating-point loads establish the accessed width;
+    # other uses retain the strict extent-based mapping below.
+    text = read_elf_section_data(compiled, ".text")
+    access_widths: dict[int, set[int]] = {}
+    for relocation in relocations:
+        if int(relocation["type"]) != 4:  # R_PPC_ADDR16_LO
+            continue
+        instruction_offset = int(relocation["offset"]) - 2
+        if (instruction_offset < 0 or instruction_offset % 4
+                or instruction_offset + 4 > len(text)):
+            raise ValueError(f"Invalid local literal load relocation: {compiled}")
+        instruction = struct.unpack_from(">I", text, instruction_offset)[0]
+        width = {48: 4, 50: 8}.get(instruction >> 26, 0)  # lfs / lfd
+        offset = int(relocation["symbol_value"]) + int(relocation["addend"])
+        access_widths.setdefault(offset, set()).add(width)
     original_data = original.read_bytes()
     sections = read_elf_sections(original_data, original)
     original_symbols = read_elf_symbols(original, original_data, sections)
@@ -348,22 +364,34 @@ def map_local_rodata(
                   and r["symbol_section"] == ".rodata"]
     mapped = {}
     for index, offset in enumerate(offsets):
-        end = offsets[index + 1] if index + 1 < len(offsets) else len(pool)
-        width = end - offset
-        if offset < 0 or end > len(pool) or width not in {4, 8}:
+        limit = offsets[index + 1] if index + 1 < len(offsets) else len(pool)
+        widths = access_widths.get(offset, set())
+        if len(widths - {0}) > 1:
+            raise ValueError(f"Conflicting local literal load widths .rodata+0x{offset:X}: {compiled}")
+        width = next(iter(widths)) if len(widths) == 1 and 0 not in widths else limit - offset
+        end = offset + width
+        if offset < 0 or limit > len(pool) or end > limit or width not in {4, 8}:
             raise ValueError(f"Unsupported local literal extent .rodata+0x{offset:X}: {compiled}")
+        if end != limit and (width != 4 or limit != ((end + 7) & ~7) or any(pool[end:limit])):
+            raise ValueError(f"Unsupported local literal padding .rodata+0x{offset:X}: {compiled}")
         literal = pool[offset:end]
         candidates = set()
         for reference in references:
             symbol = original_symbols[int(reference["symbol_index"])]
             name = str(symbol["name"])
             start = int(symbol["value"])
-            if (int(reference["addend"]) != 0 or int(symbol["size"]) != width
-                    or name not in addresses or start + width > len(original_pool)):
+            # Original split symbols can include the same zero padding (for
+            # example movie lbl_80202098). Retain the previous full-symbol
+            # match only when the entire padded extent also agrees exactly.
+            comparison_width = width
+            if end < limit and int(symbol["size"]) == limit - offset:
+                comparison_width = limit - offset
+            if (int(reference["addend"]) != 0 or int(symbol["size"]) != comparison_width
+                    or name not in addresses or start + comparison_width > len(original_pool)):
                 continue
-            if any(start <= int(r["offset"]) < start + width for r in data_relocations):
+            if any(start <= int(r["offset"]) < start + comparison_width for r in data_relocations):
                 continue
-            if original_pool[start:start + width] == literal:
+            if original_pool[start:start + comparison_width] == pool[offset:offset + comparison_width]:
                 candidates.add(addresses[name])
         if len(candidates) != 1:
             raise ValueError(
