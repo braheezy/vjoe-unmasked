@@ -512,14 +512,15 @@ class Queue:
         owner: str,
         worktree_root: Path,
         compiler: str | None = None,
+        allow_blocked_dependencies: bool = False,
     ) -> sqlite3.Row:
         self.connection.execute("BEGIN IMMEDIATE")
         try:
-            clauses = [
-                "status = 'ready'",
-                "NOT EXISTS (SELECT 1 FROM task_blockers t JOIN blockers b ON b.key = t.blocker_key "
-                "WHERE t.unit = tasks.unit AND t.function = tasks.function AND b.status = 'open')",
-            ]
+            clauses = ["status = 'ready'"]
+            if not allow_blocked_dependencies:
+                clauses.append(
+                    "NOT EXISTS (SELECT 1 FROM task_blockers t JOIN blockers b ON b.key = t.blocker_key "
+                    "WHERE t.unit = tasks.unit AND t.function = tasks.function AND b.status = 'open')")
             values: list[str] = []
             if unit:
                 clauses.append("unit = ?")
@@ -1232,13 +1233,16 @@ def capture_worker_result(
     result: dict[str, Any],
     result_file: Path,
     events_file: Path,
+    shared_session: str | None = None,
 ) -> tuple[Path | None, Path]:
     artifact_dir = default_artifact_root(root) / row["unit"] / row["function"]
     artifact_dir.mkdir(parents=True, exist_ok=True)
     attempt = row["attempts"]
     checkpoint = save_checkpoint(root, row)
     result = classify_result(result)
-    result["usage"] = event_usage(events_file)
+    result["usage"] = None if shared_session else event_usage(events_file)
+    if shared_session:
+        result["shared_session"] = shared_session
     if result["failure_kind"] == "timeout" and checkpoint and not result["next_experiment"]:
         result["next_experiment"] = (
             "Re-run the preserved candidate, inspect the first differing instruction, "
@@ -1248,7 +1252,7 @@ def capture_worker_result(
     queue.record_experiment(row, result, checkpoint, best[1] if best else None)
     saved_result = artifact_dir / f"attempt-{attempt}.result.json"
     atomic_json(saved_result, result)
-    if events_file.exists():
+    if events_file.exists() and not shared_session:
         destination = artifact_dir / f"attempt-{attempt}.events.jsonl"
         if events_file.resolve() != destination.resolve():
             shutil.copy2(events_file, destination)
@@ -1340,6 +1344,7 @@ def _run_worker_without_cleanup(args: argparse.Namespace, root: Path, queue: Que
         row = queue.claim(
             unit=args.unit, function=args.function, owner=owner,
             worktree_root=default_worktree_root(root), compiler=args.compiler,
+            allow_blocked_dependencies=getattr(args, "_allow_blocked_dependencies", False),
         )
         args._worker_workspace = str(row["worktree_path"])
         args._worker_row = row

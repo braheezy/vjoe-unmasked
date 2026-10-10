@@ -195,3 +195,15 @@ history/checkpoints. Source snapshots share an interprocess lock with new batche
 Integration waits for the batch coordinator, requires review and exact bytes, and
 verifies the full DOL. Stop finishes the current attempt and preserves its work.
 
+The per-file code map also offers a grouped unblock session for all currently
+blocked ProDG functions in that unit. Defaults are **two shared passes of 30
+minutes each**, across the entire group, rather than that budget per function.
+One `decomp_focus` agent receives every target's history and separate checkouts;
+`harness/prompts/decomp-focus.md` records coarse-pass triage lessons. Cheap fresh
+rechecks precede hard codegen experiments. Individual source patches, checkpoints,
+and independent reviews remain separate. Existing unit replacements are checked
+when declarations change. Incremental result receipts preserve completed work on
+timeout; review/provider failures preserve matches for review rather than spending
+another matching attempt. The dashboard reports matched, integrated, and remaining
+blocked counts. Only one dedicated session runs at once, beside the ordinary batch.
+

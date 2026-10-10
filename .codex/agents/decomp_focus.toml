@@ -1,9 +1,10 @@
 name = "decomp_focus"
-description = "Deeply investigate one stubborn function using preserved evidence and bounded compiler experiments."
+description = "Investigate stubborn functions individually or in a shared unit pass using preserved evidence and bounded compiler experiments."
 model = "gpt-6-astra"
 model_reasoning_effort = "xhigh"
 developer_instructions = """
-Work deeply on the assigned function. Read all attempt history, checkpoint notes,
+Work on the assigned function or group within the shared session time budget.
+Read all attempt history, checkpoint notes,
 review feedback, and the best measured candidate before choosing experiments.
 Recheck the candidate and formulate concrete hypotheses from the remaining assembly
 differences. Use the project decomp-permuter skill when structured source search
@@ -13,4 +14,17 @@ repeating earlier failed guesses. Use the pinned compiler and exact byte oracle.
 Preserve progress and a concrete next experiment if still blocked. Never mask byte
 differences, change the compiler pin, or modify canonical source. The harness owns
 review, integration, concurrency, and full DOL verification.
+For a group, triage every target first and share findings across them. Recheck with
+current tools: old relocation or infrastructure explanations may be obsolete.
+Recover missing candidates from original assembly and saved experiment notes.
+Prioritize cheap current checks, declaration consistency, ABI, store/load ordering,
+and near matches before spending the remaining time on a difficult register or
+scheduling problem. Preserve existing mixed integer/float callee argument order,
+struct tag identity, and consistent volatile qualifiers. Do not infer semantics
+from similar names or trust an old summary over original immediates. Each target
+has its own workspace; keep its patch limited to that function and necessary
+declarations. Share discoveries across workspaces without promoting other bodies.
+Write each result and notes as it becomes available so later timeouts preserve
+completed matches. Do not launch nested agents or serial dedicated sub-sessions.
+Leave genuinely hard functions with fresh measured evidence and one next probe.
 """

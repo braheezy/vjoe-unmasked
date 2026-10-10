@@ -14,15 +14,29 @@ from harness.source_lock import source_lock
 from tools.decomp_progress import atomic_json
 
 
-def reserve(root, run_id, unit, function):
+def reserve(root, run_id, unit, function=None):
+    """Atomically reserve one function, or snapshot all blocked functions in a unit."""
     q = Queue(default_db(root))
     try:
-        with q.connection:
-            changed = q.connection.execute("""UPDATE tasks SET focused_run_id=?, status='claimed',
-                owner=NULL, updated_at=? WHERE unit=? AND function=? AND status='blocked'
-                AND compiler='prodg' AND focused_run_id IS NULL""", (run_id, utc_now(), unit, function))
-            if changed.rowcount != 1:
-                raise ValueError('Choose a blocked ProDG function without an active dedicated attempt')
+        q.connection.execute('BEGIN IMMEDIATE')
+        rows = q.connection.execute("""SELECT function FROM tasks WHERE unit=?
+            AND (status='blocked' OR (status='ready' AND EXISTS (
+                SELECT 1 FROM task_blockers t JOIN blockers b ON b.key=t.blocker_key
+                WHERE t.unit=tasks.unit AND t.function=tasks.function AND b.status='open')))
+            AND compiler='prodg' AND focused_run_id IS NULL
+            AND (? IS NULL OR function=?) ORDER BY size, function""",
+            (unit, function, function)).fetchall()
+        if not rows:
+            raise ValueError('Choose blocked ProDG functions without an active dedicated attempt')
+        for row in rows:
+            q.connection.execute("""UPDATE tasks SET focused_run_id=?, status='claimed',
+                owner=NULL, updated_at=? WHERE unit=? AND function=?""",
+                (run_id, utc_now(), unit, row['function']))
+        q.connection.commit()
+        return [row['function'] for row in rows]
+    except BaseException:
+        q.connection.rollback()
+        raise
     finally:
         q.close()
 
@@ -44,8 +58,18 @@ def publish(root, run_id, row, *, final=False):
         q.close()
 
 
-def recover(root, run_id, unit, function):
+def recover(root, run_id, unit, function=None):
     """Release an interrupted run, preserving its latest private ledger evidence."""
+    if function is None:
+        canonical = Queue(default_db(root))
+        try:
+            names = [r['function'] for r in canonical.connection.execute(
+                'SELECT function FROM tasks WHERE unit=? AND focused_run_id=?', (unit, run_id))]
+        finally:
+            canonical.close()
+        for name in names:
+            recover(root, run_id, unit, name)
+        return
     path = root / 'build/GVJE08/harness/dashboard/runs' / run_id / 'queue.sqlite3'
     if path.exists():
         q = Queue(path)
@@ -72,6 +96,9 @@ def recover(root, run_id, unit, function):
 
 
 def execute(root, record):
+    if record['options'].get('functions'):
+        from harness.focused_group import execute_group
+        return execute_group(root, record)
     run_id, options = record['id'], record['options']
     unit, function = options['unit'], options['function']
     directory = root / 'build/GVJE08/harness/dashboard/runs' / run_id
@@ -117,7 +144,8 @@ def execute(root, record):
             args = argparse.Namespace(unit=unit, function=function, compiler='prodg', owner=owner,
                 codex='codex', model=None, sandbox='danger-full-access', approval='never',
                 agent_timeout_seconds=options['agent_timeout_seconds'], stop_file=stop,
-                _source_lock=source_lock(root), _retain_workspace=True, _agent_role='decomp_focus')
+                _source_lock=source_lock(root), _retain_workspace=True, _agent_role='decomp_focus',
+                _allow_blocked_dependencies=True)
             stage('matching')
             code = run_worker(args, root, private)
             summary['dispatched'] += int(hasattr(args, '_worker_row'))
