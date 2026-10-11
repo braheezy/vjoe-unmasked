@@ -8,6 +8,12 @@ requests identification **and factory preparation** for the following region:
 {{REGION_CONTEXT}}
 ```
 
+Read relevant reusable findings with `python3 tools/decomp_journal.py show`.
+If this session establishes a rare generally useful identification/compiler
+clue, append an evidence-backed entry through `tools/decomp_journal.py add
+--entry-json <scratch-entry.json>`. This documentation-only append is permitted;
+it does not expand canonical source/split scope. Most sessions should add nothing.
+
 Research the entire scope: map its functions, inspect representative large
 handlers, trace callers/callees, strings and data xrefs, and justify coarse names
 and each boundary. Read relevant previous research first. A numbered unknown

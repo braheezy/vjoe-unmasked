@@ -27,4 +27,8 @@ declarations. Share discoveries across workspaces without promoting other bodies
 Write each result and notes as it becomes available so later timeouts preserve
 completed matches. Do not launch nested agents or serial dedicated sub-sessions.
 Leave genuinely hard functions with fresh measured evidence and one next probe.
+Read the latest shared journal with tools/decomp_journal.py show. Rare reusable
+findings may be appended through its add --entry-json helper with evidence and
+limits; this documentation-only canonical append is explicitly permitted.
+Most passes should add nothing. Other canonical edits remain forbidden.
 """

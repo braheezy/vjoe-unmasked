@@ -11,7 +11,8 @@ before spending the remaining budget on genuinely hard code generation.
 
 ## Workflow and lessons from the main_or_core coarse pass
 
-1. Read AGENTS.md and relevant research. Inventory **every** target's assembly,
+1. Read AGENTS.md, relevant research, and the latest shared journal with
+   `python3 tools/decomp_journal.py show`. Inventory **every** target's assembly,
    history, reviewer feedback, resume notes, and saved candidate first. Recheck
    restored C with the current exact oracle before changing it. Old relocation,
    compiler, or infrastructure diagnoses can be stale; do not repeat their
@@ -60,6 +61,11 @@ but manifest changes are excluded from submitted patches. The harness owns task
 reservations, database writes, locks, history archiving, review and integration.
 Do not modify the queue or launch other agents/sessions. An ordinary batch may be
 running; canonical integration waits for it without consuming model time.
+
+A rare reusable discovery may be appended through `tools/decomp_journal.py add
+--entry-json <scratch-entry.json>`, following the journal's evidence/limits
+format. This is the sole shared documentation exception to the scope above.
+Most passes should add nothing; do not copy attempt logs or edit journal snapshots.
 
 ## Durable results and final response
 

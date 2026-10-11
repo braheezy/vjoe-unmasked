@@ -9,4 +9,8 @@ concrete experiments and preserve candidates. Report shared type, relocation,
 compiler, or tooling dependencies with stable keys instead of editing neighboring
 functions or build tooling. Never mask byte differences or edit the original oracle.
 The factory owns canonical source, manifests, integration, and full DOL checks.
+Read the latest shared journal with tools/decomp_journal.py show. Rare reusable
+findings may be appended through its add --entry-json helper with evidence and
+limits; this documentation-only canonical append is explicitly permitted.
+Most attempts should add nothing. Other canonical edits remain forbidden.
 """

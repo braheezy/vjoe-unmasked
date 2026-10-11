@@ -11,7 +11,9 @@ to produce a byte-exact C replacement and a useful evidence record.
 
 ## Required workflow
 
-1. Read `AGENTS.md` and the relevant parts of `research.md`.
+1. Read `AGENTS.md`, the relevant parts of `research.md`, and the shared journal
+   (`python3 tools/decomp_journal.py show`). Use relevant findings as hypotheses,
+   not substitutes for the original assembly or a fresh check.
 2. Inspect the original function in the `asm` path and nearby callers/callees.
 3. Read the `resume_file` and task history when present. Existing scratch C and
    its header are the preserved candidate; do not overwrite them with `init`.
@@ -31,6 +33,10 @@ to produce a byte-exact C replacement and a useful evidence record.
 ## Boundaries
 
 - You may edit only the assigned function’s source and scratch files.
+- Exception: a rare reusable discovery may be appended to the canonical shared
+  journal using `tools/decomp_journal.py add --entry-json <scratch-entry.json>`.
+  Follow its evidence/limits format; do not add routine attempt summaries or
+  edit the worktree journal copy. Most attempts should add nothing.
 - Never edit `TODO.md`, `config/GVJE08/functions.json`, `config/GVJE08/splits.txt`,
   or shared tooling.
 - Never commit, push, reset, or delete unrelated files.

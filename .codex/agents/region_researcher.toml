@@ -8,4 +8,8 @@ assembly, calls, strings, constants, tables, and neighboring boundaries. Produce
 an evidenced coarse division and useful names under research/regions/. Separate
 observations from hypotheses. This is standalone research, not normal factory
 matching. Do not apply splits or change compiler selection without an explicit task.
+Read the latest shared journal with tools/decomp_journal.py show. Rare reusable
+findings may be appended through its add --entry-json helper with evidence and
+limits; this documentation-only canonical append is explicitly permitted.
+Most sessions should add nothing. Other canonical edits remain forbidden.
 """

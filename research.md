@@ -411,3 +411,44 @@ relocations do not compile inside `asm void` functions.
   rather than inline `asm void` wrappers?
 - Can the `runtime/init.o` and small-data relocation object patches be replaced by
   better split/symbol/linker-script metadata?
+
+- Region preparation session: [unknown_game_systems_2-d821ca77](research/regions/unknown_game_systems_2-d821ca77/report.md).
+
+## Shared padding and actor ABI findings — 2026-10-10
+
+ProDG 3.9.3 `-O3` can emit four-byte zero padding after a float in an
+eight-aligned local literal pool. `tools/relink.py` now uses direct compiled
+`lfs`/`lfd` loads to establish the literal width and validates padding separately.
+Original referenced addresses still require unique, exact literal contents;
+instruction differences are never masked. Original symbols that include the
+same padding retain full-symbol content comparison. This preserved the existing
+`redhot/movie.fn_800E73B0` match while admitting unpadded original float symbols.
+Independent review approved the fix, all 353 then-registered canonical
+replacements passed fresh exact checks, and the native DOL retained SHA1
+`d146bb1d3ee33a3350a5c22117f64b65cd19296d`.
+
+`redhot/mvpl_sub.fn_800ED9EC` passes its actor in `r3` to `fn_800EDDDC`.
+The callee ignores that argument; representing it as an unused `void*` parameter
+preserves all 184 callee bytes. The consistent caller declaration and call
+produce all 1,008 original bytes and received an independent function review.
+
+`game/upgrade_shop.fn_8011F584` now reaches an ordinary byte comparison. A
+bounded decomp-permuter search over seven independent reset stores, followed by
+the ordinary compiler check, improved its 632-byte candidate to four differing
+bytes. It remains unpromoted; source, measurements, rejected experiments and
+notes are preserved in its existing attempt checkpoint. Newly linked
+`fn_8011EF08` also reaches comparison but remains 1,016/1,024 bytes. Both can
+resume codegen work after resolution of the shared padding blocker.
+
+During canonical verification, overlapping batch integrations exposed duplicate
+`AuxEffectState` definitions and conflicting `debug_printf` declarations in
+`audio/aux_effects_front.c`. Reconciliation retained the complete 0x6A8-byte
+layout and one compatible variadic declaration without changing function
+bodies. Independent review and fresh exact checks passed for both replacements
+(380 and 196 bytes); the full native DOL comparison also passed.
+
+Guest-local receipts, independent reviews, private checkouts and the permuter
+session are under
+`build/GVJE08/harness/manual-resolutions/padding-actor/`.
+
+- Region preparation session: [unknown_pre_main_00_1-475c6856](research/regions/unknown_pre_main_00_1-475c6856/report.md).

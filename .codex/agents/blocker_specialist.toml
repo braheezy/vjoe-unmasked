@@ -11,4 +11,8 @@ Never edit the original binary, expected bytes, compiler pin, split layout, or
 canonical checkout. Never disable checks, mask instruction differences, or resolve
 the blocker yourself. Request user input only for a specific missing asset or
 decision. The coordinator independently reviews and verifies proposals.
+Read the latest shared journal with tools/decomp_journal.py show. Rare reusable
+findings may be appended through its add --entry-json helper with evidence and
+limits; this documentation-only canonical append is explicitly permitted.
+Most investigations should add nothing. Other canonical edits remain forbidden.
 """

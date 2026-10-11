@@ -114,6 +114,23 @@ evidence before changing it; a difficult source-shape mismatch alone is not a
 reason to switch versions. The choice is supported by the integrated exact
 matches, and does not establish the compiler for runtime/SDK code or C++.
 
+## Shared Decomp Journal
+
+Read [DECOMP_JOURNAL.md](DECOMP_JOURNAL.md) for reusable codegen tricks, ABI
+findings, and tooling traps before planning matching, dedicated, blocker, or
+region work. The compiler pin and original assembly remain authoritative.
+From a VM worktree, `python3 tools/decomp_journal.py show` reads the latest
+canonical journal rather than its potentially stale checkout snapshot.
+
+Add only rare, reusable findings with concrete evidence, applicability and
+limits. Most sessions should add nothing. Follow the journal's entry format;
+keep detailed attempt logs in scratch. Append using
+`python3 tools/decomp_journal.py add --entry-json scratch/<unit>/<function>.journal.json`.
+The helper writes directly to the primary journal under a lock, so discoveries
+survive source-only integration and worktree cleanup. This documentation-only
+append is explicitly permitted alongside an assigned function's normal scope;
+it does not permit other canonical edits or changing a match/review decision.
+
 ## Region Identification
 
 Use the project skill `$identify-decomp-region` at
