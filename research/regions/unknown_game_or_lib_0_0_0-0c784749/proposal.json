@@ -1,0 +1,58 @@
+{
+  "unit": "unknown/game_or_lib_0_0_0",
+  "summary": "Three reconstructed audio groups cover all 114 functions and 23,472 bytes exactly. Six ordinary C probes match ProDG 3.9.3 -c -O3. Report, proposal and text-only split fragment are saved under research/regions/unknown_game_or_lib_0_0_0-0c784749/. Validation passed; factory admission awaits independent recompilation/review. No canonical files or splits were changed.",
+  "segments": [
+    {
+      "unit": "audio/stream_and_sound_support",
+      "start": "0x8012426C",
+      "end": "0x80126BCC",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8012587C",
+      "evidence": [
+        "0x8012587C: exact 136-byte ProDG C match covering stereo/mono gating, voice-state checks and attenuation/state calls; receipt probes/fn_8012587C/result.json.",
+        "0x801265D4: additional exact 84-byte typed scan over 64 voice records.",
+        "0x80124354: four-slot streaming state machine, stride 0x14C, callback table 0x8023B854.",
+        "0x80124A30/0x80124B18: asynchronous DVD/ARAM transfers with callbacks 0x80124C60/0x80124CEC.",
+        "0x80125390: 696-byte AX voice configuration; 0x801263E4: 424-byte priority allocator.",
+        "0x801269BC..0x80126BCC: packed bank registration, link resolution and volume retrieval."
+      ],
+      "reason": "Application streaming and shared sound services use procedural records and Dolphin APIs. Two exact probes and inspected large handlers support pinned C admission. Interleaved support remains grouped coarsely; streaming extends left of scope, and original file/language history remains unproved."
+    },
+    {
+      "unit": "audio/sound_debugger_body",
+      "start": "0x80126BCC",
+      "end": "0x801298D8",
+      "category": "game_c",
+      "confidence": "high",
+      "factory_ready": true,
+      "probe_function": "fn_8012927C",
+      "evidence": [
+        "0x8012927C: exact 264-byte ProDG C renderer with six float fields and variadic game text calls; receipt probes/fn_8012927C/result.json.",
+        "0x80126D80: additional exact 104-byte typed field editor and key-gated flag toggle.",
+        "0x8012733C/0x80127C14/0x801283A4/0x80128944: large sound-entry, streaming, MIDI-channel and wavetable renderers with traced format-string references.",
+        "0x80128FBC: AUX rendering dispatch through 0x8023C048; 0x8012975C: six master-volume controls.",
+        "0x80126BCC begins typed editing after wavetable support; 0x801298D8 begins game audio startup after the final renderer."
+      ],
+      "reason": "Game sound inspector/editor uses typed records, procedural callback tables and game text services. Exact renderer/editor probes support C compatibility. Initializer 0x80126138 remains in preceding support. Top-level debugger reachability and original source identity require further tracing."
+    },
+    {
+      "unit": "game/stage_audio_controls_front",
+      "start": "0x801298D8",
+      "end": "0x80129E1C",
+      "category": "game_c",
+      "confidence": "high",
+      "factory_ready": true,
+      "probe_function": "fn_801298D8",
+      "evidence": [
+        "0x801298D8: exact 172-byte ProDG C initialization of audio services, four ARAM bases and six volume selectors; receipt probes/fn_801298D8/result.json.",
+        "0x80129984: stage assets bgm/stage0?.bkr, voice/st0?_xa.bkr, se/st0?.pcm and se/st0?.blk; string references at 0x80129994,0x80129A00,0x80129A80,0x80129AD8.",
+        "0x80129B94: game-dependent AUX defaults; 0x80129C20/0x80129C9C: delay/reverb configuration.",
+        "0x80129D10: 652 direct call sites from 274 functions; game flags gate/remap requests.",
+        "0x80129DC8: additional exact 84-byte game request probe; startup calls 0x801298D8 at 0x800E19CC."
+      ],
+      "reason": "Stage filenames, gameplay globals and startup/request callers establish application audio controls. Two exact probes corroborate pinned C compatibility. Positional audio continues at 0x80129E1C outside scope; the reconstructed front name acknowledges that inherited boundary."
+    }
+  ]
+}

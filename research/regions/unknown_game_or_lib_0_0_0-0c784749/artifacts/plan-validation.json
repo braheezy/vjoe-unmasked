@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "checks": [
+    "region-result schema fields/types",
+    "harness.regions.validate_plan: ordered exact coverage and unique units",
+    "split fragment agrees and has text only",
+    "new unit source/snippet paths absent",
+    "six pinned exact binary receipts and current C/H hashes",
+    "primary probes >=32 bytes and in their own segments",
+    "all local report links resolve",
+    "strict JSON artifacts",
+    "protected input bytes and file inventory unchanged",
+    "original DOL SHA1 unchanged"
+  ],
+  "segments": [
+    {
+      "unit": "audio/stream_and_sound_support",
+      "start": "0x8012426C",
+      "end": "0x80126BCC",
+      "functions": 78,
+      "bytes": 10592,
+      "factory_ready": true,
+      "probe_function": "fn_8012587C"
+    },
+    {
+      "unit": "audio/sound_debugger_body",
+      "start": "0x80126BCC",
+      "end": "0x801298D8",
+      "functions": 28,
+      "bytes": 11532,
+      "factory_ready": true,
+      "probe_function": "fn_8012927C"
+    },
+    {
+      "unit": "game/stage_audio_controls_front",
+      "start": "0x801298D8",
+      "end": "0x80129E1C",
+      "functions": 8,
+      "bytes": 1348,
+      "factory_ready": true,
+      "probe_function": "fn_801298D8"
+    }
+  ],
+  "total_functions": 114,
+  "total_bytes": 23472,
+  "protected_files_checked": 781,
+  "protected_files_changed": [],
+  "exact_matches": 6,
+  "full_native_build_run": false,
+  "canonical_application": false,
+  "independent_review_pending": true
+}

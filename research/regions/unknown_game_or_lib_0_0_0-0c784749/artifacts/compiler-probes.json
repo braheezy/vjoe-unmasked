@@ -1,0 +1,288 @@
+{
+  "matches": [
+    {
+      "function": "fn_8012587C",
+      "primary_admission_probe": true,
+      "experiment": "7a2fac78026f47e2983c3f6f711cb998",
+      "status": "MATCH",
+      "compiler": "prodg",
+      "version": "3.9.3",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "expected_size": 136,
+      "actual_size": 136,
+      "mismatched_bytes": 0,
+      "expected_actual_sha256": "2d7f6169504c29bb349f7f6049fa436d149912db301909b929ccafec05745509",
+      "source": "scratch/unknown/game_or_lib_0_0_0/fn_8012587C.c",
+      "header": "scratch/unknown/game_or_lib_0_0_0/fn_8012587C.h",
+      "archived_receipt": "probes/fn_8012587C/result.json",
+      "source_header_snapshot_identical": true
+    },
+    {
+      "function": "fn_801265D4",
+      "primary_admission_probe": false,
+      "experiment": "a7afa3206e174898bc172f1af53a2f2d",
+      "status": "MATCH",
+      "compiler": "prodg",
+      "version": "3.9.3",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "expected_size": 84,
+      "actual_size": 84,
+      "mismatched_bytes": 0,
+      "expected_actual_sha256": "1cf73ea0f0b602b36b1e2734578757380707f47638b7417d6a2f6fa497abf90b",
+      "source": "scratch/unknown/game_or_lib_0_0_0/fn_801265D4.c",
+      "header": "scratch/unknown/game_or_lib_0_0_0/fn_801265D4.h",
+      "archived_receipt": "probes/fn_801265D4/result.json",
+      "source_header_snapshot_identical": true
+    },
+    {
+      "function": "fn_80126D80",
+      "primary_admission_probe": false,
+      "experiment": "ad40403b68974de680201312554973e5",
+      "status": "MATCH",
+      "compiler": "prodg",
+      "version": "3.9.3",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "expected_size": 104,
+      "actual_size": 104,
+      "mismatched_bytes": 0,
+      "expected_actual_sha256": "efbc56311659c18ff2d28b1ae37ff3a0de286ae9b92c2ef3dc512ee663614efe",
+      "source": "scratch/unknown/game_or_lib_0_0_0/fn_80126D80.c",
+      "header": "scratch/unknown/game_or_lib_0_0_0/fn_80126D80.h",
+      "archived_receipt": "probes/fn_80126D80/result.json",
+      "source_header_snapshot_identical": true
+    },
+    {
+      "function": "fn_8012927C",
+      "primary_admission_probe": true,
+      "experiment": "3c3b7d187a2546e99da5fd165ed4d02b",
+      "status": "MATCH",
+      "compiler": "prodg",
+      "version": "3.9.3",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "expected_size": 264,
+      "actual_size": 264,
+      "mismatched_bytes": 0,
+      "expected_actual_sha256": "bd52eaf61cbc806a29591bc33ee630be53ebc9114436b66528b7d4e83e1f02e4",
+      "source": "scratch/unknown/game_or_lib_0_0_0/fn_8012927C.c",
+      "header": "scratch/unknown/game_or_lib_0_0_0/fn_8012927C.h",
+      "archived_receipt": "probes/fn_8012927C/result.json",
+      "source_header_snapshot_identical": true
+    },
+    {
+      "function": "fn_801298D8",
+      "primary_admission_probe": true,
+      "experiment": "28cc8d57a74f4958b340a864b291d39e",
+      "status": "MATCH",
+      "compiler": "prodg",
+      "version": "3.9.3",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "expected_size": 172,
+      "actual_size": 172,
+      "mismatched_bytes": 0,
+      "expected_actual_sha256": "fdfb0d867cca84f5c549d5a80cb3099dadd30b04aa5b8e746fc7862b56941982",
+      "source": "scratch/unknown/game_or_lib_0_0_0/fn_801298D8.c",
+      "header": "scratch/unknown/game_or_lib_0_0_0/fn_801298D8.h",
+      "archived_receipt": "probes/fn_801298D8/result.json",
+      "source_header_snapshot_identical": true
+    },
+    {
+      "function": "fn_80129DC8",
+      "primary_admission_probe": false,
+      "experiment": "3310776d956b4fb6bb3366ac1c4a4825",
+      "status": "MATCH",
+      "compiler": "prodg",
+      "version": "3.9.3",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "expected_size": 84,
+      "actual_size": 84,
+      "mismatched_bytes": 0,
+      "expected_actual_sha256": "a112bf5934d93c3377689c782bfeb03855d522c537451c71f142c1eb5c3c55de",
+      "source": "scratch/unknown/game_or_lib_0_0_0/fn_80129DC8.c",
+      "header": "scratch/unknown/game_or_lib_0_0_0/fn_80129DC8.h",
+      "archived_receipt": "probes/fn_80129DC8/result.json",
+      "source_header_snapshot_identical": true
+    }
+  ],
+  "all_experiments": [
+    {
+      "function": "fn_80124870",
+      "experiment": "1cbef049539845ec97efbe7ffa251d08",
+      "created_at": "2026-10-11T05:00:09.162754+00:00",
+      "status": "diff",
+      "expected_size": 136,
+      "actual_size": 144,
+      "mismatched_bytes": 82
+    },
+    {
+      "function": "fn_80124870",
+      "experiment": "7f18f1835a6a4738844eb9785af6a0a5",
+      "created_at": "2026-10-11T05:01:36.166410+00:00",
+      "status": "diff",
+      "expected_size": 136,
+      "actual_size": 144,
+      "mismatched_bytes": 86
+    },
+    {
+      "function": "fn_80124870",
+      "experiment": "a0571da2a937422ca153d32578576a71",
+      "created_at": "2026-10-11T05:05:30.881761+00:00",
+      "status": "diff",
+      "expected_size": 136,
+      "actual_size": 156,
+      "mismatched_bytes": 117
+    },
+    {
+      "function": "fn_80124870",
+      "experiment": "dd372900dfbe4199b44ba008e3b96b06",
+      "created_at": "2026-10-11T05:03:28.117886+00:00",
+      "status": "diff",
+      "expected_size": 136,
+      "actual_size": 136,
+      "mismatched_bytes": 4
+    },
+    {
+      "function": "fn_80124870",
+      "experiment": "ead0230da8a44c319de8eaa86c01f5bc",
+      "created_at": "2026-10-11T05:02:14.134199+00:00",
+      "status": "diff",
+      "expected_size": 136,
+      "actual_size": 140,
+      "mismatched_bytes": 68
+    },
+    {
+      "function": "fn_80125648",
+      "experiment": "529ff490d10c47509de828bee5bbb088",
+      "created_at": "2026-10-11T05:06:45.629767+00:00",
+      "status": "diff",
+      "expected_size": 220,
+      "actual_size": 220,
+      "mismatched_bytes": 12
+    },
+    {
+      "function": "fn_80125648",
+      "experiment": "bc599664574d4cec8d79ad22dd923ffb",
+      "created_at": "2026-10-11T05:07:24.258060+00:00",
+      "status": "diff",
+      "expected_size": 220,
+      "actual_size": 220,
+      "mismatched_bytes": 29
+    },
+    {
+      "function": "fn_8012587C",
+      "experiment": "7a2fac78026f47e2983c3f6f711cb998",
+      "created_at": "2026-10-11T05:03:28.984112+00:00",
+      "status": "match",
+      "expected_size": 136,
+      "actual_size": 136,
+      "mismatched_bytes": 0
+    },
+    {
+      "function": "fn_80126248",
+      "experiment": "932e2d50ff6847f6b9ac8d7f558acb7c",
+      "created_at": "2026-10-11T05:00:09.071784+00:00",
+      "status": "diff",
+      "expected_size": 132,
+      "actual_size": 124,
+      "mismatched_bytes": 58
+    },
+    {
+      "function": "fn_80126248",
+      "experiment": "f28d5c0f8e3546cc80ab7d748977e0a7",
+      "created_at": "2026-10-11T05:00:50.300650+00:00",
+      "status": "diff",
+      "expected_size": 132,
+      "actual_size": 128,
+      "mismatched_bytes": 57
+    },
+    {
+      "function": "fn_801265D4",
+      "experiment": "a7afa3206e174898bc172f1af53a2f2d",
+      "created_at": "2026-10-11T05:05:30.936783+00:00",
+      "status": "match",
+      "expected_size": 84,
+      "actual_size": 84,
+      "mismatched_bytes": 0
+    },
+    {
+      "function": "fn_80126D80",
+      "experiment": "ad40403b68974de680201312554973e5",
+      "created_at": "2026-10-11T05:00:09.135825+00:00",
+      "status": "match",
+      "expected_size": 104,
+      "actual_size": 104,
+      "mismatched_bytes": 0
+    },
+    {
+      "function": "fn_8012927C",
+      "experiment": "3c3b7d187a2546e99da5fd165ed4d02b",
+      "created_at": "2026-10-11T05:05:31.181193+00:00",
+      "status": "match",
+      "expected_size": 264,
+      "actual_size": 264,
+      "mismatched_bytes": 0
+    },
+    {
+      "function": "fn_801298D8",
+      "experiment": "28cc8d57a74f4958b340a864b291d39e",
+      "created_at": "2026-10-11T05:01:35.518906+00:00",
+      "status": "match",
+      "expected_size": 172,
+      "actual_size": 172,
+      "mismatched_bytes": 0
+    },
+    {
+      "function": "fn_80129DC8",
+      "experiment": "3310776d956b4fb6bb3366ac1c4a4825",
+      "created_at": "2026-10-11T05:02:14.081089+00:00",
+      "status": "match",
+      "expected_size": 84,
+      "actual_size": 84,
+      "mismatched_bytes": 0
+    },
+    {
+      "function": "fn_80129DC8",
+      "experiment": "81fbf48103f5457cb41dc43d36ee74de",
+      "created_at": "2026-10-11T05:00:08.955574+00:00",
+      "status": "diff",
+      "expected_size": 84,
+      "actual_size": 84,
+      "mismatched_bytes": 42
+    },
+    {
+      "function": "fn_80129DC8",
+      "experiment": "a5d330adaf004cfc9dc1ab884a740584",
+      "created_at": "2026-10-11T05:00:50.148565+00:00",
+      "status": "diff",
+      "expected_size": 84,
+      "actual_size": 84,
+      "mismatched_bytes": 27
+    },
+    {
+      "function": "fn_80129DC8",
+      "experiment": "e2669ce05da44c159da43256a07f138f",
+      "created_at": "2026-10-11T05:01:36.138611+00:00",
+      "status": "diff",
+      "expected_size": 84,
+      "actual_size": 84,
+      "mismatched_bytes": 6
+    }
+  ]
+}

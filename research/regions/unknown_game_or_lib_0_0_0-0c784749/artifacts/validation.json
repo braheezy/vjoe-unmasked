@@ -1,0 +1,9 @@
+{
+  "start": "0x8012426c",
+  "end": "0x80129e1c",
+  "functions": 114,
+  "bytes": 23472,
+  "exact_coverage": true,
+  "all_assembly_matches_dol": true,
+  "dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d"
+}
