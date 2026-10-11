@@ -19,13 +19,19 @@ build/
 /research/regions/**/artifacts/referenced-data.json
 /research/regions/**/artifacts/function-pointer-xrefs.json
 /research/regions/**/artifacts/functions-annotated.json
-/research/regions/**/artifacts/*.s
-/research/regions/**/artifacts/*.bin
-/research/regions/**/artifacts/*.o
-/research/regions/**/artifacts/*.elf
-/research/regions/**/artifacts/*.dol
-/research/regions/**/probes/**/*.bin
-/research/regions/**/probes/**/*.o
+/research/regions/**/artifacts/all-function-metadata.json
+/research/regions/**/artifacts/function-survey.json
+/research/regions/**/artifacts/referenced-symbols.json
+/research/regions/**/artifacts/protected-files.before.json
+/research/regions/**/artifacts/canonical-snapshot.json
+/research/regions/**/artifacts/**/*.s
+/research/regions/**/artifacts/**/fn_*.txt
+/research/regions/**/artifacts/**/func_*.txt
+/research/regions/**/*.bin
+/research/regions/**/*.o
+/research/regions/**/*.elf
+/research/regions/**/*.dol
+/research/regions/**/*.log
 
 # Local, frozen commit batches prepared for the user to execute.
 /commit-plans/

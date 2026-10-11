@@ -153,7 +153,7 @@ def prepare(spec_path, directory):
     lines = ['# Commit plan', '', f'Base: `{plan["head"]}`', '',
              'Preview: `./run.sh` · Execute: `./run.sh --execute`', '',
              'Run when factory integrations and other source edits are idle.',
-             'Execution pauses for a random 3–7 minutes between commits.', '']
+             'Execution pauses for a random 2–7 minutes between commits.', '']
     for number, group in enumerate(plan['commits'], 1):
         lines.extend([f'## {number}. {group["message"]}', '', *[f'- `{f["path"]}`' for f in group['files']], ''])
         if group['body']:
@@ -219,7 +219,7 @@ def run(directory, execute):
         state = {'completed': number + 1, 'head': git('rev-parse', 'HEAD').decode().strip()}
         save_json(state_path, state)
         if number + 1 < len(plan['commits']):
-            delay = random.randint(180, 420)
+            delay = random.randint(120, 420)
             print(f'Waiting {delay // 60}m {delay % 60:02d}s before the next commit…', flush=True)
             time.sleep(delay)
     print('All planned commits completed. Unplanned files remain untouched.')
