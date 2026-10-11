@@ -1,0 +1,81 @@
+{
+  "validation": "passed",
+  "validator": "harness.regions.validate_plan (read-only)",
+  "scope": {
+    "unit": "unknown/game_or_lib_2_0",
+    "section": ".text",
+    "start": 2149203332,
+    "end": 2149228544
+  },
+  "segments": [
+    {
+      "unit": "game/progressive_scan_prompt",
+      "start": "0x801a3d84",
+      "end": "0x801a430c",
+      "functions": 3,
+      "bytes": 1416,
+      "category": "game_c",
+      "factory_ready": true,
+      "probe_function": "fn_801A4044",
+      "probe_verified": true
+    },
+    {
+      "unit": "game/actor_model_setup",
+      "start": "0x801a430c",
+      "end": "0x801a5588",
+      "functions": 17,
+      "bytes": 4732,
+      "category": "game_c",
+      "factory_ready": true,
+      "probe_function": "fn_801A497C",
+      "probe_verified": true
+    },
+    {
+      "unit": "unknown/quantized_vertex_transform",
+      "start": "0x801a5588",
+      "end": "0x801a55dc",
+      "functions": 2,
+      "bytes": 84,
+      "category": "unknown",
+      "factory_ready": false,
+      "probe_function": "",
+      "probe_verified": false
+    },
+    {
+      "unit": "game/actor_model_render",
+      "start": "0x801a55dc",
+      "end": "0x801a8ef0",
+      "functions": 34,
+      "bytes": 14612,
+      "category": "game_c",
+      "factory_ready": true,
+      "probe_function": "fn_801A5C4C",
+      "probe_verified": true
+    },
+    {
+      "unit": "game/screen_effects_front",
+      "start": "0x801a8ef0",
+      "end": "0x801aa000",
+      "functions": 18,
+      "bytes": 4368,
+      "category": "game_c",
+      "factory_ready": true,
+      "probe_function": "fn_801A9BEC",
+      "probe_verified": true
+    }
+  ],
+  "total_functions": 74,
+  "total_bytes": 25212,
+  "all_function_boundaries_and_coverage_exact": true,
+  "proposed_names_unique_and_unused": true,
+  "split_fragment_matches_proposal": true,
+  "retains_all_existing_data_ownership": true,
+  "all_report_local_links_exist": true,
+  "ready_functions": 72,
+  "ready_bytes": 25128,
+  "primary_probes_exact_pinned": true,
+  "corroborating_exact_probes": 2,
+  "proposal_sha256": "be1537b6b43e4721cd4fdea5bd192fd7cf4caaa9521379d39a67bea31a7807a5",
+  "full_build": "not run; prohibited during research; harness must verify on application",
+  "applied": false
+}

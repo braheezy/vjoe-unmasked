@@ -1,0 +1,57 @@
+{
+  "status": "pass",
+  "schema_validation": "jsonschema",
+  "coverage_start": "0x8018F740",
+  "coverage_end": "0x80193110",
+  "functions": 34,
+  "bytes": 14800,
+  "segments": [
+    {
+      "unit": "game/scripted_actor_sequence_tail",
+      "functions": 3,
+      "bytes": 4804
+    },
+    {
+      "unit": "game/stage_flow_effect_helpers",
+      "functions": 29,
+      "bytes": 9880
+    },
+    {
+      "unit": "game/stage_event_116_front",
+      "functions": 2,
+      "bytes": 116
+    }
+  ],
+  "unique_new_names": true,
+  "text_only": true,
+  "all_scoped_assembly_equals_original_dol": true,
+  "probes": [
+    {
+      "function": "fn_801908C8",
+      "bytes": 316,
+      "exact": true,
+      "experiment": "scratch/unknown/game_or_lib_1_2_1/fn_801908C8/experiments/5a0374b130c248c48f9c85c180515718/result.json"
+    },
+    {
+      "function": "fn_80191928",
+      "bytes": 240,
+      "exact": true,
+      "experiment": "scratch/unknown/game_or_lib_1_2_1/fn_80191928/experiments/949d794d35ef47c6a21cc85c7dfb9e12/result.json"
+    },
+    {
+      "function": "fn_8019309C",
+      "bytes": 104,
+      "exact": true,
+      "experiment": "scratch/unknown/game_or_lib_1_2_1/fn_8019309C/experiments/80916d9157a24fd5a288a0d3f4b5bd0a/result.json"
+    },
+    {
+      "function": "fn_80193028",
+      "bytes": 116,
+      "exact": true,
+      "experiment": "scratch/unknown/game_or_lib_1_2_1/fn_80193028/experiments/35831e31e91e47c6a2bf76669d81abbc/result.json"
+    }
+  ],
+  "current_sources_headers_and_oracle_hashes_valid": true,
+  "outside_scope_tracked_changes": [],
+  "full_build": "not run; reserved for independently reviewed harness application"
+}

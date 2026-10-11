@@ -1,0 +1,46 @@
+{
+  "validator": "harness.regions.validate_plan; supplied bounds; no queue, promotion or scope() calls",
+  "exact_coverage": true,
+  "no_bisected_functions": true,
+  "unique_unused_unit_names": true,
+  "split_fragment_matches": true,
+  "text_only": true,
+  "functions": 34,
+  "bytes": 25260,
+  "admitted_functions": 31,
+  "admitted_bytes": 20696,
+  "segments": [
+    {
+      "unit": "game/screen_capture_effects_tail",
+      "start": "0x801aa000",
+      "end": "0x801aa158",
+      "functions": 2,
+      "bytes": 344,
+      "ready": true
+    },
+    {
+      "unit": "unknown/screen_ripple_fastcast",
+      "start": "0x801aa158",
+      "end": "0x801aa610",
+      "functions": 1,
+      "bytes": 1208,
+      "ready": false
+    },
+    {
+      "unit": "game/screen_effects_tail",
+      "start": "0x801aa610",
+      "end": "0x801af590",
+      "functions": 29,
+      "bytes": 20352,
+      "ready": true
+    },
+    {
+      "unit": "unknown/scripted_entity_layout",
+      "start": "0x801af590",
+      "end": "0x801b02ac",
+      "functions": 2,
+      "bytes": 3356,
+      "ready": false
+    }
+  ]
+}

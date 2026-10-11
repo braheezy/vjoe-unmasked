@@ -1,0 +1,10 @@
+typedef unsigned int u32;
+typedef unsigned char u8;
+typedef struct { short count; short next; u8 *data; } PromptRow;
+extern PromptRow lbl_8024AACC[10];
+extern u8 *lbl_8030BD74[10];
+extern u8 lbl_8030BD9C[10][52];
+extern void fn_801C0620(void);
+extern void fn_801C0704(void *, void *);
+extern u8 *fn_8000C14C(u8 *, u8 *, u32 *);
+extern void func_801BEECC(void *, u32);

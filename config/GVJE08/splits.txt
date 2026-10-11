@@ -186,20 +186,56 @@ unknown/game_or_lib_1_2_0:
 	.text       start:0x80180030 end:0x8018F740
 	.rodata     start:0x8020C56C end:0x8020D06C
 
+# Researched text ownership; see research/regions/unknown_game_or_lib_1_2_1-62dccd43/report.md. Data ownership retained.
+game/scripted_actor_sequence_tail:
+	.text       start:0x8018F740 end:0x80190A04
+
+game/stage_flow_effect_helpers:
+	.text       start:0x80190A04 end:0x8019309C
+
+game/stage_event_116_front:
+	.text       start:0x8019309C end:0x80193110
+
 unknown/game_or_lib_1_2_1:
-	.text       start:0x8018F740 end:0x80193110
 	.rodata     start:0x8020D06C end:0x8020D278
 
 unknown/game_or_lib_1_2_2:
 	.text       start:0x80193110 end:0x801A3D84
 	.rodata     start:0x8020D278 end:0x8020DC20
 
+# Researched text ownership; see research/regions/unknown_game_or_lib_2_0-2e78ecab/report.md. Data ownership retained.
+game/progressive_scan_prompt:
+	.text       start:0x801A3D84 end:0x801A430C
+
+game/actor_model_setup:
+	.text       start:0x801A430C end:0x801A5588
+
+unknown/quantized_vertex_transform:
+	.text       start:0x801A5588 end:0x801A55DC
+
+game/actor_model_render:
+	.text       start:0x801A55DC end:0x801A8EF0
+
+game/screen_effects_front:
+	.text       start:0x801A8EF0 end:0x801AA000
+
 unknown/game_or_lib_2_0:
-	.text       start:0x801A3D84 end:0x801AA000
 	.rodata     start:0x8020DC20 end:0x8020DD8C
 
+# Researched text ownership; see research/regions/unknown_game_or_lib_2_1-d3b90561/report.md. Data ownership retained.
+game/screen_capture_effects_tail:
+	.text       start:0x801AA000 end:0x801AA158
+
+unknown/screen_ripple_fastcast:
+	.text       start:0x801AA158 end:0x801AA610
+
+game/screen_effects_tail:
+	.text       start:0x801AA610 end:0x801AF590
+
+unknown/scripted_entity_layout:
+	.text       start:0x801AF590 end:0x801B02AC
+
 unknown/game_or_lib_2_1:
-	.text       start:0x801AA000 end:0x801B02AC
 	.rodata     start:0x8020DD8C end:0x8020E4A0
 
 runtime/msl:

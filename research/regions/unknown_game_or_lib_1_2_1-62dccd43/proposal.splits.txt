@@ -1,0 +1,10 @@
+# Proposed .text ownership only; original data ownership retained.
+
+game/scripted_actor_sequence_tail:
+	.text       start:0x8018F740 end:0x80190A04
+
+game/stage_flow_effect_helpers:
+	.text       start:0x80190A04 end:0x8019309C
+
+game/stage_event_116_front:
+	.text       start:0x8019309C end:0x80193110

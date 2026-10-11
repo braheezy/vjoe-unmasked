@@ -1,0 +1,54 @@
+{
+  "unit": "unknown/game_or_lib_1_2_1",
+  "summary": "Research complete: all 34 functions and 14,800 bytes are covered by three reconstructed game C groups. Each has a nontrivial exact ProDG 3.9.3 -O3 probe; a fourth probe corroborates the helper group. Report, function map, evidence and text-only split proposal are saved under research/regions/unknown_game_or_lib_1_2_1-62dccd43/. Admission awaits independent review; no canonical changes were made.",
+  "segments": [
+    {
+      "unit": "game/scripted_actor_sequence_tail",
+      "start": "0x8018F740",
+      "end": "0x80190A04",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_801908C8",
+      "evidence": [
+        "0x801908C8: exact 316-byte C switch, audio wait, actor flags and signed-short three-entry loop; ProDG 3.9.3 -c -O3 receipt 5a0374b130c248c48f9c85c180515718.",
+        "0x8018F640 (outside scope) invokes all three scoped functions in successive states at 0x8018F6B8/0x8018F6D4/0x8018F700.",
+        "0x8018F740: 3,920-byte staged actor spawn, camera, sound, animation and completion-bit choreography; 0x80190690: six-substate actor animation/timer sequence."
+      ],
+      "reason": "Reconstructed three-phase scripted actor sequence tail. Shared parent, state fields and large-handler code support game C compatibility; exact substantial C teardown probe supports the pinned lane. The original left boundary cuts this controller; original filename and scene identity are unresolved."
+    },
+    {
+      "unit": "game/stage_flow_effect_helpers",
+      "start": "0x80190A04",
+      "end": "0x8019309C",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_80191928",
+      "evidence": [
+        "0x80191928: exact 240-byte fallthrough stage transition state machine with effect cleanup, global flags and next-stage bytes; ProDG 3.9.3 -c -O3 receipt 949d794d35ef47c6a21cc85c7dfb9e12.",
+        "0x80190A04 routes initialization, staged actor/audio setup, camera transition and timed presentation through 0x80190B90/0x80190FA4/0x801911D0/0x801915AC/0x80191928.",
+        "0x80190B90 and 0x801915AC index 56-byte/20-byte descriptors at 0x8024A2E4/0x8024A1C8 by game context +0xC8C.",
+        "0x801921F0/0x80192408/0x80192640 spawn game effects; 0x80192EDC and 0x80193028 consume/set shared trigger bits at game context +0xA90.",
+        "0x80193028: corroborating exact 116-byte strict Y/Z bounds test plus MSB-first trigger-bit update; pinned ProDG receipt 35831e31e91e47c6a2bf76669d81abbc."
+      ],
+      "reason": "One deliberately coarse reconstructed group for reusable stage-flow and gameplay effect helpers, with procedural actor/global/table evidence throughout. Exact state-machine C probe supports pinned-lane admission. No source filename is recovered; internal helper families and semantic labels remain research questions, so no finer file boundaries are claimed."
+    },
+    {
+      "unit": "game/stage_event_116_front",
+      "start": "0x8019309C",
+      "end": "0x80193110",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8019309C",
+      "evidence": [
+        "0x8019309C: exact 104-byte global-flag gated C callback dispatcher; ProDG 3.9.3 -c -O3 receipt 80916d9157a24fd5a288a0d3f4b5bd0a.",
+        "0x80249A24 = registration table 0x802495CC + 0x116*4 -> 0x8019309C; 0x80189D78 indexes this table by event record +0x200, stride 0x208.",
+        "0x8024A520: state table [0x80193104,0x80193110,0,0,0,0,0,0]; 0x801930F0 invokes by record +0x90.",
+        "0x80193104 sets state 1; following 1,948-byte 0x80193110 handler stages actor/camera/effects and references the same game globals."
+      ],
+      "reason": "Observed selector 0x116 identifies a distinct static-table event controller front. Nontrivial exact C dispatcher, explicit global callback tables and procedural neighboring handler support pinned game C compatibility; no object-vtable/compiler-runtime evidence was found. The right container boundary cuts this controller, so only its dispatcher and initializer are admitted here. Event identity and original filename remain unknown."
+    }
+  ]
+}

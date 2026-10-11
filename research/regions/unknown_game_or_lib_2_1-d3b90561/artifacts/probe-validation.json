@@ -1,0 +1,33 @@
+{
+  "dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "compiler": "ProDG 3.9.3 -c -O3",
+  "probes": [
+    {
+      "function": "fn_801AA000",
+      "experiment": "043fb772b6054079882c51d1762f2f7c",
+      "bytes": 208,
+      "sha256": "6ce8911e420b3a85bd2e1200244eb513467b8eb9819142a1528f478dca738e5f",
+      "expected_equals_actual_equals_original_dol": true,
+      "current_scratch_and_durable_sources_equal_snapshot": true,
+      "tool_config_symbol_object_input_hashes_unchanged": true
+    },
+    {
+      "function": "fn_801AC350",
+      "experiment": "1a06ed4aa2a54fdea12c6290d411b0a9",
+      "bytes": 236,
+      "sha256": "6942b86385c3ef45779e5395b0fd767206d554fccc0f9d30c10ff4a6a88061da",
+      "expected_equals_actual_equals_original_dol": true,
+      "current_scratch_and_durable_sources_equal_snapshot": true,
+      "tool_config_symbol_object_input_hashes_unchanged": true
+    },
+    {
+      "function": "fn_801AE3D8",
+      "experiment": "376644a990a24213bd8f3c402fc4654f",
+      "bytes": 312,
+      "sha256": "9cd25504a7a5d802747365e6e750510d878df000203ebd7f7dd7845795d8307c",
+      "expected_equals_actual_equals_original_dol": true,
+      "current_scratch_and_durable_sources_equal_snapshot": true,
+      "tool_config_symbol_object_input_hashes_unchanged": true
+    }
+  ]
+}

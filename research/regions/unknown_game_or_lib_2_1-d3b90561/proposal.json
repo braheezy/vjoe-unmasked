@@ -1,0 +1,70 @@
+{
+  "unit": "unknown/game_or_lib_2_1",
+  "summary": "Saved report.md, proposal.json and proposal.splits.txt under research/regions/unknown_game_or_lib_2_1-d3b90561/. Exact coverage: 34 functions, 25260 bytes. Three exact ProDG probes support 31 functions for independent factory review. Three functions remain unsupported. Nothing applied.",
+  "segments": [
+    {
+      "unit": "game/screen_capture_effects_tail",
+      "start": "0x801AA000",
+      "end": "0x801AA158",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_801AA000",
+      "evidence": [
+        "0x8024AC60/0x8024AC64: final-pass callback slots 3/4.",
+        "0x801AA024/0x801AA0F4: framebuffer capture through shared screen-state helpers.",
+        "0x801AA000: exact 208-byte ProDG 3.9.3 -O3 scratch match; sibling shares the C call/state template."
+      ],
+      "reason": "Captured-screen compositing callbacks continuing the preceding screen family. Reconstructed responsibility name; linked-byte proof and callback provenance support admission."
+    },
+    {
+      "unit": "unknown/screen_ripple_fastcast",
+      "start": "0x801AA158",
+      "end": "0x801AA610",
+      "category": "unknown",
+      "confidence": "medium",
+      "factory_ready": false,
+      "probe_function": "",
+      "evidence": [
+        "0x801AA338..0x801AA490: double-buffered float-grid simulation.",
+        "0x801AA498/0x801AA4A4/0x801AA4B0/0x801AA4BC: GQR2..GQR5 initialization.",
+        "0x801AA590: quantized psq_st float-to-byte conversion.",
+        "0x8024AB30: slot-5 update callback."
+      ],
+      "reason": "Game ripple/distortion responsibility is established. Quantized-cast source support and exact compiler proof remain unresolved; retain the complete function as assembly."
+    },
+    {
+      "unit": "game/screen_effects_tail",
+      "start": "0x801AA610",
+      "end": "0x801AF590",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_801AC350",
+      "evidence": [
+        "0x801AA6A4/0x801AB704: game-state updates and explicit 0x4C-stride record pools.",
+        "0x801AABAC/0x801AE72C: inspected large screen-rendering handlers using GX and FIFO writes.",
+        "0x8024AB1C/0x8024AB84/0x8024ABEC/0x8024AC54: flat indexed callback tables.",
+        "0x801AC350: exact 236-byte integer/PRNG ProDG 3.9.3 -O3 match.",
+        "0x801AE3D8: exact 312-byte float-phase/context-delta/timer match under the same pin."
+      ],
+      "reason": "Screen-effect updates, overlays, distortion fields and texture composition. Large-body inspection and two distinct exact probes support game C admission after review; original filenames and visual effect names remain unresolved."
+    },
+    {
+      "unit": "unknown/scripted_entity_layout",
+      "start": "0x801AF590",
+      "end": "0x801B02AC",
+      "category": "unknown",
+      "confidence": "medium",
+      "factory_ready": false,
+      "probe_function": "",
+      "evidence": [
+        "0x801AF594: 3352-byte selector-based entity arrangement routine.",
+        "0x8020DFD8..0x8020E134: resource, actor-parameter and position tables.",
+        "0x801934C8/0x801949A0/0x801951E0/0x801954EC: scripted state-handler callers.",
+        "0x801B01F0/0x801B0204: calls to game actor helpers beyond the nominal runtime boundary."
+      ],
+      "reason": "Scripted entity placement is observed and game C is plausible. No qualifying exact probe exists in this portion; recover selector/resource meanings and match the large routine before admission. The empty hook supplies no compiler evidence."
+    }
+  ]
+}

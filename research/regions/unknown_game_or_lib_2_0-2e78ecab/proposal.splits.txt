@@ -1,0 +1,16 @@
+# Proposed .text ownership only; keep every existing data range/owner. Not applied.
+
+game/progressive_scan_prompt:
+	.text       start:0x801A3D84 end:0x801A430C
+
+game/actor_model_setup:
+	.text       start:0x801A430C end:0x801A5588
+
+unknown/quantized_vertex_transform:
+	.text       start:0x801A5588 end:0x801A55DC
+
+game/actor_model_render:
+	.text       start:0x801A55DC end:0x801A8EF0
+
+game/screen_effects_front:
+	.text       start:0x801A8EF0 end:0x801AA000

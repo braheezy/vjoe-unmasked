@@ -1,0 +1,86 @@
+{
+  "unit": "unknown/game_or_lib_2_0",
+  "summary": "Completed report.md, proposal.json and proposal.splits.txt under research/regions/unknown_game_or_lib_2_0-2e78ecab/. Five portions exactly cover 74 functions and 25,212 bytes. Four proposed game C groups have exact ProDG 3.9.3 -O3 probes; the 84-byte assembly island remains unsupported. Harness proposal validation passes. Names are reconstructed. Nothing applied; data ownership retained.",
+  "segments": [
+    {
+      "unit": "game/progressive_scan_prompt",
+      "start": "0x801A3D84",
+      "end": "0x801A430C",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_801A4044",
+      "evidence": [
+        "0x801A3D84: progressive-scan selection and confirmation state machine; startup caller at 0x8019DD40.",
+        "0x801A408C/0x801A40C8: descriptor table 0x8024AACC supplies ASCII text to glyph generation.",
+        "0x8020DBF0/0x8020DB64/0x8020DBA0: progressive-scan question and off/on confirmation strings.",
+        "fn_801A4044: exact 216-byte ProDG 3.9.3 -O3 scratch match."
+      ],
+      "reason": "Progressive-scan selection, glyph preparation and prompt drawing. Direct string/table provenance and ordinary C state/loop code support factory admission after independent review. Original filename and complete menu-state types remain unrecovered."
+    },
+    {
+      "unit": "game/actor_model_setup",
+      "start": "0x801A430C",
+      "end": "0x801A5588",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_801A497C",
+      "evidence": [
+        "0x800E2264/0x800E2268: game rendering-loop calls to actor submission at 0x801A430C/0x801A44C0.",
+        "0x801A4B78/0x801A4BD8/0x801A4EF8: packed model/palette fixup and aligned vertex work buffers.",
+        "0x801A51B4: model/joint initialization; callback 0x801A4A6C registered at 0x801A5458.",
+        "fn_801A497C: exact 120-byte matrix-transform, depth-offset and clamp C probe."
+      ],
+      "reason": "Actor draw submission and model/joint resource setup. Game-context callers, flat records and explicit callbacks support pinned C compatibility. Recover shared actor/model types during matching; this setup/render division is a responsibility boundary, not a recovered source-file boundary."
+    },
+    {
+      "unit": "unknown/quantized_vertex_transform",
+      "start": "0x801A5588",
+      "end": "0x801A55DC",
+      "category": "unknown",
+      "confidence": "medium",
+      "factory_ready": false,
+      "probe_function": "",
+      "evidence": [
+        "0x801A5588: eight-byte GQR6 setter.",
+        "0x801A5590: 76-byte paired-single matrix/vector transform with quantized qr6 loads/stores.",
+        "0x801A6C80/0x801A6CEC configure GQR6; 0x801A6CC0/0x801A6D2C invoke the transform for model vertices."
+      ],
+      "reason": "Quantized assembly support island within skinning. Responsibility is established, but handwritten versus SDK-derived provenance and a supported assembly/intrinsic adapter remain unresolved. Preserve both assembly functions outside the ordinary C factory lane."
+    },
+    {
+      "unit": "game/actor_model_render",
+      "start": "0x801A55DC",
+      "end": "0x801A8EF0",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_801A5C4C",
+      "evidence": [
+        "0x801A55DC/0x801A6B70: weighted matrices and quantized skinning; 0x801A5810/0x801A596C/0x801A5A08: pose propagation.",
+        "0x801A5F10: inspected 3,168-byte deformable-grid handler with constraints, collision, normals and fixed-point output.",
+        "0x801A723C/0x801A7560: model display lists and GX materials; 0x801A82D0/0x801A86EC: culling services.",
+        "fn_801A5C4C: exact 292-byte floating-point constraint probe; fn_801A5A08: exact 112-byte joint traversal corroboration."
+      ],
+      "reason": "Actor poses, skinning, deformable geometry, materials, model drawing and culling. Broad body/caller/data evidence and two exact C probes support admission after review. Cloth-like asset semantics remain hypothetical; recover resource layouts and retain quantized callees as external assembly dependencies."
+    },
+    {
+      "unit": "game/screen_effects_front",
+      "start": "0x801A8EF0",
+      "end": "0x801AA000",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_801A9BEC",
+      "evidence": [
+        "0x801A8EF0: dedicated screen state at global 0x80338248.",
+        "0x801A910C/0x801A9188/0x801A9228/0x801A92C8: four flat 26-entry callback tables at 0x8024AB1C/AB84/ABEC/AC54.",
+        "0x801A9614: inspected 1,232-byte screen compositor; 0x801A9D14: tiled noise-field update.",
+        "0x8024AC60/0x8024AC64 target 0x801AA000/0x801AA0D0 beyond scope, proving continuation.",
+        "fn_801A9BEC: exact 192-byte framebuffer capture probe; fn_801A910C: exact 124-byte callback traversal corroboration."
+      ],
+      "reason": "Screen-effect transitions, callback passes, framebuffer capture and texture composition. Flat dispatch and game rendering-loop callers support C compatibility. Research the continuation and map effect/state meanings before claiming an original module boundary; the requested end is explicitly a partial-module cut."
+    }
+  ]
+}
