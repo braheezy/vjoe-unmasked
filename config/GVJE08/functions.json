@@ -1508,6 +1508,51 @@
         "source": "src/redhot/main_or_core.c",
         "compiler": "prodg",
         "version": "3.9.3"
+      },
+      "fn_800E0C1C": {
+        "source": "src/redhot/main_or_core.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E1664": {
+        "source": "src/redhot/main_or_core.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E0D70": {
+        "source": "src/redhot/main_or_core.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E06F8": {
+        "source": "src/redhot/main_or_core.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E0744": {
+        "source": "src/redhot/main_or_core.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "title_data_load": {
+        "source": "src/redhot/main_or_core.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E1384": {
+        "source": "src/redhot/main_or_core.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "game_main_loop": {
+        "source": "src/redhot/main_or_core.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E0E2C": {
+        "source": "src/redhot/main_or_core.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
       }
     }
   },

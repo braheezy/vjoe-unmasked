@@ -200,14 +200,22 @@ void fn_800E0624(const float *first, const float *second, float matrix[3][4]) {
     matrix[2][2] = z[2];
 }
 
-INCLUDE_ASM(fn_800E06F8)
-{
-#include "asm/nonmatchings/redhot/main_or_core/fn_800E06F8.s"
+struct CoreEntry;
+
+void fn_800E06F8(void) {
+    extern struct CoreEntry *fn_800E0794(float, int, float, float, float, float);
+    fn_800E0794(-45.0f, -1, 97.0f, 117.99999f, 400.0f, 0.0f);
 }
 
-INCLUDE_ASM(fn_800E0744)
-{
-#include "asm/nonmatchings/redhot/main_or_core/fn_800E0744.s"
+void fn_800E0744(int index) {
+    extern unsigned char *lbl_803381B0;
+    struct Item { unsigned int flags; float x,y,z,w,pad14,value; unsigned char pad1c[8]; int owner; unsigned int pad28; };
+    struct Item *item = *(struct Item**)(lbl_803381B0 + 0x18) + index;
+    item->x = -45.0f;
+    item->y = 97.0f;
+    item->z = 117.99999f;
+    item->w = 400.0f;
+    item->value = 0.0f;
 }
 
 typedef struct CoreEntry {
@@ -342,21 +350,32 @@ void fn_800E09D8(unsigned char *object, float *input, float *first, float *secon
     fn_801C8A50((float *)(lbl_803381B0 + 0x1a58), second, second);
 }
 
-INCLUDE_ASM(fn_800E0C1C)
-{
-#include "asm/nonmatchings/redhot/main_or_core/fn_800E0C1C.s"
+void fn_800E0C1C(void) {
+    extern volatile int lbl_803381A8, lbl_803381A4, lbl_803381A0;
+    extern volatile unsigned char lbl_803381AC;
+    lbl_803381A8 = -1;
+    lbl_803381A4 = lbl_803381A8;
+    lbl_803381A0 = lbl_803381A4;
+    lbl_803381AC = 0;
 }
 
-INCLUDE_ASM(title_data_load)
-{
-#include "asm/nonmatchings/redhot/main_or_core/title_data_load.s"
+void title_data_load(void) {
+    extern unsigned char *lbl_803381B0;
+    extern volatile int lbl_803381A4;
+    extern unsigned char lbl_802D95D0[];
+    extern char lbl_80201AD0[];
+    extern int fn_8000ACA4(const char*, unsigned int, unsigned int, int);
+    unsigned int *work = (unsigned int*)lbl_803381B0;
+    work[0x580/4] = 0x808d0000;
+    work[0x584/4] = *(unsigned int*)lbl_802D95D0;
+    lbl_803381A4 = fn_8000ACA4(lbl_80201AD0, 0x811f8000, 0x600000, 1);
 }
 
 extern int fn_8000ACF8(void);
 
 extern int fn_8000AD08(void);
 
-extern int lbl_803381A4;
+extern volatile int lbl_803381A4;
 
 extern int fn_8000B844(int, int, int, int);
 
@@ -394,14 +413,18 @@ fail:
     return 1;
 }
 
-INCLUDE_ASM(fn_800E0D70)
-{
-#include "asm/nonmatchings/redhot/main_or_core/fn_800E0D70.s"
+void fn_800E0D70(void) {
+    extern unsigned char *lbl_803381B0;
+    extern volatile int lbl_803381A8;
+    extern char lbl_80201AE4[];
+    extern int fn_8000ACA4(const char*, unsigned int, unsigned int, int);
+    *(unsigned int*)(lbl_803381B0 + 0x580) = 0x808d0000;
+    lbl_803381A8 = fn_8000ACA4(lbl_80201AE4, 0x811f8000, 0x600000, 1);
 }
 
 extern int fn_8000ACF8(void);
 
-extern int lbl_803381A8;
+extern volatile int lbl_803381A8;
 
 extern int fn_8000B844(int, int, int, int);
 
@@ -422,14 +445,38 @@ fail:
     return 1;
 }
 
-INCLUDE_ASM(fn_800E0E2C)
-{
-#include "asm/nonmatchings/redhot/main_or_core/fn_800E0E2C.s"
+void fn_800E0E2C(void) {
+    extern volatile unsigned char lbl_803381AC;
+    extern unsigned char lbl_802D95D0[];
+    extern volatile int lbl_803381A0;
+    extern unsigned char *lbl_803381B0;
+    volatile struct State *work = (volatile struct State*)lbl_803381B0;
+    struct State { unsigned char pad0[0x580]; 
+                   unsigned int base, length, a588, a58c, a590, first, second, third, fourth; unsigned char pad5a4[0x4a4];unsigned int a48,a4c; };
+
+
+    
+    lbl_803381AC = 0;
+    lbl_803381A0 = -1;
+    work->base = 0x808d0000;
+    {
+    unsigned int length = *(unsigned int*)lbl_802D95D0;
+    work->a4c = 0;
+    work->length = length;
 }
 
-extern unsigned char lbl_803381AC;
+    work->a588 = 0;
+    work->a58c = 0;
+    work->third = 0;
+    work->fourth = 0;
+    work->first = 0;
+    work->second = 0;
+    work->a48 = 0;
+}
 
-extern int lbl_803381A0;
+extern volatile unsigned char lbl_803381AC;
+
+extern volatile int lbl_803381A0;
 
 extern unsigned int lbl_802D95D0[];
 
@@ -487,9 +534,9 @@ void fn_800E0E7C(int async) {
 
 extern int fn_8000AD08(void);
 
-extern int lbl_803381A0;
+extern volatile int lbl_803381A0;
 
-extern unsigned char lbl_803381AC;
+extern volatile unsigned char lbl_803381AC;
 
 int fn_800E0FF0(void) {
     int first = fn_8000ACF8();
@@ -607,12 +654,28 @@ void fn_800E1090(void) {
     }
 }
 
-INCLUDE_ASM(fn_800E1384)
-{
-#include "asm/nonmatchings/redhot/main_or_core/fn_800E1384.s"
+void fn_800E1384(void) {
+    extern unsigned char *lbl_803381B0;
+    extern void fn_8000BE1C(int);
+    extern void fn_80129984(void);
+    unsigned int empty = *(unsigned int*)(lbl_803381B0 + 0x594);
+    if (empty == 0) {
+        volatile unsigned int *work;
+        unsigned int start, end;
+        fn_8000BE1C(4);
+        work = (volatile unsigned int*)lbl_803381B0;
+        start = work[0x580/4];
+        end = work[0x584/4];
+        work[0xa4c/4] = empty;
+        work[0x594/4] = start;
+        work[0x598/4] = end;
+        work[0xa48/4] = empty;
+        fn_80129984();
+    }
 }
 
-extern unsigned int lbl_803381B4[1];
+/* Four-byte state flag word shared with main_sub.c. */
+extern unsigned int lbl_803381B4;
 
 extern void fn_8000BE1C(int);
 
@@ -621,8 +684,10 @@ extern void fn_80117F20(void);
 void fn_800E13E0(void) {
     unsigned char *base = lbl_803381B0;
     if (*(int *)(base + 0xa48) == 0) {
-        if (base[0xc8c] == 8 && base[0x158] == 8 && base[0xc8d] != base[0x159])
-            lbl_803381B4[0] |= 0x400000;
+        if (base[0xc8c] == 8 && base[0x158] == 8 && base[0xc8d] != base[0x159]) {
+            unsigned int *flags = &lbl_803381B4;
+            *flags |= 0x400000;
+        }
         fn_8000BE1C(4);
         { unsigned char *copy = lbl_803381B0;
           unsigned int a = *(unsigned int *)(copy + 0x580);
@@ -713,14 +778,80 @@ void fn_800E165C(void) {
 void fn_800E1660(void) {
 }
 
-INCLUDE_ASM(fn_800E1664)
-{
-#include "asm/nonmatchings/redhot/main_or_core/fn_800E1664.s"
+void fn_800E1664(void) {
+    extern unsigned char *lbl_803381B0;
+    extern void fn_80129B94(void);
+    extern void fn_800C4898(void*, int);
+    fn_80129B94();
+    fn_800C4898(*(void**)(lbl_803381B0 + 0xa54), 1);
+    fn_800C4898(*(void**)(lbl_803381B0 + 0xa58), 1);
 }
 
-INCLUDE_ASM(game_main_loop)
-{
-#include "asm/nonmatchings/redhot/main_or_core/game_main_loop.s"
+extern void func_801BC0EC(void);
+
+extern void fn_800E1758(void);
+
+extern void fn_800E4D38(void);
+
+extern void fn_800E19F0(void);
+
+extern void fn_800E32FC(int, void (*)(void));
+
+extern void fn_800E2074(void);
+
+extern void fn_800F8D7C(void);
+
+extern int fn_800E4BE4(void);
+
+extern void fn_800E31E4(void);
+
+extern void fn_80122800(void);
+
+extern void fn_800E2230(void);
+
+extern int fn_8000B650(void);
+
+extern void fn_800E22A8(void);
+
+extern void fn_800E1B1C(void);
+
+extern void fn_800E1D5C(void);
+
+extern void fn_801CE00C(void);
+
+extern unsigned int fn_801CEF14(void);
+
+void game_main_loop(void) {
+    func_801BC0EC();
+    fn_800E1758();
+    fn_800E4D38();
+restart:
+    fn_800E32FC(0, fn_800E19F0);
+    for (;;) {
+        fn_800E2074();
+        fn_800F8D7C();
+        if (fn_800E4BE4()) {
+            fn_800E31E4();
+            fn_80122800();
+            fn_800E2230();
+            if (fn_8000B650()) {
+                fn_800E22A8();
+                fn_800E1B1C();
+            }
+        }
+        if ((lbl_803381B4 & 0x28000000) == 0x08000000) {
+            fn_800E1D5C();
+            goto restart;
+        }
+        while (fn_801CEF14() < *(unsigned int *)(lbl_803381B0 + 0xd0) + 1)
+            fn_801CE00C();
+        {
+            unsigned int count = fn_801CEF14();
+            unsigned char *base = lbl_803381B0;
+            *(unsigned int *)(base + 0xd0) = count;
+            *(unsigned int *)(base + 0xb4) += 1;
+        }
+    }
 }
 
 void fn_800E1758(void) {
@@ -791,8 +922,11 @@ void fn_800E1758(void) {
     lbl_803381B0 = lbl_8026ED20;
     /* The clear helper returns its destination; retain the existing declaration. */
     ((void *(*)(void *, int, int, ...))memset_like)(lbl_803381B0, 0, 0x52620);
-    lbl_803381B4[0] &= ~3U;
-    lbl_803381B4[0] |= 0x04040000;
+    {
+        unsigned int *flags = &lbl_803381B4;
+        *flags &= ~3U;
+        *flags |= 0x04040000;
+    }
     lbl_803381B8 = 0;
     lbl_803381B9 = 0;
     main_sub_video_init();
@@ -883,22 +1017,23 @@ extern unsigned int lbl_8026EC34[59];
 extern unsigned char lbl_803381B9;
 
 void fn_800E1B1C(void) {
+    unsigned int *flags = &lbl_803381B4;
     fn_800091D4();
-    if ((lbl_803381B4[0] & 0x40000000) && fn_801C1F84() == 0) {
-        lbl_803381B4[0] = (lbl_803381B4[0] & ~0x40000000U) | 0x80000000U;
+    if ((lbl_803381B4 & 0x40000000) && fn_801C1F84() == 0) {
+        *flags = (*flags & ~0x40000000U) | 0x80000000U;
         *(unsigned int *)(lbl_803381B0 + 0xa80) |= 0x1000;
     }
-    if (lbl_803381B4[0] & 0x80000000U) {
-        lbl_803381B4[0] = (lbl_803381B4[0] & ~0x80000000U) | 0x18000200;
+    if (lbl_803381B4 & 0x80000000U) {
+        *flags = (lbl_803381B4 & ~0x80000000U) | 0x18000200;
     } else {
         if (fn_801C1F84() == 1)
-            lbl_803381B4[0] |= 0x40000000;
+            *flags |= 0x40000000;
         if ((lbl_8026EC34[0] & 0x1600) == 0x1600) {
             if (lbl_803381B9++ > 30) {
                 lbl_803381B9 = 0;
-                lbl_803381B4[0] |= 0x18000200;
+                *flags |= 0x18000200;
             } else {
-                lbl_803381B4[0] &= ~0x10000000U;
+                *flags &= ~0x10000000U;
             }
         } else {
             lbl_803381B9 = 0;
@@ -945,6 +1080,7 @@ extern void memset_like(void *, int, int, ...);
 extern unsigned char lbl_803381B9;
 
 void fn_800E1C04(void) {
+    unsigned int *flags = &lbl_803381B4;
     unsigned int saved;
     fn_8000B6C4();
     fn_801CEE98(1);
@@ -959,10 +1095,10 @@ void fn_800E1C04(void) {
     fn_801D03F4(1, 2);
     fn_801D03F4(2, 2);
     fn_801D03F4(3, 2);
-    lbl_803381B4[0] = (lbl_803381B4[0] & 0x7f07e1ff) | 0x10000000;
-    if (lbl_803381B4[0] & 0x10000000) {
+    *flags = (*flags & 0x7f07e1ff) | 0x10000000;
+    if (*flags & 0x10000000) {
         fn_801CFD0C(0xf0000000);
-        lbl_803381B4[0] &= ~0x10000000U;
+        *flags &= ~0x10000000U;
     }
     fn_80120964();
     fn_80124248();
@@ -979,7 +1115,7 @@ void fn_800E1C04(void) {
     fn_80125EE4(1, 0x78);
     fn_80125EA4();
     fn_801CEE98(0);
-    lbl_803381B4[0] &= ~0x08000000U;
+    *flags &= ~0x08000000U;
 }
 
 extern int fn_801CBF40(void);
@@ -1001,8 +1137,8 @@ extern void fn_801CFD0C(unsigned int);
 extern void fn_801C1BD8(int, int, int);
 
 void fn_800E1D5C(void) {
-    if (!(lbl_803381B4[0] & 0x200) ||
-        (fn_801CBF40() == 1 && !(lbl_803381B4[0] & 0x2000000))) {
+    if (!(lbl_803381B4 & 0x200) ||
+        (fn_801CBF40() == 1 && !(lbl_803381B4 & 0x2000000))) {
         fn_800E1C04();
     } else {
         fn_801CEE98(1);
@@ -1011,7 +1147,7 @@ void fn_800E1D5C(void) {
         fn_801EA14C();
         fn_801EA2BC();
         fn_801CFD0C(0xf0000000);
-        if (lbl_803381B4[0] & 0x2000000)
+        if (lbl_803381B4 & 0x2000000)
             fn_801C1BD8(1, 0, 1);
         else
             fn_801C1BD8(1, 0, 0);
