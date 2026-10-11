@@ -1374,5 +1374,29 @@
         "version": "3.9.3"
       }
     }
+  },
+  "audio/aux_effects_front": {
+    "functions": {
+      "fn_8011FF98": {
+        "source": "src/audio/aux_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011FD58": {
+        "source": "src/audio/aux_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011FD08": {
+        "source": "src/audio/aux_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011FED4": {
+        "source": "src/audio/aux_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
   }
 }

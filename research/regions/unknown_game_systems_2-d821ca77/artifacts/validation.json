@@ -1,0 +1,22 @@
+{
+  "status": "pass",
+  "schema": true,
+  "harness_plan_validation": true,
+  "start": "0x8011FD08",
+  "end": "0x8012005C",
+  "functions": 4,
+  "bytes": 852,
+  "exact_probes": [
+    "fn_8011FD08",
+    "fn_8011FD58",
+    "fn_8011FED4",
+    "fn_8011FF98"
+  ],
+  "representative_probe": "fn_8011FD58",
+  "current_source_header_and_recorded_inputs_unchanged": true,
+  "original_instruction_hashes_equal_probe_targets": true,
+  "data_ownership_preserved_in_read_only_preview": true,
+  "applied": false,
+  "full_build_run": false,
+  "original_dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d"
+}

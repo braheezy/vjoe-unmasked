@@ -1,0 +1,25 @@
+{
+  "unit": "unknown/game_systems_2",
+  "summary": "One reconstructed AUX effect controller front unit covering all 852 bytes and four functions. All four exactly match standalone C with ProDG 3.9.3 -O3; the 380-byte selector is the representative factory admission probe. Report and text-only proposal saved. Independent review and application remain pending.",
+  "segments": [
+    {
+      "unit": "audio/aux_effects_front",
+      "start": "0x8011FD08",
+      "end": "0x8012005C",
+      "category": "game_c",
+      "confidence": "high",
+      "factory_ready": true,
+      "probe_function": "fn_8011FD58",
+      "evidence": [
+        "0x8011FD08..0x8011FD58: exact 80-byte C probe; resets two 0x6A8-byte AUX records at 0x802D9664.",
+        "0x8011FD58..0x8011FED4: exact 380-byte ProDG 3.9.3 -c -O3 C probe covering effect selection, replacement, failure handling, and diagnostics. Receipt: scratch/unknown/game_systems_2/fn_8011FD58/experiments/d3755d876290434d9c08d5cf6affb03b/result.json.",
+        "0x8011FED4 and 0x8011FF98: two additional exact 196-byte C probes covering callback removal and STOP transitions.",
+        "0x8011FE68 and 0x8011FE88: decoded AUX/effect label tables at 0x80337830 and 0x8023B804.",
+        "0x80122548: sound startup calls reset; 0x80129C84 and 0x80129CFC call selection after effect parameter setup.",
+        "0x8011FADC: preceding shop helper supports the left boundary; 0x8012005C..0x8012032C continues AUX responsibility beyond the supplied scope.",
+        "0x80123180, 0x80123490, 0x801236BC: snd_seq2.cpp source-path references occur outside this scope."
+      ],
+      "reason": "Shared records, direct lifecycle calls, and exact C matches for every scoped function support the game C lane. Original language and filename remain unrecovered; the reconstructed name acknowledges the partial right boundary. Coverage and schema checks pass. Data ownership is preserved; no splits or source were applied."
+    }
+  ]
+}

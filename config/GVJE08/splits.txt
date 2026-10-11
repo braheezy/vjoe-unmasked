@@ -109,8 +109,11 @@ game/upgrade_shop:
 	.rodata     start:0x80204EC8 end:0x802051A8
 
 # Audio remainder awaits complete boundaries and compiler classification.
-unknown/game_systems_2:
+# Researched text ownership; see research/regions/unknown_game_systems_2-d821ca77/report.md. Data ownership retained.
+audio/aux_effects_front:
 	.text       start:0x8011FD08 end:0x8012005C
+
+unknown/game_systems_2:
 	.rodata     start:0x802051A8 end:0x8020525C
 
 redhot/snd_seq2:

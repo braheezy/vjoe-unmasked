@@ -1,0 +1,7 @@
+# PROPOSAL ONLY: text ownership in [0x8011FD08, 0x8012005C).
+# Reconstructed partial AUX control unit, not a recovered original filename.
+# Existing data ownership remains unchanged; no data splits are proposed.
+# Replace only the old unit's .text line; retain its .rodata stanza.
+# Four exact ProDG 3.9.3 -O3 C probes; representative fn_8011FD58 (380 bytes).
+audio/aux_effects_front:
+	.text       start:0x8011FD08 end:0x8012005C
