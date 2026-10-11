@@ -12,18 +12,16 @@ build/
 
 # Reproducible region research dumps and compiler output.
 # Keep reports, split proposals, scripts, probe sources, and compact findings.
-/research/regions/**/artifacts/inventory.json
-/research/regions/**/artifacts/call-graph.json
-/research/regions/**/artifacts/callers.json
-/research/regions/**/artifacts/shared-data-xrefs.json
-/research/regions/**/artifacts/referenced-data.json
-/research/regions/**/artifacts/function-pointer-xrefs.json
-/research/regions/**/artifacts/functions-annotated.json
-/research/regions/**/artifacts/all-function-metadata.json
-/research/regions/**/artifacts/function-survey.json
-/research/regions/**/artifacts/referenced-symbols.json
-/research/regions/**/artifacts/protected-files.before.json
-/research/regions/**/artifacts/canonical-snapshot.json
+/research/regions/**/artifacts/**/*.json
+/research/regions/**/artifacts/**/*.csv
+/research/regions/**/artifacts/**/*.txt
+# Keep compact compiler/coverage receipts; the scripts regenerate larger tables.
+!/research/regions/**/artifacts/compiler-probes.json
+!/research/regions/**/artifacts/validation.json
+!/research/regions/**/artifacts/plan-validation.json
+!/research/regions/**/artifacts/proposal-validation.json
+!/research/regions/**/artifacts/probe-validation.json
+!/research/regions/**/artifacts/probe-input-preservation.json
 /research/regions/**/artifacts/**/*.s
 /research/regions/**/artifacts/**/fn_*.txt
 /research/regions/**/artifacts/**/func_*.txt
