@@ -9,6 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tools.function_manifest import FunctionReplacement, load_function_replacements
+from tools.compiler_config import compiler_settings
 
 
 INCLUDE_ASM_RE = re.compile(r"^\s*INCLUDE_ASM\((?P<name>[A-Za-z_]\w*)\)")
@@ -90,10 +91,10 @@ def validate_replacement(
 
     if replacement.unit not in units:
         errors.append(f"{replacement.unit}.{replacement.name}: unit is not in splits.txt")
-    if replacement.compiler != "prodg":
-        errors.append(f"{replacement.unit}.{replacement.name}: unsupported compiler {replacement.compiler!r}")
-    if replacement.version not in {"3.5", "3.7", "3.9.3"}:
-        errors.append(f"{replacement.unit}.{replacement.name}: unsupported ProDG version {replacement.version!r}")
+    try:
+        compiler_settings(replacement.unit, compiler=replacement.compiler, version=replacement.version)
+    except ValueError as error:
+        errors.append(f"{replacement.unit}.{replacement.name}: {error}")
 
     if not source.exists():
         errors.append(f"{replacement.unit}.{replacement.name}: source missing: {replacement.source}")

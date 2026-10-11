@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tools.check_replacements import c_function_names, include_asm_names, load_split_units
 from tools.function_manifest import load_raw_manifest, write_raw_manifest
-from tools.compiler_config import DEFAULT_PRODG_VERSION, SUPPORTED_PRODG
+from tools.compiler_config import compiler_settings, SUPPORTED_COMPILERS
 
 
 def default_source(unit: str) -> Path:
@@ -30,11 +30,8 @@ def add_replacement(
     units = load_split_units(splits_path)
     if unit not in units:
         raise ValueError(f"{unit}: unit is not in {splits_path}")
-    if compiler != "prodg":
-        raise ValueError(f"{compiler}: unsupported compiler")
-    if version not in SUPPORTED_PRODG:
-        versions = ", ".join(sorted(SUPPORTED_PRODG))
-        raise ValueError(f"{version}: unsupported ProDG version; expected one of {versions}")
+    settings = compiler_settings(unit, compiler=compiler, version=version)
+    compiler, version = settings["compiler"], settings["version"]
     if not source.exists():
         raise ValueError(f"{source}: source file does not exist")
 
@@ -72,8 +69,8 @@ def main() -> int:
     parser.add_argument("unit", help="split unit, for example redhot/movie")
     parser.add_argument("function", help="function name, for example fn_800E5E2C")
     parser.add_argument("--source", type=Path, help="C source path; defaults to src/<unit>.c")
-    parser.add_argument("--compiler", default="prodg", choices=["prodg"])
-    parser.add_argument("--version", default=DEFAULT_PRODG_VERSION, choices=sorted(SUPPORTED_PRODG))
+    parser.add_argument("--compiler", choices=sorted(SUPPORTED_COMPILERS))
+    parser.add_argument("--version", help="defaults to the unit's compiler profile")
     parser.add_argument("--manifest", default=Path("config/GVJE08/functions.json"), type=Path)
     parser.add_argument("--splits", default=Path("config/GVJE08/splits.txt"), type=Path)
     parser.add_argument("--force", action="store_true", help="update an existing manifest entry")

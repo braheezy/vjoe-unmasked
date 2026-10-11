@@ -51,6 +51,7 @@ def write_build_ninja(version: str, *, output: Path = Path("build/build.ninja"))
     relink_dependencies = [
         "tools/relink.py", "tools/function_manifest.py", "tools/download_tool.py",
         "tools/compiler_config.py", f"config/{version}/compiler.json",
+        f"config/{version}/symbol_aliases.json",
         manifest.as_posix(), *[source.as_posix() for source in sources],
     ]
     lines = [
@@ -100,7 +101,7 @@ def write_build_ninja(version: str, *, output: Path = Path("build/build.ninja"))
         f"  out_dir = build/{version}", "",
         f"build {elf} {linked_dol}: link_elf {split_config} {' '.join(relink_dependencies)} | {compilers} {wibo} {dtk}", "",
         f"build {diff_stamp}: dol_diff {elf} | {dtk} tools/write_diff_config.py {symbols}", "",
-        f"build {function_stamp}: function_check tools/check_replacements.py tools/function_manifest.py {manifest} {' '.join(source.as_posix() for source in sources)} {' '.join(snippet.as_posix() for snippet in snippets)} | {output} {split_config}",
+        f"build {function_stamp}: function_check tools/check_replacements.py tools/function_manifest.py tools/compiler_config.py config/{version}/compiler.json {manifest} {' '.join(source.as_posix() for source in sources)} {' '.join(snippet.as_posix() for snippet in snippets)} | {output} {split_config}",
         f"  manifest = {manifest}", f"  splits = {splits}", "",
         f"build function-check: phony {function_stamp}",
         f"build setup: phony {stamps}/iso.stamp {stamps}/dol.stamp",

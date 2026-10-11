@@ -14,7 +14,7 @@ from tools.relink import (
     VERSION,
     WIBO_TAG,
     apply_compiled_relocations,
-    compile_prodg_function,
+    compile_c_function,
     ensure_tool,
     read_asm_text_base,
     read_asm_function_bytes,
@@ -53,13 +53,15 @@ def check_replacement(replacement: FunctionReplacement) -> bool:
     ensure_tool("compilers", compilers, COMPILERS_TAG)
 
     compiled = build_dir / "obj" / "check" / replacement.unit / f"{replacement.name}.o"
-    compile_prodg_function(
+    compile_c_function(
         wibo,
         compilers,
         replacement.source,
         replacement.name,
         replacement.version,
         compiled,
+        unit=replacement.unit,
+        compiler=replacement.compiler,
     )
 
     text = bytearray(read_elf_section_data(compiled, ".text"))

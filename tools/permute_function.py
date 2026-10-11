@@ -23,7 +23,7 @@ import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools.compiler_config import game_c_compiler
+from tools.compiler_config import compiler_settings, compiler_command
 from tools.decomp_progress import atomic_json
 from tools.relink import (apply_compiled_relocations, read_asm_function_bytes,
     read_asm_text_base, read_function_metadata, read_symbol_addresses,
@@ -83,7 +83,9 @@ def compile_candidate(session, source, output):
         c = local/'candidate.c'
         shutil.copyfile(source,c)
         raw = local/'candidate.o'
-        env = dict(os.environ, SN_NGC_PATH=str(compiler.parent))
+        env = dict(os.environ)
+        if config['compiler'] == 'prodg':
+            env['SN_NGC_PATH'] = str(compiler.parent)
         run([info['wibo'],compiler,*config['flags'],'-o',raw,c],cwd=local,env=env,
             stdout=subprocess.DEVNULL)
         text = bytearray(read_elf_section_data(raw,'.text'))
@@ -104,8 +106,10 @@ def setup(args):
     session = (ROOT/'build/GVJE08/permuter'/args.unit/args.function/(args.label+'-'+uuid.uuid4().hex[:8])).resolve()
     session.mkdir(parents=True)
     (session/'tmp').mkdir()
-    config = game_c_compiler()
-    ensure_prodg_config(ROOT/'build/tools/compilers/ProDG'/config['version'])
+    config = compiler_settings(args.unit)
+    executable, _ = compiler_command(ROOT/'build/tools/compilers', config)
+    if config['compiler'] == 'prodg':
+        ensure_prodg_config(executable.parent)
     source = (args.source or ROOT/'scratch'/args.unit/(args.function+'.c')).resolve()
     if not source.is_file(): raise ValueError(f'No candidate at {source}; restore scratch or pass --source')
     # Extract a single function from canonical C; scratch retains its includes.
@@ -122,7 +126,7 @@ def setup(args):
     (session/'expected.bin').write_bytes(target)
     elf_text(session/'target.o',target,address)
     info = {'unit':args.unit,'function':args.function,'source':str(source),'root':str(ROOT),
-        'compiler':config,'compiler_exe':str((ROOT/'build/tools/compilers/ProDG'/config['version']/'ngccc.exe').resolve()),
+        'compiler':config,'compiler_exe':str(executable.resolve()),
         'wibo':str((ROOT/'build/native-tools/wibo').resolve()),'symbols':read_symbol_addresses(ROOT/'config/GVJE08/symbols.txt'),
         'address':address,'offset':function['offset'],'size':function['size'],
         'permuter_revision':json.loads((home/'installation.json').read_text())['revision']}
@@ -134,7 +138,8 @@ def setup(args):
     command = shlex.join([sys.executable,str(helper),'_compile',str(session)])
     (session/'compile.sh').write_text('#!/bin/bash\nset -eu\nexec '+command+' "$1" "$3"\n')
     (session/'compile.sh').chmod(0o755)
-    (session/'settings.toml').write_text(f'func_name = {json.dumps(args.function)}\ncompiler_type = "gcc"\nobjdump_command = "powerpc-linux-gnu-objdump -drz"\n\n[weight_overrides]\n')
+    weights = 'mwcc' if config['compiler'] == 'mwcc' else 'gcc'
+    (session/'settings.toml').write_text(f'func_name = {json.dumps(args.function)}\ncompiler_type = "{weights}"\nobjdump_command = "powerpc-linux-gnu-objdump -drz"\n\n[weight_overrides]\n')
     print(json.dumps({'session':str(session),'base':str(session/'base.c'),
         'run':f'python3 tools/permute_function.py run {shlex.quote(str(session))} --seconds 60',
         'report':f'python3 tools/permute_function.py report {shlex.quote(str(session))}'},indent=2))

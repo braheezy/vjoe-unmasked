@@ -14,7 +14,8 @@ or missing-information errors need investigation before spending search time.
 
 Read project `AGENTS.md`, relevant `research.md`, the original assembly, and
 the preserved candidate/experiment notes. Use the compiler pinned in
-`config/GVJE08/compiler.json`. No factory scheduling, shared blocker mutation,
+the unit's profile in `config/GVJE08/compiler.json`. The helper supports both
+ProDG game C and explicitly assigned CodeWarrior SDK C. No factory scheduling, shared blocker mutation,
 compiler switching, or canonical promotion is part of this skill.
 
 ## Prepare a session
@@ -80,8 +81,9 @@ PERM_RANDOMIZE(
   `PERM_RANDOMIZE`. With no macros, upstream randomizes the function.
 - `PERM_IGNORE` can protect necessary compiler extensions from the C parser.
 - Tune `[weight_overrides]` in `settings.toml` to emphasize useful mutations.
-  Setup uses GCC mutation weights as a starting hypothesis for ProDG's GCC
-  lineage, not as evidence that a particular mutation will help.
+  Setup uses GCC mutation weights for ProDG's GCC lineage and `mwcc` weights
+  for CodeWarrior. These are starting hypotheses, not evidence that a mutation
+  will help.
 
 ```sh
 python3 tools/permute_function.py run "$SESSION" --seconds 60 --jobs 1 --hypothesis 'unsigned bytecount with shorter temporary lifetime'

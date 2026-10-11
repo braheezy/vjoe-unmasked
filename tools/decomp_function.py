@@ -15,11 +15,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tools.add_function_replacement import add_replacement, default_source
 from tools.check_replacements import include_asm_names
 from tools.decomp_progress import begin_experiment, finish_experiment
-from tools.compiler_config import DEFAULT_PRODG_VERSION, SUPPORTED_PRODG
+from tools.compiler_config import compiler_settings, SUPPORTED_COMPILERS
 from tools.relink import (
     apply_compiled_relocations,
     c_declarations,
-    compile_prodg_source,
+    compile_c_source,
     ensure_tool,
     read_asm_function_bytes,
     read_asm_text_base,
@@ -286,7 +286,7 @@ def write_objdiff_sandbox(unit: str, function: str, *, version: str, force: bool
                         "base_path": rel(split_object_path(unit)),
                         "scratch": {
                             "platform": "gc_wii",
-                            "compiler": f"prodg_{version}",
+                            "compiler": f"{compiler_settings(unit)['compiler']}_{version}",
                             "c_flags": "-O3",
                             "ctx_path": rel(scratch_header_path(unit, function)),
                             "source_path": rel(scratch_path(unit, function)),
@@ -365,6 +365,8 @@ def replace_include_asm(source: Path, function: str, c_function: str) -> None:
 
 
 def promote(unit: str, function: str, *, compiler: str, version: str, force: bool) -> None:
+    settings = compiler_settings(unit, compiler=compiler, version=version)
+    compiler, version = settings["compiler"], settings["version"]
     scratch = scratch_path(unit, function)
     src = source_path(unit)
     c_function = extract_function_text(scratch, function)
@@ -397,6 +399,7 @@ def promote(unit: str, function: str, *, compiler: str, version: str, force: boo
 
 
 def native_try(unit: str, function: str, *, version: str) -> int:
+    settings = compiler_settings(unit, version=version)
     scratch = scratch_path(unit, function)
     if not scratch.exists():
         raise ValueError(f"{scratch}: scratch file does not exist")
@@ -420,7 +423,8 @@ def native_try(unit: str, function: str, *, version: str) -> int:
         ensure_tool("compilers", compilers, COMPILERS_TAG)
         # The object belongs to this experiment, avoiding collisions with other attempts.
         compiled = experiment / f"{function}.o"
-        compile_prodg_source(wibo, compilers, scratch, version, compiled)
+        compile_c_source(wibo, compilers, scratch, settings["version"], compiled,
+                         unit=unit, compiler=settings["compiler"])
         compiled_text = bytearray(read_elf_section_data(compiled, ".text"))
         text_base = read_asm_text_base(asm_unit)
         apply_compiled_relocations(
@@ -461,6 +465,7 @@ def native_try(unit: str, function: str, *, version: str) -> int:
 
 
 def native_objdiff_build(unit: str, function: str, *, version: str) -> int:
+    settings = compiler_settings(unit, version=version)
     scratch = scratch_path(unit, function)
     if not scratch.exists():
         raise ValueError(f"{scratch}: scratch file does not exist")
@@ -470,7 +475,8 @@ def native_objdiff_build(unit: str, function: str, *, version: str) -> int:
     compilers = Path("build") / "tools" / "compilers"
     ensure_tool("wibo", wibo, WIBO_TAG)
     ensure_tool("compilers", compilers, COMPILERS_TAG)
-    compile_prodg_source(wibo, compilers, scratch, version, objdiff_target_path(unit, function))
+    compile_c_source(wibo, compilers, scratch, settings["version"], objdiff_target_path(unit, function),
+                     unit=unit, compiler=settings["compiler"])
     return 0
 
 
@@ -535,34 +541,40 @@ def main() -> int:
     try_parser = subparsers.add_parser("try", help="compile and compare a scratch C file")
     try_parser.add_argument("unit")
     try_parser.add_argument("function")
-    try_parser.add_argument("--version", default=DEFAULT_PRODG_VERSION, choices=sorted(SUPPORTED_PRODG))
+    try_parser.add_argument("--version", help="defaults to the unit's compiler profile")
 
     objdiff_parser = subparsers.add_parser("setup-objdiff", help="create an objdiff sandbox for one scratch function")
     objdiff_parser.add_argument("unit")
     objdiff_parser.add_argument("function")
-    objdiff_parser.add_argument("--version", default=DEFAULT_PRODG_VERSION, choices=sorted(SUPPORTED_PRODG))
+    objdiff_parser.add_argument("--version", help="defaults to the unit's compiler profile")
     objdiff_parser.add_argument("--force", action="store_true")
 
     objdiff_build_parser = subparsers.add_parser("objdiff-build", help="compile one objdiff sandbox target object")
     objdiff_build_parser.add_argument("unit")
     objdiff_build_parser.add_argument("function")
-    objdiff_build_parser.add_argument("--version", default=DEFAULT_PRODG_VERSION, choices=sorted(SUPPORTED_PRODG))
+    objdiff_build_parser.add_argument("--version", help="defaults to the unit's compiler profile")
 
     open_objdiff_parser = subparsers.add_parser("open-objdiff", help="set up, build, and open objdiff for one function")
     open_objdiff_parser.add_argument("function")
     open_objdiff_parser.add_argument("--unit")
-    open_objdiff_parser.add_argument("--version", default=DEFAULT_PRODG_VERSION, choices=sorted(SUPPORTED_PRODG))
+    open_objdiff_parser.add_argument("--version", help="defaults to the unit's compiler profile")
     open_objdiff_parser.add_argument("--force", action="store_true")
 
     promote_parser = subparsers.add_parser("promote", help="copy matched scratch C into src and register it")
     promote_parser.add_argument("unit")
     promote_parser.add_argument("function")
-    promote_parser.add_argument("--compiler", default="prodg", choices=["prodg"])
-    promote_parser.add_argument("--version", default=DEFAULT_PRODG_VERSION, choices=sorted(SUPPORTED_PRODG))
+    promote_parser.add_argument("--compiler", choices=sorted(SUPPORTED_COMPILERS))
+    promote_parser.add_argument("--version", help="defaults to the unit's compiler profile")
     promote_parser.add_argument("--force", action="store_true")
 
     args = parser.parse_args()
     try:
+        if hasattr(args, "version"):
+            unit = args.unit or resolve_unit(args.function)
+            settings = compiler_settings(unit, compiler=getattr(args, "compiler", None), version=args.version)
+            args.version = settings["version"]
+            if hasattr(args, "compiler"):
+                args.compiler = settings["compiler"]
         if args.command == "init":
             write_scratch(args.unit, args.function, force=args.force)
             return 0

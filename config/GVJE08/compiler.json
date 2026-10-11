@@ -1,8 +1,77 @@
 {
   "compiler": "prodg",
   "version": "3.9.3",
-  "flags": ["-c", "-O3"],
+  "flags": [
+    "-c",
+    "-O3"
+  ],
   "scope": "Game C code",
   "decision": "Use this configuration for game C matching. Keep the settings fixed during normal function work; investigate concrete compiler evidence before changing them. C++ and library configurations are not established by this choice.",
-  "evidence": "research.md#selected-game-c-compiler"
+  "evidence": "research.md#selected-game-c-compiler",
+  "profiles": {
+    "dolphin-sdk": {
+      "compiler": "mwcc",
+      "version": "1.2.5n",
+      "flags": [
+        "-c",
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "off",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-pragma",
+        "warn_notinlined off",
+        "-use_lmw_stmw",
+        "on",
+        "-common",
+        "on",
+        "-maxerrors",
+        "1",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-fp_contract",
+        "on",
+        "-multibyte",
+        "-lang=c",
+        "-fp",
+        "fmadd",
+        "-fp_contract",
+        "off",
+        "-char",
+        "signed",
+        "-str",
+        "reuse",
+        "-common",
+        "off",
+        "-O4,p"
+      ],
+      "scope": "Dolphin SDK C",
+      "decision": "Use the verified MKDD SDK configuration for imported SDK C. Other SDK functions still require exact checks.",
+      "evidence": "research/sdk/mkdd-comparison/README.md",
+      "display_flags": [
+        "-O4,p",
+        "-inline auto",
+        "-fp fmadd",
+        "-fp_contract off",
+        "-char signed",
+        "-str reuse",
+        "-common off"
+      ]
+    }
+  },
+  "units": {
+    "dolphin/os_exi": "dolphin-sdk",
+    "dolphin/vi_pad_ai_ar_ax_dsp_card": "dolphin-sdk"
+  }
 }

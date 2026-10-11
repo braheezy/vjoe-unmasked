@@ -7,7 +7,7 @@ import json
 import os
 import uuid
 from pathlib import Path
-from tools.compiler_config import prodg_flags
+from tools.compiler_config import compiler_settings
 
 
 def atomic_json(path: Path, value: dict) -> None:
@@ -53,13 +53,15 @@ def begin_experiment(root: Path, unit: str, function: str, version: str,
     for relative in ("tools/decomp_function.py", "tools/relink.py",
                      "tools/decomp_progress.py", "tools/compiler_config.py",
                      "config/GVJE08/compiler.json", "config/GVJE08/symbols.txt",
+                     "config/GVJE08/symbol_aliases.json",
                      f"build/GVJE08/obj/{unit}.o"):
         path = root / relative
         if path.is_file():
             inputs[relative] = digest(path.read_bytes())
+    settings = compiler_settings(unit, version=version)
     record = {
-        "unit": unit, "function": function, "compiler": "prodg",
-        "compiler_version": version, "flags": prodg_flags(),
+        "unit": unit, "function": function, "compiler": settings["compiler"],
+        "compiler_version": settings["version"], "flags": settings["flags"],
         "created_at": dt.datetime.now(dt.timezone.utc).isoformat(),
         "status": "started", "files": files, "inputs": inputs,
         "target_sha256": digest(expected), "expected_size": len(expected),

@@ -19,7 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tools.function_manifest import FunctionReplacement, load_function_replacements
-from tools.compiler_config import prodg_flags
+from tools.compiler_config import compiler_command, compiler_settings
 
 
 VERSION = "GVJE08"
@@ -250,6 +250,19 @@ def read_symbol_addresses(path: Path) -> dict[str, int]:
         match = SYMBOL_ADDRESS_RE.match(line)
         if match:
             symbols[match.group(1)] = int(match.group(2), 16)
+    # Saved candidates may predate a verified symbol rename. Resolve their old
+    # references to the same address without adding duplicate dtk definitions.
+    aliases_path = path.with_name("symbol_aliases.json")
+    if aliases_path.exists():
+        aliases = json.loads(aliases_path.read_text())
+        if not isinstance(aliases, dict):
+            raise ValueError(f"{aliases_path}: expected old-name to current-name mappings")
+        for old, current in aliases.items():
+            if not isinstance(current, str) or current not in symbols:
+                raise ValueError(f"{aliases_path}: unknown current symbol {current!r}")
+            if old in symbols and symbols[old] != symbols[current]:
+                raise ValueError(f"{aliases_path}: conflicting address for {old}")
+            symbols[old] = symbols[current]
     return symbols
 
 
@@ -282,12 +295,17 @@ def apply_compiled_relocations(
             return literal_targets[offset]
         if symbol_name in symbols:
             return symbols[symbol_name] + int(relocation["addend"])
-        return int(relocation["symbol_value"]) + int(relocation["addend"])
+        if not relocation["symbol_section"]:
+            raise ValueError(f"Unknown relocation symbol {symbol_name} in {object_path}")
+        raise ValueError(f"Unmapped relocation target {symbol_name} in {object_path}")
 
     for relocation in relocations:
         offset = int(relocation["offset"])
         relocation_type = int(relocation["type"])
-        instruction = struct.unpack_from(">I", text, offset)[0]
+        # ADDR16 relocations point at the halfword, including the last two bytes
+        # of a function. Do not read a full instruction from that address.
+        instruction = (struct.unpack_from(">I", text, offset)[0]
+                       if relocation_type not in {4, 5, 6, 32} else 0)
 
         if relocation["symbol_section"] == ".text" and relocation_type == 11:  # R_PPC_REL14
             target = int(relocation["symbol_value"]) + int(relocation["addend"])
@@ -309,6 +327,16 @@ def apply_compiled_relocations(
             target = relocation_target(relocation)
             struct.pack_into(">H", text, offset, ((target + 0x8000) >> 16) & 0xFFFF)
             continue
+        elif relocation_type == 5:  # R_PPC_ADDR16_HI
+            target = relocation_target(relocation)
+            struct.pack_into(">H", text, offset, (target >> 16) & 0xFFFF)
+            continue
+        elif relocation_type == 32:  # R_PPC_SDAREL16 (CodeWarrior r13 accesses)
+            delta = relocation_target(relocation) - SDA_BASE
+            if not -32768 <= delta <= 32767:
+                raise ValueError(f"SDA displacement out of range in {object_path}")
+            struct.pack_into(">H", text, offset, delta & 0xFFFF)
+            continue
         elif relocation_type == 109:  # R_PPC_EMB_SDA21
             symbol_name = str(relocation["symbol_name"])
             if symbol_name not in symbols:
@@ -318,6 +346,43 @@ def apply_compiled_relocations(
         else:
             raise ValueError(f"Unsupported local relocation type {relocation_type} in {object_path}")
         struct.pack_into(">I", text, offset, instruction)
+
+
+def external_rodata_literals(
+    original: Path,
+    names: set[str],
+) -> dict[str, tuple[dict[str, int | str], bytes, list[dict[str, int | str]]]]:
+    """Find definitions only in the original objects used by this split build."""
+    literals = {}
+    owners: dict[str, Path] = {}
+    if not names:
+        return literals
+    config_path = Path("build") / VERSION / "config.json"
+    config = json.loads(config_path.read_text())
+    for unit in config["units"]:
+        if not unit.get("object"):
+            continue
+        owner = Path(unit["object"])
+        if owner.resolve() == original.resolve():
+            continue
+        data = owner.read_bytes()
+        sections = read_elf_sections(data, owner)
+        if ".rodata" not in sections:
+            continue
+        definitions = [s for s in read_elf_symbols(owner, data, sections)
+                       if s["name"] in names and s["section"] == ".rodata"]
+        if not definitions:
+            continue
+        pool = read_elf_section_data(owner, ".rodata")
+        relocations = read_elf_relocations(owner, ".rela.rodata")
+        for symbol in definitions:
+            name = str(symbol["name"])
+            if name in owners:
+                raise ValueError(f"Ambiguous original .rodata owner for {name}: "
+                                 f"{owners[name]} and {owner}")
+            owners[name] = owner
+            literals[name] = (symbol, pool, relocations)
+    return literals
 
 
 def map_local_rodata(
@@ -331,8 +396,9 @@ def map_local_rodata(
     """Reuse evidenced original literals; never infer addresses from expected opcodes.
 
     Only relocation-free 4/8-byte constants referenced by this original function
-    are eligible. Equal bytes must identify exactly one linked address. This
-    preserves the original data objects while compiling literal C expressions.
+    are eligible, including definitions in another original split object.
+    Equal bytes must identify exactly one linked address. This preserves the
+    original data objects while compiling literal C expressions.
     """
     pool = read_elf_section_data(compiled, ".rodata")
     if read_elf_relocations(compiled, ".rela.rodata"):
@@ -357,11 +423,15 @@ def map_local_rodata(
     original_data = original.read_bytes()
     sections = read_elf_sections(original_data, original)
     original_symbols = read_elf_symbols(original, original_data, sections)
-    original_pool = read_elf_section_data(original, ".rodata")
+    original_pool = read_elf_section_data(original, ".rodata") if ".rodata" in sections else b""
     data_relocations = read_elf_relocations(original, ".rela.rodata")
     references = [r for r in read_elf_relocations(original, ".rela.text")
                   if function_offset <= int(r["offset"]) < function_offset + function_size
-                  and r["symbol_section"] == ".rodata"]
+                  and r["symbol_section"] in {"", ".rodata"}
+                  and int(r["addend"]) == 0 and str(r["symbol_name"]) in addresses]
+    external_literals = external_rodata_literals(
+        original, {str(r["symbol_name"]) for r in references if r["symbol_section"] == ""},
+    )
     mapped = {}
     for index, offset in enumerate(offsets):
         limit = offsets[index + 1] if index + 1 < len(offsets) else len(pool)
@@ -377,21 +447,36 @@ def map_local_rodata(
         literal = pool[offset:end]
         candidates = set()
         for reference in references:
-            symbol = original_symbols[int(reference["symbol_index"])]
+            if reference["symbol_section"] == ".rodata":
+                symbol = original_symbols[int(reference["symbol_index"])]
+                literal_pool, literal_relocations = original_pool, data_relocations
+            else:
+                evidence = external_literals.get(str(reference["symbol_name"]))
+                if evidence is None:
+                    continue
+                symbol, literal_pool, literal_relocations = evidence
             name = str(symbol["name"])
             start = int(symbol["value"])
             # Original split symbols can include the same zero padding (for
             # example movie lbl_80202098). Retain the previous full-symbol
             # match only when the entire padded extent also agrees exactly.
             comparison_width = width
+            comparison_literal = literal
             if end < limit and int(symbol["size"]) == limit - offset:
                 comparison_width = limit - offset
+                comparison_literal = pool[offset:limit]
+            elif widths == {4} and int(symbol["size"]) == 8 and addresses[name] % 8 == 0:
+                # A direct lfs can reference an original float whose symbol
+                # includes zero alignment padding absent from the compiled pool.
+                # Compare all eight original bytes, including that padding.
+                comparison_width = 8
+                comparison_literal = literal + bytes(4)
             if (int(reference["addend"]) != 0 or int(symbol["size"]) != comparison_width
-                    or name not in addresses or start + comparison_width > len(original_pool)):
+                    or name not in addresses or start + comparison_width > len(literal_pool)):
                 continue
-            if any(start <= int(r["offset"]) < start + comparison_width for r in data_relocations):
+            if any(start <= int(r["offset"]) < start + comparison_width for r in literal_relocations):
                 continue
-            if original_pool[start:start + comparison_width] == pool[offset:offset + comparison_width]:
+            if literal_pool[start:start + comparison_width] == comparison_literal:
                 candidates.add(addresses[name])
         if len(candidates) != 1:
             raise ValueError(
@@ -486,30 +571,39 @@ def extract_c_function(source: Path, function_name: str) -> str:
     return "\n".join(prefix + [""] + body) + "\n"
 
 
-def compile_prodg_function(
+def compile_c_function(
     wibo: Path,
     compilers: Path,
     source: Path,
     function_name: str,
     version: str,
     output: Path,
+    *,
+    unit: str = "",
+    compiler: str = "prodg",
 ) -> None:
-    prodg = compilers / "ProDG" / version
-    ensure_prodg_config(prodg)
+    settings = compiler_settings(unit, compiler=compiler, version=version)
+    executable, env = compiler_command(compilers, settings)
+    toolchain = executable.parent
+    if compiler == "prodg":
+        ensure_prodg_config(toolchain)
 
     temp_source = output.with_suffix(".c")
     temp_source.parent.mkdir(parents=True, exist_ok=True)
     code = extract_c_function(source, function_name)
     if not temp_source.exists() or temp_source.read_text() != code:
         temp_source.write_text(code)
-    flags = prodg_flags()
+    flags = settings["flags"]
     inputs = {
         "schema": 1, "source": code, "source_path": temp_source.as_posix(),
-        "cwd": str(Path.cwd()), "version": version, "flags": flags,
+        "cwd": str(Path.cwd()), "compiler": compiler, "version": version, "flags": flags,
         "wibo": tool_digest(wibo),
-        "toolchain": {path.relative_to(prodg).as_posix(): tool_digest(path)
-                      for path in sorted(prodg.rglob("*")) if path.is_file()},
+        "toolchain": {path.relative_to(toolchain).as_posix(): tool_digest(path)
+                      for path in sorted(toolchain.rglob("*")) if path.is_file()},
     }
+    if compiler == "prodg":
+        # The old cache already identifies ProDG through its toolchain hashes.
+        inputs.pop("compiler")
     key = hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()
     cache = Path("build") / VERSION / "compiler-cache"
     cache.mkdir(parents=True, exist_ok=True)
@@ -531,40 +625,55 @@ def compile_prodg_function(
         else:
             with tempfile.TemporaryDirectory(prefix="compile-", dir=cache) as directory:
                 candidate = Path(directory) / output.name
-                run([wibo, prodg / "ngccc.exe", *flags, "-o", candidate, temp_source],
-                    env={"SN_NGC_PATH": prodg.as_posix()})
+                run([wibo, executable, *flags, "-o", candidate, temp_source], env=env)
                 digest = hashlib.sha256(candidate.read_bytes()).hexdigest()
                 candidate.replace(cached_object)
                 temporary_receipt = Path(directory) / "receipt.json"
                 temporary_receipt.write_text(json.dumps({"key": key, "object_sha256": digest,
-                                                       "function": function_name, "version": version}) + "\n")
+                                                       "function": function_name, "compiler": compiler,
+                                                       "version": version, "flags": flags}) + "\n")
                 temporary_receipt.replace(receipt)
             COMPILE_CACHE_COUNTS["misses"] += 1
         shutil.copy2(cached_object, output)
 
 
-def compile_prodg_source(
+def compile_c_source(
     wibo: Path,
     compilers: Path,
     source: Path,
     version: str,
     output: Path,
+    *,
+    unit: str = "",
+    compiler: str = "prodg",
 ) -> None:
-    prodg = compilers / "ProDG" / version
-    ensure_prodg_config(prodg)
+    settings = compiler_settings(unit, compiler=compiler, version=version)
+    executable, env = compiler_command(compilers, settings)
+    if compiler == "prodg":
+        ensure_prodg_config(executable.parent)
 
     output.parent.mkdir(parents=True, exist_ok=True)
     run(
         [
             wibo,
-            prodg / "ngccc.exe",
-            *prodg_flags(),
+            executable,
+            *settings["flags"],
+            *(["-i", str(source.parent), "-i", "include"] if compiler == "mwcc" else []),
             "-o",
             output,
             source,
         ],
-        env={"SN_NGC_PATH": prodg.as_posix()},
+        env=env,
     )
+
+
+# Compatibility for existing explicitly ProDG callers.
+def compile_prodg_function(wibo, compilers, source, function_name, version, output):
+    compile_c_function(wibo, compilers, source, function_name, version, output)
+
+
+def compile_prodg_source(wibo, compilers, source, version, output):
+    compile_c_source(wibo, compilers, source, version, output)
 
 
 def compile_function_replacements(
@@ -588,17 +697,16 @@ def compile_function_replacements(
             function_name = function_config.name
             if function_name not in metadata:
                 raise ValueError(f"{function_name} not found in {asm_path}")
-            if function_config.compiler != "prodg":
-                raise ValueError(f"Unsupported compiler for {function_name}: {function_config.compiler}")
-
             compiled = build_dir / "obj" / "src" / unit / f"{function_name}.o"
-            compile_prodg_function(
+            compile_c_function(
                 wibo,
                 compilers,
                 function_config.source,
                 function_name,
                 function_config.version,
                 compiled,
+                unit=unit,
+                compiler=function_config.compiler,
             )
             text = bytearray(read_elf_section_data(compiled, ".text"))
             expected_size = metadata[function_name]["size"]
