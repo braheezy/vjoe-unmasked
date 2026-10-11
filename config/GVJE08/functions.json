@@ -1820,6 +1820,70 @@
       }
     }
   },
+  "game/upgrade_shop": {
+    "functions": {
+      "fn_8011E478": {
+        "source": "src/game/upgrade_shop.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011C8E8": {
+        "source": "src/game/upgrade_shop.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011D2D8": {
+        "source": "src/game/upgrade_shop.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011D328": {
+        "source": "src/game/upgrade_shop.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011F308": {
+        "source": "src/game/upgrade_shop.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011F7FC": {
+        "source": "src/game/upgrade_shop.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011F3CC": {
+        "source": "src/game/upgrade_shop.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011FADC": {
+        "source": "src/game/upgrade_shop.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011E9C8": {
+        "source": "src/game/upgrade_shop.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011D378": {
+        "source": "src/game/upgrade_shop.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011C920": {
+        "source": "src/game/upgrade_shop.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011F584": {
+        "source": "src/game/upgrade_shop.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
   "game/entity_lookup": {
     "functions": {
       "fn_8011C894": {
