@@ -18,7 +18,7 @@ def main() -> None:
         if not in_build_vm() or not os.path.ismount(root / "build"):
             raise RuntimeError("The project VM build mount is not ready. Run task vm-up.")
         os.environ["PATH"] = str(Path.home() / ".local/bin") + os.pathsep + os.environ.get("PATH", "")
-        request = json.loads(sys.stdin.read(65536))
+        request = json.loads(sys.stdin.read(2_500_001))
         action, body = request["action"], request.get("body", {})
         app = Dashboard(root)
         actions = {

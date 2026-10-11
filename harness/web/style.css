@@ -19,3 +19,12 @@ dialog{border:1px solid #404858;border-radius:10px;background:var(--panel);color
 .focus-fields { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; }
 .focus-fields label { display: grid; gap: .4rem; }
 .focus-fields input { width: 8rem; }
+
+.map-actions{display:flex;justify-content:flex-end;padding:12px 20px 0}.unblock-targets{max-height:220px;overflow:auto;margin:18px 0;padding-left:22px;line-height:1.9}.unblock-targets span{margin-left:8px}#unblock-form>p{margin:14px 0}#unblock-error{color:var(--amber)}
+#unblock-dialog{max-width:640px}
+
+.map-actions{gap:10px;flex-wrap:wrap}.regions-intro{padding:20px 20px 0}.regions-intro p{margin-top:10px}.regions-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;padding:0 20px 20px}.region-card{border:1px solid var(--line);border-radius:6px;padding:14px;min-width:0}.region-heading{display:flex;justify-content:space-between;gap:8px;align-items:start}.region-heading button{overflow-wrap:anywhere;text-align:left}.region-card p{margin:10px 0;font-size:12px}.region-report{margin:16px 20px}.region-report pre{max-height:420px;overflow:auto;white-space:pre-wrap;font-size:12px}#region-dialog{max-width:680px}#region-form>p{margin:16px 0}#region-error{color:var(--amber)}.tabs{overflow-x:auto}.tabs button{white-space:nowrap;flex-shrink:0}#region-active .text-button{margin-left:10px}
+.compiler-summary{font:11px var(--mono);margin:-12px 0 22px;overflow-wrap:anywhere}
+.code-columns>section{min-width:0}.code-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}.code-columns .code-heading h3{margin:0}.code-copy-actions{display:flex;gap:6px;flex-wrap:wrap}.code-copy-help,#detail-copy-status{font-size:11px;overflow-wrap:anywhere}
+.submission-panel{border:1px solid var(--line);border-radius:6px;padding:14px;margin:16px 0}.submission-panel>summary{font-size:12px;color:var(--text)}.submission-panel p{font-size:12px;margin:12px 0}.submission-panel label{margin:14px 0}.submission-panel textarea{font:11px/1.6 var(--mono);resize:vertical;white-space:pre;overflow:auto}.submission-error{color:var(--amber);white-space:pre-wrap;overflow-wrap:anywhere}
+.run-summary>.notice{flex-basis:100%;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}

@@ -186,6 +186,18 @@ Changes to those decisions require a concrete finding for the user.
 
 ## Dedicated attempts
 
+The function detail also accepts user-supplied C and optional header context.
+`harness/submission.py` reserves an unfinished ProDG task and uses a private
+ledger/worktree without a matching agent. It preserves the input as a new attempt,
+requires fresh scratch and promoted-source/unit checks, uses the existing
+read-only reviewer, then waits for the coordinator before normal integration
+and the original full-DOL checksum check. Compile/review failures preserve the
+candidate and diagnostics; the canonical function is complete only after final
+verification. Source submissions reserve only their own function and can run
+alongside dedicated work and submissions for other functions. An initial check
+uses a small local workspace and reports byte distance before Git checkout
+creation, review, source-unit checks, and serial full-game integration.
+
 The dashboard function detail can launch a dedicated run on one blocked ProDG
 function while a batch is active. `.codex/agents/decomp_focus.toml` selects its
 stronger model and reasoning effort. Its budget counts new attempts rather than

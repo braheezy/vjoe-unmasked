@@ -9,8 +9,9 @@ from pathlib import Path
 
 from harness.decompctl import DEFAULT_PRODG_VERSION, UNIT_DEFAULTS, default_db
 from harness.experiments import artifacts, attempt_history, classify_failure, read_json
-from tools.decomp_function import extract_function_text
 from tools.function_manifest import load_function_replacements
+from tools.compiler_config import game_c_compiler
+from tools.relink import extract_c_function
 
 
 def text_file(path: Path, limit: int = 40000, *, tail: bool = False) -> str:
@@ -21,6 +22,49 @@ def text_file(path: Path, limit: int = 40000, *, tail: bool = False) -> str:
             return stream.read(limit).decode("utf-8", errors="replace")
     except OSError:
         return ""
+
+
+def source_export(root: Path, source: str, path: Path | None, boundary: Path) -> dict:
+    """Expand saved local headers for export without reading outside the checkout."""
+    include = re.compile(r'^\s*#\s*include\s*["<]([^">]+)[">]\s*(?://.*|/\*.*\*/\s*)?$')
+    seen = set()
+    missing = set()
+    headers = []
+
+    def expand(text: str, parent: Path, allowed_parent: Path, *, context: bool = False) -> str:
+        lines = []
+        for line in text.splitlines(keepends=True):
+            match = include.match(line.rstrip('\r\n'))
+            if not match:
+                lines.append(line)
+                continue
+            name = match[1]
+            choices = [(parent / name, allowed_parent), (root / 'include' / name, root / 'include')]
+            selected_pair = next(((p, allowed) for p, allowed in choices if not p.is_symlink()
+                             and p.resolve().is_relative_to(allowed.resolve()) and p.is_file()), None)
+            if selected_pair is None:
+                missing.add(name)
+                lines.append(line)
+                continue
+            selected, allowed = selected_pair
+            resolved = selected.resolve()
+            if resolved in seen:
+                continue
+            if len(seen) >= 64 or selected.stat().st_size > 2_000_000:
+                missing.add(name)
+                lines.append(line)
+                continue
+            seen.add(resolved)
+            expanded = f'/* {name} */\n' + expand(selected.read_text(errors='replace'), selected.parent, allowed, context=True) + '\n'
+            if context:
+                lines.append(expanded)
+            else:
+                headers.append(expanded)
+        return ''.join(lines)
+
+    code = expand(source, path.parent if path else boundary, boundary)
+    return {'source_copy': code, 'header_context': '\n'.join(headers),
+            'missing_headers': sorted(missing)}
 
 
 def code_ranges(root: Path) -> list[dict]:
@@ -173,7 +217,10 @@ def project_snapshot(root: Path, *, ledger_view: tuple | None = None) -> dict:
               "inventory_functions": sum(f["in_inventory"] for f in functions),
               "ready": sum(f["dispatchable"] for f in functions),
               "statuses": dict(Counter(f["status"] for f in functions))}
-    return {"project": "Viewtiful Joe", "version": "GVJE08", "totals": totals,
+    from harness.regions import candidates
+    regions = candidates(root, list(units.values()))
+    return {"regions": regions, "project": "Viewtiful Joe", "version": "GVJE08", "totals": totals,
+            "compiler_config": game_c_compiler(),
             "units": sorted(units.values(), key=lambda u: u["name"]), "functions": functions,
             "blockers": blockers, "coordinator_busy": coordinator_busy(root),
             "coverage_note": "Registered C replacement bytes / all .init and .text bytes. Original assembly retained by the relink is not counted as decompiled source."}
@@ -187,7 +234,7 @@ def task_detail(root: Path, unit: str, name: str) -> dict:
     history = attempt_history(root, unit, name)
     directory = artifacts(root, unit, name)
     snippet = root / "asm/nonmatchings" / unit / f"{name}.s"
-    assembly = text_file(snippet)
+    assembly = text_file(snippet, 2_000_000)
     if not assembly:
         lines = text_file(root / "build/GVJE08/asm" / f"{unit}.s", 10_000_000).splitlines()
         collecting = False
@@ -197,10 +244,12 @@ def task_detail(root: Path, unit: str, name: str) -> dict:
                 collecting = True
             if collecting:
                 selected.append(line)
-            if collecting and (line.startswith(".endfn") or len(selected) >= 500):
+            if collecting and line.startswith(".endfn"):
                 break
         assembly = "\n".join(selected)
     source = ""
+    source_path = None
+    source_boundary = root
     source_label = "No saved candidate"
     comparison = None
     ledger, _, _ = read_ledger(root)
@@ -213,15 +262,18 @@ def task_detail(root: Path, unit: str, name: str) -> dict:
         replacement = next(e for e in load_function_replacements(root / "config/GVJE08/functions.json")
                            if e.unit == unit and e.name == name)
         try:
-            source = extract_function_text(root / replacement.source, name)
+            source_path = root / replacement.source
+            source = extract_c_function(source_path, name)
             source_label = "Registered source"
-        except (OSError, ValueError):
+        except (OSError, ValueError, StopIteration):
             pass
     for attempt in reversed(history):
         checkpoint = directory / f"attempt-{attempt['attempt']}.checkpoint"
         if not source:
-            source = text_file(checkpoint / "scratch" / unit / f"{name}.c")
+            source_path = checkpoint / "scratch" / unit / f"{name}.c"
+            source = text_file(source_path, 2_000_000)
             if source:
+                source_boundary = checkpoint
                 source_label = f"Saved candidate · attempt {attempt['attempt']}"
         for path in sorted(checkpoint.glob("scratch/**/experiments/*/result.json")):
             record = read_json(path)
@@ -229,12 +281,15 @@ def task_detail(root: Path, unit: str, name: str) -> dict:
             if isinstance(score, int) and (comparison is None or score < comparison["mismatched_bytes"]):
                 comparison = {k: record.get(k) for k in ("status", "mismatched_bytes", "expected_size", "actual_size", "compiler_version", "differences")}
                 if not task["registered"]:
-                    candidate = text_file(path.parent / f"{name}.c")
+                    candidate = text_file(path.parent / f"{name}.c", 2_000_000)
                     if candidate:
                         source = candidate
+                        source_path = path.parent / f"{name}.c"
+                        source_boundary = checkpoint
                         source_label = f"Best saved experiment · attempt {attempt['attempt']}"
     last_log = ""
     if not source and row:
+        source_path = None
         patch = matched_patch(root, row)
         if patch:
             try:
@@ -246,7 +301,13 @@ def task_detail(root: Path, unit: str, name: str) -> dict:
     if history:
         number = history[-1]["attempt"]
         last_log = text_file(directory / f"attempt-{number}.events.jsonl", tail=True)
+        shared = history[-1].get("shared_session")
+        if isinstance(shared, str) and re.fullmatch(r"[a-f0-9]{32}/pass-[1-9][0-9]*", shared):
+            run_id, pass_name = shared.split("/")
+            last_log = text_file(root / "build/GVJE08/harness/dashboard/runs" / run_id /
+                                 (pass_name + ".events.jsonl"), tail=True)
     review_log = text_file(directory / f"attempt-{history[-1]['attempt']}.review.events.jsonl", tail=True) if history else ""
     return {"task": task, "history": history, "assembly": assembly, "source": source,
+            **source_export(root, source, source_path, source_boundary),
             "source_label": source_label, "comparison": comparison, "log": last_log,
             "review_log": review_log}

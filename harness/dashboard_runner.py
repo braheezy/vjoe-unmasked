@@ -20,6 +20,10 @@ def run_directory(root: Path, run_id: str) -> Path:
 
 
 def build_command(root: Path, record: dict) -> list[str]:
+    if record['kind'] == 'submission':
+        return [sys.executable, '-u', '-m', 'harness.submission', '--root', str(root), '--run-id', record['id']]
+    if record["kind"] == "region":
+        return [sys.executable, "-u", "-m", "harness.region_session", "--root", str(root), "--run-id", record["id"]]
     if record["kind"] == "focused":
         return [sys.executable, "-u", "-m", "harness.focused", "--root", str(root), "--run-id", record["id"]]
     command = [sys.executable, "-u", str(root / "harness/decompctl.py"), "--root", str(root), record["kind"]]
@@ -90,9 +94,9 @@ def execute(root: Path, run_id: str) -> int:
         summary = final_summary(output)
     if code and summary and not summary.get("failure"):
         summary["failure"] = failure_detail(output)
-    if code and record["kind"] == "focused":
+    if code and record["kind"] in {"focused", "submission"}:
         from harness.focused import recover
-        recover(root,run_id,record["options"]["unit"],record["options"]["function"])
+        recover(root,run_id,record["options"]["unit"],record["options"].get("function"))
     record.update(status="failed" if code else "stopped" if summary and summary.get("stopped") else "completed",
                   ended_at=utc_now(), exit_code=code, summary=summary)
     atomic_json(path, record)

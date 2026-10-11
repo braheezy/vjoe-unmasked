@@ -52,11 +52,68 @@ async function action(path, body, message) {
   finally { pending = false; renderControls(); }
 }
 
-function activeRun() { return state?.runs.find(run => run.kind !== 'focused' && ['starting','running'].includes(run.status)); }
+let unblockUnit = null;
+function dedicatedTargets(run) { return run.options?.functions || [run.options?.function].filter(Boolean); }
+function runScope(run) {
+  const unit = run.options?.unit || 'All units';
+  if (run.kind === 'submission') return `${unit}/${run.options.function} · Submitted C`;
+  if (run.kind === 'region') return `${unit} · Region preparation`;
+  if (run.kind !== 'focused') return unit;
+  return run.options?.functions ? `${unit} · ${dedicatedTargets(run).length} functions · Unblock` : `${unit}/${run.options.function}`;
+}
+function blockedTargets(unit) {
+  return (state?.functions || []).filter(f => f.unit === unit && f.status === 'blocked' && f.in_inventory && f.compiler === 'prodg');
+}
+function renderGroupAction() {
+  const button = $('unblock-unit');
+  const focus = state?.runs.find(r => r.kind === 'focused' && ['starting','running'].includes(r.status));
+  const targets = blockedTargets(selectedUnit);
+  button.hidden = !selectedUnit || (!targets.length && focus?.options.unit !== selectedUnit);
+  const viewing = focus?.options.unit === selectedUnit;
+  button.textContent = viewing ? focus.kind === 'submission' ? 'View submitted replacement' : 'View dedicated session' : `Unblock ${targets.length} blocked function${targets.length === 1 ? '' : 's'}`;
+  button.disabled = !connected || state?.factory_available === false || (!viewing && (!!focus || !targets.length));
+  button.title = focus && !viewing ? 'A dedicated session is already running.' : 'Investigate blocked functions together in one dedicated session.';
+}
+
+let researchUnit = null;
+function activeResearch() { return state?.runs.find(r => r.kind === 'region' && ['starting','running'].includes(r.status)); }
+function openRegionOptions(unit) {
+  const active = activeResearch();
+  if (active?.options.unit === unit) { selectedRun=active.id; setTab('runs'); return; }
+  const region=(state?.regions || []).find(r => r.name === unit);
+  if (!region?.can_research) return;
+  researchUnit=unit;
+  $('region-unit').textContent=unit;
+  $('region-scope').textContent=`${count(region.functions)} functions · ${formatBytes(region.code_bytes)} · ${region.ranges.map(r => `0x${r.start.toString(16).toUpperCase()}–0x${r.end.toString(16).toUpperCase()}`).join(', ')}`;
+  $('region-error').textContent='';
+  $('region-dialog').showModal();
+}
+function renderRegions() {
+  const regions=state?.regions || [], active=activeResearch();
+  const unknown=regions.filter(r => r.unknown);
+  $('region-count').textContent=unknown.length ? unknown.length : '';
+  $('regions-summary').textContent=`${unknown.length} anonymous regions · ${count(unknown.reduce((n,r)=>n+r.unprepared_functions,0))} functions outside the factory · ${regions.length-unknown.length} named modules still unprepared`;
+  $('region-active').hidden=!active;
+  $('region-active').innerHTML=active ? `${escape(active.options.unit)} · ${escape(active.pipeline?.stage || 'Starting research')} <button class="text-button" data-region-run="${escape(active.id)}">View session</button>` : '';
+  const query=$('region-search').value.toLowerCase(), kind=$('region-filter').value;
+  const selected=regions.filter(r => (kind==='all' || r.unknown) && r.name.toLowerCase().includes(query));
+  $('regions-list').innerHTML=selected.length ? selected.map(r => {
+    const own=active?.options.unit===r.name;
+    const disabled=!connected || state?.factory_available===false || pending || (!own && (Boolean(active) || !r.can_research));
+    const range=r.ranges.map(b => `0x${b.start.toString(16).toUpperCase()}–0x${b.end.toString(16).toUpperCase()}`).join(', ');
+    return `<article class="region-card"><div class="region-heading"><button class="text-button mono" data-region-map="${escape(r.name)}">${escape(r.name)}</button><span class="badge ${r.unknown ? 'blocked' : ''}">${r.unknown ? 'Unknown' : 'Named'}</span></div><p class="muted">${count(r.unprepared_functions)} unprepared functions · ${formatBytes(r.code_bytes)}<br><span class="mono">${escape(range)}</span></p>${r.preparation_note ? `<p class="muted">${escape(r.preparation_note)}</p>` : ''}<button class="button quiet small" data-research-region="${escape(r.name)}" ${disabled ? 'disabled' : ''}>${own ? 'View research session' : 'Research and prepare'}</button></article>`;
+  }).join('') : '<p class="empty">No unprepared regions match these filters.</p>';
+  const mapRegion=regions.find(r => r.name===selectedUnit), mapButton=$('research-map-region');
+  mapButton.hidden=!mapRegion;
+  mapButton.disabled=!connected || state?.factory_available===false || pending || (!active || active.options.unit!==selectedUnit) && (Boolean(active) || !mapRegion?.can_research);
+  mapButton.textContent=active?.options.unit===selectedUnit ? 'View research session' : 'Research and prepare region';
+}
+
+function activeRun() { return state?.runs.find(run => !['focused','submission','region'].includes(run.kind) && ['starting','running'].includes(run.status)); }
 function busy() { return pending || !state || !connected || state.factory_available === false || state.coordinator_busy || Boolean(activeRun()); }
 
 function recentBatches() {
-  return (state?.runs || []).filter(run => ['factory','focused'].includes(run.kind) && run.execution !== 'host').slice(0, 5);
+  return (state?.runs || []).filter(run => ['factory','focused','submission','region'].includes(run.kind) && run.execution !== 'host').slice(0, 5);
 }
 
 function weeklyBudget(run) { return run?.summary?.weekly_budget || run?.weekly_budget; }
@@ -76,6 +133,9 @@ function runOutcome(run) {
   const stopReason = run.summary?.stop_reason || weeklyBudget(run)?.stop_reason;
   if (stopReason === 'weekly budget reached') return {label: 'Budget reached', className: 'blocked'};
   if (stopReason === 'weekly usage unavailable') return {label: 'Usage unavailable', className: 'blocked'};
+  if (run.kind === 'region' && run.summary?.final_check === 'research only') return {label:'Research only', className:'blocked'};
+  if (run.kind === 'region' && run.summary?.final_check === 'proposal preserved') return {label:run.summary.stopped ? 'Stopped · proposal saved' : 'Proposal saved', className:'blocked'};
+  if (run.options?.functions && run.summary?.final_check === 'passed' && (run.summary?.still_blocked || run.summary?.pending_integration)) return {label:'Partial', className:'blocked'};
   if (run.kind === 'focused' && run.summary?.final_check === 'blocked') return {label:'Still blocked', className:'blocked'};
   if (run.summary?.final_check === 'passed' || (run.kind === 'preflight' && run.status === 'completed' && run.exit_code === 0)) return {label: 'Succeeded', className: 'integrated'};
   return {label: run.status === 'stopped' ? 'Stopped' : 'Completed', className: ''};
@@ -85,20 +145,26 @@ function runDetails(run) {
   const summary = run.summary, details = [];
   if (['starting', 'running'].includes(run.status) && run.pipeline) {
     const pipeline = run.pipeline;
-    if (run.kind === 'focused') details.push(`${pipeline.stage} · attempt ${pipeline.attempt}/${pipeline.attempt_limit}`);
+    if (run.kind === 'focused') details.push(`${pipeline.stage} · ${run.options?.functions ? 'pass' : 'attempt'} ${pipeline.attempt}/${pipeline.attempt_limit}`);
+    else if (['region','submission'].includes(run.kind)) details.push(pipeline.stage);
     else details.push(`${count(pipeline.matching)} working · ${count(pipeline.reviewing)} reviewing · ${count(pipeline.integrating)} integrating`);
+    if (run.options?.functions) details.push(`${count(pipeline.matched)} / ${count(pipeline.targeted)} matched`);
     if (pipeline.investigating) details.push('1 blocker specialist active');
-    details.push(`${count(pipeline.integrated)} integrated`);
+    if (!['region','submission'].includes(run.kind)) details.push(`${count(pipeline.integrated)} integrated`);
   }
   if (Number.isInteger(summary?.integrated_this_run)) details.push(`${count(summary.integrated_this_run)} integrated`);
-  if (Number.isInteger(summary?.dispatched)) details.push(`${count(summary.dispatched)} attempts`);
+  if (Number.isInteger(summary?.dispatched)) details.push(`${count(summary.dispatched)} function attempts`);
+  if (run.options?.functions && summary) details.push(`${summary.passes || 0} shared passes · ${summary.matched || 0} matched · ${summary.still_blocked || 0} still blocked · ${summary.pending_integration || 0} awaiting review/integration`);
   if (run.kind === 'focused') details.push(`Dedicated · ${run.options.model || 'stronger model'} · ${run.options.reasoning_effort || 'xhigh'}`);
+  if (run.kind === 'submission') details.push('User-supplied C · byte check and review');
+  if (run.kind === 'region') details.push(`Researcher · ${run.options.model || 'project role'} · ${run.options.reasoning_effort || 'xhigh'}`);
+  if (run.kind === 'region' && summary) { details.push(`${summary.new_functions || 0} functions added · ${summary.new_units?.length || 0} new source units`); if (summary.reason) details.push(summary.reason); }
   if (summary?.blockers_resolved) details.push(`${count(summary.blockers_resolved)} shared blockers resolved`);
   const usageDetails = weeklyBudgetDetails(run);
   if (usageDetails) details.push(usageDetails);
   if (summary?.halted_reason) details.push(summary.halted_reason);
   else if (summary?.final_check === 'passed') details.push('DOL check passed');
-  else if (summary?.final_check === 'failed') details.push('DOL check failed');
+  else if (summary?.final_check === 'failed') details.push('Verification failed');
   else if (summary?.final_check === 'skipped') details.push('DOL check not run');
   if (summary?.stop_reason) details.push(summary.stop_reason);
   else if (run.status === 'stopped') details.push('Stopped after batch');
@@ -111,7 +177,7 @@ function runDetails(run) {
 function renderBatchHistory() {
   const runs = recentBatches(), unavailable = !connected || state?.factory_available === false;
   const html = !state ? '<li class="empty">Reading batch history…</li>' : runs.length ? runs.map((run, index) => {
-    const outcome = runOutcome(run), details = runDetails(run), unit = (run.options?.unit || 'All units') + (run.kind === 'focused' ? '/' + run.options.function : '');
+    const outcome = runOutcome(run), details = runDetails(run), unit = runScope(run);
     return `<li><button class="batch-row" data-batch-run="${escape(run.id)}" ${unavailable ? 'disabled' : ''} title="${escape(`${unit} · ${details}. Open run log.`)}"><span class="batch-row-heading"><time datetime="${escape(run.created_at)}">${escape(date(run.created_at))}</time>${index === 0 ? '<span class="batch-latest">Latest</span>' : ''}<span class="badge ${outcome.className}">${escape(outcome.label)}</span></span><span class="batch-row-details">${escape(unit)} · ${escape(details)}</span><span class="sr-only">Open run log</span></button></li>`;
   }).join('') : `<li class="empty">${state.factory_available === false ? 'Start the VM to load batch history.' : 'No batches yet. Your last five will appear here.'}</li>`;
   if (html !== batchHistorySignature) {
@@ -121,9 +187,11 @@ function renderBatchHistory() {
 }
 
 function renderControls() {
+  renderGroupAction();
+  renderRegions();
   renderVM();
   renderBatchHistory();
-  const active = activeRun(), locked = busy();
+  const active = activeRun(), research = activeResearch(), locked = busy();
   const budget = weeklyBudget(active), budgetStopping = Boolean(budget?.stop_reason);
   const latest = recentBatches()[0], latestOutcome = latest ? runOutcome(latest) : null;
   $('run-fields').disabled = locked;
@@ -134,11 +202,11 @@ function renderControls() {
   $('stop-run').hidden = !active || active.kind !== 'factory';
   $('stop-run').disabled = pending || Boolean(active?.stop_requested) || budgetStopping;
   $('stop-run').textContent = active?.stop_requested || budgetStopping ? 'Stopping after batch…' : 'Stop after current batch';
-  $('run-status').textContent = state?.factory_available === false ? 'VM unavailable' : active?.stop_requested || budgetStopping ? 'Stopping' : active ? active.kind === 'preflight' ? 'Checking' : 'Running' : state?.coordinator_busy ? 'External run' : latestOutcome ? `Last: ${latestOutcome.label}` : 'Idle';
+  $('run-status').textContent = state?.factory_available === false ? 'VM unavailable' : active?.stop_requested || budgetStopping ? 'Stopping' : active ? active.kind === 'preflight' ? 'Checking' : 'Running' : state?.coordinator_busy ? research ? 'Preparing units' : 'External run' : latestOutcome ? `Last: ${latestOutcome.label}` : 'Idle';
   $('run-status').className = `badge ${active || state?.coordinator_busy ? 'claimed' : state?.factory_available === false ? '' : latestOutcome?.className || ''}`;
   $('run-message').textContent = state?.factory_available === false ? state.factory_message : budgetStopping ? `${budget.stop_reason === 'weekly budget reached' ? 'Weekly budget reached.' : 'Weekly usage check unavailable.'} Active agents will finish; unreviewed matches are saved for the next batch.` : active?.stop_requested ? 'The current batch and final verification will finish before stopping.'
     : active ? `${active.kind === 'preflight' ? 'Setup check' : 'Factory run'} started ${date(active.started_at || active.created_at)}. Output is in Run log.`
-    : state?.coordinator_busy ? 'A coordinator started outside this dashboard owns the repository.' : latest ? `Last batch: ${runDetails(latest)}. Select it in Recent batches to open the log.` : 'Batches run in the VM. The attempt budget includes retries.';
+    : state?.coordinator_busy ? research ? 'Region preparation owns the build while verifying new source units. Progress is in Run log.' : 'A coordinator started outside this dashboard owns the repository.' : latest ? `Last batch: ${runDetails(latest)}. Select it in Recent batches to open the log.` : 'Batches run in the VM. The attempt budget includes retries.';
   const usageText = weeklyBudgetDetails(active);
   $('weekly-budget-status').hidden = !usageText;
   $('weekly-budget-status').textContent = usageText + (budget?.checked_at ? ` · checked ${date(budget.checked_at)}` : '') + (budget?.error ? ` · ${budget.error}` : '');
@@ -210,6 +278,10 @@ async function changeVM(action) {
 
 function renderSummary() {
   const total = state.totals;
+  const compiler = state.compiler_config;
+  $('compiler-summary').textContent = compiler
+    ? `${compiler.scope || 'Game C'} · ${compiler.compiler === 'prodg' ? 'ProDG' : compiler.compiler} ${compiler.version} · ${(compiler.flags || []).join(' ')}`
+    : 'Game C compiler settings unavailable';
   $('coverage').innerHTML = percent(total.source_percent).replace('%', '<span>%</span>');
   $('coverage-meter').style.width = `${Math.min(100, total.source_percent)}%`;
   $('coverage-caption').textContent = `${formatBytes(total.registered_bytes)} / ${formatBytes(total.code_bytes)} code`;
@@ -248,6 +320,8 @@ function selectUnit(unit) {
 }
 
 function renderMap() {
+  renderGroupAction();
+  renderRegions();
   const signature = JSON.stringify([selectedUnit, state.units, state.functions.filter(f => f.unit === selectedUnit).map(f => [f.name,f.status])]);
   if (signature === mapSignature) return;
   mapSignature = signature;
@@ -303,7 +377,7 @@ function renderBlockers() {
 
 function setTab(tab) {
   currentTab = tab;
-  for (const name of ['functions','blockers','runs']) {
+  for (const name of ['functions','blockers','regions','runs']) {
     $(`view-${name}`).hidden = name !== tab;
     $(`tab-${name}`).setAttribute('aria-selected', String(name === tab));
     $(`tab-${name}`).tabIndex = name === tab ? 0 : -1;
@@ -314,7 +388,7 @@ function setTab(tab) {
 async function renderRuns() {
   if (!state) return;
   if (!selectedRun || !state.runs.some(r => r.id === selectedRun)) selectedRun = state.runs[0]?.id || '';
-  const options = state.runs.map(r => `<option value="${r.id}">${escape(date(r.created_at))} · ${r.kind === 'preflight' ? 'Setup check' : escape((r.options.unit || 'All units') + (r.kind === 'focused' ? '/' + r.options.function + ' · Dedicated' : ''))} · ${escape(r.status)}${r.execution === 'host' ? ' · host history' : ' · VM'}</option>`).join('');
+  const options = state.runs.map(r => `<option value="${r.id}">${escape(date(r.created_at))} · ${r.kind === 'preflight' ? 'Setup check' : escape(runScope(r) + (r.kind === 'focused' && !r.options?.functions ? ' · Dedicated' : ''))} · ${escape(r.status)}${r.execution === 'host' ? ' · host history' : ' · VM'}</option>`).join('');
   $('run-select').innerHTML = options || '<option value="">No dashboard runs yet</option>';
   $('run-select').value = selectedRun;
   $('copy-run-log').disabled = !selectedRun || runLogId !== selectedRun || !runLog;
@@ -325,12 +399,27 @@ async function renderRuns() {
     if (requested !== selectedRun) return;
     const outcome = runOutcome(run);
     $('run-summary').innerHTML = `<span class="badge ${outcome.className}">${escape(outcome.label)}</span><span>${run.execution === 'host' ? 'Host history' : 'Build VM'}</span><span>${escape(runDetails(run))}</span>`;
-    $('stop-selected-run').hidden = !['starting','running'].includes(run.status) || !['factory','focused'].includes(run.kind);
+    if (run.kind === 'submission' && run.byte_check?.status) {
+      const check = run.byte_check, measurement = document.createElement('div');
+      measurement.className = `notice ${check.status === 'error' ? 'error' : ''}`;
+      measurement.textContent = check.status === 'match'
+        ? `Byte-exact match · ${formatBytes(check.expected_size)} · checked in ${check.elapsed_seconds}s. ${run.summary?.final_check === 'passed' ? 'Review and integration passed.' : 'Review and integration are separate steps; progress is shown below.'}`
+        : check.status === 'diff'
+          ? `${check.mismatched_bytes} differing bytes · ${check.actual_size}/${check.expected_size} bytes · checked in ${check.elapsed_seconds}s.`
+          : `Compiler check failed: ${check.error || check.diagnostic || 'See the log below.'}`;
+      $('run-summary').append(measurement);
+    }
+    $('stop-selected-run').hidden = !['starting','running'].includes(run.status) || !['factory','focused','submission','region'].includes(run.kind);
     $('stop-selected-run').disabled=pending || run.stop_requested;
     const failure = run.summary?.failure;
     $('run-error').hidden = !failure;
     $('run-error').textContent = failure ? `${failure.task} · ${failure.stage}: ${failure.message}` : '';
     const log = $('run-log'), atBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 40;
+    $('region-report').hidden = run.kind !== 'region' || !run.report;
+    $('region-report-text').textContent = run.report || '';
+    if (run.kind === 'region') $('stop-selected-run').textContent = 'Stop after phase';
+    else if (run.kind === 'submission') $('stop-selected-run').textContent = 'Stop before integration';
+    else $('stop-selected-run').textContent = 'Stop after attempt';
     runLog = run.log || '';
     runLogId = requested;
     $('copy-run-log').disabled = !runLog;
@@ -350,10 +439,27 @@ async function openFunction(unit, name) {
     const detail = await api(`/api/task?unit=${encodeURIComponent(unit)}&function=${encodeURIComponent(name)}`);
     if (request !== detailRequest) return;
     const f = detail.task, comparison = detail.comparison;
-    $('detail-content').innerHTML = `<div class="detail-meta">${badge(f.status)}<span>0x${f.address.toString(16).toUpperCase()}</span><span>${formatBytes(f.size)}</span><span>${escape(f.compiler)}</span><span>${f.attempts} attempts</span>${f.status === 'blocked' && f.in_inventory ? `<button class="button quiet" id="release-task" ${(busy() && !f.can_retry_review) || f.open_dependencies.length || f.review_retry_pending ? 'disabled' : ''}>${f.review_retry_pending ? 'Review retry queued' : f.can_retry_review ? 'Retry review' : 'Return to queue'}</button>` : ''}</div>${f.last_failure ? `<div class="notice error">${escape(f.last_failure)}</div>` : ''}${f.next_experiment ? `<p class="muted"><strong>Next experiment:</strong> ${escape(f.next_experiment)}</p>` : ''}${comparison ? `<div class="comparison">Best saved experiment: <span class="mono">${comparison.mismatched_bytes} differing bytes</span> · ${comparison.actual_size} / ${comparison.expected_size} bytes · ProDG ${escape(comparison.compiler_version)}<br><small>Historical search evidence. A fresh check is required before integration.</small></div>` : ''}<div class="code-columns"><section><h3>ORIGINAL ASSEMBLY</h3><pre tabindex="0">${escape(detail.assembly || 'No assembly listing is available for this function.')}</pre></section><section><h3>${escape(detail.source_label.toUpperCase())}</h3><pre tabindex="0">${escape(detail.source || 'No candidate has been saved. New attempts preserve their source and compiler experiments.')}</pre></section></div>${f.can_retry_review ? '<p class="muted">A matched source patch is preserved. Retry review reuses it without spending another function attempt. The saved match will be reviewed in the next batch; you can queue it while this batch runs.</p>' : ''}<h3>Attempt history</h3>${detail.history.length ? detail.history.slice().reverse().map(a => `<article class="attempt"><div class="attempt-header"><strong>Attempt ${a.attempt}</strong><span class="badge ${a.status === 'matched' ? 'integrated' : 'blocked'}">${escape(a.status)}</span><span class="muted">${escape(a.failure_kind === 'none' ? 'exact match reported' : a.failure_kind)}</span></div><p>${escape(a.summary)}</p>${a.next_experiment ? `<p><strong>Next:</strong> ${escape(a.next_experiment)}</p>` : ''}${a.experiments?.length ? `<ul>${a.experiments.map(e => `<li>${escape(e)}</li>`).join('')}</ul>` : ''}${a.review?.summary ? `<p><strong>Review:</strong> ${escape(a.review.summary)}</p>` : ''}</article>`).join('') : '<p class="empty">No attempts recorded for this function.</p>'}${detail.log ? `<details><summary>Latest worker log</summary><pre class="log">${escape(detail.log)}</pre></details>` : ''}${detail.review_log ? `<details><summary>Latest reviewer log</summary><pre class="log">${escape(detail.review_log)}</pre></details>` : ''}`;
-    const focus = state?.runs.find(r => r.kind === 'focused' && r.options.unit === unit && r.options.function === name && ['starting','running'].includes(r.status));
+    $('detail-content').innerHTML = `<div class="detail-meta">${badge(f.status)}<span>0x${f.address.toString(16).toUpperCase()}</span><span>${formatBytes(f.size)}</span><span>${escape(f.compiler)}</span><span>${f.attempts} attempts</span>${f.status === 'blocked' && f.in_inventory ? `<button class="button quiet" id="release-task" ${(busy() && !f.can_retry_review) || f.open_dependencies.length || f.review_retry_pending ? 'disabled' : ''}>${f.review_retry_pending ? 'Review retry queued' : f.can_retry_review ? 'Retry review' : 'Return to queue'}</button>` : ''}</div>${f.last_failure ? `<div class="notice error">${escape(f.last_failure)}</div>` : ''}${f.next_experiment ? `<p class="muted"><strong>Next experiment:</strong> ${escape(f.next_experiment)}</p>` : ''}${comparison ? `<div class="comparison">Best saved experiment: <span class="mono">${comparison.mismatched_bytes} differing bytes</span> · ${comparison.actual_size} / ${comparison.expected_size} bytes · ProDG ${escape(comparison.compiler_version)}<br><small>Historical search evidence. A fresh check is required before integration.</small></div>` : ''}<div class="code-columns"><section><div class="code-heading"><h3>ORIGINAL ASSEMBLY</h3><button type="button" class="button quiet small" id="copy-assembly">Copy assembly</button></div><pre tabindex="0">${escape(detail.assembly || 'No assembly listing is available for this function.')}</pre></section><section><div class="code-heading"><h3>${escape(detail.source_label.toUpperCase())}</h3><div class="code-copy-actions"><button type="button" class="button quiet small" id="copy-source">Copy C</button><button type="button" class="button quiet small" id="copy-header-context">Copy header context</button></div></div><pre tabindex="0">${escape(detail.source || 'No candidate has been saved. New attempts preserve their source and compiler experiments.')}</pre></section></div><p class="muted code-copy-help">${detail.header_context ? 'Paste header context before the C source; resolved local includes are omitted from the C copy.' : 'No separate saved header definitions are available.'}${detail.missing_headers?.length ? ` Includes not bundled: ${escape(detail.missing_headers.join(', '))}.` : ''}</p><p class="muted" id="detail-copy-status" role="status" aria-live="polite"></p>${f.can_retry_review ? '<p class="muted">A matched source patch is preserved. Retry review reuses it without spending another function attempt. The saved match will be reviewed in the next batch; you can queue it while this batch runs.</p>' : ''}<h3>Attempt history</h3>${detail.history.length ? detail.history.slice().reverse().map(a => `<article class="attempt"><div class="attempt-header"><strong>Attempt ${a.attempt}</strong><span class="badge ${a.status === 'matched' ? 'integrated' : 'blocked'}">${escape(a.status)}</span><span class="muted">${escape(a.failure_kind === 'none' ? 'exact match reported' : a.failure_kind)}</span></div><p>${escape(a.summary)}</p>${a.next_experiment ? `<p><strong>Next:</strong> ${escape(a.next_experiment)}</p>` : ''}${a.experiments?.length ? `<ul>${a.experiments.map(e => `<li>${escape(e)}</li>`).join('')}</ul>` : ''}${a.review?.summary ? `<p><strong>Review:</strong> ${escape(a.review.summary)}</p>` : ''}</article>`).join('') : '<p class="empty">No attempts recorded for this function.</p>'}${detail.log ? `<details><summary>Latest worker log</summary><pre class="log">${escape(detail.log)}</pre></details>` : ''}${detail.review_log ? `<details><summary>Latest reviewer log</summary><pre class="log">${escape(detail.review_log)}</pre></details>` : ''}`;
+    for (const [id, text, label] of [
+      ['copy-assembly', detail.assembly, 'Assembly'],
+      ['copy-source', detail.source_copy ?? detail.source, 'C source'],
+      ['copy-header-context', detail.header_context, 'Header context'],
+    ]) {
+      const button = $(id);
+      button.disabled = !text;
+      button.addEventListener('click', async () => {
+        button.disabled = true;
+        try {
+          await navigator.clipboard.writeText(text);
+          if (request === detailRequest) $('detail-copy-status').textContent = `${label} copied.`;
+        } catch (error) {
+          if (request === detailRequest) $('detail-copy-status').textContent = `Could not copy ${label.toLowerCase()}: ${error.message}`;
+        } finally { button.disabled = false; }
+      });
+    }
+    const focus = state?.runs.find(r => ['focused','submission'].includes(r.kind) && r.options.unit === unit && dedicatedTargets(r).includes(name) && ['starting','running'].includes(r.status));
     if (focus) {
-      const button = document.createElement('button'); button.className='button quiet'; button.textContent='View dedicated attempt';
+      const button = document.createElement('button'); button.className='button quiet'; button.textContent=focus.kind === 'submission' ? 'View submitted replacement' : 'View dedicated attempt';
       button.onclick=() => {selectedRun=focus.id; $('function-dialog').close(); setTab('runs');};
       $('detail-content').prepend(button);
     } else if (f.status === 'blocked' && f.in_inventory && f.compiler === 'prodg') {
@@ -365,6 +471,33 @@ async function openFunction(unit, name) {
         const result=await action('/api/run/start', {kind:'focused',unit,function:name,max_attempts:Number($('focus-attempts').value),agent_timeout_seconds:Number($('focus-minutes').value)*60}, 'Dedicated attempt started.');
         if(result){selectedRun=result.id; $('function-dialog').close(); setTab('runs');}
       };
+    }
+    if (!f.registered && f.in_inventory && f.compiler === 'prodg' && ['ready','blocked'].includes(f.status)) {
+      const panel = document.createElement('details');
+      panel.className = 'submission-panel';
+      panel.innerHTML = '<summary>Submit matching C replacement</summary><p class="muted">Paste your matching function and its declarations. This runs a compiler byte check and a brief independent review, then verifies the merged game build. Integration waits for any active batch.</p><form id="submission-form"><label>C source<textarea id="submission-source" rows="14" maxlength="200000" spellcheck="false" required></textarea></label><label>Header context / declarations (optional)<textarea id="submission-context" rows="8" maxlength="200000" spellcheck="false"></textarea></label><button class="button primary" type="submit" id="submit-source">Check and submit for review</button><p class="submission-error" id="submission-error" role="alert"></p></form>';
+      $('detail-content').prepend(panel);
+      $('submission-source').value = detail.source_copy ?? detail.source ?? '';
+      $('submission-context').value = detail.header_context || '';
+      $('submit-source').disabled = !connected || state?.factory_available === false;
+      $('submission-form').addEventListener('submit', async event => {
+        event.preventDefault();
+        const button = $('submit-source');
+        button.disabled = true;
+        $('submission-error').textContent = '';
+        try {
+          const result = await api('/api/run/start', {kind:'submission', unit, function:name,
+            source:$('submission-source').value, context:$('submission-context').value});
+          if (state) state.runs = [result, ...state.runs.filter(run => run.id !== result.id)];
+          selectedRun = result.id;
+          $('function-dialog').close();
+          setTab('runs');
+          notify('Replacement submitted for byte checks and review.');
+          await refresh();
+        } catch (error) {
+          if (request === detailRequest) $('submission-error').textContent = error.message;
+        } finally { button.disabled = false; }
+      });
     }
     $('release-task')?.addEventListener('click', async () => {
       const result = await action('/api/task/release', {unit, function:name}, result => result.message);
@@ -417,7 +550,7 @@ $('functions-body').addEventListener('click', event => {const button = event.tar
 $('lanes-list').addEventListener('click', event => {const button = event.target.closest('[data-unit]'); if (button) selectUnit(button.dataset.unit);});
 for (const button of document.querySelectorAll('[data-tab]')) {
   button.addEventListener('click', () => setTab(button.dataset.tab));
-  button.addEventListener('keydown', event => {if (!['ArrowLeft','ArrowRight'].includes(event.key)) return; event.preventDefault(); const tabs = ['functions','blockers','runs']; const next = tabs[(tabs.indexOf(currentTab) + (event.key === 'ArrowRight' ? 1 : 2)) % 3]; setTab(next); $(`tab-${next}`).focus();});
+  button.addEventListener('keydown', event => {if (!['ArrowLeft','ArrowRight'].includes(event.key)) return; event.preventDefault(); const tabs = ['functions','blockers','regions','runs']; const next = tabs[(tabs.indexOf(currentTab) + (event.key === 'ArrowRight' ? 1 : tabs.length-1)) % tabs.length]; setTab(next); $(`tab-${next}`).focus();});
 }
 function activateMap(event) {
   const cell = event.target.closest('[data-map]');
@@ -430,6 +563,50 @@ $('treemap').addEventListener('keydown', event => {if (['Enter',' '].includes(ev
 for (const eventName of ['pointerover','focusin']) $('treemap').addEventListener(eventName, event => {const cell = event.target.closest('[data-map]'); if (cell) {$('map-tooltip').textContent = cell.getAttribute('aria-label'); $('map-tooltip').hidden = false;}});
 for (const eventName of ['pointerleave','focusout']) $('treemap').addEventListener(eventName, () => $('map-tooltip').hidden = true);
 $('close-detail').addEventListener('click', () => $('function-dialog').close());
+$('region-search').addEventListener('input',renderRegions);
+$('region-filter').addEventListener('change',renderRegions);
+$('research-map-region').addEventListener('click',()=>openRegionOptions(selectedUnit));
+$('view-regions').addEventListener('click',event=>{
+  const run=event.target.closest('[data-region-run]');
+  if(run){selectedRun=run.dataset.regionRun;setTab('runs');return;}
+  const map=event.target.closest('[data-region-map]');
+  if(map){selectUnit(map.dataset.regionMap);$('inventory-only').checked=false;setTab('functions');renderFunctions();return;}
+  const button=event.target.closest('[data-research-region]');
+  if(button && !button.disabled) openRegionOptions(button.dataset.researchRegion);
+});
+$('close-region').addEventListener('click',()=>$('region-dialog').close());
+$('region-form').addEventListener('submit',async event=>{
+  event.preventDefault();$('start-region').disabled=true;
+  try {
+    const result=await action('/api/run/start',{kind:'region',unit:researchUnit,
+      agent_timeout_seconds:Number($('region-minutes').value)*60},'Region researcher started.');
+    if(result){$('region-dialog').close();selectedRun=result.id;setTab('runs');}
+    else $('region-error').textContent=$('error').textContent;
+  } finally {$('start-region').disabled=false;}
+});
+$('unblock-unit').addEventListener('click', () => {
+  const focus = state?.runs.find(r => r.kind === 'focused' && r.options.unit === selectedUnit && ['starting','running'].includes(r.status));
+  if (focus) { selectedRun = focus.id; setTab('runs'); return; }
+  unblockUnit = selectedUnit;
+  const targets = blockedTargets(unblockUnit);
+  $('unblock-file').textContent = unblockUnit;
+  $('unblock-title').textContent = `Unblock ${targets.length} function${targets.length === 1 ? '' : 's'}`;
+  $('unblock-targets').innerHTML = targets.map(f => `<li>${escape(f.name)} <span class="muted">${formatBytes(f.size)}</span></li>`).join('');
+  $('unblock-error').textContent = '';
+  $('unblock-dialog').showModal();
+});
+$('close-unblock').addEventListener('click', () => $('unblock-dialog').close());
+$('unblock-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  $('start-unblock').disabled = true;
+  try {
+    const result = await action('/api/run/start', {kind:'focused',scope:'unit',unit:unblockUnit,
+      max_attempts:Number($('unblock-passes').value),agent_timeout_seconds:Number($('unblock-minutes').value)*60},
+      result => `Unblock session started for ${result.options.functions.length} functions.`);
+    if (result) { $('unblock-dialog').close(); selectedRun=result.id; setTab('runs'); }
+    else $('unblock-error').textContent = $('error').textContent;
+  } finally { $('start-unblock').disabled = false; }
+});
 $('function-dialog').addEventListener('close', () => {detailRequest++; detailTask = null;});
 $('run-form').addEventListener('submit', async event => {
   event.preventDefault();

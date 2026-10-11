@@ -99,8 +99,8 @@ class Dashboard:
             if record.get("status") in {"starting", "running"}:
                 pid = record.get("pid") or read_json(path.parent / "launch.json").get("pid")
                 focused_pid = None
-                if record.get("kind") == "focused":
-                    pid_file = path.parent / "focused.pid"
+                if record.get("kind") in {"focused", "submission", "region"}:
+                    pid_file = path.parent / ("focused.pid" if record["kind"] in {"focused", "submission"} else "region.pid")
                     if pid_file.exists():
                         focused_pid = int(pid_file.read_text().strip())
                 age = (datetime.now(timezone.utc) - datetime.fromisoformat(record["created_at"])).total_seconds()
@@ -108,10 +108,10 @@ class Dashboard:
                 rebooted = record.get("boot_id") and boot_path.exists() and record["boot_id"] != boot_path.read_text().strip()
                 if rebooted or (pid and not process_exists(pid) and not process_exists(focused_pid)) or (not pid and age > 30):
                     record = {**record, "status": "interrupted"}
-                    if record.get("kind") == "focused":
+                    if record.get("kind") in {"focused", "submission"}:
                         from harness.focused import recover
-                        recover(self.root, record["id"], record["options"]["unit"], record["options"]["function"])
-                        atomic_json(path, record)
+                        recover(self.root, record["id"], record["options"]["unit"], record["options"].get("function"))
+                    atomic_json(path, record)
             record["stop_requested"] = (path.parent / "stop").exists()
             if record.get("summary"):
                 record["summary"] = current_run_summary(record["summary"])
@@ -173,17 +173,25 @@ class Dashboard:
             kind = body.get("kind", "factory")
             runs = self.runs()
             live = [r for r in runs if r["status"] in {"starting", "running"}]
-            if kind == "focused":
+            if kind == "submission":
+                # Reservation below rejects only competing work on this function.
+                pass
+            elif kind == "focused":
                 if any(r["kind"] == "focused" for r in live):
-                    raise Conflict("A dedicated attempt is already running; open its log or stop it first")
-            elif any(r["kind"] != "focused" for r in live) or coordinator_busy(self.root):
+                    raise Conflict("A dedicated attempt is already running; open its log first")
+            elif kind == "region":
+                if any(r["kind"] == "region" for r in live):
+                    raise Conflict("A region researcher is already running; open its log first")
+                if any(r["kind"] == "preflight" for r in live):
+                    raise Conflict("Wait for the setup check before starting region research")
+            elif any(r["kind"] not in {"focused", "submission", "region"} for r in live) or coordinator_busy(self.root):
                 raise Conflict("A factory or setup check is already running")
-            if kind not in {"factory", "preflight", "focused"}:
+            if kind not in {"factory", "preflight", "focused", "submission", "region"}:
                 raise ValueError("Unknown run type")
             options = {"workers": integer(body.get("workers", 2), "Workers", 1, 4),
                        "max_tasks": integer(body.get("max_tasks", 8), "Attempt budget", 1, 1000),
                        "max_attempts": integer(body.get("max_attempts", 3), "Attempts per function", 1, 20),
-                       "agent_timeout_seconds": integer(body.get("agent_timeout_seconds", 900), "Worker time limit", 30, 7200),
+                       "agent_timeout_seconds": integer(body.get("agent_timeout_seconds", 900), "Worker time limit", 30, 14400 if kind == "region" else 7200),
                        "max_blocker_investigations": integer(body.get("max_blocker_investigations", 2), "Specialist sessions", 0, 20),
                        "blocker_timeout_seconds": integer(body.get("blocker_timeout_seconds", 1800), "Specialist time limit", 30, 7200),
                        "unit": body.get("unit") or None}
@@ -191,21 +199,46 @@ class Dashboard:
                 options["weekly_remaining_min"] = integer(
                     body["weekly_remaining_min"], "Weekly remaining limit", 0, 100,
                 )
-            available = {u["name"] for u in self.snapshot(fresh=True)["units"] if u["inventory_functions"]
-                         and u["name"] != "redhot/snd_seq2"}
-            if options["unit"] is not None and options["unit"] not in available:
-                raise ValueError("Choose a supported ProDG C unit")
+            if kind != 'submission':
+                available = {u["name"] for u in self.snapshot(fresh=True)["units"] if u["inventory_functions"]
+                             and u["name"] != "redhot/snd_seq2"}
+                if kind != "region" and options["unit"] is not None and options["unit"] not in available:
+                    raise ValueError("Choose a supported ProDG C unit")
+            if kind == "submission":
+                from harness.submission import validate_input
+                submitted = validate_input(body)
+                options['function'] = body.get('function')
+                if not isinstance(options['unit'], str) or not options['unit'] or not isinstance(options['function'], str):
+                    raise ValueError('Choose an unfinished function')
+                from tools.function_manifest import load_function_replacements
+                registered = any(e.unit == options['unit'] and e.name == options['function']
+                    for e in load_function_replacements(self.root/'config/GVJE08/functions.json'))
+                if registered:
+                    raise ValueError('Choose an unfinished ProDG inventory function')
             if kind == "focused":
                 from harness.agent_roles import load_role
                 role = load_role(self.root, "decomp_focus")
                 if not role.get("model"):
                     raise ValueError("Configure the dedicated model in .codex/agents/decomp_focus.toml")
-                options.update(function=body.get("function"),
+                scope = body.get("scope", "function")
+                if scope not in {"function", "unit"}:
+                    raise ValueError("Choose function or unit dedicated scope")
+                options.update(scope=scope, function=body.get("function") if scope == "function" else None,
                     max_attempts=integer(body.get("max_attempts", 2), "Dedicated attempts", 1, 20),
                     agent_timeout_seconds=integer(body.get("agent_timeout_seconds", 1800), "Dedicated time limit", 30, 7200),
                     model=role.get("model"), reasoning_effort=role.get("model_reasoning_effort"))
-                if not options["unit"] or not isinstance(options["function"], str):
+                if not options["unit"] or (scope == "function" and not isinstance(options["function"], str)):
                     raise ValueError("Choose a blocked function")
+            if kind == "region":
+                from harness.regions import scope
+                from harness.agent_roles import load_role
+                scope(self.root, options["unit"])
+                role = load_role(self.root,"region_researcher")
+                if not role.get("model"):
+                    raise ValueError("Configure the region model in .codex/agents/region_researcher.toml")
+                options.update(agent_timeout_seconds=integer(body.get("agent_timeout_seconds",3600),
+                    "Region research time limit",60,14400),model=role.get("model"),
+                    reasoning_effort=role.get("model_reasoning_effort"))
             run_id = uuid.uuid4().hex
             directory = run_directory(self.root, run_id)
             directory.mkdir(parents=True)
@@ -214,8 +247,16 @@ class Dashboard:
                 record.update(execution="vm", boot_id=Path("/proc/sys/kernel/random/boot_id").read_text().strip())
             if kind == "focused":
                 from harness.focused import reserve
-                reserve(self.root, run_id, options["unit"], options["function"])
+                functions = reserve(self.root, run_id, options["unit"], options.get("function"))
+                if options["scope"] == "unit":
+                    options["functions"] = functions
+            if kind == 'submission':
+                from harness.submission import reserve
+                reserve(self.root, run_id, options['unit'], options['function'])
             try:
+                if kind == 'submission':
+                    (directory/'submission.c').write_text(submitted['source'])
+                    (directory/'context.h').write_text(submitted['context'])
                 atomic_json(directory / "run.json", record)
                 with (directory / "output.log").open("ab") as log:
                     child = subprocess.Popen(
@@ -226,9 +267,9 @@ class Dashboard:
                 atomic_json(directory / "launch.json", {"pid": child.pid})
                 threading.Thread(target=child.wait, daemon=True).start()
             except OSError as error:
-                if kind == "focused":
+                if kind in {"focused", "submission"}:
                     from harness.focused import recover
-                    recover(self.root, run_id, options["unit"], options["function"])
+                    recover(self.root, run_id, options["unit"], options.get("function"))
                 record.update(status="failed", error=str(error), ended_at=utc_now())
                 atomic_json(directory / "run.json", record)
                 raise
@@ -242,17 +283,33 @@ class Dashboard:
         record = next((r for r in self.runs() if r["id"] == run_id), None)
         if record is None:
             raise ValueError("Run not found")
-        return {**record, "log": current_run_log(text_file(run_directory(self.root, run_id) / "output.log", 60000, tail=True))}
+        directory = run_directory(self.root, run_id)
+        detail = {**record, "log": current_run_log(text_file(directory / "output.log", 60000, tail=True))}
+        if record['kind'] == 'submission':
+            detail['byte_check'] = read_json(directory/'byte-check.json')
+        if record["kind"] == "region":
+            slug = record["options"]["unit"].replace("/", "_") + "-" + run_id[:8]
+            report = self.root / "research/regions" / slug / "report.md"
+            if not report.exists():
+                report = directory / "workspace/research/regions" / slug / "report.md"
+            phase = read_json(directory/"pipeline.json").get("stage")
+            if phase in {"researching region", "reviewing region proposal"}:
+                events = "research.events.jsonl" if phase == "researching region" else "review.events.jsonl"
+                detail["log"] += "\n" + events + "\n" + text_file(directory/events,16000,tail=True)
+            detail.update(report=text_file(report,60000),proposal=read_json(directory/"proposal.json"),
+                          region_review=read_json(directory/"review.json"))
+        return detail
 
     def stop(self, body: dict) -> dict:
         if self.remote:
             return self.vm.request("stop", body)
         with self.lock:
             record = self.get_run(body.get("id"))
-            if record["kind"] not in {"factory", "focused"} or record["status"] not in {"starting", "running"}:
+            if record["kind"] not in {"factory", "focused", "submission", "region"} or record["status"] not in {"starting", "running"}:
                 raise Conflict("No active factory run to stop")
             (run_directory(self.root, record["id"]) / "stop").touch()
-            return {"message": "Stop requested. The current batch and verification will finish first."}
+            return {"message": "Stop requested. The current research phase will finish; its proposal is preserved."
+                    if record["kind"] == "region" else "Stop requested. The current batch and verification will finish first."}
 
     def mutate_queue(self, action: str, body: dict) -> dict:
         if self.remote:
@@ -394,8 +451,9 @@ class Handler(BaseHTTPRequestHandler):
             return
         try:
             length = int(self.headers.get("Content-Length", "0"))
-            if not 0 < length <= 16384 or self.headers.get_content_type() != "application/json":
-                raise ValueError("Expected a small JSON request")
+            limit = 2_500_000 if urlsplit(self.path).path == '/api/run/start' else 16384
+            if not 0 < length <= limit or self.headers.get_content_type() != "application/json":
+                raise ValueError("Expected a bounded JSON request")
             body = json.loads(self.rfile.read(length))
             if not isinstance(body, dict):
                 raise ValueError("Expected a JSON object")
