@@ -700,7 +700,7 @@ void fn_800E7838(void) {
 }
 
 void* fn_800E7858(void* name, u32* options) {
-    extern void (*lbl_803381DC)(void*);
+    extern void* (*lbl_803381DC)(u32);
     extern void memset_like(void*, int, u32, ...);
     extern void* fn_800E858C(void*, u32, u32);
     extern int fn_800E8700(void*);
@@ -786,7 +786,7 @@ int fn_800E7A64(void* arg) {
 }
 
 void fn_800E7ADC(void* arg) {
-    extern void (*lbl_803381DC)(void*);
+    extern void* (*lbl_803381DC)(u32);
     extern void fn_801F40D8(void*, void*);
     extern u32 fn_801F40FC(void*);
     extern void fn_801F4164(void*, void*);
@@ -825,7 +825,7 @@ void fn_800E7ADC(void* arg) {
 }
 
 void fn_800E7BE8(void* arg) {
-    extern void (*lbl_803381DC)(void*);
+    extern void* (*lbl_803381DC)(u32);
     extern void memset_like(void*, int, u32, ...);
     u32* movie = arg;
     u32* header = movie + 3;
@@ -1148,7 +1148,7 @@ void fn_800E8584(void* movie, void* value) {
 
 void* fn_800E858C(void* name, u32 size, u32 count) {
     extern int fn_801C91F8(void*);
-    extern void (*lbl_803381DC)(void*);
+    extern void* (*lbl_803381DC)(u32);
     extern void memset_like(void*, int, u32, ...);
     int handle = fn_801C91F8(name);
     u32* result;
@@ -1382,23 +1382,24 @@ void fn_800E8C98(void* movie) {
     }
 }
 
-void fn_800E8CF0(void* value) {
-    extern void fn_800E8D88(void);
-    extern void fn_800E8D38(void*);
+void fn_800E8CF0(void* value, void* end) {
+    struct Arena;
+    extern void fn_800E8D88(struct Arena*, void*);
+    extern void* fn_800E8D38(u32);
     extern void fn_800E8D60(void*);
-    extern void (*lbl_803381DC)(void*);
+    extern void* (*lbl_803381DC)(u32);
     extern void (*lbl_803381E0)(void*);
     extern void* lbl_803381E4;
-    fn_800E8D88();
+    fn_800E8D88(value, end);
     lbl_803381DC = fn_800E8D38;
     lbl_803381E0 = fn_800E8D60;
     lbl_803381E4 = value;
 }
 
-void fn_800E8D38(void* value) {
+void* fn_800E8D38(u32 size) {
     extern void* lbl_803381E4;
-    extern void fn_800E8E18(void*, void*);
-    fn_800E8E18(lbl_803381E4, value);
+    extern void* fn_800E8E18(void*, unsigned int);
+    return fn_800E8E18(lbl_803381E4, size);
 }
 
 void fn_800E8D60(void* value) {
