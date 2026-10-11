@@ -1,0 +1,54 @@
+{
+  "unit": "unknown/pre_main_00_1",
+  "summary": "Researched all 61 functions and 53,928 bytes. Three reconstructed gameplay groups exactly cover the scope, each supported by a nontrivial exact ProDG 3.9.3 -O3 C probe and larger-handler evidence. Report, proposal.json and proposal.splits.txt are saved under research/regions/unknown_pre_main_00_1-475c6856/. Validation passed; application awaits independent review. No canonical splits or compiler settings changed.",
+  "segments": [
+    {
+      "unit": "game/actor_common_actions_tail",
+      "start": "0x80012E44",
+      "end": "0x80018E80",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8001887C",
+      "evidence": [
+        "0x8001887C: exact 360-byte staged animation/sound/vector/countdown handler; ProDG 3.9.3 -c -O3 receipt scratch/unknown/pre_main_00_1/fn_8001887C/experiments/9ce841872d7948b9817162a52a1533cc/result.json.",
+        "0x80018CF0: corroborating exact 184-byte conditional actor flag helper, receipt 5832c6955c8c40cc8c74c03fe6d6f2d7.",
+        "0x8000D700 dispatches common action table 0x8021405C; 0x80013BDC dispatches seven substates through 0x80214938.",
+        "0x80015054, 0x8001560C and 0x80016638: large procedural health/effect/reaction handlers. Other actor tables reuse actions at 0x802158EC and 0x80216B78..0x80216B84."
+      ],
+      "reason": "Shared actor coordination, action substates, health effects and reactions form one defensible common tail. Exact C probes and large-handler inspection support pinned C-lane compatibility. The following registered controller begins at 0x80018E80. The supplied left boundary cuts a continuing responsibility; original filenames and detailed state meanings remain unresolved."
+    },
+    {
+      "unit": "game/actor_controller_01_b3",
+      "start": "0x80018E80",
+      "end": "0x8001EC2C",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8001EB18",
+      "evidence": [
+        "0x8001EB18: exact 276-byte branch-rich action router; ProDG 3.9.3 -c -O3 receipt scratch/unknown/pre_main_00_1/fn_8001EB18/experiments/19ca2149049f466da984e4d1a0908e70/result.json.",
+        "0x8001E41C: corroborating exact 136-byte static dispatcher/float timer, receipt 1f40b5bd1e524d288352b8ccb76faa9d.",
+        "0x8021CFD0/0x8021CFD4 and 0x8021D560/0x8021D564 register update/contact pairs for selectors 0x01/0xB3, indexed by actor +0x9A.",
+        "0x8001907C, 0x80019708 and 0x8001E44C dispatch closed global state tables. Large handlers at 0x8001A168, 0x8001C094 and 0x8001D398 corroborate procedural gameplay."
+      ],
+      "reason": "A registered update/contact pair and closed nested tables enclose initialization, movement/attacks and timed reactions. Two exact C probes plus large-handler evidence support pinned C-lane compatibility. The private router ends before a distinct controller pair at 0x8001EC2C. Numeric selectors are observed; character identity, attack names and original filename remain unknown."
+    },
+    {
+      "unit": "game/actor_controller_02_b2_front",
+      "start": "0x8001EC2C",
+      "end": "0x800200EC",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8001EDFC",
+      "evidence": [
+        "0x8001EDFC: exact 564-byte contact/damage callback; ProDG 3.9.3 -c -O3 receipt scratch/unknown/pre_main_00_1/fn_8001EDFC/experiments/5ceb2de0775d41c6ab1cd4a3b2cac615/result.json.",
+        "0x8021CFD8/0x8021CFDC and 0x8021D558/0x8021D55C register the controller pair for selectors 0x02/0xB2.",
+        "0x8001ECEC dispatches major table 0x80214DA8; 0x8001F318 dispatches action table 0x80214DC4, whose next handler is 0x800200EC beyond scope.",
+        "0x8001F030, 0x8001F174, 0x8001F6E8 and 0x8001FDBC show health/remap initialization, target selection, staged oscillatory movement and attached effects."
+      ],
+      "reason": "This controller front contains update/contact callbacks, initialization, target selection and its first three action handlers. The substantial exact C callback and other scoped handlers support pinned C-lane compatibility. The right boundary cuts the continuing controller, so adjacent text is excluded and the name explicitly denotes a front. Character identity, complete controller end and original filename remain unresolved."
+    }
+  ]
+}

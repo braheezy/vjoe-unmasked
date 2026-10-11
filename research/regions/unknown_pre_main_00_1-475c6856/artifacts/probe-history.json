@@ -1,0 +1,314 @@
+[
+  {
+    "receipt": "scratch/unknown/pre_main_00_1/fn_8001887C/experiments/0284ebdc320642aba86bd6ea8f9ba769/result.json",
+    "function": "fn_8001887C",
+    "compiler": "prodg",
+    "compiler_version": "3.9.3",
+    "flags": [
+      "-c",
+      "-O3"
+    ],
+    "created_at": "2026-10-10T23:17:28.923352+00:00",
+    "status": "error",
+    "expected_size": 360,
+    "error": "Local .rodata+0x4 (3fc90fdb): expected one original literal address, found 0 in build/GVJE08/obj/unknown/pre_main_00_1.o"
+  },
+  {
+    "receipt": "scratch/unknown/pre_main_00_1/fn_8001887C/experiments/3d2967ae500d4a939f00388434759681/result.json",
+    "function": "fn_8001887C",
+    "compiler": "prodg",
+    "compiler_version": "3.9.3",
+    "flags": [
+      "-c",
+      "-O3"
+    ],
+    "created_at": "2026-10-10T23:22:40.117739+00:00",
+    "status": "match",
+    "expected_size": 360,
+    "actual_size": 360,
+    "mismatched_bytes": 0
+  },
+  {
+    "receipt": "scratch/unknown/pre_main_00_1/fn_8001887C/experiments/9b4819304f784045b7020402e9fb569a/result.json",
+    "function": "fn_8001887C",
+    "compiler": "prodg",
+    "compiler_version": "3.9.3",
+    "flags": [
+      "-c",
+      "-O3"
+    ],
+    "created_at": "2026-10-10T23:16:40.123549+00:00",
+    "status": "diff",
+    "expected_size": 360,
+    "actual_size": 348,
+    "mismatched_bytes": 151
+  },
+  {
+    "receipt": "scratch/unknown/pre_main_00_1/fn_8001887C/experiments/9ce841872d7948b9817162a52a1533cc/result.json",
+    "function": "fn_8001887C",
+    "compiler": "prodg",
+    "compiler_version": "3.9.3",
+    "flags": [
+      "-c",
+      "-O3"
+    ],
+    "created_at": "2026-10-10T23:23:55.651369+00:00",
+    "status": "match",
+    "expected_size": 360,
+    "actual_size": 360,
+    "mismatched_bytes": 0
+  },
+  {
+    "receipt": "scratch/unknown/pre_main_00_1/fn_8001887C/experiments/b5e48cbe42ca4a45ac616593283fec41/result.json",
+    "function": "fn_8001887C",
+    "compiler": "prodg",
+    "compiler_version": "3.9.3",
+    "flags": [
+      "-c",
+      "-O3"
+    ],
+    "created_at": "2026-10-10T23:22:09.466488+00:00",
+    "status": "diff",
+    "expected_size": 360,
+    "actual_size": 360,
+    "mismatched_bytes": 2
+  },
+  {
+    "receipt": "scratch/unknown/pre_main_00_1/fn_8001887C/experiments/fea97204d73c447fbabfccac6c9c93ab/result.json",
+    "function": "fn_8001887C",
+    "compiler": "prodg",
+    "compiler_version": "3.9.3",
+    "flags": [
+      "-c",
+      "-O3"
+    ],
+    "created_at": "2026-10-10T23:18:31.935467+00:00",
+    "status": "diff",
+    "expected_size": 360,
+    "actual_size": 348,
+    "mismatched_bytes": 154
+  },
+  {
+    "receipt": "scratch/unknown/pre_main_00_1/fn_80018CF0/experiments/5832c6955c8c40cc8c74c03fe6d6f2d7/result.json",
+    "function": "fn_80018CF0",
+    "compiler": "prodg",
+    "compiler_version": "3.9.3",
+    "flags": [
+      "-c",
+      "-O3"
+    ],
+    "created_at": "2026-10-10T23:23:58.294473+00:00",
+    "status": "match",
+    "expected_size": 184,
+    "actual_size": 184,
+    "mismatched_bytes": 0
+  },
+  {
+    "receipt": "scratch/unknown/pre_main_00_1/fn_80018CF0/experiments/75b149c8cda747d9b4260ecc0b14cb08/result.json",
+    "function": "fn_80018CF0",
+    "compiler": "prodg",
+    "compiler_version": "3.9.3",
+    "flags": [
+      "-c",
+      "-O3"
+    ],
+    "created_at": "2026-10-10T23:10:26.469816+00:00",
+    "status": "match",
+    "expected_size": 184,
+    "actual_size": 184,
+    "mismatched_bytes": 0
+  },
+  {
+    "receipt": "scratch/unknown/pre_main_00_1/fn_80018DA8/experiments/269b9c1718ca4e0b93ced2e77511b285/result.json",
+    "function": "fn_80018DA8",
+    "compiler": "prodg",
+    "compiler_version": "3.9.3",
+    "flags": [
+      "-c",
+      "-O3"
+    ],
+    "created_at": "2026-10-10T23:11:57.003186+00:00",
+    "status": "error",
+    "expected_size": 216,
+    "error": "Local .rodata+0x8 (4330000000000000): expected one original literal address, found 0 in build/GVJE08/obj/unknown/pre_main_00_1.o"
+  },
+  {
+    "receipt": "scratch/unknown/pre_main_00_1/fn_80018DA8/experiments/58013c7ab18a4356a5e35d3eb736a0a1/result.json",
+    "function": "fn_80018DA8",
+    "compiler": "prodg",
+    "compiler_version": "3.9.3",
+    "flags": [
+      "-c",
+      "-O3"
+    ],
+    "created_at": "2026-10-10T23:13:29.887876+00:00",
+    "status": "error",
+    "expected_size": 216,
+    "error": "Local .rodata+0x1C (42700000): expected one original literal address, found 0 in build/GVJE08/obj/unknown/pre_main_00_1.o"
+  },
+  {
+    "receipt": "scratch/unknown/pre_main_00_1/fn_80018DA8/experiments/d6557e4898eb45fd861147b47312dd57/result.json",
+    "function": "fn_80018DA8",
+    "compiler": "prodg",
+    "compiler_version": "3.9.3",
+    "flags": [
+      "-c",
+      "-O3"
+    ],
+    "created_at": "2026-10-10T23:15:14.635018+00:00",
+    "status": "diff",
+    "expected_size": 216,
+    "actual_size": 192,
+    "mismatched_bytes": 155
+  },
+  {
+    "receipt": "scratch/unknown/pre_main_00_1/fn_8001E41C/experiments/0c5dfca3bd444ceda921ea5923bd7056/result.json",
+    "function": "fn_8001E41C",
+    "compiler": "prodg",
+    "compiler_version": "3.9.3",
+    "flags": [
+      "-c",
+      "-O3"
+    ],
+    "created_at": "2026-10-10T23:16:40.013206+00:00",
+    "status": "diff",
+    "expected_size": 136,
+    "actual_size": 128,
+    "mismatched_bytes": 80
+  },
+  {
+    "receipt": "scratch/unknown/pre_main_00_1/fn_8001E41C/experiments/1f40b5bd1e524d288352b8ccb76faa9d/result.json",
+    "function": "fn_8001E41C",
+    "compiler": "prodg",
+    "compiler_version": "3.9.3",
+    "flags": [
+      "-c",
+      "-O3"
+    ],
+    "created_at": "2026-10-10T23:24:02.696741+00:00",
+    "status": "match",
+    "expected_size": 136,
+    "actual_size": 136,
+    "mismatched_bytes": 0
+  },
+  {
+    "receipt": "scratch/unknown/pre_main_00_1/fn_8001E41C/experiments/9bad7cba97934e3aa6cbd62cf5755d75/result.json",
+    "function": "fn_8001E41C",
+    "compiler": "prodg",
+    "compiler_version": "3.9.3",
+    "flags": [
+      "-c",
+      "-O3"
+    ],
+    "created_at": "2026-10-10T23:17:29.125987+00:00",
+    "status": "match",
+    "expected_size": 136,
+    "actual_size": 136,
+    "mismatched_bytes": 0
+  },
+  {
+    "receipt": "scratch/unknown/pre_main_00_1/fn_8001EB18/experiments/19ca2149049f466da984e4d1a0908e70/result.json",
+    "function": "fn_8001EB18",
+    "compiler": "prodg",
+    "compiler_version": "3.9.3",
+    "flags": [
+      "-c",
+      "-O3"
+    ],
+    "created_at": "2026-10-10T23:23:59.635581+00:00",
+    "status": "match",
+    "expected_size": 276,
+    "actual_size": 276,
+    "mismatched_bytes": 0
+  },
+  {
+    "receipt": "scratch/unknown/pre_main_00_1/fn_8001EB18/experiments/d9e3ee51a7044311b7939965362af35d/result.json",
+    "function": "fn_8001EB18",
+    "compiler": "prodg",
+    "compiler_version": "3.9.3",
+    "flags": [
+      "-c",
+      "-O3"
+    ],
+    "created_at": "2026-10-10T23:10:26.093699+00:00",
+    "status": "match",
+    "expected_size": 276,
+    "actual_size": 276,
+    "mismatched_bytes": 0
+  },
+  {
+    "receipt": "scratch/unknown/pre_main_00_1/fn_8001EDFC/experiments/5ceb2de0775d41c6ab1cd4a3b2cac615/result.json",
+    "function": "fn_8001EDFC",
+    "compiler": "prodg",
+    "compiler_version": "3.9.3",
+    "flags": [
+      "-c",
+      "-O3"
+    ],
+    "created_at": "2026-10-10T23:24:01.093954+00:00",
+    "status": "match",
+    "expected_size": 564,
+    "actual_size": 564,
+    "mismatched_bytes": 0
+  },
+  {
+    "receipt": "scratch/unknown/pre_main_00_1/fn_8001EDFC/experiments/c2a2a55479b14441ac360a67c95e0010/result.json",
+    "function": "fn_8001EDFC",
+    "compiler": "prodg",
+    "compiler_version": "3.9.3",
+    "flags": [
+      "-c",
+      "-O3"
+    ],
+    "created_at": "2026-10-10T23:13:29.877901+00:00",
+    "status": "diff",
+    "expected_size": 564,
+    "actual_size": 564,
+    "mismatched_bytes": 23
+  },
+  {
+    "receipt": "scratch/unknown/pre_main_00_1/fn_8001EDFC/experiments/c3c5c22f8cce4cd19df32e00f1b05126/result.json",
+    "function": "fn_8001EDFC",
+    "compiler": "prodg",
+    "compiler_version": "3.9.3",
+    "flags": [
+      "-c",
+      "-O3"
+    ],
+    "created_at": "2026-10-10T23:15:15.197643+00:00",
+    "status": "match",
+    "expected_size": 564,
+    "actual_size": 564,
+    "mismatched_bytes": 0
+  },
+  {
+    "receipt": "scratch/unknown/pre_main_00_1/fn_8001F030/experiments/322365b83b2644efb716f5d18034d0c8/result.json",
+    "function": "fn_8001F030",
+    "compiler": "prodg",
+    "compiler_version": "3.9.3",
+    "flags": [
+      "-c",
+      "-O3"
+    ],
+    "created_at": "2026-10-10T23:13:30.286794+00:00",
+    "status": "diff",
+    "expected_size": 324,
+    "actual_size": 312,
+    "mismatched_bytes": 265
+  },
+  {
+    "receipt": "scratch/unknown/pre_main_00_1/fn_8001F030/experiments/6c661bb9f0ee4f64a0602f8a5294bfcf/result.json",
+    "function": "fn_8001F030",
+    "compiler": "prodg",
+    "compiler_version": "3.9.3",
+    "flags": [
+      "-c",
+      "-O3"
+    ],
+    "created_at": "2026-10-10T23:11:57.157764+00:00",
+    "status": "diff",
+    "expected_size": 324,
+    "actual_size": 320,
+    "mismatched_bytes": 256
+  }
+]

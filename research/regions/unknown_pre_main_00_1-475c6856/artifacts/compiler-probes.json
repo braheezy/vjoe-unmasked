@@ -1,0 +1,82 @@
+[
+  {
+    "function": "fn_8001887C",
+    "address": "0x8001887C",
+    "bytes": 360,
+    "experiment": "9ce841872d7948b9817162a52a1533cc",
+    "compiler": "prodg",
+    "version": "3.9.3",
+    "flags": [
+      "-c",
+      "-O3"
+    ],
+    "status": "match",
+    "sha256": "4602054a45e0a1eb505aa285c8d565dcc9e530787a63402c8b42efeec64edd8f",
+    "receipt": "scratch/unknown/pre_main_00_1/fn_8001887C/experiments/9ce841872d7948b9817162a52a1533cc/result.json",
+    "archived_receipt": "probes/fn_8001887C/result.json"
+  },
+  {
+    "function": "fn_80018CF0",
+    "address": "0x80018CF0",
+    "bytes": 184,
+    "experiment": "5832c6955c8c40cc8c74c03fe6d6f2d7",
+    "compiler": "prodg",
+    "version": "3.9.3",
+    "flags": [
+      "-c",
+      "-O3"
+    ],
+    "status": "match",
+    "sha256": "8d5b0aba0acab011bb19b0902934d0791b7808529f09c10f3ea7f13089a18877",
+    "receipt": "scratch/unknown/pre_main_00_1/fn_80018CF0/experiments/5832c6955c8c40cc8c74c03fe6d6f2d7/result.json",
+    "archived_receipt": "probes/fn_80018CF0/result.json"
+  },
+  {
+    "function": "fn_8001EB18",
+    "address": "0x8001EB18",
+    "bytes": 276,
+    "experiment": "19ca2149049f466da984e4d1a0908e70",
+    "compiler": "prodg",
+    "version": "3.9.3",
+    "flags": [
+      "-c",
+      "-O3"
+    ],
+    "status": "match",
+    "sha256": "490c8d2657bf781b25d46588076bf540e2ed0827d95c8ba958cb5c5504e1f7a2",
+    "receipt": "scratch/unknown/pre_main_00_1/fn_8001EB18/experiments/19ca2149049f466da984e4d1a0908e70/result.json",
+    "archived_receipt": "probes/fn_8001EB18/result.json"
+  },
+  {
+    "function": "fn_8001EDFC",
+    "address": "0x8001EDFC",
+    "bytes": 564,
+    "experiment": "5ceb2de0775d41c6ab1cd4a3b2cac615",
+    "compiler": "prodg",
+    "version": "3.9.3",
+    "flags": [
+      "-c",
+      "-O3"
+    ],
+    "status": "match",
+    "sha256": "019ae25db98264d55c7aba5d61a93b70df1182492c0cdfbf82d57293de6719f7",
+    "receipt": "scratch/unknown/pre_main_00_1/fn_8001EDFC/experiments/5ceb2de0775d41c6ab1cd4a3b2cac615/result.json",
+    "archived_receipt": "probes/fn_8001EDFC/result.json"
+  },
+  {
+    "function": "fn_8001E41C",
+    "address": "0x8001E41C",
+    "bytes": 136,
+    "experiment": "1f40b5bd1e524d288352b8ccb76faa9d",
+    "compiler": "prodg",
+    "version": "3.9.3",
+    "flags": [
+      "-c",
+      "-O3"
+    ],
+    "status": "match",
+    "sha256": "529218cdbbeac765dabc6a77e52f4e3d5f3ee4ffae49fe723ce9b93bbfa2842a",
+    "receipt": "scratch/unknown/pre_main_00_1/fn_8001E41C/experiments/1f40b5bd1e524d288352b8ccb76faa9d/result.json",
+    "archived_receipt": "probes/fn_8001E41C/result.json"
+  }
+]

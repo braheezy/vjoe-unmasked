@@ -1,0 +1,52 @@
+{
+  "schema_valid": true,
+  "harness_validate_plan_passed": true,
+  "names_unique_and_not_preexisting": true,
+  "exact_function_coverage": true,
+  "split_fragment_agrees_with_proposal": true,
+  "text_only": true,
+  "primary_probes_exact_and_current": true,
+  "compiler_pin_unchanged": true,
+  "original_dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "splits_applied": false,
+  "full_build_run": false,
+  "queue_opened": false,
+  "segments": [
+    {
+      "unit": "game/actor_common_actions_tail",
+      "start": "0x80012E44",
+      "end": "0x80018E80",
+      "functions": 27,
+      "bytes": 24636,
+      "factory_ready": true,
+      "probe": "fn_8001887C",
+      "probe_bytes": 360,
+      "probe_receipt": "scratch/unknown/pre_main_00_1/fn_8001887C/experiments/9ce841872d7948b9817162a52a1533cc/result.json"
+    },
+    {
+      "unit": "game/actor_controller_01_b3",
+      "start": "0x80018E80",
+      "end": "0x8001EC2C",
+      "functions": 27,
+      "bytes": 23980,
+      "factory_ready": true,
+      "probe": "fn_8001EB18",
+      "probe_bytes": 276,
+      "probe_receipt": "scratch/unknown/pre_main_00_1/fn_8001EB18/experiments/19ca2149049f466da984e4d1a0908e70/result.json"
+    },
+    {
+      "unit": "game/actor_controller_02_b2_front",
+      "start": "0x8001EC2C",
+      "end": "0x800200EC",
+      "functions": 7,
+      "bytes": 5312,
+      "factory_ready": true,
+      "probe": "fn_8001EDFC",
+      "probe_bytes": 564,
+      "probe_receipt": "scratch/unknown/pre_main_00_1/fn_8001EDFC/experiments/5ceb2de0775d41c6ab1cd4a3b2cac615/result.json"
+    }
+  ],
+  "proposal_sha256": "88073c2ac61cffce53caafe3f6930aa731511838032ffa7d159121563b8e2aac",
+  "split_fragment_sha256": "0a0df550396b70a2170a796bd11c358313d0341c21deff4df4ece95398fd8e8a",
+  "compiler_config_sha256": "0c569f4d5081b3f824a75d0d2d8e92e1356046b1cc2d0acf3954c00ed377d84f"
+}
