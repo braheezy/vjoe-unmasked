@@ -1732,6 +1732,91 @@
         "source": "src/redhot/main_sub.c",
         "compiler": "prodg",
         "version": "3.9.3"
+      },
+      "fn_800E4D38": {
+        "source": "src/redhot/main_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E4C88": {
+        "source": "src/redhot/main_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E32FC": {
+        "source": "src/redhot/main_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E4D6C": {
+        "source": "src/redhot/main_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E2DF8": {
+        "source": "src/redhot/main_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E2A20": {
+        "source": "src/redhot/main_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E3380": {
+        "source": "src/redhot/main_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E3114": {
+        "source": "src/redhot/main_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E2A84": {
+        "source": "src/redhot/main_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E4CEC": {
+        "source": "src/redhot/main_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E3330": {
+        "source": "src/redhot/main_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E5070": {
+        "source": "src/redhot/main_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E33D0": {
+        "source": "src/redhot/main_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E2230": {
+        "source": "src/redhot/main_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E50A4": {
+        "source": "src/redhot/main_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E3F34": {
+        "source": "src/redhot/main_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E259C": {
+        "source": "src/redhot/main_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
       }
     }
   },

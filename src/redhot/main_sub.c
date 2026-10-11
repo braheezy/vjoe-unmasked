@@ -157,9 +157,33 @@ void fn_800E2074(void)
     fn_801ED9F0(1);
 }
 
-INCLUDE_ASM(fn_800E2230)
+extern void fn_801A82D0(void);
+
+extern void fn_800C3370(void);
+
+extern void fn_801A430C(void);
+
+extern void fn_801A44C0(void);
+
+extern void fn_801A45EC(void);
+
+extern void fn_800D32AC(void);
+
+extern void fn_800D3580(void);
+
+void fn_800E2230(void)
 {
-#include "asm/nonmatchings/redhot/main_sub/fn_800E2230.s"
+    fn_801A82D0();
+    if (*(unsigned int *)(lbl_803381B0 + 0xa80) & 0x4000) goto first;
+    fn_800C3370();
+first:
+    if (*(unsigned int *)(lbl_803381B0 + 0xa70) & 0x200000) goto second;
+    fn_801A430C();
+    fn_801A44C0();
+    fn_801A45EC();
+second:
+    fn_800D32AC();
+    fn_800D3580();
 }
 
 void fn_800E2288(void)
@@ -303,9 +327,117 @@ void fn_800E24E4(int mode)
     } while (--count);
 }
 
-INCLUDE_ASM(fn_800E259C)
+extern float lbl_80201DA0[];
+
+extern float lbl_80201DA4[];
+
+extern float lbl_80201DA8[];
+
+extern void fn_801ED970(int, int, int, int);
+
+extern void fn_801C8BC8(void *, float, float, float, float, float, float);
+
+extern void fn_801EDE70(void *, int);
+
+extern void fn_801C8398(void *);
+
+extern void fn_801EE044(void *, unsigned int);
+
+extern void fn_801EE0E4(unsigned int);
+
+extern void fn_801EA9B8(int);
+
+extern void fn_801EDA50(int);
+
+extern void fn_801ED374(int, unsigned char, int, unsigned char, int);
+
+extern void fn_801E9EB0(int);
+
+extern void fn_801ED624(unsigned char);
+
+extern void fn_801A8B38(unsigned char, int);
+
+extern void fn_801ED44C(int, int, int, int);
+
+extern void fn_801EB870(unsigned char);
+
+extern void fn_801EB8B4(int, unsigned char, int, int, unsigned int, int, int);
+
+extern void fn_801E9120(void);
+
+extern void fn_801E8730(int, int);
+
+extern void fn_801E9158(int, int, int, int, unsigned char);
+
+extern void fn_801EA754(int, int, unsigned short);
+
+struct MainSubPorts { unsigned char pad[0x8000]; union { float f; unsigned char c; } fifo; };
+
+void fn_800E259C(void *arg)
 {
-#include "asm/nonmatchings/redhot/main_sub/fn_800E259C.s"
+    inline void POSITION(float px, float py, float pz)
+    {
+        ((volatile struct MainSubPorts *)0xcc000000)->fifo.f = px;
+        ((volatile struct MainSubPorts *)0xcc000000)->fifo.f = py;
+        ((volatile struct MainSubPorts *)0xcc000000)->fifo.f = pz;
+    }
+
+    inline void COLOR(unsigned char cr, unsigned char cg, unsigned char cb, unsigned char ca)
+    {
+        ((volatile struct MainSubPorts *)0xcc000000)->fifo.c = cr;
+        ((volatile struct MainSubPorts *)0xcc000000)->fifo.c = cg;
+        ((volatile struct MainSubPorts *)0xcc000000)->fifo.c = cb;
+        ((volatile struct MainSubPorts *)0xcc000000)->fifo.c = ca;
+    }
+
+    float projection[16];
+    float model[12];
+    unsigned char *fade = arg;
+    struct MainSubVideoMode *mode = &lbl_80223360;
+    float width, height;
+    fn_801EE2D4(*(unsigned int *)(lbl_803381B0 + 0xa4),
+                *(unsigned int *)(lbl_803381B0 + 0xa8),
+                *(unsigned int *)(lbl_803381B0 + 0xac),
+                *(unsigned int *)(lbl_803381B0 + 0xb0),
+                0.0f, 1.0f);
+    fn_801EE330(*(unsigned int *)(lbl_803381B0 + 0xa4),
+                *(unsigned int *)(lbl_803381B0 + 0xa8),
+                *(unsigned int *)(lbl_803381B0 + 0xac),
+                *(unsigned int *)(lbl_803381B0 + 0xb0));
+    fn_801ED970(1, 4, 5, 0);
+    fn_801ED9C4(1);
+    fn_801C8BC8(projection, 0.0f, mode->xfbHeight, 0.0f, mode->fbWidth, 0.0f, lbl_80201DA8[0]);
+    fn_801EDE70(projection, 1);
+    fn_801C8398(model);
+    fn_801EE044(model, 0);
+    fn_801EE0E4(0);
+    fn_801EA9B8(0);
+    fn_801EDA1C(1, 3, 0);
+    fn_801EDA50(1);
+    fn_801ED374(7, 0, 0, 7, 0);
+    fn_801E9EB0(0);
+    fn_801ED624(1);
+    fn_801A8B38(0, 4);
+    fn_801ED44C(0, 255, 255, 4);
+    fn_801EB870(1);
+    fn_801EB8B4(4, 0, 0, 1, 1, 0, 2);
+    fn_801E9120();
+    fn_801E8730(9, 1);
+    fn_801E8730(11, 1);
+    fn_801E9158(0, 9, 1, 4, 0);
+    fn_801E9158(0, 11, 1, 5, 0);
+    fn_801EA754(128, 0, 4);
+
+    POSITION(0.0f, 0.0f, *(float *)(fade + 0x14));
+    COLOR(fade[8], fade[9], fade[10], fade[11]);
+    width = mode->fbWidth;
+    POSITION(width, 0.0f, *(float *)(fade + 0x14));
+    COLOR(fade[8], fade[9], fade[10], fade[11]);
+    height = mode->xfbHeight;
+    POSITION(width, height, *(float *)(fade + 0x14));
+    COLOR(fade[8], fade[9], fade[10], fade[11]);
+    POSITION(0.0f, height, *(float *)(fade + 0x14));
+    COLOR(fade[8], fade[9], fade[10], fade[11]);
 }
 
 int fn_800E28FC(int flags, unsigned int start, unsigned int end, unsigned int duration, unsigned int depth)
@@ -346,9 +478,16 @@ int fn_800E28FC(int flags, unsigned int start, unsigned int end, unsigned int du
     return index;
 }
 
-INCLUDE_ASM(fn_800E2A20)
+int fn_800E2A20(unsigned int index)
 {
-#include "asm/nonmatchings/redhot/main_sub/fn_800E2A20.s"
+    struct MainSubColorFade *fade = (struct MainSubColorFade *)(lbl_803381B0 + 0x5234c) + index;
+
+    if (index <= 5) {
+        if (fade->flags & 2)
+            return 1;
+        return 0;
+    }
+    return 1;
 }
 
 void fn_800E2A5C(int index)
@@ -359,9 +498,16 @@ void fn_800E2A5C(int index)
     fade->flags = 0;
 }
 
-INCLUDE_ASM(fn_800E2A84)
+void fn_800E2A84(void)
 {
-#include "asm/nonmatchings/redhot/main_sub/fn_800E2A84.s"
+    struct MainSubColorFade *fade = (struct MainSubColorFade *)(lbl_803381B0 + 0x5234c);
+    int count = 6;
+
+    do {
+        if (!(fade->flags & 0x20))
+            fade->flags = 0;
+        fade++;
+    } while (--count);
 }
 
 extern void *fn_800E2BD4(int, int, int, int, float, float, float);
@@ -511,11 +657,6 @@ void *fn_800E2D54(float x, float y, float z, int arg0, int arg1, int arg2)
     return result;
 }
 
-INCLUDE_ASM(fn_800E2DF8)
-{
-#include "asm/nonmatchings/redhot/main_sub/fn_800E2DF8.s"
-}
-
 struct FreeRecord {
     unsigned int size;
     unsigned int remaining;
@@ -525,6 +666,19 @@ struct FreeRecord {
     struct FreeRecord *next;
     struct FreeRecord *prev;
 };
+
+void *fn_800E2DF8(int flags, int size)
+{
+    extern struct FreeRecord *fn_800E2F00(unsigned int);
+    struct FreeRecord *block = fn_800E2F00(((unsigned int)size + 31) & ~31u);
+
+    if (block) {
+        unsigned short value = block->flags;
+        value = value | flags;
+        block->flags = value;
+    }
+    return block;
+}
 
 void fn_800E2E40(void)
 {
@@ -644,9 +798,17 @@ void fn_800E3064(struct MainSubBlock *block)
     block->next = 0;
 }
 
-INCLUDE_ASM(fn_800E3114)
+unsigned int fn_800E3114(void)
 {
-#include "asm/nonmatchings/redhot/main_sub/fn_800E3114.s"
+    struct FreeRecord *node = *(struct FreeRecord **)(lbl_803381B0 + 0x4e180);
+
+    if (node) {
+        while (node->next) {
+            node = node->next;
+        }
+        return ((unsigned int)node->address + node->size + 31) & ~31u;
+    }
+    return (*(unsigned int *)(lbl_803381B0 + 0x580) + 31) & ~31u;
 }
 
 extern unsigned char lbl_802C6020[];
@@ -725,24 +887,46 @@ void fn_800E32D0(void)
     lbl_803381D0();
 }
 
-INCLUDE_ASM(fn_800E32FC)
+void fn_800E32FC(int index, void (*callback)(void))
 {
-#include "asm/nonmatchings/redhot/main_sub/fn_800E32FC.s"
+    extern void fn_800E32D0(void);
+    struct MainSubThreadRecord *entry;
+    entry = (struct MainSubThreadRecord *)lbl_802C1340 + index;
+    lbl_803381D0 = callback;
+    entry->entry = (void *(*)(void *))fn_800E32D0;
+    entry->state = 1;
+    entry->argument = 0;
 }
 
-INCLUDE_ASM(fn_800E3330)
+void fn_800E3330(int frames)
 {
-#include "asm/nonmatchings/redhot/main_sub/fn_800E3330.s"
+    extern char lbl_80201DCC[];
+    extern int fn_801C1620(void *, void *, int);
+    extern void fn_801C3D24(void *);
+    struct MainSubThreadRecord *record = lbl_803381CC;
+    record->countdown = frames;
+    record->state = 3;
+    fn_801C1620(lbl_802C6020, lbl_80201DCC, 0);
+    fn_801C3D24(lbl_803381CC->queue);
 }
 
-INCLUDE_ASM(fn_800E3380)
+extern char lbl_80201DCC[];
+extern int fn_801C1620(void *, void *, int);
+extern void fn_801C368C(void *);
+
+void fn_800E3380(void (*entry)(void))
 {
-#include "asm/nonmatchings/redhot/main_sub/fn_800E3380.s"
+    lbl_803381CC->entry = (void *(*)(void *))entry;
+    lbl_803381CC->state = 1;
+    fn_801C1620(lbl_802C6020, lbl_80201DCC, 0);
+    fn_801C368C(lbl_803381CC->thread);
 }
 
-INCLUDE_ASM(fn_800E33D0)
+void fn_800E33D0(void)
 {
-#include "asm/nonmatchings/redhot/main_sub/fn_800E33D0.s"
+    lbl_803381CC->state = 0;
+    fn_801C1620(lbl_802C6020, lbl_80201DCC, 0);
+    fn_801C368C(lbl_803381CC->thread);
 }
 
 extern unsigned char lbl_802C1340[];
@@ -1041,9 +1225,48 @@ void fn_800E3A28(void *arg, void *root)
     } while (node);
 }
 
-INCLUDE_ASM(fn_800E3F34)
+struct MainSubVectorRequest {
+    void *first;
+    void *second;
+    short index;
+    short pad_a;
+    unsigned short flags;
+    unsigned char blend;
+    unsigned char pad_f;
+    float scale;
+    unsigned int pad_14;
+    void *mirror;
+};
+
+extern void fn_801C8CA8(float *, float *, float);
+
+extern void fn_801C8C60(float *, float *, float *);
+
+extern float lbl_80201E4C[];
+
+extern float lbl_80201E50[];
+
+void fn_800E3F34(void *arg, void *output)
 {
-#include "asm/nonmatchings/redhot/main_sub/fn_800E3F34.s"
+    struct MainSubVectorRequest *request = arg;
+    float *destination = output;
+    float vector[3];
+    int mirror = 0;
+    if ((request->flags & 0x100) && request->mirror)
+        mirror = 1;
+    if (request->scale >= lbl_80201E4C[0]) {
+        if (fn_800E490C(vector, request->first, request->second, 0, 1, request->index, request->blend)) {
+            if (mirror)
+                vector[0] = -vector[0];
+            fn_801C8CA8(vector, vector, lbl_80201E50[0] - lbl_80201E50[0] / (request->scale + lbl_80201E50[0]));
+            fn_801C8C60(destination, vector, destination);
+        }
+    } else {
+        fn_800E490C(vector, request->first, request->second, 0, 1, request->index, request->blend);
+        if (mirror)
+            vector[0] = -vector[0];
+        fn_801C8C60(destination, vector, destination);
+    }
 }
 
 extern float lbl_80201E60[];
@@ -1358,24 +1581,64 @@ int fn_800E4BE4(void)
     return 1;
 }
 
-INCLUDE_ASM(fn_800E4C88)
+void fn_800E4C88(void)
 {
-#include "asm/nonmatchings/redhot/main_sub/fn_800E4C88.s"
+    extern int fn_800E5104(int);
+    struct DisplayState *state;
+
+    if (fn_800E5104((int)((struct DisplayState *)lbl_803381B0)->current) == 0) {
+        fn_801CEE2C(((struct DisplayState *)lbl_803381B0)->current);
+        fn_801CECFC();
+        state = (struct DisplayState *)lbl_803381B0;
+        if (state->current == state->first)
+            state->current = state->second;
+        else
+            state->current = state->first;
+    }
 }
 
-INCLUDE_ASM(fn_800E4CEC)
+void fn_800E4CEC(int movie)
 {
-#include "asm/nonmatchings/redhot/main_sub/fn_800E4CEC.s"
+    extern void fn_800E4D6C(void *, void *, void *);
+    extern void fn_800E4FFC(int);
+
+    fn_800E4D6C(&lbl_80223360, *(void **)(lbl_803381B0 + 0x580),
+                (void *)0x817F8000);
+    fn_800E4FFC(movie);
 }
 
-INCLUDE_ASM(fn_800E4D38)
+void fn_800E4D38(void)
 {
-#include "asm/nonmatchings/redhot/main_sub/fn_800E4D38.s"
+    extern unsigned char *lbl_80337674;
+    extern void fn_800E7838(void);
+
+    memset_like(lbl_80337674, 0, 0x24);
+    fn_800E7838();
 }
 
-INCLUDE_ASM(fn_800E4D6C)
+void fn_800E4D6C(void *config, void *start, void *end)
 {
-#include "asm/nonmatchings/redhot/main_sub/fn_800E4D6C.s"
+    extern unsigned char *lbl_80337674;
+    extern int lbl_803381D8;
+    extern float lbl_80201F28[];
+    extern float lbl_80201F2C[];
+    extern void fn_800E8CF0(void *, void *);
+    int mode;
+
+    memset_like(lbl_80337674, 0, 0x24);
+    mode = *(int *)config;
+    lbl_803381D8 = 0;
+    if (mode != 4)
+        *(float *)(lbl_80337674 + 8) = lbl_80201F28[0];
+    else
+        *(float *)(lbl_80337674 + 8) = lbl_80201F2C[0];
+    {
+        unsigned short *state = (unsigned short *)lbl_80337674;
+        state[0] = *(unsigned short *)((unsigned char *)config + 4);
+        state[1] = *(unsigned short *)((unsigned char *)config + 8);
+    }
+    if (start && end)
+        fn_800E8CF0(start, end);
 }
 
 void fn_800E4E14(void)
@@ -1518,14 +1781,26 @@ void fn_800E4FFC(int arg0) {
     } while (++i <= 0);
 }
 
-INCLUDE_ASM(fn_800E5070)
+int fn_800E5070(void)
 {
-#include "asm/nonmatchings/redhot/main_sub/fn_800E5070.s"
+    unsigned int *entry = (unsigned int *)(lbl_80337674 + 12);
+    int i;
+    for (i = 0; i < 1; i++, entry += 6)
+        if (*entry & 1) return 1;
+    return 0;
 }
 
-INCLUDE_ASM(fn_800E50A4)
+extern void fn_800E8584(void *, void *);
+
+void fn_800E50A4(int value)
 {
-#include "asm/nonmatchings/redhot/main_sub/fn_800E50A4.s"
+    if (value < 0) value = 30;
+    {
+        unsigned int *entry = (unsigned int *)(lbl_80337674 + 12);
+        int i;
+        for (i = 1; i != 0; i--, entry += 6)
+            if (*entry & 1) fn_800E8584((void *)entry[2], (void *)value);
+    }
 }
 
 extern unsigned int lbl_803381B4;
