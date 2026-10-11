@@ -7,10 +7,10 @@ import sqlite3
 from collections import Counter
 from pathlib import Path
 
-from harness.decompctl import DEFAULT_PRODG_VERSION, UNIT_DEFAULTS, default_db
+from harness.decompctl import unit_compiler, default_db
 from harness.experiments import artifacts, attempt_history, classify_failure, read_json
 from tools.function_manifest import load_function_replacements
-from tools.compiler_config import game_c_compiler
+from tools.compiler_config import game_c_compiler, compiler_profiles, SUPPORTED_COMPILERS
 from tools.relink import extract_c_function
 
 
@@ -144,6 +144,8 @@ def project_snapshot(root: Path, *, ledger_view: tuple | None = None) -> dict:
     ledger, blockers, links = read_ledger(root) if ledger_view is None else ledger_view
     replacements = {(entry.unit, entry.name): entry for entry in
                     load_function_replacements(root / "config/GVJE08/functions.json")}
+    from harness.attention import attention_by_task
+    attention = attention_by_task(root, ledger, replacements)
     scaffold = {(p.parent.relative_to(root / "asm/nonmatchings").as_posix(), p.stem)
                 for p in (root / "asm/nonmatchings").glob("**/*.s")}
     open_keys = {b["key"] for b in blockers if b["status"] == "open"}
@@ -155,7 +157,7 @@ def project_snapshot(root: Path, *, ledger_view: tuple | None = None) -> dict:
         unit = item["unit"]
         entry = units.setdefault(unit, {"name": unit, "code_bytes": 0, "registered_bytes": 0,
                                        "functions": 0, "registered_functions": 0, "inventory_functions": 0,
-                                       "ready": 0, "blocked": 0, "active": 0})
+                                       "ready": 0, "blocked": 0, "active": 0, "needs_deeper_work": 0})
         entry["code_bytes"] += item["end"] - item["start"]
     functions = []
     symbols = re.compile(r"^(\S+) = (\.text|\.init):0x([0-9A-Fa-f]+);.*\btype:function\b.*\bsize:0x([0-9A-Fa-f]+)")
@@ -172,18 +174,18 @@ def project_snapshot(root: Path, *, ledger_view: tuple | None = None) -> dict:
         task = ledger.get(key, {})
         replacement = replacements.get(key)
         in_inventory = key in scaffold
-        compiler = replacement.compiler if replacement else UNIT_DEFAULTS.get(unit, ("prodg", DEFAULT_PRODG_VERSION))[0] if in_inventory else "unclassified"
+        compiler = replacement.compiler if replacement else unit_compiler(unit)[0] if in_inventory else "unclassified"
         # Manifest source coverage takes precedence over stale queue rows. A queue
         # 'integrated' flag without a replacement does not count as source coverage.
         status = "integrated" if replacement else task.get("status", "ready" if in_inventory else "unscaffolded")
         if not replacement and status == "integrated":
             status = "ready" if in_inventory else "unscaffolded"
         task_dependencies = dependencies.get(key, [])
-        if status == "ready" and in_inventory and compiler != "prodg":
+        if status == "ready" and in_inventory and compiler not in SUPPORTED_COMPILERS:
             status = "unclassified"
         elif status == "ready" and open_keys & set(task_dependencies):
             status = "blocked"
-        dispatchable = in_inventory and compiler == "prodg" and status == "ready" and not (open_keys & set(task_dependencies))
+        dispatchable = in_inventory and compiler in SUPPORTED_COMPILERS and status == "ready" and not (open_keys & set(task_dependencies))
         failure_kind = task.get("failure_kind") or (
             classify_failure({"summary": task.get("last_failure") or ""}) if status == "blocked" else None)
         entry = {"unit": unit, "name": name, "address": address, "size": size,
@@ -196,6 +198,8 @@ def project_snapshot(root: Path, *, ledger_view: tuple | None = None) -> dict:
                  "dependencies": task_dependencies,
                  "open_dependencies": [key for key in task_dependencies if key in open_keys],
                  "registered": bool(replacement)}
+        entry.update(attention.get(key, {"needs_deeper_work": False, "normal_attempts": 0,
+                                         "dedicated_attempts": 0, "dedicated_infrastructure_failures": 0}))
         functions.append(entry)
         summary = units[unit]
         summary["functions"] += 1
@@ -204,6 +208,7 @@ def project_snapshot(root: Path, *, ledger_view: tuple | None = None) -> dict:
         summary["registered_bytes"] += min(size, span["end"] - address) if replacement else 0
         summary["ready"] += int(dispatchable)
         summary["blocked"] += int(status == "blocked")
+        summary["needs_deeper_work"] += int(entry["needs_deeper_work"])
         summary["active"] += int(status in {"claimed", "submitted"})
     for blocker in blockers:
         blocker["functions"] = [{"unit": link["unit"], "name": link["function"]}
@@ -216,11 +221,13 @@ def project_snapshot(root: Path, *, ledger_view: tuple | None = None) -> dict:
               "functions": len(functions), "registered_functions": sum(f["registered"] for f in functions),
               "inventory_functions": sum(f["in_inventory"] for f in functions),
               "ready": sum(f["dispatchable"] for f in functions),
+              "needs_deeper_work": sum(f["needs_deeper_work"] for f in functions),
               "statuses": dict(Counter(f["status"] for f in functions))}
     from harness.regions import candidates
     regions = candidates(root, list(units.values()))
     return {"regions": regions, "project": "Viewtiful Joe", "version": "GVJE08", "totals": totals,
             "compiler_config": game_c_compiler(),
+            "compiler_profiles": compiler_profiles(),
             "units": sorted(units.values(), key=lambda u: u["name"]), "functions": functions,
             "blockers": blockers, "coordinator_busy": coordinator_busy(root),
             "coverage_note": "Registered C replacement bytes / all .init and .text bytes. Original assembly retained by the relink is not counted as decompiled source."}
@@ -279,7 +286,7 @@ def task_detail(root: Path, unit: str, name: str) -> dict:
             record = read_json(path)
             score = record.get("mismatched_bytes")
             if isinstance(score, int) and (comparison is None or score < comparison["mismatched_bytes"]):
-                comparison = {k: record.get(k) for k in ("status", "mismatched_bytes", "expected_size", "actual_size", "compiler_version", "differences")}
+                comparison = {k: record.get(k) for k in ("status", "mismatched_bytes", "expected_size", "actual_size", "compiler", "compiler_version", "flags", "differences")}
                 if not task["registered"]:
                     candidate = text_file(path.parent / f"{name}.c", 2_000_000)
                     if candidate:

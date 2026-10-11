@@ -71,12 +71,29 @@ is refused. Use `task vm-build` for full DOL verification.
   For direct `lfs`/`lfd` loads, infer literal width from the compiled instruction,
   not the distance to the next pool entry. Accept only zero-filled alignment
   padding; preserve exact content checks for original symbols that include it.
+  Original literals can belong to another split object. Resolve referenced
+  undefined symbols through unique `.rodata` owners in the generated split
+  inventory, retaining the owner's exact bytes and relocation checks.
 
 These patches are part of the current matching asm baseline. Do not remove them
 unless replacing them with a better systemic fix and proving that the native
 full DOL diff still passes.
 
 ## Include-Asm Scaffold
+
+### Symbol names
+
+`config/GVJE08/symbols.txt` is the authoritative address-to-name map. Rename
+functions only with concrete identity evidence, updating source declarations and
+callers, replacement manifest entries, assembly snippets and factory task keys
+together. Wait for the coordinator and active function work to finish before
+regenerating shared split inputs; require exact replacement checks and a full
+DOL comparison. Preserve attempt history when migrating task keys.
+
+`config/GVJE08/symbol_aliases.json` maps historical names to current canonical
+names for compiled-candidate relocation resolution. This keeps saved candidates
+usable without duplicate definitions in the master map. Keep historical receipts
+unchanged and record verified renames separately.
 
 There is an initial include-asm scaffold for `redhot/movie`:
 
@@ -99,6 +116,10 @@ dtk/GAS-style labels and relocations in the generated snippets.
 
 - Keep generated/build output out of git unless intentionally changing
   checked-in scaffold files.
+- Region `artifacts/` tables, cross-references, inventories and disassembly are
+  generated local output. Commit their generators, reports, probe C/headers and
+  compact compiler/coverage receipts instead. The checked-in
+  `asm/nonmatchings/` scaffold is separate: factory discovery depends on it.
 - Prefer narrow changes and verify with `task vm-build`.
 - Do not assume the whole game uses one compiler. Classify by function/unit.
 - Use decomp.dev for quick compiler/codegen probes, then record findings in
@@ -125,7 +146,7 @@ then `run.sh --execute` to stage and commit exact snapshots. Agents must not
 execute the plan without explicit Git write authorization. Execution requires
 the expected HEAD, an empty index, unchanged planned files, and idle source
 integrations; it preserves working files and leaves unrelated changes alone.
-Execution sleeps for a fresh random 3–7 minutes between commits, with no pause
+Execution sleeps for a fresh random 2–7 minutes between commits, with no pause
 before the first or after the last. Successful commits record progress before
 sleeping so an interrupted pause can be resumed. Partial staging can resume only
 when every staged entry exactly matches the next planned commit; unrelated or
@@ -142,6 +163,16 @@ Keep it fixed during normal function matching. Investigate concrete compiler
 evidence before changing it; a difficult source-shape mismatch alone is not a
 reason to switch versions. The choice is supported by the integrated exact
 matches, and does not establish the compiler for runtime/SDK code or C++.
+
+Dolphin SDK C imports use the **CodeWarrior `GC/1.2.5n`** `dolphin-sdk` profile,
+with `-O4,p` and the complete flags in the same config. Its `units` map assigns
+profiles explicitly; scratch checks, promotion, manifest validation, permuter,
+workers, and relinking select the profile automatically. The top-level settings
+remain the default for established game C. Unassigned Dolphin/runtime units are
+unclassified, never implicitly ProDG. Keep each task's assigned settings fixed.
+See `research/sdk/mkdd-comparison/imports.md` for the first five imports and donor
+provenance. Other functions in those coarse units still require fresh evidence;
+the imported subset does not establish a compiler for every function in the unit.
 
 ## Shared Decomp Journal
 
@@ -188,6 +219,12 @@ worker's saved checkout. Preserve the per-function baseline blobs used for
 three-way merges. `--workers` counts matching slots; a separate reviewer pool
 uses `max(1, workers // 2)` slots.
 
+Dashboard batches may be queued while another dashboard or external coordinator
+runs. Detached runners admit batches in submission order and hold the coordinator
+lock through their factory child using an inherited descriptor. Keep queued runs
+visible/cancellable and count them as active for VM shutdown; waiting must not
+start preflight, agents, or consume attempt/time budgets.
+
 Workers must read their task's `scratch/<unit>/<function>.resume.json` when
 present and recheck restored candidates before editing or promoting. Do not
 overwrite restored scratch with `init --force`. The single-function `try`
@@ -230,7 +267,22 @@ fixes are permitted within the supplied scope; compiler pins, split layouts,
 original inputs, and the harness are outside automatic specialist edit scope.
 Changes to those decisions require a concrete finding for the user.
 
+A reviewed shared type correction can be resolved when affected candidates
+compile and relocate successfully even if ordinary codegen differences remain.
+Those candidates stay unpromoted; exact matching is still required for every C
+replacement. Preserve fresh comparison receipts and verify all registered
+replacements plus private/canonical full DOL checks. Private specialist builds
+copy installed tools rather than exposing shared executables to Ninja downloads.
+
 ## Dedicated attempts
+
+The dashboard marks unfinished functions red ("Needs deeper work") after a
+normal factory attempt followed by at least three dedicated matching attempts.
+Dedicated group passes count per function; infrastructure failures do not count.
+Saved exact matches awaiting review and integrated replacements are excluded.
+This is a history-derived display flag: requeueing preserves it without changing
+factory eligibility. Worker receipts record `attempt_kind`; older history is
+classified using shared-session receipts and coordinator dispatch logs.
 
 The function detail also accepts user-supplied C and optional header context.
 `harness/submission.py` reserves an unfinished ProDG task and uses a private
@@ -264,6 +316,32 @@ when declarations change. Incremental result receipts preserve completed work on
 timeout; review/provider failures preserve matches for review rather than spending
 another matching attempt. The dashboard reports matched, integrated, and remaining
 blocked counts. Only one dedicated session runs at once, beside the ordinary batch.
+
+## Dashboard donor imports
+
+`harness/donor_session.py` supports a separate MKDD source-reuse workflow. The
+code map offers imports only within supported `dolphin/` modules, scoped to the
+selected module. The host resolves and snapshots `../mkdd` SDK C/headers/license;
+guest metadata must not resolve that host path from `/work`. VM compiler scans use cached
+objects keyed by source and tool hashes. Only unique C candidates in assigned
+SDK compiler units reach the bounded `donor_importer` role. One agent adapts a
+group, then one independent reviewer checks it. Exact promoted/unit checks and
+private/canonical full DOL checks precede integration under coordinator/source
+locks. No normal matching workers are launched for discovery or incomplete
+candidates. Preserve upstream names, source hashes and adaptations in receipts.
+After review, the coordinator renames generic address-based symbols to supported
+SDK names, updating source references, snippets, manifest and task keys together.
+Colliding or ambiguous names are deferred explicitly. Wait for active function
+work before regenerating splits; retain old-name aliases and attempt history.
+Renames share import rollback and private/canonical byte and full DOL checks.
+Compiler profiles remain unchanged.
+
+Importer scope is the shortlisted source files and new manifest entries in a
+private workspace. Tools, headers, symbols, splits, donor snapshot and existing
+replacements are outside its edit scope. SDK provenance is evidence to investigate;
+relocation-masked equality is never sufficient to integrate. Donor transaction
+recovery runs before subsequent coordinators; retain its journal until verified
+source/manifest changes and queue synchronization are complete.
 
 ## Dashboard region preparation
 

@@ -48,8 +48,19 @@ The dashboard stays on the host and reads the guest queue over SSH. **Sync
 inventory** is explicit. Run metadata/logs and progress observations live under
 `/work/build/GVJE08/harness/dashboard/` on the VM disk. Started coordinators
 continue if the browser, SSH session, or web server is closed; reopen the
-dashboard to see their status and request a stop. Stopping the VM is disabled
-while a batch or setup check is active. When the VM is offline, batch controls
+dashboard to see their status and request a stop. Batches can also be submitted
+while an external coordinator or another dashboard batch is running. **Queue
+batch** saves their options; **Queued batches** shows submission order and lets
+you open their logs or cancel them. Each detached runner waits for its turn and
+acquires the coordinator lock before preflight or agents start. This lock is
+inherited by the factory child, avoiding a race with external launches. Waiting
+does not consume the attempt budget or agent time limit. Weekly usage is checked
+when the batch starts and during work. Queued batches survive closing the browser
+or restarting the dashboard; a VM reboot interrupts them instead of silently
+restarting agents.
+
+Stopping the VM is disabled while a batch is queued or a run/setup check is
+active. Cancel queued batches first. When the VM is offline, batch controls
 are disabled and coverage remains visible without treating the host queue as
 the current factory queue.
 The server binds only to loopback and checks the request origin and a session
@@ -71,7 +82,57 @@ history once; the dashboard also imports them before the first guest run.
 Existing guest queues are never overwritten, and the host history is preserved.
 Imported runs are labeled **Host history**; new runs are labeled **VM**.
 
-Dashboard validation:
+### Import existing SDK C from MKDD
+
+Keep the local donor checkout beside this repository: `vjoe/mkdd`. The dashboard's
+**Import MKDD matches** action appears inside supported `dolphin/` modules on
+the code map and targets that module only. The dialog shows the host checkout
+path and snapshots only its SDK sources, headers and license into ignored
+scratch for the VM. It does not need a new Lima mount or change the donor
+checkout. A unit must have an assigned CodeWarrior profile to offer imports.
+Restart the host dashboard after backend updates; guest metadata intentionally
+does not resolve the host checkout relative to `/work`.
+
+- **Scan only** compiles donor translation units and compares them against the
+  original DOL without starting an agent. Compiler objects are cached by donor
+  contents, compiler/tool hashes and flags. Ambiguous target identities and donor
+  handwritten assembly are excluded from import candidates.
+- **Scan and import** defaults to eight functions and one shared 20-minute
+  adaptation session. Exact donor matches come first, followed by unique
+  relocation-only candidates. `donor_importer` uses the local C and headers;
+  expensive reconstruction, unknown globals and revision differences are deferred.
+  It uses the model/effort in `.codex/agents/donor_importer.toml`.
+- One independent `reviewer` reviews the proposed group. Every new replacement
+  and the affected units are recompiled; the merged private and canonical full
+  DOL must match before functions become integrated. Shape matches never bypass
+  relocation checks. Verified SDK identities replace generic address-based names
+  in the master symbol map, C references, snippets, manifest and task records.
+  Old-name aliases and attempt history are preserved. Colliding or ambiguous
+  names are deferred with a reason in the import receipt. Compiler profiles stay
+  fixed. Renames wait for active function work and pass the same transaction checks.
+
+One donor session may run alongside a batch, dedicated work or region research.
+For an older completed import that retained generic symbols, run in the VM:
+`python3 -m harness.donor_session --root /work --run-id RUN_ID --rename-import`.
+This reuses its reviewed identities, privately recompiles the renames, then
+updates canonical source and task keys with rollback protection. It starts no
+agents and leaves the original import receipt intact. An already named import
+does nothing; active function work must finish first.
+
+Integration waits for the coordinator and refuses targets currently claimed,
+submitted or already integrated. Changes to other functions merge from the saved
+baseline; conflicting edits leave the proposal preserved. A journal guards source
+and manifest updates against interruption. **Stop after phase** preserves evidence
+and stops before the next phase/integration; an integration already writing source
+finishes verification or rolls back.
+
+Run log contains the scan, candidate list, deferred work and review. Successful
+imports write compact provenance receipts to `research/sdk/imports/`; snapshots,
+compiled objects, scratch attempts and agent logs stay ignored under scratch/build.
+Donor functions outside assigned SDK compiler units still need classification.
+No source is promoted from a cached historical research report alone.
+
+### Dashboard validation
 
 ```sh
 python3 -m unittest harness.test_dashboard -v
@@ -87,7 +148,7 @@ not start agents or change the project's real queue.
 task decomp-factory UNIT=redhot/mvpl_sub WORKERS=2
 ```
 
-With no `UNIT`, the factory drains every dispatchable ProDG task:
+With no `UNIT`, the factory drains every dispatchable supported C task:
 
 ```sh
 task decomp-factory WORKERS=2
@@ -372,7 +433,9 @@ full DOL comparison. Prior patches and failed reviewer receipts remain archived.
 `decompctl.py release UNIT FUNCTION` also preserves a matched patch by queueing
 review retry. Ordinary incomplete functions still return to the matching queue.
 
-`run-many` currently dispatches only the ProDG C lane. `redhot/snd_seq2` is
+`run-many` automatically selects ProDG or CodeWarrior from each task's unit profile.
+`--compiler prodg` or `--compiler mwcc` can restrict CLI worker dispatch;
+the default is `auto`. `redhot/snd_seq2` is
 classified as `unclassified` because the project research identifies it as C++;
 it remains visible in the queue but is not claimed by the default worker.
 

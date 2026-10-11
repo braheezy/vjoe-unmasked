@@ -1,15 +1,16 @@
-import {treemap, formatBytes, filterFunctions} from './layout.js';
+import {treemap, formatBytes, filterFunctions, filterUnits} from './layout.js';
 
 const $ = id => document.getElementById(id);
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));
 const count = value => Number(value || 0).toLocaleString();
 const percent = value => Number(value || 0).toFixed(2) + '%';
 const date = value => value ? new Date(value).toLocaleString(undefined, {month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'}) : '—';
-const statusNames = {integrated:'In C', ready:'Ready', claimed:'Working', submitted:'In review', blocked:'Blocked', unclassified:'Needs compiler', unscaffolded:'Outside inventory'};
-const colors = {integrated:'#3b9976', ready:'#303d4d', claimed:'#439bbf', submitted:'#8971b8', blocked:'#a87d43', unclassified:'#494136', unscaffolded:'#29333f'};
+const visualStatus = f => f.needs_deeper_work && ['blocked','ready'].includes(f.status) ? 'stubborn' : f.status;
+const statusNames = {stubborn:'Needs deeper work',integrated:'In C', ready:'Ready', claimed:'Working', submitted:'In review', blocked:'Blocked', unclassified:'Needs compiler', unscaffolded:'Outside inventory'};
+const colors = {stubborn:'#b44f55',integrated:'#3b9976', ready:'#303d4d', claimed:'#439bbf', submitted:'#8971b8', blocked:'#a87d43', unclassified:'#494136', unscaffolded:'#29333f'};
 const badge = status => `<span class="badge ${escape(status)}">${escape(statusNames[status] || status)}</span>`;
 let state = null, selectedUnit = '', page = 0, descending = true, currentTab = 'functions';
-let selectedRun = '', pending = false, connected = false, polling = false, mapSignature = '', runOptionsSignature = '', toastTimer;
+let selectedRun = '', pending = false, connected = false, polling = false, mapSignature = '', toastTimer;
 let runLog = '', runLogId = '';
 let batchHistorySignature = '';
 let detailTask = null, detailRequest = 0, mapItems = [];
@@ -58,11 +59,12 @@ function runScope(run) {
   const unit = run.options?.unit || 'All units';
   if (run.kind === 'submission') return `${unit}/${run.options.function} · Submitted C`;
   if (run.kind === 'region') return `${unit} · Region preparation`;
+  if (run.kind === 'donor') return `${run.options?.unit || 'Supported SDK units'} · MKDD ${run.options?.mode === 'scan' ? 'scan' : 'import'}`;
   if (run.kind !== 'focused') return unit;
   return run.options?.functions ? `${unit} · ${dedicatedTargets(run).length} functions · Unblock` : `${unit}/${run.options.function}`;
 }
 function blockedTargets(unit) {
-  return (state?.functions || []).filter(f => f.unit === unit && f.status === 'blocked' && f.in_inventory && f.compiler === 'prodg');
+  return (state?.functions || []).filter(f => f.unit === unit && f.status === 'blocked' && f.in_inventory && ['prodg', 'mwcc'].includes(f.compiler));
 }
 function renderGroupAction() {
   const button = $('unblock-unit');
@@ -109,11 +111,58 @@ function renderRegions() {
   mapButton.textContent=active?.options.unit===selectedUnit ? 'View research session' : 'Research and prepare region';
 }
 
-function activeRun() { return state?.runs.find(run => !['focused','submission','region'].includes(run.kind) && ['starting','running'].includes(run.status)); }
-function busy() { return pending || !state || !connected || state.factory_available === false || state.coordinator_busy || Boolean(activeRun()); }
+function activeRun() { return state?.runs.find(run => !['focused','submission','region','donor'].includes(run.kind) && ['starting','running'].includes(run.status)); }
+let donorUnit = null;
+function activeDonor() { return state?.runs.find(r => r.kind === 'donor' && ['starting','running'].includes(r.status)); }
+function renderDonor() {
+  const active = activeDonor(), source = state?.donor;
+  const own = active?.options?.unit === selectedUnit;
+  const button = $('donor-map-unit');
+  button.hidden = !(source?.units || []).includes(selectedUnit);
+  button.textContent = own ? 'View MKDD session' : 'Import MKDD matches';
+  button.disabled = batchUnavailable() || (!!active && !own);
+  button.title = active && !own ? `An MKDD session is running for ${active.options?.unit || 'SDK units'}. See Run log.` : '';
+  $('donor-path').textContent = source?.path ? `Local checkout: ${source.path}${source.available ? '' : ' · checkout not found'}` : 'Restart the host dashboard server to load the local MKDD checkout.';
+  $('start-donor').disabled = batchUnavailable() || !source?.available || !!active;
+}
+function openDonor() {
+  if (!(state?.donor?.units || []).includes(selectedUnit)) return;
+  const active = activeDonor();
+  if (active) {
+    if (active.options?.unit === selectedUnit) { selectedRun = active.id; setTab('runs'); }
+    return;
+  }
+  donorUnit = selectedUnit;
+  $('donor-scope').textContent = donorUnit;
+  $('donor-error').textContent = '';
+  $('donor-dialog').showModal();
+}
+function queuedBatches() { return (state?.runs || []).filter(r => r.status === 'queued').sort((a,b) => a.created_at.localeCompare(b.created_at) || a.id.localeCompare(b.id)); }
+function batchUnavailable() { return pending || !state || !connected || state.factory_available === false; }
+function busy() { return batchUnavailable() || state.coordinator_busy || Boolean(activeRun()) || queuedBatches().length > 0; }
+
+function coordinatorActivity() {
+  const phases = {
+    donor: ['integrating donor imports'],
+    region: ['applying splits and preparing functions'],
+    focused: ['integrating', 'integrating matches'],
+    submission: ['integrating verified source', 'verifying full game build'],
+  };
+  const run = state?.runs.find(r => ['starting', 'running'].includes(r.status)
+    && phases[r.kind]?.includes((r.pipeline?.stage || '').toLowerCase()));
+  const labels = {donor: 'Importing SDK', region: 'Preparing units', focused: 'Integrating matches', submission: 'Integrating source'};
+  const names = {donor: 'MKDD import', region: 'Region preparation', focused: 'Dedicated attempt', submission: 'Source submission'};
+  return run ? {
+    label: labels[run.kind],
+    message: `${names[run.kind]}${run.options?.unit ? ` for ${run.options.unit}` : ''} is integrating and verifying source. Progress is in Run log. You can queue batches to start when it finishes.`,
+  } : {
+    label: 'Build busy',
+    message: 'The coordinator lock is held by another operation. You can queue batches to start when it finishes.',
+  };
+}
 
 function recentBatches() {
-  return (state?.runs || []).filter(run => ['factory','focused','submission','region'].includes(run.kind) && run.execution !== 'host').slice(0, 5);
+  return (state?.runs || []).filter(run => ['factory','focused','submission','region','donor'].includes(run.kind) && run.execution !== 'host').slice(0, 5);
 }
 
 function weeklyBudget(run) { return run?.summary?.weekly_budget || run?.weekly_budget; }
@@ -126,11 +175,15 @@ function weeklyBudgetDetails(run) {
 }
 
 function runOutcome(run) {
+  if (run.status === 'queued') return {label: run.stop_requested ? 'Cancelling' : 'Queued', className: 'claimed'};
   if (['starting', 'running'].includes(run.status)) return {label: run.stop_requested || weeklyBudget(run)?.stop_reason ? 'Stopping' : 'Running', className: 'claimed'};
   if (run.status === 'failed' || (Number.isInteger(run.exit_code) && run.exit_code !== 0)
       || run.summary?.halted_reason || run.summary?.final_check === 'failed') return {label: 'Failed', className: 'failed'};
   if (run.status === 'interrupted') return {label: state?.factory_available === false ? 'Unavailable' : 'Interrupted', className: 'blocked'};
   const stopReason = run.summary?.stop_reason || weeklyBudget(run)?.stop_reason;
+  if (stopReason === 'cancelled before start') return {label: 'Cancelled', className: ''};
+  if (run.kind === 'donor' && run.summary?.final_check === 'scan complete') return {label: 'Scanned', className: 'integrated'};
+  if (run.kind === 'donor' && run.summary?.final_check === 'proposal preserved') return {label: run.summary.stopped ? 'Stopped · work saved' : 'Proposal saved', className: 'blocked'};
   if (stopReason === 'weekly budget reached') return {label: 'Budget reached', className: 'blocked'};
   if (stopReason === 'weekly usage unavailable') return {label: 'Usage unavailable', className: 'blocked'};
   if (run.kind === 'region' && run.summary?.final_check === 'research only') return {label:'Research only', className:'blocked'};
@@ -143,14 +196,16 @@ function runOutcome(run) {
 
 function runDetails(run) {
   const summary = run.summary, details = [];
+  if (run.status === 'queued') details.push(run.stop_requested ? 'Cancellation requested' : `Queue position ${run.queue_position || 'pending'} · starts when the coordinator is free`);
+  if (run.kind === 'factory') details.push(`${run.options.workers} workers · ${run.options.max_tasks} attempt budget`);
   if (['starting', 'running'].includes(run.status) && run.pipeline) {
     const pipeline = run.pipeline;
     if (run.kind === 'focused') details.push(`${pipeline.stage} · ${run.options?.functions ? 'pass' : 'attempt'} ${pipeline.attempt}/${pipeline.attempt_limit}`);
-    else if (['region','submission'].includes(run.kind)) details.push(pipeline.stage);
+    else if (['region','submission','donor'].includes(run.kind)) details.push(pipeline.stage);
     else details.push(`${count(pipeline.matching)} working · ${count(pipeline.reviewing)} reviewing · ${count(pipeline.integrating)} integrating`);
     if (run.options?.functions) details.push(`${count(pipeline.matched)} / ${count(pipeline.targeted)} matched`);
     if (pipeline.investigating) details.push('1 blocker specialist active');
-    if (!['region','submission'].includes(run.kind)) details.push(`${count(pipeline.integrated)} integrated`);
+    if (!['region','submission','donor'].includes(run.kind)) details.push(`${count(pipeline.integrated)} integrated`);
   }
   if (Number.isInteger(summary?.integrated_this_run)) details.push(`${count(summary.integrated_this_run)} integrated`);
   if (Number.isInteger(summary?.dispatched)) details.push(`${count(summary.dispatched)} function attempts`);
@@ -158,6 +213,14 @@ function runDetails(run) {
   if (run.kind === 'focused') details.push(`Dedicated · ${run.options.model || 'stronger model'} · ${run.options.reasoning_effort || 'xhigh'}`);
   if (run.kind === 'submission') details.push('User-supplied C · byte check and review');
   if (run.kind === 'region') details.push(`Researcher · ${run.options.model || 'project role'} · ${run.options.reasoning_effort || 'xhigh'}`);
+  if (run.kind === 'donor') {
+    details.push(run.options.mode === 'scan' ? 'Compiler scan · no agents' : `Up to ${run.options.max_functions} functions · ${run.options.agent_timeout_seconds / 60} shared minutes`);
+    if (summary) {
+      details.push(`${summary.candidates || 0} candidates · ${summary.exact_candidates || 0} exact before adaptation`);
+      if (summary.compile_failures) details.push(`${summary.compile_failures} donor files failed to compile`);
+      if (summary.reason) details.push(summary.reason);
+    }
+  }
   if (run.kind === 'region' && summary) { details.push(`${summary.new_functions || 0} functions added · ${summary.new_units?.length || 0} new source units`); if (summary.reason) details.push(summary.reason); }
   if (summary?.blockers_resolved) details.push(`${count(summary.blockers_resolved)} shared blockers resolved`);
   const usageDetails = weeklyBudgetDetails(run);
@@ -187,38 +250,40 @@ function renderBatchHistory() {
 }
 
 function renderControls() {
+  renderDonor();
   renderGroupAction();
   renderRegions();
   renderVM();
   renderBatchHistory();
-  const active = activeRun(), research = activeResearch(), locked = busy();
+  const active = activeRun(), coordinator = coordinatorActivity(), locked = busy();
+  const queued = queuedBatches(), unavailable = batchUnavailable();
   const budget = weeklyBudget(active), budgetStopping = Boolean(budget?.stop_reason);
   const latest = recentBatches()[0], latestOutcome = latest ? runOutcome(latest) : null;
-  $('run-fields').disabled = locked;
-  $('start-run').disabled = locked;
+  $('run-fields').disabled = unavailable;
+  $('batch-map-unit').disabled = unavailable;
+  $('start-run').disabled = unavailable;
   $('check-setup').disabled = locked;
   $('sync-inventory').disabled = locked;
-  $('start-run').innerHTML = active ? 'Run in progress' : '<span>▶</span> Start batch';
+  $('start-run').innerHTML = active || state?.coordinator_busy || queued.length ? '<span>＋</span> Queue batch' : '<span>▶</span> Start batch';
+  $('queued-batches-panel').hidden = !queued.length;
+  $('queued-batch-count').textContent = queued.length;
+  const queueHtml = queued.map(run => `<li><button class="batch-row" data-batch-run="${escape(run.id)}" ${unavailable ? 'disabled' : ''}><span class="batch-row-heading">${run.stop_requested ? 'Cancelling' : `#${run.queue_position || '…'} · Queued`}</span><span class="batch-row-details">${escape(runScope(run))} · ${run.options.workers} workers · ${run.options.max_tasks} attempts</span></button><button class="text-button" data-cancel-batch="${escape(run.id)}" ${unavailable || run.stop_requested ? 'disabled' : ''}>Cancel</button></li>`).join('');
+  if ($('queued-batches').innerHTML !== queueHtml) $('queued-batches').innerHTML = queueHtml;
   $('stop-run').hidden = !active || active.kind !== 'factory';
   $('stop-run').disabled = pending || Boolean(active?.stop_requested) || budgetStopping;
   $('stop-run').textContent = active?.stop_requested || budgetStopping ? 'Stopping after batch…' : 'Stop after current batch';
-  $('run-status').textContent = state?.factory_available === false ? 'VM unavailable' : active?.stop_requested || budgetStopping ? 'Stopping' : active ? active.kind === 'preflight' ? 'Checking' : 'Running' : state?.coordinator_busy ? research ? 'Preparing units' : 'External run' : latestOutcome ? `Last: ${latestOutcome.label}` : 'Idle';
-  $('run-status').className = `badge ${active || state?.coordinator_busy ? 'claimed' : state?.factory_available === false ? '' : latestOutcome?.className || ''}`;
+  $('run-status').textContent = state?.factory_available === false ? 'VM unavailable' : active?.stop_requested || budgetStopping ? 'Stopping' : active ? active.kind === 'preflight' ? 'Checking' : 'Running' : state?.coordinator_busy ? coordinator.label : queued.length ? 'Queued' : latestOutcome ? `Last: ${latestOutcome.label}` : 'Idle';
+  $('run-status').className = `badge ${active || state?.coordinator_busy || queued.length ? 'claimed' : state?.factory_available === false ? '' : latestOutcome?.className || ''}`;
   $('run-message').textContent = state?.factory_available === false ? state.factory_message : budgetStopping ? `${budget.stop_reason === 'weekly budget reached' ? 'Weekly budget reached.' : 'Weekly usage check unavailable.'} Active agents will finish; unreviewed matches are saved for the next batch.` : active?.stop_requested ? 'The current batch and final verification will finish before stopping.'
     : active ? `${active.kind === 'preflight' ? 'Setup check' : 'Factory run'} started ${date(active.started_at || active.created_at)}. Output is in Run log.`
-    : state?.coordinator_busy ? research ? 'Region preparation owns the build while verifying new source units. Progress is in Run log.' : 'A coordinator started outside this dashboard owns the repository.' : latest ? `Last batch: ${runDetails(latest)}. Select it in Recent batches to open the log.` : 'Batches run in the VM. The attempt budget includes retries.';
+    : state?.coordinator_busy ? coordinator.message : queued.length ? 'Waiting to start the next batch.' : latest ? `Last batch: ${runDetails(latest)}. Select it in Recent runs to open the log.` : 'Batches run in the VM. The attempt budget includes retries.';
+  if (state?.factory_available !== false && (active || queued.length)) $('run-message').textContent += ` ${queued.length ? `${queued.length} batch${queued.length === 1 ? '' : 'es'} queued. ` : ''}New batches wait their turn and start automatically.`;
   const usageText = weeklyBudgetDetails(active);
   $('weekly-budget-status').hidden = !usageText;
   $('weekly-budget-status').textContent = usageText + (budget?.checked_at ? ` · checked ${date(budget.checked_at)}` : '') + (budget?.error ? ` · ${budget.error}` : '');
   if (!state) return;
-  const supported = state.units.filter(unit => unit.inventory_functions && unit.name !== 'redhot/snd_seq2');
-  const signature = supported.map(u => u.name).join('|');
-  if (signature !== runOptionsSignature) {
-    const previous = $('run-unit').value;
-    $('run-unit').innerHTML = '<option value="">All supported units</option>' + supported.map(u => `<option value="${escape(u.name)}">${escape(u.name)}</option>`).join('');
-    if (supported.some(u => u.name === previous)) $('run-unit').value = previous;
-    runOptionsSignature = signature;
-  }
+  if ($('run-unit').value && !supportedUnits().some(u => u.name === $('run-unit').value)) setBatchUnit('');
+  if ($('unit-dialog').open) renderUnitPicker();
 }
 
 function renderVM() {
@@ -229,7 +294,7 @@ function renderVM() {
   $('vm-status').textContent = names[status] || status;
   $('vm-status').className = `badge ${status === 'running' ? 'integrated' : ['starting','stopping'].includes(status) ? 'claimed' : ['unavailable','broken'].includes(status) ? 'blocked' : ''}`;
   $('vm-start').disabled = locked || vmState?.status === 'running';
-  $('vm-stop').disabled = locked || !vmState?.exists || vmState?.status === 'stopped' || state?.coordinator_busy || Boolean(state?.runs.some(r => ['starting','running'].includes(r.status)));
+  $('vm-stop').disabled = locked || !vmState?.exists || vmState?.status === 'stopped' || state?.coordinator_busy || Boolean(state?.runs.some(r => ['queued','starting','running'].includes(r.status)));
   $('vm-start').textContent = status === 'starting' ? 'Starting…' : 'Start VM';
   $('vm-stop').textContent = status === 'stopping' ? 'Stopping…' : 'Stop VM';
   const command = vmState?.ssh_command || '';
@@ -278,10 +343,10 @@ async function changeVM(action) {
 
 function renderSummary() {
   const total = state.totals;
-  const compiler = state.compiler_config;
-  $('compiler-summary').textContent = compiler
-    ? `${compiler.scope || 'Game C'} · ${compiler.compiler === 'prodg' ? 'ProDG' : compiler.compiler} ${compiler.version} · ${(compiler.flags || []).join(' ')}`
-    : 'Game C compiler settings unavailable';
+  const profiles = state.compiler_profiles || (state.compiler_config ? [state.compiler_config] : []);
+  $('compiler-summary').textContent = profiles.length
+    ? profiles.map(compiler => `${compiler.scope || 'C'} · ${compiler.compiler === 'prodg' ? 'ProDG' : compiler.compiler === 'mwcc' ? 'CodeWarrior' : compiler.compiler} ${compiler.version} · ${(compiler.display_flags || compiler.flags || []).join(' ')}`).join(' | ')
+    : 'Compiler settings unavailable';
   $('coverage').innerHTML = percent(total.source_percent).replace('%', '<span>%</span>');
   $('coverage-meter').style.width = `${Math.min(100, total.source_percent)}%`;
   $('coverage-caption').textContent = `${formatBytes(total.registered_bytes)} / ${formatBytes(total.code_bytes)} code`;
@@ -290,15 +355,10 @@ function renderSummary() {
   $('inventory-caption').textContent = `${count(total.inventory_functions)} functions in the factory inventory`;
   $('blocked').textContent = count(total.statuses.blocked);
   const blockers = state.blockers.filter(b => b.status === 'open').length;
-  $('blocked-caption').textContent = `${blockers} shared blocker${blockers === 1 ? '' : 's'} · specialists investigate during batches`;
+  $('blocked-caption').textContent = `${total.needs_deeper_work || 0} need deeper work · ${blockers} shared blocker${blockers === 1 ? '' : 's'} · specialists investigate during batches`;
   $('function-count').textContent = count(total.inventory_functions);
   $('blocker-count').textContent = blockers;
   $('last-updated').textContent = `Updated ${new Date(state.updated_at).toLocaleTimeString()}`;
-  $('lanes-list').innerHTML = state.units.filter(u => u.inventory_functions).map(u => {
-    const progress = u.code_bytes ? u.registered_bytes / u.code_bytes * 100 : 0;
-    return `<button class="lane ${selectedUnit === u.name ? 'current' : ''}" data-unit="${escape(u.name)}"><span class="lane-heading"><span>${escape(u.name.split('/').pop())}</span><span>${percent(progress)}</span></span><div class="meter"><span style="width:${progress}%"></span></div><span class="lane-meta"><span>${u.name === 'redhot/snd_seq2' ? 'Awaiting C++ adapter' : `${u.ready} ready · ${u.blocked} blocked`}</span><span>${u.registered_functions}/${u.functions} in C</span></span></button>`;
-  }).join('');
-  $('lane-count').textContent = state.units.filter(u => u.inventory_functions).length;
   const history = state.progress_history;
   if (history.length < 2) {
     $('progress-chart').innerHTML = `<div class="empty"><strong class="mono">${formatBytes(total.registered_bytes)}</strong><br>Current source baseline recorded.</div>`;
@@ -311,8 +371,41 @@ function renderSummary() {
   }
 }
 
+let unitPickerMode = 'browse', unitPickerLimit = 50, unitPickerSignature = '';
+function supportedUnits() {
+  return (state?.units || []).filter(u => u.inventory_functions && u.name !== 'redhot/snd_seq2');
+}
+function setBatchUnit(unit) {
+  $('run-unit').value = unit;
+  $('choose-run-unit').textContent = `${unit || 'All supported units'} · Change`;
+}
+function openUnitPicker(mode) {
+  if (!state) return;
+  unitPickerMode = mode;
+  unitPickerLimit = 50;
+  unitPickerSignature = '';
+  $('unit-picker-title').textContent = mode === 'batch' ? 'Choose a batch unit' : 'Browse units';
+  $('unit-picker-search').value = '';
+  $('pick-all-units').hidden = mode !== 'batch';
+  renderUnitPicker();
+  $('unit-dialog').showModal();
+  $('unit-picker-search').focus();
+}
+function renderUnitPicker() {
+  const units = filterUnits(unitPickerMode === 'batch' ? supportedUnits() : state.units,
+    {search:$('unit-picker-search').value});
+  const signature = JSON.stringify([units, unitPickerLimit]);
+  if (signature === unitPickerSignature) return;
+  unitPickerSignature = signature;
+  $('unit-picker-count').textContent = `${count(units.length)} units · showing ${Math.min(units.length, unitPickerLimit)}`;
+  $('unit-picker-results').innerHTML = units.slice(0, unitPickerLimit).map(u => `<button type="button" class="unit-result" data-pick-unit="${escape(u.name)}"><span class="mono">${escape(u.name)}</span><span class="unit-result-meta"><span>${percent(u.code_bytes ? u.registered_bytes/u.code_bytes*100 : 0)} in C · ${u.ready} ready</span>${u.needs_deeper_work ? `<span class="badge stubborn">${u.needs_deeper_work} deeper work</span>` : u.blocked ? `<span class="badge blocked">${u.blocked} blocked</span>` : ''}</span></button>`).join('') || '<p class="empty">No units match this name.</p>';
+  $('unit-picker-more').hidden = units.length <= unitPickerLimit;
+}
+
 function selectUnit(unit) {
   selectedUnit = unit;
+  $('status-filter').value = 'all';
+  $('search').value = '';
   page = 0;
   $('map-tooltip').hidden = true;
   if (unit && !state.units.find(u => u.name === unit)?.inventory_functions) $('inventory-only').checked = false;
@@ -320,26 +413,45 @@ function selectUnit(unit) {
 }
 
 function renderMap() {
+  renderDonor();
   renderGroupAction();
   renderRegions();
-  const signature = JSON.stringify([selectedUnit, state.units, state.functions.filter(f => f.unit === selectedUnit).map(f => [f.name,f.status])]);
+  const mapHeight = window.matchMedia('(max-width:800px)').matches ? 850 : 480;
+  const signature = JSON.stringify([mapHeight, selectedUnit, $('map-search').value, $('map-filter').value, state.units, state.functions.filter(f => f.unit === selectedUnit).map(f => [f.name,f.status,f.needs_deeper_work])]);
   if (signature === mapSignature) return;
   mapSignature = signature;
   const unit = state.units.find(u => u.name === selectedUnit);
   $('map-selection').textContent = selectedUnit ? `/ ${selectedUnit}` : '';
+  $('map-browser').hidden = Boolean(selectedUnit);
+  $('unit-summary').textContent = unit ? `${unit.registered_functions}/${unit.functions} in C · ${unit.ready} ready · ${unit.blocked} blocked · ${unit.needs_deeper_work || 0} need deeper work` : '';
+  $('show-unit-blocked').hidden = !unit?.blocked;
+  $('show-unit-blocked').textContent = `Show ${unit?.blocked || 0} blocked`;
+  $('batch-map-unit').hidden = !unit || !supportedUnits().some(u => u.name === unit.name);
+  $('batch-map-unit').disabled = $('run-fields').disabled;
   $('map-bytes').textContent = formatBytes(unit?.code_bytes ?? state.totals.code_bytes);
   $('map-caption').textContent = selectedUnit ? 'Each rectangle is a function. Select one to inspect its source and attempts.' : 'Area represents code size. Select a unit to explore its functions.';
   const items = selectedUnit ? state.functions.filter(f => f.unit === selectedUnit).map(f => ({id:f.name,value:f.size,task:f}))
-    : state.units.filter(u => u.code_bytes).map(u => ({id:u.name,value:u.code_bytes,unit:u}));
-  mapItems = treemap(items);
+    : filterUnits(state.units, {search:$('map-search').value, status:$('map-filter').value}).filter(u => u.code_bytes).map(u => ({id:u.name,value:u.code_bytes,unit:u}));
+  if (!selectedUnit) {
+    $('map-caption').textContent = `${count(items.length)} units shown · area represents code size. Select a unit to explore.`;
+    $('map-bytes').textContent = formatBytes(items.reduce((sum, item) => sum + item.value, 0));
+  }
+  $('map-empty').hidden = Boolean(items.length);
+  $('treemap').style.display = items.length ? '' : 'none';
+  $('treemap').setAttribute('viewBox', `0 0 1100 ${mapHeight}`);
+  $('map-tooltip').hidden = true;
+  mapItems = treemap(items, 0, 0, 1100, mapHeight);
   $('treemap').innerHTML = mapItems.map((item, index) => {
     const x = item.x + 1, y = item.y + 1, width = Math.max(0, item.width - 2), height = Math.max(0, item.height - 2);
     const ratio = item.unit ? item.unit.registered_bytes / item.unit.code_bytes : item.task.registered ? 1 : 0;
-    const status = item.task?.status || 'unscaffolded';
+    const status = item.task ? visualStatus(item.task) : 'unscaffolded';
     const text = item.unit ? item.unit.name : item.task.name;
     const short = text.length > Math.floor((width - 14) / 6.4) ? text.slice(0, Math.max(0, Math.floor((width - 14) / 6.4) - 1)) + '…' : text;
-    const tooltip = `${text}\n${formatBytes(item.value)} · ${item.unit ? `${percent(ratio * 100)} source coverage` : statusNames[status]}`;
-    return `<g class="map-cell" data-map="${index}" tabindex="0" role="button" aria-label="${escape(tooltip)}"><title>${escape(tooltip)}</title><rect x="${x}" y="${y}" width="${width}" height="${height}" rx="2" fill="${colors[status]}"/>${item.unit && ratio > 0 ? `<rect x="${x}" y="${y}" width="${width * ratio}" height="${height}" rx="1" fill="${colors.integrated}" stroke="none"/>` : ''}${width > 65 && height > 27 ? `<text x="${x + 8}" y="${y + 18}">${escape(short)}</text>${height > 46 ? `<text class="cell-sub" x="${x + 8}" y="${y + 35}">${escape(formatBytes(item.value))}${width > 145 && item.unit ? ` · ${percent(ratio * 100)}` : ''}</text>` : ''}` : ''}</g>`;
+    const tooltip = `${text}\n${formatBytes(item.value)} · ${item.unit ? `${percent(ratio * 100)} source coverage · ${item.unit.ready} ready · ${item.unit.blocked} blocked · ${item.unit.needs_deeper_work || 0} need deeper work` : statusNames[status]}`;
+    const blocked = item.unit?.blocked || 0;
+    const deeper = item.unit?.needs_deeper_work || 0;
+    const attention = blocked || deeper ? `<rect class="blocked-outline ${deeper ? 'stubborn-outline' : ''}" x="${x + 1}" y="${y + 1}" width="${Math.max(0,width-2)}" height="${Math.max(0,height-2)}" rx="2"/>${width > 88 && height > 76 ? `<text class="blocked-count ${deeper ? 'stubborn-count' : ''}" x="${x + 8}" y="${y + height - 12}">! ${deeper ? `${deeper} deeper work` : `${blocked} blocked`}</text>` : width > 15 && height > 15 ? `<path class="blocked-corner ${deeper ? 'stubborn-corner' : ''}" d="M${x+width-12},${y+2}h10v10z"/>` : ''}` : '';
+    return `<g class="map-cell" data-map="${index}" tabindex="0" role="button" aria-label="${escape(tooltip)}"><title>${escape(tooltip)}</title><rect x="${x}" y="${y}" width="${width}" height="${height}" rx="2" fill="${colors[status]}"/>${item.unit && ratio > 0 ? `<rect x="${x}" y="${y}" width="${width * ratio}" height="${height}" rx="1" fill="${colors.integrated}" stroke="none"/>` : ''}${width > 65 && height > 27 ? `<text x="${x + 8}" y="${y + 18}">${escape(short)}</text>${height > 46 ? `<text class="cell-sub" x="${x + 8}" y="${y + 35}">${escape(formatBytes(item.value))}${width > 145 && item.unit ? ` · ${percent(ratio * 100)}` : ''}</text>` : ''}` : ''}${attention}</g>`;
   }).join('');
 }
 
@@ -353,7 +465,7 @@ function renderFunctions() {
   const functions = filtered();
   page = Math.max(0, Math.min(page, Math.ceil(functions.length / PAGE_SIZE) - 1));
   const visible = functions.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
-  $('functions-body').innerHTML = visible.length ? visible.map(f => `<tr><td><button class="function-name" data-unit="${escape(f.unit)}" data-function="${escape(f.name)}">${escape(f.name)}</button><div class="unit-name">${escape(f.unit)} · 0x${f.address.toString(16).toUpperCase()}</div></td><td>${badge(f.status)}</td><td class="mono">${formatBytes(f.size)}</td><td class="mono muted">${f.attempts || '—'}</td><td class="detail-col"><button class="text-button" data-unit="${escape(f.unit)}" data-function="${escape(f.name)}" aria-label="Inspect ${escape(f.name)}">↗</button></td></tr>`).join('')
+  $('functions-body').innerHTML = visible.length ? visible.map(f => `<tr><td><button class="function-name" data-unit="${escape(f.unit)}" data-function="${escape(f.name)}">${escape(f.name)}</button><div class="unit-name">${escape(f.unit)} · 0x${f.address.toString(16).toUpperCase()}</div></td><td>${badge(visualStatus(f))}</td><td class="mono">${formatBytes(f.size)}</td><td class="mono muted">${f.attempts || '—'}</td><td class="detail-col"><button class="text-button" data-unit="${escape(f.unit)}" data-function="${escape(f.name)}" aria-label="Inspect ${escape(f.name)}">↗</button></td></tr>`).join('')
     : '<tr><td colspan="5" class="empty">No functions match these filters. Try another unit or include functions outside the factory inventory.</td></tr>';
   $('page-info').textContent = functions.length ? `${page * PAGE_SIZE + 1}–${Math.min((page + 1) * PAGE_SIZE, functions.length)} of ${count(functions.length)}` : '0 functions';
   $('page-prev').disabled = page === 0;
@@ -409,7 +521,7 @@ async function renderRuns() {
           : `Compiler check failed: ${check.error || check.diagnostic || 'See the log below.'}`;
       $('run-summary').append(measurement);
     }
-    $('stop-selected-run').hidden = !['starting','running'].includes(run.status) || !['factory','focused','submission','region'].includes(run.kind);
+    $('stop-selected-run').hidden = !['queued','starting','running'].includes(run.status) || !['factory','focused','submission','region','donor'].includes(run.kind);
     $('stop-selected-run').disabled=pending || run.stop_requested;
     const failure = run.summary?.failure;
     $('run-error').hidden = !failure;
@@ -417,7 +529,10 @@ async function renderRuns() {
     const log = $('run-log'), atBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 40;
     $('region-report').hidden = run.kind !== 'region' || !run.report;
     $('region-report-text').textContent = run.report || '';
-    if (run.kind === 'region') $('stop-selected-run').textContent = 'Stop after phase';
+    $('donor-report').hidden = run.kind !== 'donor' || !Number.isInteger(run.donor_scan?.compiled_files);
+    $('donor-report-text').textContent = run.kind === 'donor' ? JSON.stringify({scan:run.donor_scan, result:run.donor_result, review:run.donor_review, integrated:run.donor_imported}, null, 2) : '';
+    if (run.status === 'queued') $('stop-selected-run').textContent = run.stop_requested ? 'Cancelling…' : 'Cancel queued batch';
+    else if (['region','donor'].includes(run.kind)) $('stop-selected-run').textContent = 'Stop after phase';
     else if (run.kind === 'submission') $('stop-selected-run').textContent = 'Stop before integration';
     else $('stop-selected-run').textContent = 'Stop after attempt';
     runLog = run.log || '';
@@ -439,7 +554,11 @@ async function openFunction(unit, name) {
     const detail = await api(`/api/task?unit=${encodeURIComponent(unit)}&function=${encodeURIComponent(name)}`);
     if (request !== detailRequest) return;
     const f = detail.task, comparison = detail.comparison;
-    $('detail-content').innerHTML = `<div class="detail-meta">${badge(f.status)}<span>0x${f.address.toString(16).toUpperCase()}</span><span>${formatBytes(f.size)}</span><span>${escape(f.compiler)}</span><span>${f.attempts} attempts</span>${f.status === 'blocked' && f.in_inventory ? `<button class="button quiet" id="release-task" ${(busy() && !f.can_retry_review) || f.open_dependencies.length || f.review_retry_pending ? 'disabled' : ''}>${f.review_retry_pending ? 'Review retry queued' : f.can_retry_review ? 'Retry review' : 'Return to queue'}</button>` : ''}</div>${f.last_failure ? `<div class="notice error">${escape(f.last_failure)}</div>` : ''}${f.next_experiment ? `<p class="muted"><strong>Next experiment:</strong> ${escape(f.next_experiment)}</p>` : ''}${comparison ? `<div class="comparison">Best saved experiment: <span class="mono">${comparison.mismatched_bytes} differing bytes</span> · ${comparison.actual_size} / ${comparison.expected_size} bytes · ProDG ${escape(comparison.compiler_version)}<br><small>Historical search evidence. A fresh check is required before integration.</small></div>` : ''}<div class="code-columns"><section><div class="code-heading"><h3>ORIGINAL ASSEMBLY</h3><button type="button" class="button quiet small" id="copy-assembly">Copy assembly</button></div><pre tabindex="0">${escape(detail.assembly || 'No assembly listing is available for this function.')}</pre></section><section><div class="code-heading"><h3>${escape(detail.source_label.toUpperCase())}</h3><div class="code-copy-actions"><button type="button" class="button quiet small" id="copy-source">Copy C</button><button type="button" class="button quiet small" id="copy-header-context">Copy header context</button></div></div><pre tabindex="0">${escape(detail.source || 'No candidate has been saved. New attempts preserve their source and compiler experiments.')}</pre></section></div><p class="muted code-copy-help">${detail.header_context ? 'Paste header context before the C source; resolved local includes are omitted from the C copy.' : 'No separate saved header definitions are available.'}${detail.missing_headers?.length ? ` Includes not bundled: ${escape(detail.missing_headers.join(', '))}.` : ''}</p><p class="muted" id="detail-copy-status" role="status" aria-live="polite"></p>${f.can_retry_review ? '<p class="muted">A matched source patch is preserved. Retry review reuses it without spending another function attempt. The saved match will be reviewed in the next batch; you can queue it while this batch runs.</p>' : ''}<h3>Attempt history</h3>${detail.history.length ? detail.history.slice().reverse().map(a => `<article class="attempt"><div class="attempt-header"><strong>Attempt ${a.attempt}</strong><span class="badge ${a.status === 'matched' ? 'integrated' : 'blocked'}">${escape(a.status)}</span><span class="muted">${escape(a.failure_kind === 'none' ? 'exact match reported' : a.failure_kind)}</span></div><p>${escape(a.summary)}</p>${a.next_experiment ? `<p><strong>Next:</strong> ${escape(a.next_experiment)}</p>` : ''}${a.experiments?.length ? `<ul>${a.experiments.map(e => `<li>${escape(e)}</li>`).join('')}</ul>` : ''}${a.review?.summary ? `<p><strong>Review:</strong> ${escape(a.review.summary)}</p>` : ''}</article>`).join('') : '<p class="empty">No attempts recorded for this function.</p>'}${detail.log ? `<details><summary>Latest worker log</summary><pre class="log">${escape(detail.log)}</pre></details>` : ''}${detail.review_log ? `<details><summary>Latest reviewer log</summary><pre class="log">${escape(detail.review_log)}</pre></details>` : ''}`;
+    const releaseReason = f.review_retry_pending ? 'A review retry is already queued.'
+      : f.open_dependencies.length ? `Waiting on shared blockers: ${f.open_dependencies.join(', ')}`
+      : !connected || state?.factory_available === false ? 'Connect to the build VM to return this function to the queue.'
+      : pending ? 'Another dashboard request is finishing. Reopen this function in a moment.' : '';
+    $('detail-content').innerHTML = `<div class="detail-meta">${badge(visualStatus(f))}<span>0x${f.address.toString(16).toUpperCase()}</span><span>${formatBytes(f.size)}</span><span>${escape(f.compiler)}</span><span>${f.attempts} attempts</span>${f.status === 'blocked' && f.in_inventory ? `<button class="button quiet" id="release-task" ${releaseReason ? 'disabled' : ''} aria-describedby="release-message">${f.review_retry_pending ? 'Review retry queued' : f.can_retry_review ? 'Retry review' : 'Return to queue'}</button>` : ''}</div>${f.status === 'blocked' && f.in_inventory ? `<p id="release-message" class="muted" role="status">${escape(releaseReason)}</p>` : ''}${f.needs_deeper_work ? `<p class="notice stubborn-notice">Needs deeper work: ${f.normal_attempts} normal attempts followed by ${f.dedicated_attempts} dedicated matching attempts without an exact match.${f.dedicated_infrastructure_failures ? ` ${f.dedicated_infrastructure_failures} interrupted dedicated attempts excluded.` : ''}</p>` : ''}${f.last_failure ? `<div class="notice error">${escape(f.last_failure)}</div>` : ''}${f.next_experiment ? `<p class="muted"><strong>Next experiment:</strong> ${escape(f.next_experiment)}</p>` : ''}${comparison ? `<div class="comparison">Best saved experiment: <span class="mono">${comparison.mismatched_bytes} differing bytes</span> · ${comparison.actual_size} / ${comparison.expected_size} bytes · ${escape(comparison.compiler === 'mwcc' ? 'CodeWarrior' : 'ProDG')} ${escape(comparison.compiler_version)}<br><small>Historical search evidence. A fresh check is required before integration.</small></div>` : ''}<div class="code-columns"><section><div class="code-heading"><h3>ORIGINAL ASSEMBLY</h3><button type="button" class="button quiet small" id="copy-assembly">Copy assembly</button></div><pre tabindex="0">${escape(detail.assembly || 'No assembly listing is available for this function.')}</pre></section><section><div class="code-heading"><h3>${escape(detail.source_label.toUpperCase())}</h3><div class="code-copy-actions"><button type="button" class="button quiet small" id="copy-source">Copy C</button><button type="button" class="button quiet small" id="copy-header-context">Copy header context</button></div></div><pre tabindex="0">${escape(detail.source || 'No candidate has been saved. New attempts preserve their source and compiler experiments.')}</pre></section></div><p class="muted code-copy-help">${detail.header_context ? 'Paste header context before the C source; resolved local includes are omitted from the C copy.' : 'No separate saved header definitions are available.'}${detail.missing_headers?.length ? ` Includes not bundled: ${escape(detail.missing_headers.join(', '))}.` : ''}</p><p class="muted" id="detail-copy-status" role="status" aria-live="polite"></p>${f.can_retry_review ? '<p class="muted">A matched source patch is preserved. Retry review reuses it without spending another function attempt. The saved match will be reviewed in the next batch; you can queue it while this batch runs.</p>' : ''}<h3>Attempt history</h3>${detail.history.length ? detail.history.slice().reverse().map(a => `<article class="attempt"><div class="attempt-header"><strong>Attempt ${a.attempt}</strong><span class="badge ${a.status === 'matched' ? 'integrated' : 'blocked'}">${escape(a.status)}</span><span class="muted">${escape(a.failure_kind === 'none' ? 'exact match reported' : a.failure_kind)}</span></div><p>${escape(a.summary)}</p>${a.next_experiment ? `<p><strong>Next:</strong> ${escape(a.next_experiment)}</p>` : ''}${a.experiments?.length ? `<ul>${a.experiments.map(e => `<li>${escape(e)}</li>`).join('')}</ul>` : ''}${a.review?.summary ? `<p><strong>Review:</strong> ${escape(a.review.summary)}</p>` : ''}</article>`).join('') : '<p class="empty">No attempts recorded for this function.</p>'}${detail.log ? `<details><summary>Latest worker log</summary><pre class="log">${escape(detail.log)}</pre></details>` : ''}${detail.review_log ? `<details><summary>Latest reviewer log</summary><pre class="log">${escape(detail.review_log)}</pre></details>` : ''}`;
     for (const [id, text, label] of [
       ['copy-assembly', detail.assembly, 'Assembly'],
       ['copy-source', detail.source_copy ?? detail.source, 'C source'],
@@ -462,7 +581,7 @@ async function openFunction(unit, name) {
       const button = document.createElement('button'); button.className='button quiet'; button.textContent=focus.kind === 'submission' ? 'View submitted replacement' : 'View dedicated attempt';
       button.onclick=() => {selectedRun=focus.id; $('function-dialog').close(); setTab('runs');};
       $('detail-content').prepend(button);
-    } else if (f.status === 'blocked' && f.in_inventory && f.compiler === 'prodg') {
+    } else if (f.status === 'blocked' && f.in_inventory && ['prodg', 'mwcc'].includes(f.compiler)) {
       const panel=document.createElement('section'); panel.className='focus-controls';
       panel.innerHTML='<h3>Dedicated attempt</h3><p class="muted">A stronger model investigates this function using its saved candidate, history, and compiler experiments. It can work alongside a batch; integration waits for the batch to finish.</p><div class="focus-fields"><label>New attempts <input id="focus-attempts" type="number" min="1" max="20" value="2"></label><label>Minutes per attempt <input id="focus-minutes" type="number" min="1" max="120" value="30"></label><button class="button" id="start-focus">Launch dedicated attempt</button></div>';
       $('detail-content').prepend(panel);
@@ -472,7 +591,7 @@ async function openFunction(unit, name) {
         if(result){selectedRun=result.id; $('function-dialog').close(); setTab('runs');}
       };
     }
-    if (!f.registered && f.in_inventory && f.compiler === 'prodg' && ['ready','blocked'].includes(f.status)) {
+    if (!f.registered && f.in_inventory && ['prodg', 'mwcc'].includes(f.compiler) && ['ready','blocked'].includes(f.status)) {
       const panel = document.createElement('details');
       panel.className = 'submission-panel';
       panel.innerHTML = '<summary>Submit matching C replacement</summary><p class="muted">Paste your matching function and its declarations. This runs a compiler byte check and a brief independent review, then verifies the merged game build. Integration waits for any active batch.</p><form id="submission-form"><label>C source<textarea id="submission-source" rows="14" maxlength="200000" spellcheck="false" required></textarea></label><label>Header context / declarations (optional)<textarea id="submission-context" rows="8" maxlength="200000" spellcheck="false"></textarea></label><button class="button primary" type="submit" id="submit-source">Check and submit for review</button><p class="submission-error" id="submission-error" role="alert"></p></form>';
@@ -499,9 +618,18 @@ async function openFunction(unit, name) {
         } finally { button.disabled = false; }
       });
     }
-    $('release-task')?.addEventListener('click', async () => {
+    $('release-task')?.addEventListener('click', async event => {
+      const button = event.currentTarget;
+      button.disabled = true;
+      $('release-message').textContent = 'Returning function to the queue…';
       const result = await action('/api/task/release', {unit, function:name}, result => result.message);
-      if (result) openFunction(unit, name);
+      if (request !== detailRequest) return;
+      if (result) {
+        await openFunction(unit, name);
+      } else {
+        $('release-message').textContent = $('error').textContent || 'Another dashboard request is in progress. Please try again.';
+        button.disabled = false;
+      }
     });
   } catch (error) { $('detail-content').textContent = error.message; }
 }
@@ -541,13 +669,51 @@ $('vm-copy').addEventListener('click', async () => {
   }
 });
 $('vm-ssh-command').addEventListener('click', event => event.currentTarget.select());
+window.addEventListener('resize', () => state && renderMap());
+$('browse-units').addEventListener('click', () => openUnitPicker('browse'));
+$('choose-run-unit').addEventListener('click', () => openUnitPicker('batch'));
+$('donor-map-unit').addEventListener('click', openDonor);
+$('close-donor').addEventListener('click', () => $('donor-dialog').close());
+$('donor-mode').addEventListener('change', () => {
+  const scan = $('donor-mode').value === 'scan';
+  $('donor-limits').disabled = scan;
+  $('start-donor').textContent = scan ? 'Scan MKDD source' : 'Scan and import';
+});
+$('donor-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const result = await action('/api/run/start', {kind:'donor', unit:donorUnit, mode:$('donor-mode').value,
+    max_functions:Number($('donor-limit').value), agent_timeout_seconds:Number($('donor-minutes').value)*60},
+    'MKDD session started. Compiler scan results and import progress are in Run log.');
+  if (result) {$('donor-dialog').close(); selectedRun = result.id; setTab('runs');}
+  else $('donor-error').textContent = $('error').textContent;
+});
+$('close-unit-picker').addEventListener('click', () => $('unit-dialog').close());
+$('unit-picker-search').addEventListener('input', () => {unitPickerLimit = 50; renderUnitPicker();});
+$('unit-picker-more').addEventListener('click', () => {unitPickerLimit += 50; renderUnitPicker();});
+$('pick-all-units').addEventListener('click', () => {setBatchUnit(''); $('unit-dialog').close();});
+$('unit-picker-results').addEventListener('click', event => {
+  const button = event.target.closest('[data-pick-unit]');
+  if (!button) return;
+  if (unitPickerMode === 'batch') setBatchUnit(button.dataset.pickUnit);
+  else selectUnit(button.dataset.pickUnit);
+  $('unit-dialog').close();
+});
+for (const id of ['map-search','map-filter']) $(id).addEventListener(id === 'map-search' ? 'input' : 'change', () => state && renderMap());
+$('reset-map').addEventListener('click', () => {$('map-search').value = ''; $('map-filter').value = 'all'; if (state) renderMap();});
+$('show-unit-blocked').addEventListener('click', () => {
+  $('status-filter').value = 'blocked'; $('search').value = ''; $('inventory-only').checked = false; page = 0;
+  setTab('functions'); renderFunctions(); $('view-functions').scrollIntoView({block:'start'});
+});
+$('batch-map-unit').addEventListener('click', () => {
+  if ($('run-fields').disabled) return;
+  setBatchUnit(selectedUnit); $('control-heading').scrollIntoView({block:'start'}); $('choose-run-unit').focus();
+});
 $('map-home').addEventListener('click', () => state && selectUnit(''));
 for (const id of ['search','status-filter','inventory-only']) $(id).addEventListener(id === 'search' ? 'input' : 'change', () => {page = 0; renderFunctions();});
 $('sort-size').addEventListener('click', () => {descending = !descending; $('sort-size').textContent = `Size ${descending ? '↓' : '↑'}`; renderFunctions();});
 $('page-prev').addEventListener('click', () => {page--; renderFunctions();});
 $('page-next').addEventListener('click', () => {page++; renderFunctions();});
 $('functions-body').addEventListener('click', event => {const button = event.target.closest('[data-function]'); if (button) openFunction(button.dataset.unit, button.dataset.function);});
-$('lanes-list').addEventListener('click', event => {const button = event.target.closest('[data-unit]'); if (button) selectUnit(button.dataset.unit);});
 for (const button of document.querySelectorAll('[data-tab]')) {
   button.addEventListener('click', () => setTab(button.dataset.tab));
   button.addEventListener('keydown', event => {if (!['ArrowLeft','ArrowRight'].includes(event.key)) return; event.preventDefault(); const tabs = ['functions','blockers','regions','runs']; const next = tabs[(tabs.indexOf(currentTab) + (event.key === 'ArrowRight' ? 1 : tabs.length-1)) % tabs.length]; setTab(next); $(`tab-${next}`).focus();});
@@ -614,19 +780,25 @@ $('run-form').addEventListener('submit', async event => {
   options.max_blocker_investigations = Number($('max-blocker-investigations').value);
   options.blocker_timeout_seconds = Number($('blocker-timeout').value) * 60;
   if ($('weekly-remaining-min').value !== '') options.weekly_remaining_min = Number($('weekly-remaining-min').value);
-  const result = await action('/api/run/start', options, 'Factory batch started.');
+  const result = await action('/api/run/start', options, 'Batch queued. It will start automatically when the coordinator is free.');
   if (result) {selectedRun = result.id; setTab('runs');}
 });
 $('check-setup').addEventListener('click', async () => {const result = await action('/api/run/start', {kind:'preflight'}, 'Setup check started.'); if (result) {selectedRun = result.id; setTab('runs');}});
 $('stop-run').addEventListener('click', () => {const run = activeRun(); if (run) action('/api/run/stop', {id:run.id}, result => result.message);});
 $('sync-inventory').addEventListener('click', () => action('/api/queue/sync', {}, result => `Synced ${result.discovered} inventory functions.`));
 $('run-select').addEventListener('change', () => {selectedRun = $('run-select').value; renderRuns();});
-$('recent-batches').addEventListener('click', event => {
+function openBatchLog(event) {
   const button = event.target.closest('[data-batch-run]');
   if (!button || button.disabled) return;
   selectedRun = button.dataset.batchRun;
   setTab('runs');
   $('view-runs').scrollIntoView({block:'nearest'});
+}
+$('recent-batches').addEventListener('click', openBatchLog);
+$('queued-batches').addEventListener('click', event => {
+  const cancel = event.target.closest('[data-cancel-batch]');
+  if (cancel && !cancel.disabled) action('/api/run/stop', {id:cancel.dataset.cancelBatch}, result => result.message);
+  else openBatchLog(event);
 });
 $('copy-run-log').addEventListener('click', async () => {
   if (!runLog || runLogId !== selectedRun) return;

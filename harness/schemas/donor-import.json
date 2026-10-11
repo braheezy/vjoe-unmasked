@@ -1,0 +1,17 @@
+{
+  "type": "object", "additionalProperties": false,
+  "required": ["summary", "imports", "deferred"],
+  "properties": {
+    "summary": {"type": "string"},
+    "imports": {"type": "array", "items": {
+      "type": "object", "additionalProperties": false,
+      "required": ["unit", "function", "source", "donor_name", "adaptation"],
+      "properties": {
+        "unit": {"type": "string"}, "function": {"type": "string"},
+        "source": {"type": "string"}, "donor_name": {"type": "string"},
+        "adaptation": {"type": "string"}
+      }
+    }},
+    "deferred": {"type": "array", "items": {"type": "string"}}
+  }
+}

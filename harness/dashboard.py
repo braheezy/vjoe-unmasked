@@ -96,11 +96,11 @@ class Dashboard:
             record = read_json(path)
             if not record:
                 continue
-            if record.get("status") in {"starting", "running"}:
+            if record.get("status") in {"queued", "starting", "running"}:
                 pid = record.get("pid") or read_json(path.parent / "launch.json").get("pid")
                 focused_pid = None
-                if record.get("kind") in {"focused", "submission", "region"}:
-                    pid_file = path.parent / ("focused.pid" if record["kind"] in {"focused", "submission"} else "region.pid")
+                if record.get("kind") in {"focused", "submission", "region", "donor"}:
+                    pid_file = path.parent / ("focused.pid" if record["kind"] in {"focused", "submission"} else f'{record["kind"]}.pid')
                     if pid_file.exists():
                         focused_pid = int(pid_file.read_text().strip())
                 age = (datetime.now(timezone.utc) - datetime.fromisoformat(record["created_at"])).total_seconds()
@@ -116,14 +116,20 @@ class Dashboard:
             if record.get("summary"):
                 record["summary"] = current_run_summary(record["summary"])
                 if record["status"] == "failed" and not record["summary"].get("failure"):
-                    record["summary"]["failure"] = failure_detail(text_file(path.parent / "output.log", 60000, tail=True))
+                    record["summary"]["failure"] = failure_detail(text_file(path.parent / "output.log", 60000, tail=True), self.root)
             if record.get("options", {}).get("weekly_remaining_min") is not None:
                 record["weekly_budget"] = read_json(path.parent / "weekly-budget.json")
             pipeline = read_json(path.parent / "pipeline.json")
             if pipeline:
                 record["pipeline"] = pipeline
             result.append(record)
-        return sorted(result, key=lambda r: r["created_at"], reverse=True)[:30]
+        ordered = sorted(result, key=lambda r: (r["created_at"], r["id"]), reverse=True)
+        queued = [r for r in reversed(ordered) if r["status"] == "queued" and not r["stop_requested"]]
+        for position, record in enumerate(queued, 1):
+            record["queue_position"] = position
+        # Pending batches must stay visible even when more than 30 runs exist.
+        recent = {r["id"] for r in ordered[:30]}
+        return [r for r in ordered if r["id"] in recent or r["status"] in {"queued", "starting", "running"}]
 
     def snapshot(self, *, fresh: bool = False) -> dict:
         with self.lock:
@@ -140,10 +146,12 @@ class Dashboard:
                 snapshot["progress_history"] = history[-500:]
                 self.cached = snapshot
                 self.cached_at = time.monotonic()
-            return {**self.cached, "coordinator_busy": coordinator_busy(self.root),
+            from harness.donor_sources import describe
+            return {**self.cached, "donor": describe(self.root, local_checkout=False), "coordinator_busy": coordinator_busy(self.root),
                     "runs": self.runs(), "csrf_token": self.token, "updated_at": utc_now()}
 
     def remote_snapshot(self, *, fresh: bool = False) -> dict:
+        from harness.donor_sources import describe
         error = None
         if fresh or self.cached is None or time.monotonic() - self.cached_at > 2:
             try:
@@ -153,29 +161,38 @@ class Dashboard:
                 error = str(exception)
         if error:
             snapshot = self.cached or {**project_snapshot(self.root, ledger_view=({}, [], [])), "runs": [], "progress_history": []}
-            runs = [{**run, "status": "interrupted"} if run["status"] in {"starting", "running"} else run for run in snapshot["runs"]]
-            return {**snapshot, "runs": runs, "coordinator_busy": False, "factory_available": False,
+            runs = [{**run, "status": "interrupted"} if run["status"] in {"queued", "starting", "running"} else run for run in snapshot["runs"]]
+            return {**snapshot, "donor": describe(self.root), "runs": runs, "coordinator_busy": False, "factory_available": False,
                     "factory_message": error, "execution": "vm", "csrf_token": self.token, "updated_at": utc_now()}
-        return {**self.cached, "factory_available": True, "execution": "vm", "csrf_token": self.token, "updated_at": utc_now()}
+        return {**self.cached, "donor": describe(self.root), "factory_available": True, "execution": "vm", "csrf_token": self.token, "updated_at": utc_now()}
 
     def active(self) -> bool:
         if self.remote:
             return self.vm.request("active")["active"]
-        return any(r["status"] in {"starting", "running"} for r in self.runs()) or coordinator_busy(self.root)
+        return any(r["status"] in {"queued", "starting", "running"} for r in self.runs()) or coordinator_busy(self.root)
 
     def start(self, body: dict) -> dict:
         if self.remote:
             self.vm.migrate_legacy()
+            if body.get("kind") == "donor":
+                from harness.donor_sources import donor_units, snapshot
+                if body.get('unit') not in donor_units(self.root):
+                    raise ValueError('Select a supported Dolphin SDK module on the code map')
+                body = {**body, "donor_snapshot": snapshot(self.root)}
             result = self.vm.request("start", body)
             self.cached = None
             return result
         with self.lock:
             kind = body.get("kind", "factory")
             runs = self.runs()
-            live = [r for r in runs if r["status"] in {"starting", "running"}]
-            if kind == "submission":
+            live = [r for r in runs if r["status"] in {"queued", "starting", "running"}]
+            if kind in {"factory", "submission"}:
+                # Batches wait for coordinator admission in their detached runner.
                 # Reservation below rejects only competing work on this function.
                 pass
+            elif kind == "donor":
+                if any(r["kind"] == "donor" for r in live):
+                    raise Conflict("An MKDD import session is already active; open its log first")
             elif kind == "focused":
                 if any(r["kind"] == "focused" for r in live):
                     raise Conflict("A dedicated attempt is already running; open its log first")
@@ -184,9 +201,9 @@ class Dashboard:
                     raise Conflict("A region researcher is already running; open its log first")
                 if any(r["kind"] == "preflight" for r in live):
                     raise Conflict("Wait for the setup check before starting region research")
-            elif any(r["kind"] not in {"focused", "submission", "region"} for r in live) or coordinator_busy(self.root):
+            elif any(r["kind"] not in {"focused", "submission", "region", "donor"} for r in live) or coordinator_busy(self.root):
                 raise Conflict("A factory or setup check is already running")
-            if kind not in {"factory", "preflight", "focused", "submission", "region"}:
+            if kind not in {"factory", "preflight", "focused", "submission", "region", "donor"}:
                 raise ValueError("Unknown run type")
             options = {"workers": integer(body.get("workers", 2), "Workers", 1, 4),
                        "max_tasks": integer(body.get("max_tasks", 8), "Attempt budget", 1, 1000),
@@ -199,11 +216,29 @@ class Dashboard:
                 options["weekly_remaining_min"] = integer(
                     body["weekly_remaining_min"], "Weekly remaining limit", 0, 100,
                 )
-            if kind != 'submission':
+            if kind not in {'submission', 'donor'}:
                 available = {u["name"] for u in self.snapshot(fresh=True)["units"] if u["inventory_functions"]
                              and u["name"] != "redhot/snd_seq2"}
                 if kind != "region" and options["unit"] is not None and options["unit"] not in available:
-                    raise ValueError("Choose a supported ProDG C unit")
+                    raise ValueError("Choose a supported C unit")
+            if kind == "donor":
+                from harness.donor_sources import donor_units
+                from harness.agent_roles import load_role
+                if options['unit'] not in donor_units(self.root):
+                    raise ValueError('Choose an SDK unit with an assigned CodeWarrior profile')
+                identity = body.get('donor_snapshot')
+                if not isinstance(identity, str) or not re.fullmatch('[a-f0-9]{64}', identity):
+                    raise ValueError('Start donor imports from the host dashboard to snapshot the local MKDD checkout')
+                if not (self.root/'scratch/donor-snapshots'/identity/'snapshot.json').is_file():
+                    raise ValueError('The local MKDD snapshot is unavailable in the VM')
+                mode = body.get('mode', 'import')
+                if mode not in {'scan', 'import'}:
+                    raise ValueError('Choose scan or import mode')
+                role = load_role(self.root, 'donor_importer')
+                options.update(donor_snapshot=identity, mode=mode,
+                               max_functions=integer(body.get('max_functions', 8), 'Import limit', 1, 32),
+                               agent_timeout_seconds=integer(body.get('agent_timeout_seconds', 1200), 'Shared import time limit', 60, 3600),
+                               model=role.get('model'), reasoning_effort=role.get('model_reasoning_effort'))
             if kind == "submission":
                 from harness.submission import validate_input
                 submitted = validate_input(body)
@@ -214,7 +249,7 @@ class Dashboard:
                 registered = any(e.unit == options['unit'] and e.name == options['function']
                     for e in load_function_replacements(self.root/'config/GVJE08/functions.json'))
                 if registered:
-                    raise ValueError('Choose an unfinished ProDG inventory function')
+                    raise ValueError('Choose an unfinished supported C inventory function')
             if kind == "focused":
                 from harness.agent_roles import load_role
                 role = load_role(self.root, "decomp_focus")
@@ -242,7 +277,9 @@ class Dashboard:
             run_id = uuid.uuid4().hex
             directory = run_directory(self.root, run_id)
             directory.mkdir(parents=True)
-            record = {"id": run_id, "kind": kind, "options": options, "status": "starting", "created_at": utc_now()}
+            record = {"id": run_id, "kind": kind, "options": options,
+                      "status": "queued" if kind == "factory" else "starting",
+                      "created_at": datetime.now(timezone.utc).isoformat(timespec="microseconds")}
             if Path("/proc/sys/kernel/random/boot_id").exists():
                 record.update(execution="vm", boot_id=Path("/proc/sys/kernel/random/boot_id").read_text().strip())
             if kind == "focused":
@@ -287,6 +324,15 @@ class Dashboard:
         detail = {**record, "log": current_run_log(text_file(directory / "output.log", 60000, tail=True))}
         if record['kind'] == 'submission':
             detail['byte_check'] = read_json(directory/'byte-check.json')
+        if record['kind'] == 'donor':
+            detail['donor_scan'] = read_json(directory/'scan.json')
+            detail['donor_result'] = read_json(directory/'import.json')
+            detail['donor_review'] = read_json(directory/'review.json')
+            detail['donor_imported'] = read_json(directory.with_name(directory.name+'-names')/'imported.json') or read_json(directory/'imported.json')
+            phase = read_json(directory/'pipeline.json').get('stage')
+            if phase in {'adapting donor C', 'reviewing donor imports'}:
+                events = 'import.events.jsonl' if phase == 'adapting donor C' else 'review.events.jsonl'
+                detail['log'] += '\n' + events + '\n' + text_file(directory/events, 16000, tail=True)
         if record["kind"] == "region":
             slug = record["options"]["unit"].replace("/", "_") + "-" + run_id[:8]
             report = self.root / "research/regions" / slug / "report.md"
@@ -305,9 +351,13 @@ class Dashboard:
             return self.vm.request("stop", body)
         with self.lock:
             record = self.get_run(body.get("id"))
-            if record["kind"] not in {"factory", "focused", "submission", "region"} or record["status"] not in {"starting", "running"}:
+            if record["kind"] not in {"factory", "focused", "submission", "region", "donor"} or record["status"] not in {"queued", "starting", "running"}:
                 raise Conflict("No active factory run to stop")
             (run_directory(self.root, record["id"]) / "stop").touch()
+            if record["status"] == "queued":
+                return {"message": "Cancellation requested. A waiting batch exits without starting agents."}
+            if record['kind'] == 'donor':
+                return {'message': 'Stop requested. The current phase will finish; candidates are preserved before integration.'}
             return {"message": "Stop requested. The current research phase will finish; its proposal is preserved."
                     if record["kind"] == "region" else "Stop requested. The current batch and verification will finish first."}
 
@@ -318,25 +368,38 @@ class Dashboard:
             return result
         with self.lock:
             if action == "release":
-                # A deferred review request does not change queue/source ownership
-                # and can safely be written while a factory owns the coordinator.
                 from harness.review_recovery import review_retry_available, queue_review_retry
-                queue = Queue(default_db(self.root))
-                try:
-                    unit, name = body.get("unit"), body.get("function")
-                    row = queue.get(unit, name)
-                    if review_retry_available(self.root, row):
-                        linked = queue.connection.execute("""
-                            SELECT 1 FROM task_blockers l JOIN blockers b ON b.key = l.blocker_key
-                            WHERE l.unit = ? AND l.function = ? AND b.status = 'open'
-                        """, (unit, name)).fetchone()
-                        if linked:
-                            raise Conflict("Resolve this function's shared blocker before retrying review")
-                        result = queue_review_retry(self.root, row)
-                        self.cached = None
-                        return result
-                finally:
-                    queue.close()
+                from harness.source_lock import source_lock
+                # Release only this blocked task. Source locking and an immediate
+                # transaction protect it against concurrent reservations/integration.
+                with source_lock(self.root):
+                    task = next((f for f in self.snapshot(fresh=True)["functions"]
+                                 if f["unit"] == body.get("unit") and f["name"] == body.get("function")), None)
+                    if not task or task["status"] != "blocked" or not task["in_inventory"]:
+                        raise Conflict("Only blocked inventory functions can be returned to the queue; refresh this function")
+                    queue = Queue(default_db(self.root))
+                    try:
+                        with queue.connection:
+                            queue.connection.execute("BEGIN IMMEDIATE")
+                            unit, name = task["unit"], task["name"]
+                            row = queue.get(unit, name)
+                            if row["status"] != "blocked" or row["focused_run_id"]:
+                                raise Conflict("This function is already assigned or its status changed; refresh it")
+                            linked = queue.connection.execute("""
+                                SELECT 1 FROM task_blockers l JOIN blockers b ON b.key = l.blocker_key
+                                WHERE l.unit = ? AND l.function = ? AND b.status = 'open'
+                            """, (unit, name)).fetchone()
+                            if linked:
+                                raise Conflict("Resolve this function's shared blockers before returning it to the queue")
+                            if review_retry_available(self.root, row):
+                                result = queue_review_retry(self.root, row)
+                            else:
+                                queue.release(unit, name, reason="Released from local dashboard")
+                                result = {"message": "Function returned to the queue with its saved candidate and attempt history"}
+                    finally:
+                        queue.close()
+                self.cached = None
+                return result
             if self.active():
                 raise Conflict("Wait for the current run to finish before changing the queue")
             with coordinator_lock(self.root):
@@ -344,24 +407,6 @@ class Dashboard:
                 try:
                     if action == "sync":
                         result = {"discovered": queue.sync(self.root)}
-                    elif action == "release":
-                        unit, name = body.get("unit"), body.get("function")
-                        task = next((f for f in self.snapshot(fresh=True)["functions"] if f["unit"] == unit and f["name"] == name), None)
-                        if not task or task["status"] != "blocked" or not task["in_inventory"]:
-                            raise ValueError("Only blocked inventory functions can be returned to the queue")
-                        row = queue.get(unit, name)
-                        if row["status"] != "blocked":
-                            raise Conflict("Task status changed; refresh and try again")
-                        open_keys = {b["key"] for b in queue.blockers() if b["status"] == "open"}
-                        if open_keys & set(task["dependencies"]):
-                            raise Conflict("Resolve this function's shared blockers first")
-                        from harness.review_recovery import review_retry_available
-                        if review_retry_available(self.root, row):
-                            queue.retry_review(self.root, unit, name)
-                            result = {"message": "Saved match queued for review; no new decomp attempt is needed"}
-                        else:
-                            queue.release(unit, name, reason="Released from local dashboard")
-                            result = {"message": "Function returned to the queue"}
                     elif action == "resolve":
                         key, evidence = body.get("key"), body.get("evidence")
                         if not isinstance(key, str) or not isinstance(evidence, str) or not evidence.strip():
