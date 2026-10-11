@@ -1820,6 +1820,15 @@
       }
     }
   },
+  "game/entity_lookup": {
+    "functions": {
+      "fn_8011C894": {
+        "source": "src/game/entity_lookup.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
   "audio/aux_effects_front": {
     "functions": {
       "fn_8011FF98": {
