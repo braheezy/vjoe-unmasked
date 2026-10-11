@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "unit",
+    "summary",
+    "segments"
+  ],
+  "properties": {
+    "unit": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "unit",
+          "start",
+          "end",
+          "category",
+          "confidence",
+          "factory_ready",
+          "probe_function",
+          "evidence",
+          "reason"
+        ],
+        "properties": {
+          "unit": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "game_c",
+              "game_cpp",
+              "runtime",
+              "sdk",
+              "middleware",
+              "unknown"
+            ]
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "factory_ready": {
+            "type": "boolean"
+          },
+          "probe_function": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

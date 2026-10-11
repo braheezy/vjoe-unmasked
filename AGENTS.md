@@ -207,3 +207,30 @@ timeout; review/provider failures preserve matches for review rather than spendi
 another matching attempt. The dashboard reports matched, integrated, and remaining
 blocked counts. Only one dedicated session runs at once, beside the ordinary batch.
 
+## Dashboard region preparation
+
+The Regions view inventories unknown containers and named modules outside the
+function factory. `region` dashboard runs invoke `region_researcher` with the
+identification skill, with a default 60-minute research budget, separate from
+matching batches. The researcher produces a durable report and structured text
+split proposal in `research/regions/<unit>_<session>/`. It never edits canonical
+source, compiler decisions, or splits itself. Every proposed game C segment needs
+representative ProDG 3.9.3 -O3 evidence and a nontrivial exact scratch probe; the
+harness recompiles probes and `region_reviewer` independently assesses boundaries,
+names, language/compiler assumptions, and factory admission.
+
+After review, `harness/regions.py` waits for the coordinator and dedicated claims,
+changes text ownership only, retains data ownership, validates exact function
+coverage, and generates INCLUDE_ASM source/snippets for supported new units. It
+requires the existing and changed native DOL comparisons and original DOL checksum
+before syncing their factory tasks. Existing scaffold, source, task history,
+replacement manifests, compiler pin, and symbol identities cannot be overwritten
+by this workflow; portions needing migration must receive separate work. Unknown,
+C++, runtime/SDK, and unsupported middleware portions retain explicit research
+dispositions and stay outside the game C lane. Reports, proposals, logs, proofs,
+and private research checkouts survive unsuccessful or stopped sessions.
+
+Promotion journals cover split/source and inventory changes. Every coordinator
+recovers interrupted region promotions under the source lock before proceeding;
+newer user edits or task attempts prevent automatic rollback. No nested agents
+are permitted. One researcher may run alongside a batch and a dedicated attempt.

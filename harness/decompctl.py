@@ -176,6 +176,13 @@ def coordinator_lock(root: Path):
         except BlockingIOError as error:
             raise RuntimeError("another coordinator owns this repository; wait for it to finish") from error
         try:
+            pending = list((root / "build/GVJE08/harness/dashboard/runs").glob("*/region-transaction.json"))
+            if pending:
+                from harness.regions import recover_transaction
+                from harness.source_lock import source_lock
+                with source_lock(root):
+                    for marker in pending:
+                        recover_transaction(root, marker.parent)
             yield
         finally:
             fcntl.flock(stream, fcntl.LOCK_UN)
