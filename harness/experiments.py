@@ -114,7 +114,11 @@ def save_checkpoint(root: Path, row: Any) -> Path | None:
 def attempt_history(root: Path, unit: str, function: str, *, before: int | None = None) -> list[dict]:
     directory = artifacts(root, unit, function)
     history = []
-    for path in directory.glob("attempt-*.result.json"):
+    directories = [directory]
+    # Receipts retain their original identity; SDK renames do not erase history.
+    aliases = read_json(root / 'config/GVJE08/symbol_aliases.json')
+    directories.extend(artifacts(root, unit, old) for old, current in aliases.items() if current == function and old != function)
+    for path in (p for d in directories for p in d.glob("attempt-*.result.json")):
         try:
             attempt = int(path.name.split("-")[1].split(".")[0])
         except ValueError:
@@ -124,7 +128,7 @@ def attempt_history(root: Path, unit: str, function: str, *, before: int | None 
         result = read_json(path)
         if not result:
             continue
-        review = read_json(directory / f"attempt-{attempt}.review.json")
+        review = read_json(path.parent / f"attempt-{attempt}.review.json")
         history.append({"attempt": attempt, **classify_result(result),
                         "review": review, "result_path": str(path)})
     return sorted(history, key=lambda entry: entry["attempt"])
@@ -142,6 +146,7 @@ def best_candidate(root: Path, row: Any) -> tuple[Path, dict] | None:
     for path in artifacts(root, unit, function).glob("attempt-*.checkpoint/scratch/**/experiments/*/result.json"):
         record = read_json(path)
         if (record.get("unit") != unit or record.get("function") != function
+                or record.get("compiler", "prodg") != row["compiler"]
                 or record.get("compiler_version") != row["version"]
                 or record.get("target_sha256") != digest(target)
                 or record.get("status") not in {"match", "diff"}):

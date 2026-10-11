@@ -51,9 +51,15 @@ to produce a byte-exact C replacement and a useful evidence record.
   commands let you test explicit hypotheses and bounded local permutations.
   Use one compiler job within your matching slot, preserve improved candidates
   and evidence, and return to the ordinary scratch byte check before promotion.
-- The selected game C configuration is `config/GVJE08/compiler.json`. The
+- Compiler profiles and unit assignments are in `config/GVJE08/compiler.json`. The
   context includes the exact `compiler_flags`; the scratch helper and canonical
   integration use the same settings. Keep them fixed during ordinary matching.
+- Use the supplied compiler family/version/flags for this unit. Established game
+  C uses ProDG; assigned Dolphin SDK units use CodeWarrior. The scratch and
+  promotion commands select the unit profile automatically. For SDK functions,
+  consult `research/sdk/mkdd-comparison/README.md` and the imported source provenance
+  before reconstructing library routines. Never assume a donor pattern-only result
+  is exact: every relocation must be resolved and every byte compared.
 - Treat prior results and similarity scores as search evidence. Recompile and
   compare against the current linked asm bytes before declaring a match.
 - Preserve existing helper declarations, including parameter order. Matching

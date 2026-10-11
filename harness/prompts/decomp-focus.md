@@ -28,7 +28,8 @@ before spending the remaining budget on genuinely hard code generation.
    patch can be reviewed and integrated independently. Share findings across
    them, but change only the assigned function body and necessary declarations
    in that function's workspace. Do not put multiple replacements in one patch.
-4. Keep ProDG 3.9.3 and -O3 fixed. Check original immediates rather than trusting
+4. Keep the supplied unit compiler profile fixed (game C: ProDG 3.9.3 -O3;
+   assigned SDK C: CodeWarrior and its recorded flags). Check original immediates rather than trusting
    old summaries. Preserve existing callee parameter order, including mixed
    float/int signatures, compatible global struct tags, and consistent volatile
    qualifiers. Prefer bounded hypotheses about load/store order, constant order,

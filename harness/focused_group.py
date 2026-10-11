@@ -19,6 +19,7 @@ from harness.decompctl import (
 from harness.experiments import restore_checkpoint, event_usage, read_json
 from harness.focused import publish, recover
 from harness.source_lock import source_lock
+from harness.review_recovery import review_diagnostic
 from tools.decomp_progress import atomic_json
 
 
@@ -58,7 +59,7 @@ def check_submission(root, row, directory, *, function_only=False):
     # Read the immutable session baseline, not a worker-edited compiler manifest.
     manifest = read_json(directory / 'baseline-manifest.json')
     entry = manifest.setdefault(unit, {}).setdefault('functions', {})
-    entry[function] = dict(source=f'src/{unit}.c', compiler='prodg', version=row['version'])
+    entry[function] = dict(source=f'src/{unit}.c', compiler=row['compiler'], version=row['version'])
     path = directory / f'{function}-attempt-{row["attempts"]}.check-manifest.json'
     atomic_json(path, manifest)
     log = path.with_suffix('.log')
@@ -96,7 +97,7 @@ def match_pass(root, private, record, number, directory):
                     private.connection.execute("UPDATE tasks SET status='ready' WHERE unit=? AND function=?",
                                                (unit, name))
                 row = private.claim(unit=unit, function=name, owner=owner,
-                                    worktree_root=default_worktree_root(root), compiler='prodg',
+                                    worktree_root=default_worktree_root(root), compiler=row['compiler'],
                                     allow_blocked_dependencies=True)
                 rows.append(row)
                 workspace = create_worker_workspace(root, row)
@@ -133,7 +134,8 @@ def match_pass(root, private, record, number, directory):
                     timeout=options['agent_timeout_seconds'], check=False)
                 code = completed.returncode
                 if code:
-                    issue = f'Dedicated group agent exited {code}; preserved partial results'
+                    diagnostic = review_diagnostic(events)
+                    issue = f'Dedicated group agent exited {code}: {diagnostic or "no structured result"}; preserved partial results'
             except subprocess.TimeoutExpired:
                 issue = 'Shared pass time limit reached; preserved candidates and partial results'
         final = read_json(output)
@@ -168,6 +170,8 @@ def match_pass(root, private, record, number, directory):
         atomic_json(directory/f'pass-{number}.usage.json', event_usage(events))
         if issue:
             print(issue, flush=True)
+        if code:
+            atomic_json(directory/f'pass-{number}.failure.json', dict(task=unit, stage='Dedicated matching', message=issue))
         return len(rows)
     finally:
         # Archive even a setup/provider failure before releasing these task claims.
@@ -235,6 +239,10 @@ def execute_group(root, record):
             stage('matching group')
             summary['dispatched'] += match_pass(root, private, record, number, directory)
             summary['passes'] += 1
+            failure = read_json(directory/f'pass-{number}.failure.json')
+            if failure:
+                summary['failures'].append(failure)
+                break
             stage('reviewing matches')
             for name in names:
                 row = private.get(unit,name)
@@ -308,7 +316,7 @@ def execute_group(root, record):
             'passed' if summary['integrated_this_run'] else
             'pending integration' if any(private.get(unit,n)['status']=='submitted' for n in names) else 'blocked')
         if summary['failures']:
-            summary['failure'] = dict(summary['failures'][0], stage='Integration')
+            summary['failure'] = dict(summary['failures'][0], stage=summary['failures'][0].get('stage', 'Integration'))
         return 1 if summary['failures'] else 0
     except Exception as error:
         summary.update(final_check='failed',failure=dict(task=unit,stage='Dedicated unblock group',

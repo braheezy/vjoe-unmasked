@@ -165,7 +165,9 @@ def prepare_review_workspace(args, root, queue, row):
 def review_diagnostic(events):
     """Surface the provider/process error instead of just a missing receipt."""
     try:
-        tail = events.read_text()[-16000:]
+        with events.open("rb") as stream:
+            stream.seek(max(0, events.stat().st_size - 16000))
+            tail = stream.read().decode(errors="replace")
     except OSError:
         return None
     for line in reversed(tail.splitlines()):

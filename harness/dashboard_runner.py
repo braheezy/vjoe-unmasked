@@ -7,9 +7,11 @@ import os
 import re
 import subprocess
 import sys
+import time
+from contextlib import ExitStack, contextmanager
 from pathlib import Path
 
-from harness.decompctl import utc_now
+from harness.decompctl import CoordinatorBusy, coordinator_lock, utc_now
 from harness.decompctl import in_build_vm
 from harness.experiments import read_json
 from tools.decomp_progress import atomic_json
@@ -20,6 +22,8 @@ def run_directory(root: Path, run_id: str) -> Path:
 
 
 def build_command(root: Path, record: dict) -> list[str]:
+    if record['kind'] == 'donor':
+        return [sys.executable, '-u', '-m', 'harness.donor_session', '--root', str(root), '--run-id', record['id']]
     if record['kind'] == 'submission':
         return [sys.executable, '-u', '-m', 'harness.submission', '--root', str(root), '--run-id', record['id']]
     if record["kind"] == "region":
@@ -56,10 +60,43 @@ def final_summary(log: str) -> dict | None:
     return None
 
 
-def failure_detail(log: str) -> dict | None:
+def failure_detail(log: str, root: Path | None = None) -> dict | None:
     """Recover a useful failure description from older, unstructured run logs."""
     failures = list(re.finditer(r"decompctl: integration failed for ([^:\n]+): ([^\n]+)", log))
     if not failures:
+        # Worker JSON receipts point to archived provider events. Restrict reads
+        # to this repository's artifact directory, including for old run logs.
+        from harness.review_recovery import review_diagnostic
+        decoder = json.JSONDecoder()
+        for match in reversed(list(re.finditer(r"(?m)^\{", log))):
+            try:
+                entry, _ = decoder.raw_decode(log[match.start():])
+            except ValueError:
+                continue
+            if not isinstance(entry, dict) or not entry.get("task"):
+                continue
+            if entry.get("failure"):
+                return entry["failure"]
+            if root is None or entry.get("status") not in {"blocked", "review_retry_pending"}:
+                continue
+            review = bool(entry.get("review"))
+            saved = entry.get("review") or entry.get("result")
+            if not isinstance(saved, str):
+                continue
+            receipt = Path(saved)
+            if not receipt.is_absolute():
+                receipt = root / receipt
+            allowed = (root / "build/GVJE08/harness/artifacts").resolve()
+            if not receipt.resolve().is_relative_to(allowed):
+                continue
+            events = receipt.with_name(receipt.name.replace(
+                ".review.json" if review else ".result.json",
+                ".review.events.jsonl" if review else ".events.jsonl"))
+            if not events.resolve().is_relative_to(allowed):
+                continue
+            diagnostic = review_diagnostic(events)
+            if diagnostic:
+                return dict(task=entry["task"], stage="Review" if review else "Matching", message=diagnostic)
         return None
     failure = failures[-1]
     preceding = log[:failure.start()]
@@ -74,16 +111,75 @@ def failure_detail(log: str) -> dict | None:
             "diagnostic": diagnostic}
 
 
+class BatchCancelled(Exception):
+    pass
+
+
+@contextmanager
+def batch_admission(root: Path, record: dict):
+    """Wait in dashboard submission order, then hold the real coordinator lock.
+
+    Passing the acquired descriptor into decompctl closes the gap between seeing
+    an idle coordinator and launching a child. External CLI runs use this same
+    lock, so no agents or preflight work start while another coordinator owns it.
+    """
+    from harness.dashboard import Dashboard
+    dashboard = Dashboard(root)
+    stop = run_directory(root, record["id"]) / "stop"
+    order = (record["created_at"], record["id"])
+    while True:
+        if stop.exists():
+            raise BatchCancelled()
+        earlier = any(
+            r["kind"] in {"factory", "preflight"}
+            and r["status"] in {"queued", "starting", "running"}
+            and (r["created_at"], r["id"]) < order
+            and not (r["status"] == "queued" and r["stop_requested"])
+            for r in dashboard.runs()
+        )
+        if not earlier:
+            with ExitStack() as stack:
+                try:
+                    descriptor = stack.enter_context(coordinator_lock(root))
+                except CoordinatorBusy:
+                    pass
+                else:
+                    if stop.exists():
+                        raise BatchCancelled()
+                    yield descriptor
+                    return
+        time.sleep(2)
+
+
 def execute(root: Path, run_id: str) -> int:
     directory = run_directory(root, run_id)
     path = directory / "run.json"
     record = read_json(path)
-    record.update(pid=os.getpid(), status="running", started_at=utc_now())
+    record.update(pid=os.getpid(), status="queued" if record["kind"] == "factory" else "running")
+    if record["kind"] != "factory":
+        record["started_at"] = utc_now()
     atomic_json(path, record)
+    cancelled = False
     with (directory / "output.log").open("ab", buffering=0) as log:
         try:
-            result = subprocess.run(build_command(root, record), cwd=root, stdout=log, stderr=subprocess.STDOUT)
+            with ExitStack() as stack:
+                command = build_command(root, record)
+                inherited = ()
+                if record["kind"] == "factory":
+                    log.write(b"Batch queued. Waiting for earlier batches and the active coordinator; no agents started.\n")
+                    descriptor = stack.enter_context(batch_admission(root, record))
+                    inherited = (descriptor,)
+                    command.extend(["--coordinator-fd", str(descriptor)])
+                    record.update(status="running", started_at=utc_now())
+                    atomic_json(path, record)
+                    log.write(b"Coordinator available. Starting batch.\n")
+                result = subprocess.run(command, cwd=root, stdout=log, stderr=subprocess.STDOUT,
+                                        pass_fds=inherited)
             code = result.returncode
+        except BatchCancelled:
+            cancelled = True
+            code = 0
+            log.write(b"Queued batch cancelled. No agents started.\n")
         except Exception as error:
             log.write(f"Could not run factory: {error}\n".encode())
             code = 1
@@ -92,8 +188,11 @@ def execute(root: Path, run_id: str) -> int:
         log.seek(max(0, (directory / "output.log").stat().st_size - 200000))
         output = log.read().decode(errors="replace")
         summary = final_summary(output)
+    if cancelled:
+        summary = {"final_check": "not started", "stopped": True,
+                   "stop_reason": "cancelled before start", "dispatched": 0, "integrated_this_run": 0}
     if code and summary and not summary.get("failure"):
-        summary["failure"] = failure_detail(output)
+        summary["failure"] = failure_detail(output, root)
     if code and record["kind"] in {"focused", "submission"}:
         from harness.focused import recover
         recover(root,run_id,record["options"]["unit"],record["options"].get("function"))

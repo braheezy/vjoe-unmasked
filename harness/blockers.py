@@ -173,7 +173,16 @@ def private_workspace(root, workspace):
     for name in ("tools", "native-tools"):
         source = root / "build" / name
         if source.exists():
-            (workspace / "build" / name).symlink_to(source, target_is_directory=True)
+            # Ninja may refresh download targets after a new source snapshot.
+            # Never let that overwrite a shared compiler or running executable.
+            shutil.copytree(source, workspace / "build" / name)
+    ninja_log = root / "build/.ninja_log"
+    if ninja_log.exists():
+        shutil.copy2(ninja_log, workspace / "build/.ninja_log")
+    for output in ("native-tools/dtk", "native-tools/wibo", "tools/compilers"):
+        target = workspace / "build" / output
+        if target.exists():
+            target.touch()
     source = root / "build/GVJE08"
     if source.exists():
         shutil.copytree(source, workspace / "build/GVJE08",
@@ -374,7 +383,7 @@ def verify_fix(args, root, db_path, job):
         if not current or current["status"] != "open" or current["generation"] != job["generation"]:
             raise ValueError("Blocker changed while its fix was under review")
         tasks = affected_tasks(queue, job["blocker_key"])
-        if not tasks or any(t["compiler"] != "prodg" or not t["checkpoint_path"] for t in tasks):
+        if not tasks or any(t["compiler"] not in {"prodg", "mwcc"} or not t["checkpoint_path"] for t in tasks):
             raise ValueError("Independent verification requires preserved candidates in the supported compiler lane")
         if not read_result(directory / "review.json", job["blocker_key"], review=True)["approved"]:
             raise ValueError("Blocker proposal has no independent approval")
@@ -384,7 +393,9 @@ def verify_fix(args, root, db_path, job):
         private_workspace(root, workspace)
         write_changes(workspace, changes)
         with (directory / "verification.log").open("w") as log:
-            def check(command, cwd=workspace):
+            candidate_checks = []
+
+            def check(command, cwd=workspace, *, allow_diff=False):
                 log.write("$ " + " ".join(map(str, command)) + "\n")
                 log.flush()
                 remaining = deadline - time.monotonic()
@@ -394,13 +405,35 @@ def verify_fix(args, root, db_path, job):
                                               stdout=log, stderr=subprocess.STDOUT,
                                               timeout=remaining,
                                               abort_event=getattr(args, "_abort_event", None))
-                if completed.returncode:
+                if completed.returncode and not (allow_diff and completed.returncode == 1):
                     raise ValueError(f"Verification failed ({completed.returncode}): {' '.join(map(str, command))}")
+                return completed.returncode
 
             for task in tasks:
                 restore_candidate(root, task, workspace)
-                check([sys.executable, "tools/decomp_function.py", "try", task["unit"], task["function"]])
-                check([sys.executable, "tools/decomp_function.py", "promote", task["unit"], task["function"]])
+                experiments = workspace / 'scratch' / task['unit'] / task['function'] / 'experiments'
+                previous = set(experiments.glob('*/result.json'))
+                code = check([sys.executable, "tools/decomp_function.py", "try", task["unit"], task["function"]],
+                             allow_diff=current['kind'] == 'types')
+                fresh = set(experiments.glob('*/result.json')) - previous
+                if len(fresh) != 1:
+                    raise ValueError('Candidate recheck did not produce one fresh compiler receipt')
+                receipt_path = fresh.pop()
+                receipt = json.loads(receipt_path.read_text())
+                if receipt.get('error') or not (receipt_path.parent / 'actual.bin').is_file():
+                    raise ValueError('Candidate still fails compilation or relocation after the type correction')
+                saved_receipt = directory / 'verification-candidates' / task['unit'] / task['function'] / receipt_path.parent.name
+                saved_receipt.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copytree(receipt_path.parent, saved_receipt)
+                candidate_checks.append(dict(unit=task['unit'], function=task['function'],
+                    matched=code == 0, receipt=str(saved_receipt / 'result.json'),
+                    actual_size=receipt.get('actual_size'), expected_size=receipt.get('expected_size'),
+                    mismatched_bytes=receipt.get('mismatched_bytes')))
+                if code == 0:
+                    check([sys.executable, "tools/decomp_function.py", "promote", task["unit"], task["function"]])
+                else:
+                    log.write('Type correction compiled successfully; remaining DIFF is unpromoted codegen work.\n')
+                    log.flush()
             check([sys.executable, "tools/check_replacements.py"])
             check([sys.executable, "tools/check_replacement_bytes.py"])
             check([sys.executable, "tools/build.py", "build"])
@@ -426,12 +459,15 @@ def verify_fix(args, root, db_path, job):
             check([sys.executable, "tools/build.py", "build"], root)
             if hashlib.sha1((root / "build/GVJE08/main.dol").read_bytes()).hexdigest() != EXPECTED_DOL_SHA1:
                 raise ValueError("Canonical DOL checksum mismatch")
+        matches = sum(item['matched'] for item in candidate_checks)
         evidence = (f"{read_result(directory / 'specialist.json', job['blocker_key'])['summary']} "
-                    f"Independent review approved. {len(tasks)} preserved candidates passed exact scratch "
-                    f"and promoted-source checks; private and canonical full DOL SHA1 {EXPECTED_DOL_SHA1}. "
+                    f"Independent review approved. {matches}/{len(tasks)} preserved candidates passed exact scratch "
+                    f"and promoted-source checks; {len(tasks)-matches} compiled with remaining codegen DIFF and were not promoted. "
+                    f"All registered replacements passed; private and canonical full DOL SHA1 {EXPECTED_DOL_SHA1}. "
                     f"Evidence: {directory}")
         # Do not silently release newly reported candidates that were not checked.
         atomic_json(directory / "verified.json", dict(dol_sha1=EXPECTED_DOL_SHA1,
+                    candidate_checks=candidate_checks,
                     functions=[f"{t['unit']}/{t['function']}" for t in tasks],
                     files={str(p): hashlib.sha256(data).hexdigest() if data is not None else None
                            for p, data in changes.items()}))

@@ -41,7 +41,7 @@ from harness.experiments import (
     best_candidate, classify_result, event_usage, restore_checkpoint, save_checkpoint,
 )
 from tools.decomp_progress import atomic_json
-from tools.compiler_config import DEFAULT_PRODG_VERSION, prodg_flags
+from tools.compiler_config import DEFAULT_PRODG_VERSION, compiler_settings, SUPPORTED_COMPILERS
 from harness.weekly_budget import WeeklyBudget
 from harness.agent_roles import role_arguments
 from harness.review_recovery import review_retry_available, prepare_review_workspace, review_diagnostic
@@ -56,6 +56,16 @@ UNIT_DEFAULTS = {
     # ProDG C worker until a dedicated adapter is added.
     "redhot/snd_seq2": ("unclassified", ""),
 }
+
+
+def unit_compiler(unit: str) -> tuple[str, str]:
+    if unit in UNIT_DEFAULTS:
+        return UNIT_DEFAULTS[unit]
+    try:
+        settings = compiler_settings(unit)
+        return settings["compiler"], settings["version"]
+    except ValueError:
+        return "unclassified", ""
 
 
 def utc_now() -> str:
@@ -165,27 +175,42 @@ def default_artifact_root(root: Path) -> Path:
     return root / "build" / VERSION / "harness" / "artifacts"
 
 
+class CoordinatorBusy(RuntimeError):
+    pass
+
+
 @contextmanager
-def coordinator_lock(root: Path):
+def coordinator_lock(root: Path, *, inherited_fd: int | None = None):
     """One factory or manual integrator may modify the canonical build at a time."""
     path = root / "build" / VERSION / "harness" / "coordinator.lock"
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a+") as stream:
+    with (path.open("a+") if inherited_fd is None else os.fdopen(os.dup(inherited_fd), "a+")) as stream:
+        if not os.path.samestat(os.fstat(stream.fileno()), path.stat()):
+            raise ValueError("Inherited coordinator lock belongs to another repository")
         try:
             fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError as error:
-            raise RuntimeError("another coordinator owns this repository; wait for it to finish") from error
+            raise CoordinatorBusy("another coordinator owns this repository; wait for it to finish") from error
         try:
-            pending = list((root / "build/GVJE08/harness/dashboard/runs").glob("*/region-transaction.json"))
-            if pending:
+            runs = root / "build/GVJE08/harness/dashboard/runs"
+            pending = list(runs.glob("*/region-transaction.json"))
+            donor_pending = list(runs.glob("*/donor-transaction.json"))
+            if pending or donor_pending:
                 from harness.regions import recover_transaction
                 from harness.source_lock import source_lock
                 with source_lock(root):
                     for marker in pending:
                         recover_transaction(root, marker.parent)
-            yield
+                    if donor_pending:
+                        from harness.donor_session import recover_transaction as recover_donor
+                        for marker in donor_pending:
+                            recover_donor(root, marker.parent)
+            yield stream.fileno()
         finally:
-            fcntl.flock(stream, fcntl.LOCK_UN)
+            # A dashboard runner keeps its lock through the child process exit.
+            # The child must not unlock their shared open file description.
+            if inherited_fd is None:
+                fcntl.flock(stream, fcntl.LOCK_UN)
 
 
 def check_writable_directory(path: Path) -> None:
@@ -354,9 +379,7 @@ def load_discovered_tasks(root: Path) -> list[dict[str, Any]]:
         unit = relative.parent.as_posix()
         function = asm_path.stem
         replacement = replacement_by_name.get((unit, function))
-        default_compiler, default_version = UNIT_DEFAULTS.get(
-            unit, ("prodg", DEFAULT_PRODG_VERSION)
-        )
+        default_compiler, default_version = unit_compiler(unit)
         tasks.append(
             {
                 "unit": unit,
@@ -535,9 +558,11 @@ class Queue:
             if function:
                 clauses.append("function = ?")
                 values.append(function)
-            if compiler:
+            if compiler and compiler != "auto":
                 clauses.append("compiler = ?")
                 values.append(compiler)
+            else:
+                clauses.append("compiler IN ('prodg', 'mwcc')")
             where = " AND ".join(clauses)
             row = self.connection.execute(
                 f"SELECT * FROM tasks WHERE {where} ORDER BY attempts, size, function LIMIT 1",
@@ -669,7 +694,7 @@ class Queue:
             cursor = self.connection.execute("""
                 UPDATE tasks SET status = 'ready', owner = NULL, claimed_at = NULL,
                     updated_at = ?
-                WHERE status = 'blocked' AND compiler = 'prodg'
+                WHERE status = 'blocked' AND compiler IN ('prodg', 'mwcc')
                     AND (? IS NULL OR unit = ?)
                     AND failure_kind IN ('codegen', 'timeout')
                     AND checkpoint_path IS NOT NULL AND length(trim(next_experiment)) > 0
@@ -860,7 +885,9 @@ class Queue:
         if unit:
             clauses.append("unit = ?")
             values.append(unit)
-        if compiler:
+        if compiler == "auto":
+            clauses.append("compiler IN ('prodg', 'mwcc')")
+        elif compiler:
             clauses.append("compiler = ?")
             values.append(compiler)
         where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
@@ -874,7 +901,7 @@ class Queue:
 
     def dispatchable_count(self, unit: str | None) -> int:
         return self.connection.execute("""
-            SELECT COUNT(*) FROM tasks WHERE status = 'ready' AND compiler = 'prodg'
+            SELECT COUNT(*) FROM tasks WHERE status = 'ready' AND compiler IN ('prodg', 'mwcc')
                 AND (? IS NULL OR unit = ?)
                 AND NOT EXISTS (SELECT 1 FROM task_blockers t JOIN blockers b ON b.key = t.blocker_key
                                 WHERE t.unit = tasks.unit AND t.function = tasks.function
@@ -906,7 +933,9 @@ class Queue:
 
 def row_context(root: Path, row: sqlite3.Row) -> dict[str, Any]:
     commands = []
-    if row["compiler"] == "prodg":
+    settings = None
+    if row["compiler"] in SUPPORTED_COMPILERS:
+        settings = compiler_settings(row["unit"], compiler=row["compiler"], version=row["version"])
         commands = [
             f"python3 tools/decomp_function.py init {row['unit']} {row['function']}",
             f"python3 tools/decomp_function.py try {row['unit']} {row['function']} --version {row['version']}",
@@ -920,7 +949,8 @@ def row_context(root: Path, row: sqlite3.Row) -> dict[str, Any]:
         "kind": row["kind"],
         "compiler": row["compiler"],
         "compiler_version": row["version"],
-        "compiler_flags": prodg_flags() if row["compiler"] == "prodg" else [],
+        "compiler_flags": settings["flags"] if settings else [],
+        "compiler_profile": settings["profile"] if settings else None,
         "status": row["status"],
         "owner": row["owner"],
         "attempts": row["attempts"],
@@ -1249,6 +1279,7 @@ def capture_worker_result(
     result = classify_result(result)
     result["usage"] = None if shared_session else event_usage(events_file)
     if shared_session:
+        result["attempt_kind"] = "dedicated"
         result["shared_session"] = shared_session
     if result["failure_kind"] == "timeout" and checkpoint and not result["next_experiment"]:
         result["next_experiment"] = (
@@ -1328,7 +1359,7 @@ def render_reviewer_prompt(
 
 
 def _run_worker_without_cleanup(args: argparse.Namespace, root: Path, queue: Queue) -> int:
-    if args.compiler != "prodg":
+    if args.compiler not in {None, "auto", *SUPPORTED_COMPILERS}:
         raise ValueError(
             f"no worker adapter exists for compiler {args.compiler!r}; use a dedicated lane"
         )
@@ -1482,6 +1513,17 @@ def _run_worker_without_cleanup(args: argparse.Namespace, root: Path, queue: Que
         result["byte_check"] = "NOT_RUN"
         result["summary"] = f"codex exited {completed.returncode}: {result['summary']}"
 
+    infrastructure_failure = (launch_error is not None or invalid_result or missing_result
+                              or (completed is not None and completed.returncode != 0))
+    if infrastructure_failure:
+        diagnostic = review_diagnostic(events_file)
+        if diagnostic:
+            result["summary"] = f"Worker could not complete: {diagnostic}"
+        result["failure_kind"] = "infrastructure"
+        args._failure_detail = dict(task=f"{row['unit']}/{row['function']}",
+                                    stage="Matching", message=result["summary"])
+
+    result["attempt_kind"] = "dedicated" if getattr(args, "_agent_role", None) == "decomp_focus" else "factory"
     result["elapsed_seconds"] = round(time.monotonic() - started_at, 3)
 
     artifact, saved_result = capture_worker_result(
@@ -1500,6 +1542,7 @@ def _run_worker_without_cleanup(args: argparse.Namespace, root: Path, queue: Que
             "artifact": str(artifact) if artifact else None,
             "result": str(saved_result),
             "codex_exit": completed.returncode if completed is not None else None,
+            "failure": getattr(args, "_failure_detail", None),
         }
     )
     if timed_out:
@@ -1825,7 +1868,7 @@ def _run_factory(args: argparse.Namespace, root: Path, db_path: Path) -> int:
     try:
         queue.sync(root, args.unit)
         counts = queue.counts(args.unit)
-        dispatchable = queue.counts(args.unit, compiler="prodg")
+        dispatchable = queue.counts(args.unit, compiler="auto")
         open_blocker_count = sum(b["status"] == "open" for b in queue.blockers())
     finally:
         queue.close()
@@ -1974,6 +2017,9 @@ def _run_review(args: argparse.Namespace, root: Path, queue: Queue) -> int:
         or timed_out
         or (completed is not None and completed.returncode != 0)
     )
+    if review_infrastructure_failure:
+        args._failure_detail = dict(task=f"{row['unit']}/{row['function']}",
+                                    stage="Review", message=review["summary"])
     review_status = "approved" if review["approved"] else "rejected"
     if review_infrastructure_failure:
         queue.update_result(
@@ -1996,6 +2042,7 @@ def _run_review(args: argparse.Namespace, root: Path, queue: Queue) -> int:
                        "blocked" if review_infrastructure_failure else review_status),
             "review": str(review_file),
             "issues": review["issues"],
+            "failure": getattr(args, "_failure_detail", None),
         }
     )
     if review_infrastructure_failure:
@@ -2156,7 +2203,7 @@ def build_parser() -> argparse.ArgumentParser:
     claim.add_argument("--unit")
     claim.add_argument("--function")
     claim.add_argument("--owner", default=None)
-    claim.add_argument("--compiler", default="prodg")
+    claim.add_argument("--compiler", default="auto", choices=["auto", *SUPPORTED_COMPILERS])
 
     context = sub.add_parser("context", help="print the structured context for one task")
     context.add_argument("unit")
@@ -2166,7 +2213,7 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--unit")
     run.add_argument("--function")
     run.add_argument("--owner", default=None)
-    run.add_argument("--compiler", default="prodg")
+    run.add_argument("--compiler", default="auto", choices=["auto", *SUPPORTED_COMPILERS])
     run.add_argument("--codex", default="codex")
     run.add_argument("--model")
     run.add_argument(
@@ -2179,7 +2226,7 @@ def build_parser() -> argparse.ArgumentParser:
     run_many.add_argument("--unit")
     run_many.add_argument("--owner", default=None)
     run_many.add_argument("--workers", type=int, default=2)
-    run_many.add_argument("--compiler", default="prodg")
+    run_many.add_argument("--compiler", default="auto", choices=["auto", *SUPPORTED_COMPILERS])
     run_many.add_argument("--codex", default="codex")
     run_many.add_argument("--model")
     run_many.add_argument(
@@ -2192,6 +2239,7 @@ def build_parser() -> argparse.ArgumentParser:
         "factory", help="continuously dispatch, review, and integrate decompilation work"
     )
     factory.add_argument("--unit")
+    factory.add_argument("--coordinator-fd", type=int, help=argparse.SUPPRESS)
     factory.add_argument("--owner", default=None)
     factory.add_argument("--workers", type=int, default=2)
     factory.add_argument("--max-tasks", type=int, default=0, help="stop after this many attempts; 0 means drain the lane")
@@ -2292,7 +2340,7 @@ def main(argv: list[str] | None = None) -> int:
     db_path = path_from_root(root, args.db or default_db(root))
     if args.command in {"preflight", "factory"}:
         try:
-            with coordinator_lock(root):
+            with coordinator_lock(root, inherited_fd=getattr(args, "coordinator_fd", None)):
                 report = run_preflight(root, db_path, codex=args.codex)
                 if args.command == "factory":
                     return run_factory(args, root, db_path)

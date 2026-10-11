@@ -23,11 +23,11 @@ def reserve(root, run_id, unit, function=None):
             AND (status='blocked' OR (status='ready' AND EXISTS (
                 SELECT 1 FROM task_blockers t JOIN blockers b ON b.key=t.blocker_key
                 WHERE t.unit=tasks.unit AND t.function=tasks.function AND b.status='open')))
-            AND compiler='prodg' AND focused_run_id IS NULL
+            AND compiler IN ('prodg', 'mwcc') AND focused_run_id IS NULL
             AND (? IS NULL OR function=?) ORDER BY size, function""",
             (unit, function, function)).fetchall()
         if not rows:
-            raise ValueError('Choose blocked ProDG functions without an active dedicated attempt')
+            raise ValueError('Choose blocked supported C functions without an active dedicated attempt')
         for row in rows:
             q.connection.execute("""UPDATE tasks SET focused_run_id=?, status='claimed',
                 owner=NULL, updated_at=? WHERE unit=? AND function=?""",
@@ -141,7 +141,7 @@ def execute(root, record):
                 private.retry_submitted(unit, function, reason='Continue after focused review feedback')
             elif row['status'] == 'blocked':
                 private.release(unit, function, reason='Dedicated follow-up using preserved experiments')
-            args = argparse.Namespace(unit=unit, function=function, compiler='prodg', owner=owner,
+            args = argparse.Namespace(unit=unit, function=function, compiler=row['compiler'], owner=owner,
                 codex='codex', model=None, sandbox='danger-full-access', approval='never',
                 agent_timeout_seconds=options['agent_timeout_seconds'], stop_file=stop,
                 _source_lock=source_lock(root), _retain_workspace=True, _agent_role='decomp_focus',

@@ -82,19 +82,22 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
             if str(error) == "no ready task matches the requested filters":
                 code = 0
             else:
+                worker_args._failure_detail = dict(task="Worker", stage="Setup", message=str(error))
                 print(f"decompctl: worker setup failed: {error}", flush=True)
         except Exception as error:
+            worker_args._failure_detail = dict(task="Worker", stage="Matching", message=str(error))
             print(f"decompctl: worker failed: {error}", flush=True)
         finally:
             worker_queue.close()
         workspace = getattr(worker_args, "_worker_workspace", None)
         saved = getattr(worker_args, "_worker_captured", False)
         return (int(hasattr(worker_args, "_worker_row")), code,
-                time.monotonic() - started, Path(workspace) if saved and workspace else None)
+                time.monotonic() - started, Path(workspace) if saved and workspace else None,
+                getattr(worker_args, "_failure_detail", None))
 
     def review(row):
         if budget is not None and budget.stop_requested.is_set():
-            return None, 0.0
+            return None, 0.0, None
         review_queue = Queue(db_path)
         workspace = Path(row["worktree_path"]) if row["worktree_path"] else None
         review_args = argparse.Namespace(
@@ -109,6 +112,7 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
         try:
             code = run_review(review_args, root, review_queue)
         except Exception as error:
+            review_args._failure_detail = dict(task=f"{row['unit']}/{row['function']}", stage="Review", message=str(error))
             print(f"decompctl: review failed for {row['unit']}/{row['function']}: {error}", flush=True)
             code = 2
         finally:
@@ -118,7 +122,7 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
         if workspace and workspace.exists():
             with source_lock:
                 remove_worker_workspace(root, workspace)
-        return code, time.monotonic() - started
+        return code, time.monotonic() - started, getattr(review_args, "_failure_detail", None)
 
     def merge():
         with source_lock:
@@ -144,16 +148,17 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
         return future
 
     def record_worker(future):
-        claimed, code, elapsed, workspace = future.result()
+        claimed, code, elapsed, workspace, failure = future.result()
         progress["dispatched"] += claimed
         metrics["worker_seconds"] += elapsed
         if workspace:
             retained.add(workspace)
         if code == 2 and not progress["interrupted"]:
+            args._failure_detail = args._failure_detail or failure
             halt("worker infrastructure failure")
 
     def record_review(future):
-        code, elapsed = future.result()
+        code, elapsed, failure = future.result()
         metrics["review_seconds"] += elapsed
         if code == 1:
             progress["review_failures"] += 1
@@ -161,6 +166,7 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
             progress["review_failures"] += 1
             print("decompctl: review interrupted; retrying the saved match without a new function attempt", flush=True)
         elif code == 2 and not progress["interrupted"]:
+            args._failure_detail = args._failure_detail or failure
             halt("review infrastructure failure")
 
     def record_integration(future):
@@ -255,7 +261,7 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
                 for _ in range(max(0, capacity)):
                     sequence += 1
                     worker_args = argparse.Namespace(
-                        unit=args.unit, function=None, owner=f"{owner}-{sequence}", compiler="prodg",
+                        unit=args.unit, function=None, owner=f"{owner}-{sequence}", compiler="auto",
                         codex=args.codex, model=args.model, sandbox=args.sandbox, approval=args.approval,
                         agent_timeout_seconds=args.agent_timeout_seconds, stop_file=stop_file,
                         _weekly_budget=budget, _source_lock=source_lock, _halt_event=halt_event,

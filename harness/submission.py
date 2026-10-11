@@ -42,8 +42,8 @@ def reserve(root, run_id, unit, function):
         q.connection.execute('BEGIN IMMEDIATE')
         row = q.get(unit, function)
         if not (root/'asm/nonmatchings'/row['unit']/f"{row['function']}.s").is_file():
-            raise ValueError('Choose a function prepared for ProDG matching')
-        if row['status'] not in {'ready', 'blocked'} or row['focused_run_id'] or row['compiler'] != 'prodg':
+            raise ValueError('Choose a function prepared for supported C matching')
+        if row['status'] not in {'ready', 'blocked'} or row['focused_run_id'] or row['compiler'] not in {'prodg', 'mwcc'}:
             raise ValueError('This function already has active work or a pending submission; other functions can be submitted independently')
         q.connection.execute("UPDATE tasks SET focused_run_id=?,status='claimed',owner=NULL,updated_at=? WHERE unit=? AND function=?",
                              (run_id, utc_now(), unit, function))
@@ -113,7 +113,7 @@ def execute(root, record):
         with private.connection:
             private.connection.execute('INSERT INTO tasks ('+','.join(seed)+') VALUES ('+','.join('?' for _ in seed)+')', tuple(seed.values()))
         row = private.claim(unit=unit,function=function,owner=f'human-{run_id}',
-            worktree_root=default_worktree_root(root),compiler='prodg',allow_blocked_dependencies=True)
+            worktree_root=default_worktree_root(root),compiler=seed['compiler'],allow_blocked_dependencies=True)
         # The immediate check needs only installed tools and immutable split
         # inputs. Git checkout creation, source-unit checks and review follow it.
         workspace.mkdir()
@@ -135,7 +135,7 @@ def execute(root, record):
         command(['tools/decomp_function.py', 'try', unit, function])
         if re.search(r'^\s*#\s*define\b', context+'\n'+source, re.MULTILINE):
             # Promotion extracts declarations and a function body, so macros
-            # must be expanded first. The second ProDG check proves expansion
+            # must be expanded first. The second compiler check proves expansion
             # retained the original bytes, regardless of preprocessor choices.
             stage('Expanding supplied macros')
             expanded = run_agent_process(['cpp','-P','-undef','-nostdinc',
