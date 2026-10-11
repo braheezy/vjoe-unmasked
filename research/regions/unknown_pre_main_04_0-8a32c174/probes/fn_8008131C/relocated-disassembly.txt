@@ -1,0 +1,57 @@
+
+/work/build/GVJE08/harness/dashboard/runs/8a32c174f59f44a895932700b34ce1b6/workspace/scratch/unknown/pre_main_04_0/fn_8008131C/experiments/34b23b5cec884d4e80fe40ff35fd174b/actual.bin:     file format binary
+
+
+Disassembly of section .data:
+
+00000000 <.data>:
+   0:	94 21 ff f0 	stwu    r1,-16(r1)
+   4:	7c 08 02 a6 	mflr    r0
+   8:	93 e1 00 0c 	stw     r31,12(r1)
+   c:	90 01 00 14 	stw     r0,20(r1)
+  10:	81 2d 8b 50 	lwz     r9,-29872(r13)
+  14:	7c 7f 1b 78 	mr      r31,r3
+  18:	3d 29 00 05 	addis   r9,r9,5
+  1c:	a0 09 24 30 	lhz     r0,9264(r9)
+  20:	c0 09 24 84 	lfs     f0,9348(r9)
+  24:	2c 00 00 00 	cmpwi   r0,0
+  28:	d0 0d 8a c8 	stfs    f0,-30008(r13)
+  2c:	40 82 00 08 	bne     0x34
+  30:	98 1f 01 5b 	stb     r0,347(r31)
+  34:	88 1f 01 5b 	lbz     r0,347(r31)
+  38:	2c 00 00 00 	cmpwi   r0,0
+  3c:	40 82 00 28 	bne     0x64
+  40:	88 1f 00 90 	lbz     r0,144(r31)
+  44:	3d 20 80 22 	lis     r9,-32734
+  48:	39 29 ae 54 	addi    r9,r9,-20908
+  4c:	7f e3 fb 78 	mr      r3,r31
+  50:	54 00 10 3a 	slwi    r0,r0,2
+  54:	7c 09 00 2e 	lwzx    r0,r9,r0
+  58:	7c 08 03 a6 	mtlr    r0
+  5c:	4e 80 00 21 	blrl
+  60:	48 00 00 18 	b       0x78
+  64:	2c 00 00 02 	cmpwi   r0,2
+  68:	40 82 00 10 	bne     0x78
+  6c:	7f e3 fb 78 	mr      r3,r31
+  70:	38 80 00 00 	li      r4,0
+  74:	48 02 15 5d 	bl      0x215d0
+  78:	80 1f 07 a8 	lwz     r0,1960(r31)
+  7c:	2c 00 00 00 	cmpwi   r0,0
+  80:	40 80 00 10 	bge     0x90
+  84:	7f e3 fb 78 	mr      r3,r31
+  88:	48 02 2c 89 	bl      0x22d10
+  8c:	48 00 00 28 	b       0xb4
+  90:	3c 80 80 22 	lis     r4,-32734
+  94:	7f e3 fb 78 	mr      r3,r31
+  98:	38 84 aa d4 	addi    r4,r4,-21804
+  9c:	38 a0 00 01 	li      r5,1
+  a0:	48 02 2a a5 	bl      0x22b44
+  a4:	7f e3 fb 78 	mr      r3,r31
+  a8:	48 02 2a ed 	bl      0x22b94
+  ac:	7f e3 fb 78 	mr      r3,r31
+  b0:	48 05 c0 f9 	bl      0x5c1a8
+  b4:	80 01 00 14 	lwz     r0,20(r1)
+  b8:	7c 08 03 a6 	mtlr    r0
+  bc:	83 e1 00 0c 	lwz     r31,12(r1)
+  c0:	38 21 00 10 	addi    r1,r1,16
+  c4:	4e 80 00 20 	blr

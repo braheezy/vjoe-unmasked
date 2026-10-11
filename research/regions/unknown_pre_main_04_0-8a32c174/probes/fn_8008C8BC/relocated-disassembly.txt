@@ -1,0 +1,26 @@
+
+/work/build/GVJE08/harness/dashboard/runs/8a32c174f59f44a895932700b34ce1b6/workspace/scratch/unknown/pre_main_04_0/fn_8008C8BC/experiments/a8844aff4a7c4080be1389ff8b196d40/actual.bin:     file format binary
+
+
+Disassembly of section .data:
+
+00000000 <.data>:
+   0:	94 21 ff f8 	stwu    r1,-8(r1)
+   4:	7c 08 02 a6 	mflr    r0
+   8:	90 01 00 0c 	stw     r0,12(r1)
+   c:	80 03 01 74 	lwz     r0,372(r3)
+  10:	70 09 00 40 	andi.   r9,r0,64
+  14:	41 82 00 0c 	beq     0x20
+  18:	38 00 00 01 	li      r0,1
+  1c:	98 03 07 d0 	stb     r0,2000(r3)
+  20:	88 03 00 91 	lbz     r0,145(r3)
+  24:	3d 20 80 22 	lis     r9,-32734
+  28:	39 29 bd 68 	addi    r9,r9,-17048
+  2c:	54 00 10 3a 	slwi    r0,r0,2
+  30:	7c 09 00 2e 	lwzx    r0,r9,r0
+  34:	7c 08 03 a6 	mtlr    r0
+  38:	4e 80 00 21 	blrl
+  3c:	80 01 00 0c 	lwz     r0,12(r1)
+  40:	7c 08 03 a6 	mtlr    r0
+  44:	38 21 00 08 	addi    r1,r1,8
+  48:	4e 80 00 20 	blr

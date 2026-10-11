@@ -1,0 +1,76 @@
+
+/work/build/GVJE08/harness/dashboard/runs/8a32c174f59f44a895932700b34ce1b6/workspace/scratch/unknown/pre_main_04_0/fn_80089CA0/experiments/e80876554a1340baa1a09338e865cd60/actual.bin:     file format binary
+
+
+Disassembly of section .data:
+
+00000000 <.data>:
+   0:	94 21 ff f0 	stwu    r1,-16(r1)
+   4:	7c 08 02 a6 	mflr    r0
+   8:	bf c1 00 08 	stmw    r30,8(r1)
+   c:	90 01 00 14 	stw     r0,20(r1)
+  10:	7c 7f 1b 78 	mr      r31,r3
+  14:	88 1f 00 95 	lbz     r0,149(r31)
+  18:	2c 00 00 00 	cmpwi   r0,0
+  1c:	41 82 00 9c 	beq     0xb8
+  20:	3c 80 80 22 	lis     r4,-32734
+  24:	38 84 bc 28 	addi    r4,r4,-17368
+  28:	48 05 3c d9 	bl      0x53d00
+  2c:	3c 80 80 22 	lis     r4,-32734
+  30:	7f e3 fb 78 	mr      r3,r31
+  34:	38 84 bc 60 	addi    r4,r4,-17312
+  38:	48 05 3c c9 	bl      0x53d00
+  3c:	38 80 00 00 	li      r4,0
+  40:	38 a0 00 00 	li      r5,0
+  44:	7f e3 fb 78 	mr      r3,r31
+  48:	48 0a 01 35 	bl      0xa017c
+  4c:	3d 20 80 20 	lis     r9,-32736
+  50:	80 bf 00 84 	lwz     r5,132(r31)
+  54:	c0 09 da f0 	lfs     f0,-9488(r9)
+  58:	38 60 01 1f 	li      r3,287
+  5c:	38 80 00 00 	li      r4,0
+  60:	38 c0 00 00 	li      r6,0
+  64:	d0 1f 00 6c 	stfs    f0,108(r31)
+  68:	48 03 b3 35 	bl      0x3b39c
+  6c:	7c 7e 1b 79 	mr.     r30,r3
+  70:	41 82 00 40 	beq     0xb0
+  74:	38 7e 02 58 	addi    r3,r30,600
+  78:	7f e4 fb 78 	mr      r4,r31
+  7c:	38 a0 00 00 	li      r5,0
+  80:	48 06 08 f9 	bl      0x60978
+  84:	3d 20 80 20 	lis     r9,-32736
+  88:	3d 60 80 20 	lis     r11,-32736
+  8c:	c1 a9 da f4 	lfs     f13,-9484(r9)
+  90:	3c 00 01 04 	lis     r0,260
+  94:	c0 0b da f8 	lfs     f0,-9480(r11)
+  98:	60 00 01 00 	ori     r0,r0,256
+  9c:	39 20 ff ff 	li      r9,-1
+  a0:	90 1e 01 0c 	stw     r0,268(r30)
+  a4:	d1 be 00 48 	stfs    f13,72(r30)
+  a8:	d0 1e 00 98 	stfs    f0,152(r30)
+  ac:	b1 3e 00 d4 	sth     r9,212(r30)
+  b0:	93 df 0f e4 	stw     r30,4068(r31)
+  b4:	48 00 00 10 	b       0xc4
+  b8:	80 1f 07 a8 	lwz     r0,1960(r31)
+  bc:	60 00 00 10 	ori     r0,r0,16
+  c0:	90 1f 07 a8 	stw     r0,1960(r31)
+  c4:	88 1f 00 95 	lbz     r0,149(r31)
+  c8:	2c 00 00 02 	cmpwi   r0,2
+  cc:	40 82 00 1c 	bne     0xe8
+  d0:	80 1f 00 8c 	lwz     r0,140(r31)
+  d4:	39 20 00 64 	li      r9,100
+  d8:	99 3f 02 77 	stb     r9,631(r31)
+  dc:	54 00 06 28 	rlwinm  r0,r0,0,24,20
+  e0:	60 00 00 10 	ori     r0,r0,16
+  e4:	90 1f 00 8c 	stw     r0,140(r31)
+  e8:	38 00 00 02 	li      r0,2
+  ec:	7f e3 fb 78 	mr      r3,r31
+  f0:	b0 1f 02 ca 	sth     r0,714(r31)
+  f4:	38 80 00 01 	li      r4,1
+  f8:	88 a3 00 95 	lbz     r5,149(r3)
+  fc:	48 07 4b 25 	bl      0x74c20
+ 100:	80 01 00 14 	lwz     r0,20(r1)
+ 104:	7c 08 03 a6 	mtlr    r0
+ 108:	bb c1 00 08 	lmw     r30,8(r1)
+ 10c:	38 21 00 10 	addi    r1,r1,16
+ 110:	4e 80 00 20 	blr

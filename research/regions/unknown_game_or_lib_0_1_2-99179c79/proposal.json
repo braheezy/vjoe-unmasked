@@ -1,0 +1,39 @@
+{
+  "unit": "unknown/game_or_lib_0_1_2",
+  "summary": "Two reconstructed game C groups cover all 125 functions and 58,872 bytes exactly. Five ordinary C probes reproduce 980 linked bytes with pinned ProDG 3.9.3 -O3. Report, proposal and split fragment are complete; validation passed. Independent review and harness application remain pending.",
+  "segments": [
+    {
+      "unit": "game/stage_event_05e_tail",
+      "start": "0x80152B30",
+      "end": "0x80153E44",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_80153DAC",
+      "evidence": [
+        "Outside parent 0x80152800 is registered as event 0x5e at 0x80249744. State table 0x80240C84 references 0x80152B30 and 0x80153A54; call 0x80152820 reaches 0x80153DAC.",
+        "0x80153DAC exactly reproduces all 152 linked bytes with ProDG 3.9.3 -O3; experiment 3adab3db0f3345559d5a10832154bd16.",
+        "0x80152B30 and 0x80153A54 implement procedural actor, resource, audio, camera and progression phases.",
+        "0x80153E44 begins independently registered event 0x5d, establishing the proposed responsibility boundary."
+      ],
+      "reason": "Identifiable text tail of event 0x5e. Exact probe and larger-handler evidence support C-lane admission subject to review. Original filename and scene identity remain unresolved."
+    },
+    {
+      "unit": "game/stage_actor_environment_events",
+      "start": "0x80153E44",
+      "end": "0x80161128",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8015FDF4",
+      "evidence": [
+        "Registry 0x802495CC contains 52 scoped callbacks. Dispatcher 0x80189D78 indexes event selector +0x200 and advances 0x208-byte records.",
+        "All 122 functions connect to registered gameplay callbacks through direct calls or static state tables.",
+        "Exact ProDG 3.9.3 -O3 probes: 0x80154844 (132 bytes), 0x80158AD8 (168), 0x8015C6A4 (256), and 0x8015FDF4 (272).",
+        "Large handlers 0x801578C0, 0x80159A3C, 0x8015E910 and 0x8015FF04 show actor choreography, spawn descriptors, resource schedules and presentation controls.",
+        "0x8015E410 and 0x8015E5D8 use game PRNG and effect-pool services; outside gameplay callers also use these emitters."
+      ],
+      "reason": "Coherent procedural stage actor/environment callbacks with complementary exact probes and supporting large-handler inspection. Reconstructed responsibility name; original files, scenes and complete layouts remain unresolved. Admission requires independent review and harness-only text application; data ownership remains unchanged."
+    }
+  ]
+}

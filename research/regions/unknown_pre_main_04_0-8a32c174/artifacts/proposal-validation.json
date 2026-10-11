@@ -1,0 +1,93 @@
+{
+  "status": "pass",
+  "method": "harness.regions.validate_plan plus independent DOL/archive/source/hash checks",
+  "region": {
+    "unit": "unknown/pre_main_04_0",
+    "section": ".text",
+    "start": 2148008104,
+    "end": 2148059928
+  },
+  "functions": 184,
+  "original_bytes": 51824,
+  "ordered_exact_coverage": true,
+  "function_extents_agree_with_symbols": true,
+  "unique_new_units": true,
+  "text_only_fragment_agrees": true,
+  "exact_probes": 13,
+  "exact_probe_bytes": 2420,
+  "all_exact_probes_equal_original_dol": true,
+  "primary_probe_bytes": 884,
+  "primary_probes": [
+    {
+      "unit": "game/common_action35_effect_support_tail",
+      "function": "fn_80080DB4",
+      "bytes": 136,
+      "receipt": "scratch/unknown/pre_main_04_0/fn_80080DB4/experiments/ed9e610c7e324f6d95414e829c5343a0/result.json",
+      "archive": "probes/fn_80080DB4",
+      "zero_differences": true
+    },
+    {
+      "unit": "game/stage_actor_controllers_4d_74",
+      "function": "fn_80081ADC",
+      "bytes": 408,
+      "receipt": "scratch/unknown/pre_main_04_0/fn_80081ADC/experiments/9edc28c99cd14cc7854c7f4fd94ce66a/result.json",
+      "archive": "probes/fn_80081ADC",
+      "zero_differences": true
+    },
+    {
+      "unit": "game/linked_actor_motion_75_90_9e",
+      "function": "fn_8008BE04",
+      "bytes": 144,
+      "receipt": "scratch/unknown/pre_main_04_0/fn_8008BE04/experiments/92d697323f1e48d982057b48ed9279b3/result.json",
+      "archive": "probes/fn_8008BE04",
+      "zero_differences": true
+    },
+    {
+      "unit": "game/actor_controller_76_front",
+      "function": "fn_8008C7F8",
+      "bytes": 196,
+      "receipt": "scratch/unknown/pre_main_04_0/fn_8008C7F8/experiments/c1e07bac42884de4879f78affa5ff90e/result.json",
+      "archive": "probes/fn_8008C7F8",
+      "zero_differences": true
+    }
+  ],
+  "current_primary_oracle_and_config_hashes_agree": true,
+  "all_json_strict": true,
+  "report_local_links_resolve": true,
+  "proposal_applied": false,
+  "full_build_run": false,
+  "segments": [
+    {
+      "unit": "game/common_action35_effect_support_tail",
+      "start": "0x800800A8",
+      "end": "0x8008131C",
+      "functions": 5,
+      "bytes": 4724,
+      "factory_ready": true
+    },
+    {
+      "unit": "game/stage_actor_controllers_4d_74",
+      "start": "0x8008131C",
+      "end": "0x8008ADC4",
+      "functions": 155,
+      "bytes": 39592,
+      "factory_ready": true
+    },
+    {
+      "unit": "game/linked_actor_motion_75_90_9e",
+      "start": "0x8008ADC4",
+      "end": "0x8008C3EC",
+      "functions": 19,
+      "bytes": 5672,
+      "factory_ready": true
+    },
+    {
+      "unit": "game/actor_controller_76_front",
+      "start": "0x8008C3EC",
+      "end": "0x8008CB18",
+      "functions": 5,
+      "bytes": 1836,
+      "factory_ready": true
+    }
+  ]
+}

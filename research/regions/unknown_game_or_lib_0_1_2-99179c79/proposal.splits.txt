@@ -1,0 +1,9 @@
+# Proposed .text ownership only; original data ownership retained.
+# See report.md; start inclusive, end exclusive. Not applied.
+
+game/stage_event_05e_tail:
+	.text       start:0x80152B30 end:0x80153E44
+
+game/stage_actor_environment_events:
+	.text       start:0x80153E44 end:0x80161128
+

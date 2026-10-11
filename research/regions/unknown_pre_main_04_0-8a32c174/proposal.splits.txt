@@ -1,0 +1,13 @@
+# Text-only proposal; retain every existing data owner.
+game/common_action35_effect_support_tail:
+    .text       start:0x800800A8 end:0x8008131C
+
+game/stage_actor_controllers_4d_74:
+    .text       start:0x8008131C end:0x8008ADC4
+
+game/linked_actor_motion_75_90_9e:
+    .text       start:0x8008ADC4 end:0x8008C3EC
+
+game/actor_controller_76_front:
+    .text       start:0x8008C3EC end:0x8008CB18
+

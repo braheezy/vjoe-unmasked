@@ -1,0 +1,70 @@
+{
+  "unit": "unknown/pre_main_04_0",
+  "summary": "Identified all 184 functions / 51,824 bytes and prepared four proposed game C groups with exact coverage. Thirteen exact ProDG 3.9.3 -O3 probes reproduce 2,420 bytes. Report, proposal and text-only split fragment are saved under research/regions/unknown_pre_main_04_0-8a32c174/. Validation passed; application awaits independent review and harness verification.",
+  "segments": [
+    {
+      "unit": "game/common_action35_effect_support_tail",
+      "start": "0x800800A8",
+      "end": "0x8008131C",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_80080DB4",
+      "evidence": [
+        "0x80080DB4: exact 136-byte conditional attached-effect creation/configuration with ProDG 3.9.3 -c -O3; receipt ed9e610c7e324f6d95414e829c5343a0.",
+        "0x8000D700 dispatches common action array 0x8021405C; decimal entry 35 at 0x802140E8 contains 0x800800A8.",
+        "0x800800A8: 2,892-byte animation/substage handler; 0x80080E3C creates linked actors and effects.",
+        "Previous-container handlers call 0x80080BF4/0x80080DB4/0x80080E3C/0x800811B0, supporting shared action/effect responsibility."
+      ],
+      "reason": "Five procedural gameplay functions form a reconstructed common-action/effect-support tail. Exact C probing and substantial handler inspection support admission. The next registered controller begins at 0x8008131C. Original filename and actor/action identity remain unresolved; trace animation and resource selectors next."
+    },
+    {
+      "unit": "game/stage_actor_controllers_4d_74",
+      "start": "0x8008131C",
+      "end": "0x8008ADC4",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_80081ADC",
+      "evidence": [
+        "0x80081ADC: exact 408-byte subtype/time test, float-to-unsigned conversion, division by 60, three byte fades/clamps and action dispatch; receipt 9edc28c99cd14cc7854c7f4fd94ce66a.",
+        "Seven corroborating exact C probes: 0x8008131C, 0x80083CE0, 0x80085620, 0x80088610, 0x80089CA0, 0x80089DEC and 0x8008ACEC.",
+        "Registry entries 0x8021D230..0x8021D36C identify 19 scoped selectors in 15 controller families; static arrays 0x8021AE54..0x8021BCB4 connect their handlers.",
+        "Large inspected handlers include 0x80081FAC/0x8008269C, 0x80085854, 0x80086730, 0x80087188, 0x80088BB4, 0x80089E98 and 0x8008A758."
+      ],
+      "reason": "One coarse block of 155 actor callbacks and helpers. Eight exact ordinary-C probes across seven families, coherent actor layouts and substantial procedural handlers support the pinned lane. No observed vtable/EH/SDK implementation requires another classification. Original actors/files remain unknown; correlate selectors with resources and placements before finer ownership or identity claims."
+    },
+    {
+      "unit": "game/linked_actor_motion_75_90_9e",
+      "start": "0x8008ADC4",
+      "end": "0x8008C3EC",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8008BE04",
+      "evidence": [
+        "0x8008BE04: exact 144-byte model-matrix/vector transform and conditional effect creation; receipt 92d697323f1e48d982057b48ed9279b3.",
+        "0x8008AF00: corroborating exact 128-byte subtype-sensitive initialization; receipt f0614f38b963420bb477974c2360626a.",
+        "0x8021D370/0x8021D448/0x8021D4B8 register update 0x8008ADC4 for selectors 75/90/9E; major array 0x8021BD30 and local-copy action array 0x801FDBE8 establish membership.",
+        "0x8008B094/0x8008B368/0x8008B444/0x8008B7C8 use tracked/prospective actor links +0x109C/+0x1098; 0x8008BDBC copies a linked actor identifier."
+      ],
+      "reason": "Nineteen functions form a linked-actor motion/control family with shared vector helpers. Two exact probes and larger attachment/movement bodies support ordinary C compatibility. Transport or rideable-object identity remains hypothetical; investigate resource records and link lifetimes. Selector 76 begins a distinct registered controller at the right boundary."
+    },
+    {
+      "unit": "game/actor_controller_76_front",
+      "start": "0x8008C3EC",
+      "end": "0x8008CB18",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8008C7F8",
+      "evidence": [
+        "0x8008C7F8: exact 196-byte model/template/float initialization and state transition; receipt c1e07bac42884de4879f78affa5ff90e.",
+        "0x8008C8BC: corroborating exact 76-byte flag-gated action dispatcher; receipt a8844aff4a7c4080be1389ff8b196d40.",
+        "0x8021D378/0x8021D37C register update 0x8008C3EC and response 0x8008C4E4; tables 0x8021BD4C/0x8021BD68 establish membership.",
+        "0x8008C4E4: 788-byte contact/health/motion response; 0x8008C908: 528-byte timed motion body. The same action table references 0x8008CB18 outside scope."
+      ],
+      "reason": "Five functions form the front of a continuing controller. Two exact C probes and larger response/movement bodies support admission. The supplied endpoint is within this responsibility, reflected by front. Research adjacent handlers and assets before extending ownership or claiming an original filename."
+    }
+  ]
+}

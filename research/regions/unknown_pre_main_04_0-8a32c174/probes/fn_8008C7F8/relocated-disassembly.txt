@@ -1,0 +1,56 @@
+
+/work/build/GVJE08/harness/dashboard/runs/8a32c174f59f44a895932700b34ce1b6/workspace/scratch/unknown/pre_main_04_0/fn_8008C7F8/experiments/c1e07bac42884de4879f78affa5ff90e/actual.bin:     file format binary
+
+
+Disassembly of section .data:
+
+00000000 <.data>:
+   0:	94 21 ff f0 	stwu    r1,-16(r1)
+   4:	7c 08 02 a6 	mflr    r0
+   8:	bf c1 00 08 	stmw    r30,8(r1)
+   c:	90 01 00 14 	stw     r0,20(r1)
+  10:	7c 7e 1b 78 	mr      r30,r3
+  14:	3d 20 80 20 	lis     r9,-32736
+  18:	80 1e 00 8c 	lwz     r0,140(r30)
+  1c:	3c 80 80 22 	lis     r4,-32734
+  20:	c0 09 dd 00 	lfs     f0,-8960(r9)
+  24:	38 84 bd c4 	addi    r4,r4,-16956
+  28:	54 00 06 28 	rlwinm  r0,r0,0,24,20
+  2c:	60 00 00 10 	ori     r0,r0,16
+  30:	d0 1e 02 e8 	stfs    f0,744(r30)
+  34:	90 1e 00 8c 	stw     r0,140(r30)
+  38:	48 05 11 71 	bl      0x511a8
+  3c:	3d 20 80 20 	lis     r9,-32736
+  40:	7f c3 f3 78 	mr      r3,r30
+  44:	c0 29 dd 04 	lfs     f1,-8956(r9)
+  48:	48 11 c4 f1 	bl      0x11c538
+  4c:	3d 20 80 20 	lis     r9,-32736
+  50:	3d 60 80 20 	lis     r11,-32736
+  54:	3d 40 80 20 	lis     r10,-32736
+  58:	3d 00 80 20 	lis     r8,-32736
+  5c:	3c e0 80 20 	lis     r7,-32736
+  60:	c0 09 dd 08 	lfs     f0,-8952(r9)
+  64:	c1 ab dd 0c 	lfs     f13,-8948(r11)
+  68:	38 00 0f a0 	li      r0,4000
+  6c:	c1 6a dd 10 	lfs     f11,-8944(r10)
+  70:	7f c3 f3 78 	mr      r3,r30
+  74:	c1 48 dd 14 	lfs     f10,-8940(r8)
+  78:	38 80 00 01 	li      r4,1
+  7c:	c1 87 dd 18 	lfs     f12,-8936(r7)
+  80:	38 a0 00 01 	li      r5,1
+  84:	d0 1e 07 cc 	stfs    f0,1996(r30)
+  88:	d1 be 00 80 	stfs    f13,128(r30)
+  8c:	d1 7e 00 b0 	stfs    f11,176(r30)
+  90:	b0 1e 0f ac 	sth     r0,4012(r30)
+  94:	d1 5e 00 70 	stfs    f10,112(r30)
+  98:	d1 9e 09 d4 	stfs    f12,2516(r30)
+  9c:	d0 1e 07 c4 	stfs    f0,1988(r30)
+  a0:	d0 1e 07 c8 	stfs    f0,1992(r30)
+  a4:	d1 be 00 78 	stfs    f13,120(r30)
+  a8:	d1 be 00 7c 	stfs    f13,124(r30)
+  ac:	48 07 20 1d 	bl      0x720c8
+  b0:	80 01 00 14 	lwz     r0,20(r1)
+  b4:	7c 08 03 a6 	mtlr    r0
+  b8:	bb c1 00 08 	lmw     r30,8(r1)
+  bc:	38 21 00 10 	addi    r1,r1,16
+  c0:	4e 80 00 20 	blr
