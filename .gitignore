@@ -15,10 +15,10 @@ build/
 /research/regions/**/artifacts/inventory.json
 /research/regions/**/artifacts/call-graph.json
 /research/regions/**/artifacts/callers.json
+/research/regions/**/artifacts/shared-data-xrefs.json
+/research/regions/**/artifacts/referenced-data.json
 /research/regions/**/artifacts/function-pointer-xrefs.json
 /research/regions/**/artifacts/functions-annotated.json
-/research/regions/**/artifacts/referenced-data.json
-/research/regions/**/artifacts/shared-data-xrefs.json
 /research/regions/**/artifacts/*.s
 /research/regions/**/artifacts/*.bin
 /research/regions/**/artifacts/*.o
@@ -26,6 +26,9 @@ build/
 /research/regions/**/artifacts/*.dol
 /research/regions/**/probes/**/*.bin
 /research/regions/**/probes/**/*.o
+
+# Local, frozen commit batches prepared for the user to execute.
+/commit-plans/
 
 # Local decompilation work-in-progress
 scratch/
