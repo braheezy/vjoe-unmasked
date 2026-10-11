@@ -546,9 +546,92 @@ void fn_8011E9C8(void *object)
     }
 }
 
-INCLUDE_ASM(fn_8011EC30)
+extern const float lbl_80205110[];
+
+extern const float lbl_80205100[];
+
+extern const float lbl_80205104[];
+
+extern const float lbl_80205108[];
+
+extern const float lbl_8020510C[];
+
+extern const float lbl_80205128[];
+
+extern const float lbl_8020512C[];
+
+void fn_8011EC30(void *object)
 {
-#include "asm/nonmatchings/game/upgrade_shop/fn_8011EC30.s"
+    int i;
+    unsigned char *item;
+    UpgradeShopState *fade;
+    UpgradeShopEntry **first = lbl_802D939C;
+    float position[3];
+    unsigned int y;
+    int row;
+    for (i = 0; i < 7; i++) {
+        item = (void *)*first++;
+        if (item) {
+            fade = (UpgradeShopState *)(item + 0x114);
+            if (i == 5) fade->mode = 8;
+            else if (i == 6) fade->mode = 6;
+            else fade->mode = 5;
+            *(float *)(item + 0x5c) = lbl_80205100[0];
+        }
+        item = (void *)((void **)((unsigned char *)object + 0x16c))[i];
+        if (item) {
+            fade = (UpgradeShopState *)(item + 0x114);
+            if (i == 5) fade->mode = 8;
+            else if (i == 6) fade->mode = 6;
+            else fade->mode = 5;
+            *(float *)(item + 0x5c) = lbl_80205100[0];
+        }
+        item = (void *)lbl_802D9380[i];
+        if (item) {
+            fade = (UpgradeShopState *)(item + 0x114);
+            *(float *)(item + 0x5c) = lbl_80205100[0];
+            *(float *)(item + 0xa8) = *(float *)(item + 0xac) = *(float *)(item + 0xb0) = lbl_80205104[0];
+            *(float *)(item + 0x98) = lbl_80205108[0];
+            if (i == 5) {
+                *(float *)(item + 0xa8) = *(float *)(item + 0xac) = *(float *)(item + 0xb0) = lbl_8020510C[0];
+                fade->mode = 9;
+                --*(unsigned short *)(item + 0x226);
+            } else if (i == 6) {
+                fade->mode = 7;
+                *(float *)(item + 0x98) = lbl_80205110[0];
+            } else fade->mode = 5;
+        }
+    }
+    row = ((unsigned char *)object)[0xcc] - 6;
+    y = 49;
+    position[2] = 0.0f;
+    position[0] = 162.0f;
+    position[1] = (float)y;
+    item = fn_800C5228(lbl_802D93B8[row][6], 50, position, 17);
+    if (item) {
+        item[0x128] = 5;
+        *(float *)(item + 0x5c) = lbl_80205100[0];
+        *(unsigned int *)(item + 0xd0) |= 0x2000;
+    }
+    position[0] = lbl_80205128[0];
+    position[1] = (float)y;
+    item = fn_800C5228(lbl_802D93B8[row][2], 50, position, 18);
+    if (item) {
+        item[0x128] = 5;
+        *(float *)(item + 0xa8) = *(float *)(item + 0xac) = *(float *)(item + 0xb0) = lbl_80205104[0];
+        *(float *)(item + 0x5c) = lbl_80205100[0];
+        *(unsigned int *)(item + 0xd0) |= 0x2000;
+    }
+    position[0] = lbl_8020512C[0];
+    position[1] = (float)y;
+    item = fn_800C5228(lbl_802D93B8[row][1], 50, position, 15);
+    if (item) {
+        item[0x128] = 5;
+        *(unsigned int *)(item + 0xd0) |= 0x2000;
+        *(float *)(item + 0x5c) = lbl_80205100[0];
+        *(float *)(item + 0xa8) = *(float *)(item + 0xac) = *(float *)(item + 0xb0) = lbl_80205104[0];
+        *(float *)(item + 0x98) = lbl_80205108[0];
+    }
 }
 
 INCLUDE_ASM(fn_8011EF08)
@@ -768,9 +851,79 @@ void fn_8011F7FC(void *object)
     *(void **)(shop + 0x1068) = digit;
 }
 
-INCLUDE_ASM(fn_8011F920)
+int fn_8011F920(void *shop, int index)
 {
-#include "asm/nonmatchings/game/upgrade_shop/fn_8011F920.s"
+    unsigned int kind;
+    unsigned char *catalog = (void *)lbl_802D93B8;
+
+    kind = *((index << 4) + catalog);
+    switch (kind) {
+    case 0:
+        if (*(short *)(lbl_803381B0 + 0xe6) <= *(short *)(lbl_803381B0 + 0xe4))
+            return 1;
+        break;
+    case 1:
+        if (*(short *)(lbl_803381B0 + 0xfe) > 98)
+            return 1;
+        break;
+    case 2:
+        if (*(short *)(lbl_803381B0 + 0xfc) > 98)
+            return 1;
+        break;
+    case 3:
+        if (*(unsigned int *)(lbl_803381B0 + 0xf4) & 0x10)
+            return 2;
+        break;
+    case 4:
+        if (*(unsigned int *)(lbl_803381B0 + 0xf4) & 0x200)
+            return 2;
+        break;
+    case 5:
+        if (*(unsigned int *)(lbl_803381B0 + 0xf4) & 0x80)
+            return 2;
+        break;
+    case 6:
+        return 1;
+    case 7:
+        if (!(*(unsigned int *)(lbl_803381B0 + 0xf4) & 4))
+            return 3;
+        if (*(unsigned int *)(lbl_803381B0 + 0xf4) & 0x400)
+            return 2;
+        break;
+    case 8:
+        if (!(*(unsigned int *)(lbl_803381B0 + 0xf4) & 4))
+            return 3;
+        if (*(unsigned int *)(lbl_803381B0 + 0xf4) & 0x800)
+            return 2;
+        break;
+    case 9:
+        if (*(unsigned int *)(lbl_803381B0 + 0xf4) & 0x1000)
+            return 2;
+        break;
+    case 10:
+        if (*(short *)(lbl_803381B0 + 0xe6) > 14)
+            return 1;
+        break;
+    case 11:
+        if (*(unsigned int *)(lbl_803381B0 + 0xf4) & 0x4000)
+            return 1;
+        break;
+    case 12:
+        if (*(short *)(lbl_803381B0 + 0xf2) > 98)
+            return 1;
+        break;
+    case 13:
+        if (!(*(unsigned int *)(lbl_803381B0 + 0xf4) & 1))
+            return 3;
+        break;
+    case 14:
+        if (!(*(unsigned int *)(lbl_803381B0 + 0xf4) & 1))
+            return 3;
+        if (lbl_803381B0[0xf0] > 1)
+            return 2;
+        break;
+    }
+    return 0;
 }
 
 extern unsigned char lbl_80204F88[];

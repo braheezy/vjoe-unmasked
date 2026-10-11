@@ -1881,6 +1881,16 @@
         "source": "src/game/upgrade_shop.c",
         "compiler": "prodg",
         "version": "3.9.3"
+      },
+      "fn_8011F920": {
+        "source": "src/game/upgrade_shop.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011EC30": {
+        "source": "src/game/upgrade_shop.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
       }
     }
   },
@@ -1912,6 +1922,69 @@
       },
       "fn_8011FED4": {
         "source": "src/audio/aux_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
+  "game/actor_common_actions_tail": {
+    "functions": {
+      "fn_80018CE0": {
+        "source": "src/game/actor_common_actions_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800137E0": {
+        "source": "src/game/actor_common_actions_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80018CF0": {
+        "source": "src/game/actor_common_actions_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
+  "game/actor_controller_01_b3": {
+    "functions": {
+      "fn_8001EAB8": {
+        "source": "src/game/actor_controller_01_b3.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8001EAD8": {
+        "source": "src/game/actor_controller_01_b3.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8001EAF8": {
+        "source": "src/game/actor_controller_01_b3.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8001B8C0": {
+        "source": "src/game/actor_controller_01_b3.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8001E41C": {
+        "source": "src/game/actor_controller_01_b3.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800196C8": {
+        "source": "src/game/actor_controller_01_b3.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8001E9A8": {
+        "source": "src/game/actor_controller_01_b3.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8001EB18": {
+        "source": "src/game/actor_controller_01_b3.c",
         "compiler": "prodg",
         "version": "3.9.3"
       }

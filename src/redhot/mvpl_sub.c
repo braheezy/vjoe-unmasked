@@ -194,9 +194,8 @@ float fn_800E93A0(void* lhs, void* rhs, float a, float b) {
     return fn_800E9408(a, fn_800E9254(lhs, rhs), b);
 }
 
-void fn_800E93E8(void* mvpl) {
-    typedef void (*Handler)(void*);
-    ((Handler)fn_800E9408)(mvpl);
+float fn_800E93E8(float current, float target, float limit) {
+    return fn_800E9408(current, target, limit);
 }
 
 float fn_800E9408(float current, float target, float limit) {

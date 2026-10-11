@@ -146,3 +146,27 @@ and restored the full DOL match. See
 uses only leading fields. Matching register assignments do not make incompatible
 C types interchangeable. Shared corrections must follow the normal scoped
 review and verification workflow.
+
+
+<!-- finding: 3e115b712f342b01ec829e2cf408e5988233d7d7f3e2c323f7acb1906bf83f89 -->
+## 2026-10-11 — A byte-exact forwarding thunk can still have the wrong C ABI
+
+**Applies to:** Wrappers that only call another function and preserve its argument and return registers, including ProDG 3.9.3 -O3.
+
+**Finding:** An argument-transparent thunk can compile to exact bytes despite an incompatible function-pointer cast and a wrong signature. Infer argument register classes and return types from the callee and original callers, then represent them consistently in C.
+
+**Evidence:** fn_800E93E8 previously matched 32 bytes as void(void*) through a cast. Its callee fn_800E9408 and 145 original calls across 121 functions establish float(float,float,float). The reviewed correction retained the exact 32 bytes; all registered replacements and private/canonical original DOL checks passed. See research.md and build/GVJE08/harness/blockers/1ba60000ff7c23f504ce8f3eb4eab8b8/verified.json in the VM.
+
+**Limits:** A scratch byte match alone does not establish source-level ABI correctness. The fn_800EB188 caller still has measured codegen differences and was not promoted; resolving a shared type defect does not imply that its callers are complete.
+
+
+<!-- finding: 7da5058498e010c116ea3b94451964a4ad45d40f8b939e645ee9ecaede058e64 -->
+## 2026-10-11 — Referenced literals can belong to another split object
+
+**Applies to:** Compiler-local ProDG .rodata literals in text-only units whose original constants remain owned by a different split unit.
+
+**Finding:** Follow undefined original relocation symbol names to unique .rodata definitions in the generated split inventory. Read the defining object's symbol size, bytes and data relocations; do not assume the original text object has its own .rodata section or search the entire binary for equal constants.
+
+**Evidence:** fn_80018DA8 has seven original literal references owned by unknown/pre_main_00_1.o. The reviewed mapper correction changed KeyError '.rodata' into a fresh exact 216-byte comparison while retaining all registered matches and the original private/canonical DOL checksum. See research.md and build/GVJE08/harness/blockers/a6cb959d34cf66f4b93112d164f32162/verified.json in the VM.
+
+**Limits:** Only referenced symbols with known addresses, zero addends, unique original owners, supported float/double widths and relocation-free exact contents are admitted. Alignment padding must be validated; missing or ambiguous mappings remain errors. Expected instruction operands are never copied or masked.

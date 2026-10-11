@@ -452,3 +452,50 @@ session are under
 `build/GVJE08/harness/manual-resolutions/padding-actor/`.
 
 - Region preparation session: [unknown_pre_main_00_1-475c6856](research/regions/unknown_pre_main_00_1-475c6856/report.md).
+
+- Region preparation session: [unknown_game_or_lib_1_2_1-62dccd43](research/regions/unknown_game_or_lib_1_2_1-62dccd43/report.md).
+
+## Shared literal ownership and forwarding ABI — 2026-10-11
+
+`game/actor_common_actions_tail.fn_80018DA8` references seven literals owned by
+`unknown/pre_main_00_1.o`, rather than its own text-only split object. The
+reviewed relinker correction resolves unique original `.rodata` definitions
+through the generated split inventory. Exact contents, supported load widths,
+relocation-free extents and zero alignment padding remain required. No
+instruction differences are masked. The preserved candidate now matches all
+216 bytes, including after temporary promotion in the verification checkout.
+
+`redhot/mvpl_sub.fn_800E93E8` is a float forwarding thunk:
+`float fn_800E93E8(float current, float target, float limit)`. Correcting its
+previous `void(void*)` signature preserves all 32 original bytes. Original ABI
+evidence includes 145 calls across 121 functions. Its affected caller,
+`fn_800EB188`, now compiles and relocates but remains 1,620/1,616 bytes with
+754 differing bytes; it was not promoted.
+
+Shared type-fix verification now distinguishes successful compilation from
+remaining codegen differences. Exact matches are still required for promotion.
+Fresh compiler receipts are preserved outside disposable worktrees. Private
+verification builds copy installed tools, preventing Ninja downloads from
+overwriting shared running executables.
+
+Both independently reviewed fixes passed all 389 canonical replacement checks.
+The external-literal verification also passed 390 private replacement checks,
+including its temporary candidate. Private and canonical full DOL builds
+retained SHA1 `d146bb1d3ee33a3350a5c22117f64b65cd19296d`. Both shared blockers
+are resolved and their affected functions returned to the queue with their
+saved attempts. Canonical replacement membership is unchanged.
+
+Guest-local verification evidence is under
+`build/GVJE08/harness/blockers/a6cb959d34cf66f4b93112d164f32162/` and
+`build/GVJE08/harness/blockers/1ba60000ff7c23f504ce8f3eb4eab8b8/`.
+Reusable findings are recorded in `DECOMP_JOURNAL.md`.
+
+- Region preparation session: [unknown_game_or_lib_2_0-2e78ecab](research/regions/unknown_game_or_lib_2_0-2e78ecab/report.md).
+
+- Region preparation session: [unknown_game_or_lib_0_0_0-0c784749](research/regions/unknown_game_or_lib_0_0_0-0c784749/report.md).
+
+- Region preparation session: [unknown_game_or_lib_0_1_2-99179c79](research/regions/unknown_game_or_lib_0_1_2-99179c79/report.md).
+
+- Region preparation session: [unknown_pre_main_04_0-8a32c174](research/regions/unknown_pre_main_04_0-8a32c174/report.md).
+
+- Region preparation session: [unknown_game_or_lib_2_1-d3b90561](research/regions/unknown_game_or_lib_2_1-d3b90561/report.md).
