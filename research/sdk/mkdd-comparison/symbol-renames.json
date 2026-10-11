@@ -1,0 +1,43 @@
+{
+  "renames": [
+    {
+      "old": "fn_801C15C0",
+      "name": "OSInitMessageQueue",
+      "unit": "dolphin/os_exi",
+      "address": "0x801C15C0"
+    },
+    {
+      "old": "fn_801C2F4C",
+      "name": "OSInitThreadQueue",
+      "unit": "dolphin/os_exi",
+      "address": "0x801C2F4C"
+    },
+    {
+      "old": "fn_801CF168",
+      "name": "ClampStick",
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "address": "0x801CF168"
+    },
+    {
+      "old": "fn_801E1F28",
+      "name": "__CARDCheckSum",
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "address": "0x801E1F28"
+    },
+    {
+      "old": "fn_801E55EC",
+      "name": "bitrev",
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "address": "0x801E55EC"
+    }
+  ],
+  "created_at": "2026-10-11T06:45:43+00:00",
+  "dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "checks": [
+    "full DOL byte equality",
+    "five renamed SDK replacements",
+    "ProDG caller fn_800E3164",
+    "all eight registered audio/stream_and_sound_support replacements after removing a conflicting duplicate declaration"
+  ],
+  "queue": "preserved integrated rows; no attempts existed on these imports"
+}

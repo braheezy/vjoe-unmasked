@@ -1,0 +1,11 @@
+{
+  "fn_801C15C0": "OSInitMessageQueue",
+  "fn_801C2F4C": "OSInitThreadQueue",
+  "fn_801CF168": "ClampStick",
+  "fn_801E1F28": "__CARDCheckSum",
+  "fn_801E55EC": "bitrev",
+  "func_801BE8C8": "DLInsert",
+  "fn_801C522C": "EXIClearInterrupts",
+  "func_801BEDB4": "__OSStopAudioSystem",
+  "fn_801C3F14": "OSClearStack"
+}

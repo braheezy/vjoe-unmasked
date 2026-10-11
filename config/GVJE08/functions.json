@@ -2240,6 +2240,59 @@
       }
     }
   },
+  "dolphin/os_exi": {
+    "functions": {
+      "OSInitThreadQueue": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "OSInitMessageQueue": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "DLInsert": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "EXIClearInterrupts": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "__OSStopAudioSystem": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "OSClearStack": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      }
+    }
+  },
+  "dolphin/vi_pad_ai_ar_ax_dsp_card": {
+    "functions": {
+      "ClampStick": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "__CARDCheckSum": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "bitrev": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      }
+    }
+  },
   "audio/stream_and_sound_support": {
     "functions": {
       "fn_80125F9C": {

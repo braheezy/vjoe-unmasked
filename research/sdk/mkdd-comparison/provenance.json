@@ -1,0 +1,471 @@
+{
+  "original_dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "original_functions": 1100,
+  "compiled_functions": 772,
+  "unsupported_relocation_functions": {
+    "11": 1
+  },
+  "upstream_url": "https://github.com/doldecomp/mkdd",
+  "upstream_commit": "1d2918ca577817ba431baddb78dda24831e0e0bb",
+  "compiler": "GC/1.2.5n",
+  "compiler_command_example": [
+    "/work/build/native-tools/wibo",
+    "/work/build/tools/compilers/GC/1.2.5n/mwcceppc.exe",
+    "-nodefaults",
+    "-proc",
+    "gekko",
+    "-align",
+    "powerpc",
+    "-enum",
+    "int",
+    "-fp",
+    "hardware",
+    "-Cpp_exceptions",
+    "off",
+    "-inline",
+    "auto",
+    "-pragma",
+    "cats off",
+    "-pragma",
+    "warn_notinlined off",
+    "-use_lmw_stmw",
+    "on",
+    "-common",
+    "on",
+    "-maxerrors",
+    "1",
+    "-nosyspath",
+    "-RTTI",
+    "off",
+    "-fp_contract",
+    "on",
+    "-multibyte",
+    "-i",
+    "/work/scratch/mkdd-sdk-comparison/upstream/include",
+    "-i",
+    "/work/scratch/mkdd-sdk-comparison/upstream/libs/PowerPC_EABI_Support/include",
+    "-DBUILD_VERSION=1",
+    "-DVERSION_Release_eu",
+    "-DMATCHING=1",
+    "-lang=c",
+    "-fp",
+    "fmadd",
+    "-fp_contract",
+    "off",
+    "-char",
+    "signed",
+    "-str",
+    "reuse",
+    "-common",
+    "off",
+    "-O4,p",
+    "-c",
+    "/work/scratch/mkdd-sdk-comparison/upstream/libs/dolphin/ai/ai.c",
+    "-o",
+    "/work/scratch/mkdd-sdk-comparison/objects/dolphin/ai/ai.o"
+  ],
+  "files": [
+    {
+      "source": "dolphin/ai/ai.c",
+      "source_sha256": "2483b8f0fff091d213e09e7364a45c1231a29b926428a6f51f8f9aa69ed687b1",
+      "object_sha256": "df2b3b0ad2d7237a60a2d02153c1ffc85041a526aadd5c598a49ef9658307a20",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/ar/ar.c",
+      "source_sha256": "abe2ef473845b91366623058df930cd443bc5328c0d67e0cda00861bb3a666eb",
+      "object_sha256": "76b638f42652772f2bcb443dbbd4463799f6e729e555f1ba60df81d0e8035e2f",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/ar/arq.c",
+      "source_sha256": "5ea07d6de572f089d1caeabb399952f98653e35bbd5afa202fd0c52eb2968452",
+      "object_sha256": "447d031edeb09ed97382faf665d8409ef107b3032c23b4a1ea04a9f3ee69b452",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/base/PPCArch.c",
+      "source_sha256": "f698192c7deb3a9ac314e1decc447bcec9879d9fcc63451ab85cd0428c24cc19",
+      "object_sha256": "9c58d1449d896ef2323b53ffd22007c3be01f48e4478c28b8be870df580c8f15",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/card/CARDBios.c",
+      "source_sha256": "d46ee0cb8a73be6a6466d30f3a4d25da69c150a802a00d88f506e2d47052d13f",
+      "object_sha256": "15f3abbdbe203b9627ea31ca8e684b1c034e5978956b56c1286d56d438f7c121",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/card/CARDBlock.c",
+      "source_sha256": "cdeace10f280e35f033f587b44acb3d6ac82e8081735f55a5fd1b4d3754ee83f",
+      "object_sha256": "d07abf9f979d26a39a8cb1b2dd067ff18a9569e4ced0b7c4d86808b50833a78e",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/card/CARDCheck.c",
+      "source_sha256": "f480ee9253c5072d5db8e70e76b7de5d2e33813fcd5ae8f1fc91d7fa0af97d4d",
+      "object_sha256": "6f4b18efcd385fd7115113e8861a295c9bb9ff26d0b7885aafa06afee4e4104e",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/card/CARDCreate.c",
+      "source_sha256": "3b037ad3bd2edacf952a65b7673aa5db2018acfec14d2085ed3f3ac1c24e62b4",
+      "object_sha256": "b2ace3b26ac7e4a1425262b592b80ee6df1903dd320a3f34a90cfe2cfe8d64d1",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/card/CARDDelete.c",
+      "source_sha256": "36b269f31733ea0d543b360cb7877bb170237d190d7cd3188e07e831ac4e07a4",
+      "object_sha256": "7ccaa2931745a25c6ef81855bd8d24795c58dea815cd79f7b572fc127d0d3084",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/card/CARDDir.c",
+      "source_sha256": "cd22d43e3d2cb82de4096dfaa278ed19d30f52ccf94ee7edd93ab6e8b3ccea17",
+      "object_sha256": "563a529510b3c473c6360b572d6c9b54fb9c2b259260112e969d69fc8cd8fe96",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/card/CARDFormat.c",
+      "source_sha256": "d84aa284dba7846e5d09f60fa3bdc747003ee8d08e135965d56ea1b09353c242",
+      "object_sha256": "ceeecf5efc973de6c481f24c77f7abb40f62b1ab5c1c8ae0b2d6f7c024f7e7b9",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/card/CARDMount.c",
+      "source_sha256": "ea7b281feb665abc6417b2ea012210f72a17f79b08c36e1901b9f2852160692e",
+      "object_sha256": "02ff31f43e94dfd5fdffee1e62860909046f3a944a6900fd34bef05b8b47c671",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/card/CARDNet.c",
+      "source_sha256": "fef60e6d7a7b1f3373b583ed1d574858f2e71857dd3afe59598c70d201207d5c",
+      "object_sha256": "5e03eb6a83a679550c3db12dcc62263a4d449b4f6dde15536fcd07a9ba5b5eb8",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/card/CARDOpen.c",
+      "source_sha256": "bac5ac103af78fce9ad704a7c9f5724a7bfb30ab4a9d4ad7091a33eced33364e",
+      "object_sha256": "75b194eed6ac1b0b1094295ef02b3f5118559f3f00b452756e5be2aaa1937189",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/card/CARDRdwr.c",
+      "source_sha256": "201566869c346c61808e7435e98868f8f3c97d468da09add8dc047fbe283dbeb",
+      "object_sha256": "7ffe0683013e46100744a72916558372a0ba71168d19ef309eb2a63c6e1bc6ac",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/card/CARDRead.c",
+      "source_sha256": "7f8c6bdf7f401d93b9b45cf1b1a839477cf7bc1909c9b54245d8de0290cc0a28",
+      "object_sha256": "deb985765e414d22c57ef2e500545ca2d2be590c1742c140f95e83b348d4402c",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/card/CARDRename.c",
+      "source_sha256": "9cf1e14c358bf117ec4702cd6d8bc90eb99f7e7064f1d02803333804ede1cd10",
+      "object_sha256": "a7faa1c560c4a9855ff1d32cacbf97812686162c689b5d035b7e74122f48863d",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/card/CARDStat.c",
+      "source_sha256": "00e32751aabc240e697a8b9219ad56636a9c5340dc07f2ae2b7bf932b2de82b5",
+      "object_sha256": "30d8e6e20842be9989dd5e66e3b2196e377ff6cf3d0f042d711058de56c71ba1",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/card/CARDUnlock.c",
+      "source_sha256": "6599ec5f5ad9d6720dd1a1fb7b6c30269b665c25d302dc9c6d6b67edd641a31f",
+      "object_sha256": "b6017674233466f50145da2037c8139beed80c068fa214749c2b3e18bf3f10c2",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/card/CARDWrite.c",
+      "source_sha256": "659eccd0444ce696f8fca30e408a923a550b73aa905c7bbc051a79758698d883",
+      "object_sha256": "ddad70a0a9f9aba6d9a9b2b353fb44d7501d3834447fee5b24ff9511b78bc159",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/db/db.c",
+      "source_sha256": "302c0b3681d4e076ac06c330e692579121bd2a6238a2c36a4e2723fd5e20709c",
+      "object_sha256": "e02961b36431b493e47fcd0a7b66966df6ccc5567ed98e9fc2576530459a52e6",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/dsp/dsp.c",
+      "source_sha256": "8260165c784befc20ec6576a7be01cd36bca1932f9cd14e100187b682d6e502f",
+      "object_sha256": "7a5330a04dffcaffd8c0b0227babc1a9f454983a95600dc031de8a280163f8b7",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/dsp/dsp_debug.c",
+      "source_sha256": "be32e8a7bd9b7b059bf6732c9920e2748320b3a761bbab95e56b359416dcbf17",
+      "object_sha256": "01e99f08cc2fb9900ea9fea5161e5c060dcf85686950d67a28c59b53d57e9209",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/dsp/dsp_task.c",
+      "source_sha256": "fd5a969c669295a17dd8543016c0530aea48c1a2e526b52726403ef3ba7baaa7",
+      "object_sha256": "e4911b0e2cc03f92f0cf0408fa8345ee344d6a010ecdf2c9e439849879e75218",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/dvd/dvd.c",
+      "source_sha256": "4d5f9f496e6beb084747fced6710aec808f468d4b979812a0832fb57af2f8638",
+      "object_sha256": "a5340ed4bd48932cd4481fccca7f3f17800acd75e017b0d7a20189d6afe9bca1",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/dvd/dvdFatal.c",
+      "source_sha256": "a36df1a69374aed6998d701629499355e6b56a451bac9b8e259e2591d4b44a8e",
+      "object_sha256": "bf31e18815287ed6525629dd3ceb1e55a5e40b7879ea85522bd5bb4ea7069b25",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/dvd/dvderror.c",
+      "source_sha256": "316296c42844a62014577205c4913c1a27df1c481f3994e765200ae9d4cdddae",
+      "object_sha256": "c125980a43b049b18f5eefc1907837ea93f9871713e0742ab96e0b54e187ad8f",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/dvd/dvdfs.c",
+      "source_sha256": "55888b90881f415bc700587d345065b877691d35306cc2a8673203169ec00c80",
+      "object_sha256": "f922c3645d955a9de955ef5c068788a1f3ea7ce8d11f20f585c1458e6d97d495",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/dvd/dvdidutils.c",
+      "source_sha256": "adad412218fdc3171e068128f77bf6ed0e5b9278bc50e83d089a727f36758a1a",
+      "object_sha256": "50478c4464324be98d7d40dd12a5423091ca0a0ee176a6e64f8ec32d8db883e0",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/dvd/dvdlow.c",
+      "source_sha256": "aa328489785f58836ff24b3562875bb436400d199d4c37f8eba97fba846fbeb6",
+      "object_sha256": "b7e5c1c593444075ecc8441b10bb3365fbf2e192d523964f2f0895adbf2460b8",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/dvd/dvdqueue.c",
+      "source_sha256": "3d159eab24a78844a0b51bc893a84c15b926cc59cda2c8a3ff2e86b388a94da6",
+      "object_sha256": "50e2ee7303fecfb3a0836bd0e0907e9d56bf4561ce4001485d315744cde111fc",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/exi/EXIBios.c",
+      "source_sha256": "d38393b0b980a3db7eea4efc21e9a4b60a4c53cbcb16c21e898f5b82512792f6",
+      "object_sha256": "4e735f9b00df301ffeb1f318787bc03101cc3cc8ce195de3f434debb778fd10b",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/exi/EXIUart.c",
+      "source_sha256": "d8f7ea714ff6c21a46c7f3b720a25a365026767c22cc7aa9cd4b8dbe6334b8ac",
+      "object_sha256": "71ce02eec9cfbcba1977f12ad96e09e007071a921d311530db12860ceb0852ea",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/mtx/mtx.c",
+      "source_sha256": "93c4aaf14dfbfe9b9b7a96e57d63282bef1d7ad03a85fed27c4553f11dec8dc3",
+      "object_sha256": "1e709c49bed881f4a49364ce012cab4640219aebe81abaf9a2b066c8d5025f92",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/mtx/mtx44.c",
+      "source_sha256": "af41c4d5f50d0dc73c6eb7b2fb1d94a2feaa41b80fe8cbbcabd04bf524a391c8",
+      "object_sha256": "40ea277965bb697d1c461c08e63ff0c0ff4340e9977e5e3f4ce2023eef912e37",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/mtx/mtx44vec.c",
+      "source_sha256": "7eb31340580da7d0fc290e2b4d446051cf0b68226d199bf162a175e9749e9860",
+      "object_sha256": "6dd44ac5f0126181c7cc064881ba488e4d8352df8e9687cdfba3136c06ce8b61",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/mtx/mtxvec.c",
+      "source_sha256": "411ef8fb0109e0520b794a074ced9eb0ec6f2ffb4e4a8d984f0cf516637a63bc",
+      "object_sha256": "b2b00572299844678617b5488c0eabf988c3f39506cd146dc38243f6adb63930",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/mtx/quat.c",
+      "source_sha256": "0e3066d1ea545e9aea69ccfb614a701c95b46701b7684f8395f42e3ada195afb",
+      "object_sha256": "10863b36f4d4387d8e42044c0b48cfcc8386ad0bd1ac07b653f621ce870bfc2b",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/mtx/vec.c",
+      "source_sha256": "719b704597cebf54fff253ae005b5c71d7372e6cc1b1570f8c9aefdd5a9d5e1f",
+      "object_sha256": "0e7abe5b13594fe7fac4c7e8ff4edf2f0b2d2e60379ca8fd7517185eeaea53b6",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/os/OS.c",
+      "source_sha256": "8538c1c7fc0f3f4f95fcc0fb02d8a5b8f8581d65df725c07dd15a2454f2b1961",
+      "object_sha256": "05c576e10dde1da83dcc913bae648c31f423bf0d1d383d9c0271a671f6f82384",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/os/OSAlarm.c",
+      "source_sha256": "f246ae21f085887d357ad08451121d5f467d9683c5bb0756b2abbbe343101ed5",
+      "object_sha256": "0f9f1b524a77375267c558afd8536a5040bd5160d156f16bfcfd8f0474c39233",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/os/OSAlloc.c",
+      "source_sha256": "0ae3ad203646785c57732c5a87d32229190330067addf45d9c9899746493bb4b",
+      "object_sha256": "6bde6a3b2eb60286f3865fbde992ee2fb1ca5a436925181818d6899bafc61bc5",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/os/OSArena.c",
+      "source_sha256": "db479fb4923d16e7b10e8699940ca7b6c93fc4ddfc1c230f0800b19d7d1dae21",
+      "object_sha256": "c444e421e5d01c8b903e7d9c68fea0314c3066332241e0bef66faa24b6668fb9",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/os/OSAudioSystem.c",
+      "source_sha256": "75a07754baf6c0db92206660b35d7e4532dfb416f001014d0fb3bc45820a8adf",
+      "object_sha256": "970ad5720767a051a4d39dca36d7aac7e2dc66812134af7f4d62ca5f9a71524d",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/os/OSCache.c",
+      "source_sha256": "3dea78fcadd3511029a709d694920991af5ab89c75d99352b1eff00393ccc51f",
+      "object_sha256": "a63cc598aaccf6ea11cb5315c73c1b9c1f1ab7332bd520fe2dd99dad36fb20cc",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/os/OSContext.c",
+      "source_sha256": "4735426915bc1cf9f3549d43d6763a31f5d87f49de3310d92f9517336e34ed52",
+      "object_sha256": "b50b8c955d90e3e7f7b284e1b6c9b7c822014f89b0c75936ddafd5cea49f06e6",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/os/OSError.c",
+      "source_sha256": "e3a6c338730ad34f009a59f03825d612e5c6ee7e720f77b220234b66ad13713a",
+      "object_sha256": "744b360a76f7339967812e07baec75cf874fba510016dafd532a526d94f11c09",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/os/OSFont.c",
+      "source_sha256": "34a7318ba5e484af967d64cf9fc42330e48808bb88179bb5acdedfd30e5d67ed",
+      "object_sha256": "c889db63a53dda550b2b46293a258f9d11cd2935a163738495a3dca0bafd4847",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/os/OSInterrupt.c",
+      "source_sha256": "c76e5a43181da61b1dd2f11bc866e97f8a135ee142379689ffd54c3c00e735af",
+      "object_sha256": "f16fee0fb9ab9ec64e06860ec2478a76ba706a936f2dbc10f1053d2437fe61f7",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/os/OSLink.c",
+      "source_sha256": "ac503ad04902c5d4a367b11aa93d9ab588088fa628eeb1dec0741ee59ba2c956",
+      "object_sha256": "6140c90059a489edee2c444bff002a4a927465fe48150a3f3bfe2142976ad443",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/os/OSMemory.c",
+      "source_sha256": "770b49e4e7bdf70d74f43da12141e5cae3515a583c29d64f3d635ca1b1a668b0",
+      "object_sha256": "01079e6c809ae62ad1202ddbca0870a1c489416bda6abfc5a3d2926e7b99b416",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/os/OSMessage.c",
+      "source_sha256": "4f9e4eafe601ea768180471f3095c622e159bbbc9434b4f23b666aa62e2831f4",
+      "object_sha256": "47cd232699cf92b7862fae48ed729346aa81a09d7beb4b6217478bcdf4976d82",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/os/OSMutex.c",
+      "source_sha256": "af258cb3840e3d3c37d04697ff6ceefe7c3a94024a02d0c25a882a34c02adfcf",
+      "object_sha256": "aaf3e9acaeefd22729bfac0e183b145bb73b25a24babae965baf5790d1ccc0d6",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/os/OSReboot.c",
+      "source_sha256": "7bf5ccc3d7a7548f6c2df4f1197a055af2d36a8ee72827902a881fb3cf269b89",
+      "object_sha256": "8b2c994658d66b1b80a09e0d14c26370a6e5eb017273378d63ed558180946993",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/os/OSReset.c",
+      "source_sha256": "c1cc05e9557d81db5bdec2614d2151b95cbc7902a63f4051dc8bd017f00d028c",
+      "object_sha256": "f11228b4e017bc8b4037ad29993c52dae97f1a0257177a6387aceac0babd3f61",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/os/OSResetSW.c",
+      "source_sha256": "5092f8ca5ad593905c24503066a3838926c9905476ec4f957f2f4bdab1c6dcd8",
+      "object_sha256": "cf394981506fc263fe7fbb8b5257ff2a4c2bcbcae9f1615844ef4d5c91d97a22",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/os/OSRtc.c",
+      "source_sha256": "c68dfd8487442d03be75eabb87ca558131abc0f1bc9bc57028c15db84dc7c4e3",
+      "object_sha256": "6cba50d92d2d263a968a6c939e5900f832ee97211f0e8461c6238b732a8907df",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/os/OSSync.c",
+      "source_sha256": "07d90e5de428ec16dfdba320a2217d3f5817a47992a77b88dde244e8fa90947c",
+      "object_sha256": "54fa5c9812dd0a27a10b86072fffd80700f17aa7d86e442bb3e3bb8a3221c7b7",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/os/OSThread.c",
+      "source_sha256": "1bc60152c73182bae99aaf58b1a0575a646533f3b1facb3ae6d054cf1e65ab41",
+      "object_sha256": "89c2fdb2b8f1a21cfe30a1458cab8a7e49a3ee36ac5ac732980451826fe1a2d6",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/os/OSTime.c",
+      "source_sha256": "24962dfb4339c50169eb5114e9762d0a2ca7956f09ce817d1a30855b4b13fb6b",
+      "object_sha256": "7c0680834069828eebe96dc3d1d5e1a3c7c77d388da90bc9c7f075b8ab352c2a",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/pad/Pad.c",
+      "source_sha256": "66215f275afb3760f0ec085fec90677d56a1654c18234e98d6e2f89f8b9bca3c",
+      "object_sha256": "921dabfd8495917f0507b3ad1db10e41a54d1ac9d1157374ab5bd7a5151e2ae2",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/pad/Padclamp.c",
+      "source_sha256": "583580ddd5c83352685dccbbbae6737e2175b3a4be93b5647e1ff269f014f668",
+      "object_sha256": "2a704ec14fdd23afcb8e404e13eaab65fb0e9fec689e8e1e5fb78045aad47ffe",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/si/SIBios.c",
+      "source_sha256": "f0a948a1c61f7b5d25b7e2945c52b28633b2125530bc1cb25414a7e79c3349b7",
+      "object_sha256": "cf6f998dd7b898982d72a4ba265a92dd1c9ea3ac132f924b45de905fd3386ec2",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/si/SISamplingRate.c",
+      "source_sha256": "a8949e830d728b09208188c616c55ccf8426a5ed62b59b9ffc4b4963a1916b02",
+      "object_sha256": "201d47f853111fbb7a192b8f57a1fdc41bc5a7d467015d08c7a6fd778e2a2893",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/thp/THPAudio.c",
+      "source_sha256": "ecfde533caec424d563b8801ed94e03fa28050388303466bc3832ec2b9628b17",
+      "object_sha256": "1b3f230202c3e5c1c6acc20d3016de19d9c16c1104827c3bd22bb1058db57d25",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/thp/THPDec.c",
+      "source_sha256": "f3a72c21a1e848a80119a52848adba5e566dfa9bab3ebf1efa9bdbf9a30520ea",
+      "object_sha256": "d473f424bc95aac7db00d907320f8dc8c1635e9c289dc73ec4b9f0159977c853",
+      "exit_code": 0
+    },
+    {
+      "source": "dolphin/vi/vi.c",
+      "source_sha256": "a9273b2ddbf71e14f4ded26071377e36de8ca6d5f5182980bd32cc39d2004a33",
+      "object_sha256": "c583e384937a3bdb7dcab2ff162073e27f1135c534cae1e9704fdca42df3c48c",
+      "exit_code": 0
+    }
+  ]
+}

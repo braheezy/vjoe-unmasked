@@ -170,3 +170,15 @@ review and verification workflow.
 **Evidence:** fn_80018DA8 has seven original literal references owned by unknown/pre_main_00_1.o. The reviewed mapper correction changed KeyError '.rodata' into a fresh exact 216-byte comparison while retaining all registered matches and the original private/canonical DOL checksum. See research.md and build/GVJE08/harness/blockers/a6cb959d34cf66f4b93112d164f32162/verified.json in the VM.
 
 **Limits:** Only referenced symbols with known addresses, zero addends, unique original owners, supported float/double widths and relocation-free exact contents are admitted. Alignment padding must be validated; missing or ambiguous mappings remain errors. Expected instruction operands are never copied or masked.
+
+
+<!-- finding: a27b983a6571c6cf0b031a7482743739235abfdd8f091a208ab43b164d7acc63 -->
+## 2026-10-11 — MKDD supplies matching CodeWarrior SDK implementations
+
+**Applies to:** Dolphin SDK code, using GC/1.2.5n and the SDK flags recorded in research/sdk/mkdd-comparison/provenance.json; not the ProDG game C lane.
+
+**Finding:** Try the pinned MKDD SDK source before reconstructing standard SDK routines. Unmodified C for SetInterruptMask, UpdateIconOffsets, __CARDCheckSum, and ClampStick reproduces original bytes with -O4,p and the documented SDK settings.
+
+**Evidence:** research/sdk/mkdd-comparison/README.md and functions.jsonl: 67 source files, 115 distinct byte-exact original locations (9,348 bytes), plus 159 relocation-normalized candidates requiring further checks. Raw C examples include 728-byte SetInterruptMask and 432-byte __CARDCheckSum.
+
+**Limits:** MKDD is a later SDK revision; GX files are placeholders. Some matches are upstream handwritten assembly or identical short stubs. Pattern-only results do not prove relocations or symbol identity. Nothing was promoted; SDK integration needs its own compiler/relocation adapter and exact/full-DOL checks. Keep the ProDG game compiler pin.

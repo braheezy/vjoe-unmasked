@@ -1,0 +1,112 @@
+{
+  "snapshot": {
+    "donor": "mkdd",
+    "snapshot": "04a102e3ddcf8ebbd76c26b5eb870b7b54d44a94e29a770422f4015076091f4c",
+    "source": "/Users/braheezy/code/vjoe/mkdd",
+    "license_sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+    "sources": {
+      "libs/dolphin/os/OSInterrupt.c": "c76e5a43181da61b1dd2f11bc866e97f8a135ee142379689ffd54c3c00e735af",
+      "libs/dolphin/os/OSAudioSystem.c": "75a07754baf6c0db92206660b35d7e4532dfb416f001014d0fb3bc45820a8adf",
+      "libs/dolphin/os/OSAlloc.c": "0ae3ad203646785c57732c5a87d32229190330067addf45d9c9899746493bb4b",
+      "libs/dolphin/os/OSThread.c": "1bc60152c73182bae99aaf58b1a0575a646533f3b1facb3ae6d054cf1e65ab41",
+      "libs/dolphin/exi/EXIBios.c": "d38393b0b980a3db7eea4efc21e9a4b60a4c53cbcb16c21e898f5b82512792f6",
+      "libs/dolphin/os/OSReset.c": "c1cc05e9557d81db5bdec2614d2151b95cbc7902a63f4051dc8bd017f00d028c"
+    }
+  },
+  "imports": [
+    {
+      "unit": "dolphin/os_exi",
+      "function": "func_801BE8C8",
+      "source": "libs/dolphin/os/OSAlloc.c",
+      "donor_name": "DLInsert",
+      "adaptation": "Removed static; preserved HeapCell layout and unused third ABI parameter; expanded NULL."
+    },
+    {
+      "unit": "dolphin/os_exi",
+      "function": "fn_801C522C",
+      "source": "libs/dolphin/exi/EXIBios.c",
+      "donor_name": "EXIClearInterrupts",
+      "adaptation": "Expanded REG stride; preserved absolute volatile register declaration and donor integer types."
+    },
+    {
+      "unit": "dolphin/os_exi",
+      "function": "func_801BEDB4",
+      "source": "libs/dolphin/os/OSAudioSystem.c",
+      "donor_name": "__OSStopAudioSystem",
+      "adaptation": "Expanded waitUntil; preserved DSP register declaration; mapped OSGetTick using scan evidence."
+    },
+    {
+      "unit": "dolphin/os_exi",
+      "function": "fn_801C3F14",
+      "source": "libs/dolphin/os/OSThread.c",
+      "donor_name": "OSClearStack",
+      "adaptation": "Preserved complete donor thread/context layouts and current-thread slot; mapped OSGetStackPointer using scan evidence."
+    }
+  ],
+  "compiler": {
+    "dolphin/os_exi": {
+      "compiler": "mwcc",
+      "version": "1.2.5n",
+      "flags": [
+        "-c",
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "off",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-pragma",
+        "warn_notinlined off",
+        "-use_lmw_stmw",
+        "on",
+        "-common",
+        "on",
+        "-maxerrors",
+        "1",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-fp_contract",
+        "on",
+        "-multibyte",
+        "-lang=c",
+        "-fp",
+        "fmadd",
+        "-fp_contract",
+        "off",
+        "-char",
+        "signed",
+        "-str",
+        "reuse",
+        "-common",
+        "off",
+        "-O4,p"
+      ],
+      "scope": "Dolphin SDK C",
+      "decision": "Use the verified MKDD SDK configuration for imported SDK C. Other SDK functions still require exact checks.",
+      "evidence": "research/sdk/mkdd-comparison/README.md",
+      "display_flags": [
+        "-O4,p",
+        "-inline auto",
+        "-fp fmadd",
+        "-fp_contract off",
+        "-char signed",
+        "-str reuse",
+        "-common off"
+      ],
+      "profile": "dolphin-sdk"
+    }
+  },
+  "dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "run_id": "155d575abe9148fc8ca74f51480d1a51",
+  "created_at": "2026-10-11T16:39:04+00:00"
+}

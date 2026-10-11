@@ -819,19 +819,19 @@ extern unsigned char lbl_802C1340[];
 
 extern unsigned char lbl_802C3020[];
 
-extern void fn_801C15C0(void *, void *, int);
+extern void OSInitMessageQueue(void *, void *, int);
 
-extern void fn_801C2F4C(void *);
+extern void OSInitThreadQueue(void *);
 
 void fn_800E3164(void) {
     int i;
     unsigned char *buffer;
-    fn_801C15C0(lbl_802C6020, lbl_802C6040, 4);
+    OSInitMessageQueue(lbl_802C6020, lbl_802C6040, 4);
     buffer = lbl_802C3020;
     for (i = 0; i < 4; i++, buffer += 0x1000) {
         *(void **)(lbl_802C1340 + i * 0x338) = buffer;
         *(int *)(lbl_802C1340 + i * 0x338 + 4) = 0;
-        fn_801C2F4C(lbl_802C1340 + i * 0x338 + 0x330);
+        OSInitThreadQueue(lbl_802C1340 + i * 0x338 + 0x330);
     }
 }
 

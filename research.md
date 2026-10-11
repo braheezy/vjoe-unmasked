@@ -494,6 +494,36 @@ Reusable findings are recorded in `DECOMP_JOURNAL.md`.
 
 - Region preparation session: [unknown_game_or_lib_0_0_0-0c784749](research/regions/unknown_game_or_lib_0_0_0-0c784749/report.md).
 
+### MKDD SDK source comparison (2026-10-10)
+
+Compiled 67 unmodified Dolphin SDK source files from MKDD revision
+`1d2918ca577817ba431baddb78dda24831e0e0bb` with CodeWarrior `GC/1.2.5n` and its
+SDK optimization settings. The probe reproduces 115 distinct original function
+locations exactly (9,348 bytes), including C checksum, interrupt-mask, card-icon,
+controller-clamp, and DSP task functions. Another 159 locations have unique
+instruction-pattern candidates whose relocation fields still need verification.
+
+This supports a separate CodeWarrior SDK path; the ProDG game C pin is unchanged.
+MKDD has later SDK banners, and its GX source files are placeholders. No source
+replacement or symbol rename was integrated. See the
+[report, reproducible probes, and byte receipts](research/sdk/mkdd-comparison/README.md).
+
+Follow-up: [five SDK C imports](research/sdk/mkdd-comparison/imports.md) now use
+the `dolphin-sdk` CodeWarrior profile through the normal scratch, promotion,
+factory, and relink paths. All 1,212 imported instruction bytes match exactly;
+the mixed build validated 441 replacements and retained the original DOL SHA-1
+`d146bb1d3ee33a3350a5c22117f64b65cd19296d`. The ProDG game C defaults remain fixed.
+
+The five verified imports now use their upstream names in the master symbol map:
+`OSInitMessageQueue`, `OSInitThreadQueue`, `ClampStick`, `__CARDCheckSum`, and
+`bitrev`. Source callers, replacement registrations, assembly snippets and factory
+task identities follow the rename. Historical relocation references retain aliases.
+Fresh SDK and game-caller byte checks plus the complete 450-replacement DOL build
+passed; see [the rename receipt](research/sdk/mkdd-comparison/symbol-renames.json).
+The rebuild also exposed duplicate signed/unsigned handle declarations for the
+audio helper `fn_80125A48`; its existing unsigned declaration is now shared by
+both callers, with exact checks covering the registered audio functions.
+
 - Region preparation session: [unknown_game_or_lib_0_1_2-99179c79](research/regions/unknown_game_or_lib_0_1_2-99179c79/report.md).
 
 - Region preparation session: [unknown_pre_main_04_0-8a32c174](research/regions/unknown_pre_main_04_0-8a32c174/report.md).
