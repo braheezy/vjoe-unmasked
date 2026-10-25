@@ -124,7 +124,7 @@ extern void fn_801EE2D4(float, float, float, float, float, float);
 
 extern void fn_801EE330(unsigned int, unsigned int, unsigned int, unsigned int);
 
-extern void fn_801E9BD0(void);
+extern void GXInvalidateVtxCache(void);
 
 extern void fn_801EC498(void);
 
@@ -151,7 +151,7 @@ void fn_800E2074(void)
                 *(unsigned int *)(lbl_803381B0 + 0xa8),
                 *(unsigned int *)(lbl_803381B0 + 0xac),
                 *(unsigned int *)(lbl_803381B0 + 0xb0));
-    fn_801E9BD0();
+    GXInvalidateVtxCache();
     fn_801EC498();
     fn_801ED9C4(1);
     fn_801ED9F0(1);

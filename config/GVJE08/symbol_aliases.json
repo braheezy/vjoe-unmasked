@@ -7,5 +7,19 @@
   "func_801BE8C8": "DLInsert",
   "fn_801C522C": "EXIClearInterrupts",
   "func_801BEDB4": "__OSStopAudioSystem",
-  "fn_801C3F14": "OSClearStack"
+  "fn_801C3F14": "OSClearStack",
+  "fn_801C17C4": "OnReset",
+  "fn_801C3050": "__OSGetEffectivePriority",
+  "func_801BF0A8": "LCEnable",
+  "fn_801C15A8": "__OSModuleInit",
+  "fn_801E41EC": "__CARDIsPublic",
+  "fn_801E9BD0": "GXInvalidateVtxCache",
+  "fn_801E8060": "GXInitFifoLimits",
+  "fn_801E7FF0": "GXInitFifoPtrs",
+  "fn_801EB428": "GXInitLightAttn",
+  "fn_801EB5D4": "GXInitLightPos",
+  "fn_801EB5E4": "GXInitLightDir",
+  "fn_801EB600": "GXInitLightColor",
+  "fn_801EC058": "GXGetTexObjFmt",
+  "fn_801D0E20": "__PADDisableRecalibration"
 }

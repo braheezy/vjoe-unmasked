@@ -72,6 +72,7 @@
   },
   "units": {
     "dolphin/os_exi": "dolphin-sdk",
-    "dolphin/vi_pad_ai_ar_ax_dsp_card": "dolphin-sdk"
+    "dolphin/vi_pad_ai_ar_ax_dsp_card": "dolphin-sdk",
+    "dolphin/gx": "dolphin-sdk"
   }
 }

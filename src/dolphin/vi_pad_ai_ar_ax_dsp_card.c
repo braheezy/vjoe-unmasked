@@ -126,3 +126,49 @@ u32 bitrev(u32 data) {
   return wk;
 }
 
+/* Wind Waker SDK reuse, revision 8b93b372dc8e841f12ddfb7e0215626f62b05417.
+ * Macro constants/types retain upstream semantics; see research/sdk/tww-comparison. */
+typedef unsigned char u8;
+typedef int BOOL;
+typedef struct CARDDir {
+    u8 gameName[4];
+    u8 company[2];
+    u8 _padding0;
+    u8 bannerFormat;
+    u8 fileName[32];
+    u32 time;     // seconds since 01/01/2000 midnight
+    u32 iconAddr; // 0xffffffff if not used
+    u16 iconFormat;
+    u16 iconSpeed;
+    u8 permission;
+    u8 copyTimes;
+    u16 startBlock;
+    u16 length;
+    u8 _padding1[2];
+    u32 commentAddr; // 0xffffffff if not used
+} CARDDir;
+extern BOOL fn_801C0D3C(void);
+extern BOOL fn_801C0D64(BOOL level);
+
+/* __CARDIsPublic — zeldaret/tww src/dolphin/card/CARDOpen.c CC0-1.0. */
+s32 __CARDIsPublic(CARDDir* ent) {
+    if (ent->gameName[0] == 0xFF)
+        return -4;
+    if (ent->permission & 4)
+        return 0;
+    return -10;
+}
+
+/* __PADDisableRecalibration — zeldaret/tww src/dolphin/pad/Pad.c CC0-1.0. */
+BOOL __PADDisableRecalibration(BOOL disable) {
+    BOOL enabled;
+    BOOL prev;
+    enabled = fn_801C0D3C();
+    prev = ((*(u8*)0x800030E3) & 0x40) ? 1 : 0;
+    (*(u8*)0x800030E3) &= (u8)~0x40;
+    if (disable) {
+        (*(u8*)0x800030E3) |= 0x40;
+    }
+    fn_801C0D64(enabled);
+    return prev;
+}

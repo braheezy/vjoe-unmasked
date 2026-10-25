@@ -2271,6 +2271,26 @@
         "source": "src/dolphin/os_exi.c",
         "compiler": "mwcc",
         "version": "1.2.5n"
+      },
+      "OnReset": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "__OSGetEffectivePriority": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "LCEnable": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "__OSModuleInit": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
       }
     }
   },
@@ -2287,6 +2307,16 @@
         "version": "1.2.5n"
       },
       "bitrev": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "__CARDIsPublic": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "__PADDisableRecalibration": {
         "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
         "compiler": "mwcc",
         "version": "1.2.5n"
@@ -2660,6 +2690,70 @@
         "source": "src/game/stage_actor_controllers_4d_74.c",
         "compiler": "prodg",
         "version": "3.9.3"
+      }
+    }
+  },
+  "dolphin/gx": {
+    "functions": {
+      "GXInitFifoBase": {
+        "source": "src/dolphin/gx.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "GXInitTexCacheRegion": {
+        "source": "src/dolphin/gx.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "GXInitTlutRegion": {
+        "source": "src/dolphin/gx.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "__GXSetTmemConfig": {
+        "source": "src/dolphin/gx.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "GXInvalidateVtxCache": {
+        "source": "src/dolphin/gx.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "GXInitFifoLimits": {
+        "source": "src/dolphin/gx.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "GXInitFifoPtrs": {
+        "source": "src/dolphin/gx.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "GXInitLightAttn": {
+        "source": "src/dolphin/gx.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "GXInitLightPos": {
+        "source": "src/dolphin/gx.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "GXInitLightDir": {
+        "source": "src/dolphin/gx.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "GXInitLightColor": {
+        "source": "src/dolphin/gx.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "GXGetTexObjFmt": {
+        "source": "src/dolphin/gx.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
       }
     }
   }

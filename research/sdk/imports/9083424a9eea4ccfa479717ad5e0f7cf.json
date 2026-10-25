@@ -1,0 +1,148 @@
+{
+  "snapshot": {
+    "donor": "mkdd",
+    "snapshot": "04a102e3ddcf8ebbd76c26b5eb870b7b54d44a94e29a770422f4015076091f4c",
+    "source": "/Users/braheezy/code/vjoe/mkdd",
+    "license_sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+    "sources": {
+      "libs/dolphin/os/OSInterrupt.c": "c76e5a43181da61b1dd2f11bc866e97f8a135ee142379689ffd54c3c00e735af",
+      "libs/dolphin/os/OSReset.c": "c1cc05e9557d81db5bdec2614d2151b95cbc7902a63f4051dc8bd017f00d028c",
+      "libs/dolphin/os/OSMemory.c": "770b49e4e7bdf70d74f43da12141e5cae3515a583c29d64f3d635ca1b1a668b0",
+      "libs/dolphin/os/OSThread.c": "1bc60152c73182bae99aaf58b1a0575a646533f3b1facb3ae6d054cf1e65ab41",
+      "libs/dolphin/os/OSCache.c": "3dea78fcadd3511029a709d694920991af5ab89c75d99352b1eff00393ccc51f",
+      "libs/dolphin/os/OSContext.c": "4735426915bc1cf9f3549d43d6763a31f5d87f49de3310d92f9517336e34ed52",
+      "libs/dolphin/os/OSLink.c": "ac503ad04902c5d4a367b11aa93d9ab588088fa628eeb1dec0741ee59ba2c956"
+    }
+  },
+  "imports": [
+    {
+      "unit": "dolphin/os_exi",
+      "function": "fn_801C17C4",
+      "source": "libs/dolphin/os/OSMemory.c",
+      "donor_name": "OnReset",
+      "adaptation": "Removed static, expanded constants, preserved MEM declaration, and mapped the mask call.",
+      "identity_ambiguous": false
+    },
+    {
+      "unit": "dolphin/os_exi",
+      "function": "fn_801C3050",
+      "source": "libs/dolphin/os/OSThread.c",
+      "donor_name": "__OSGetEffectivePriority",
+      "adaptation": "Reused donor thread/context types and added the donor mutex layout.",
+      "identity_ambiguous": false
+    },
+    {
+      "unit": "dolphin/os_exi",
+      "function": "func_801BF0A8",
+      "source": "libs/dolphin/os/OSCache.c",
+      "donor_name": "LCEnable",
+      "adaptation": "Mapped three calls using scan evidence; preserved BOOL ABI.",
+      "identity_ambiguous": false
+    },
+    {
+      "unit": "dolphin/os_exi",
+      "function": "fn_801C15A8",
+      "source": "libs/dolphin/os/OSLink.c",
+      "donor_name": "__OSModuleInit",
+      "adaptation": "Preserved donor queue layout and absolute module/string slots.",
+      "identity_ambiguous": false
+    }
+  ],
+  "compiler": {
+    "dolphin/os_exi": {
+      "compiler": "mwcc",
+      "version": "1.2.5n",
+      "flags": [
+        "-c",
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "off",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-pragma",
+        "warn_notinlined off",
+        "-use_lmw_stmw",
+        "on",
+        "-common",
+        "on",
+        "-maxerrors",
+        "1",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-fp_contract",
+        "on",
+        "-multibyte",
+        "-lang=c",
+        "-fp",
+        "fmadd",
+        "-fp_contract",
+        "off",
+        "-char",
+        "signed",
+        "-str",
+        "reuse",
+        "-common",
+        "off",
+        "-O4,p"
+      ],
+      "scope": "Dolphin SDK C",
+      "decision": "Use the verified MKDD SDK configuration for imported SDK C. Other SDK functions still require exact checks.",
+      "evidence": "research/sdk/mkdd-comparison/README.md",
+      "display_flags": [
+        "-O4,p",
+        "-inline auto",
+        "-fp fmadd",
+        "-fp_contract off",
+        "-char signed",
+        "-str reuse",
+        "-common off"
+      ],
+      "profile": "dolphin-sdk"
+    }
+  },
+  "dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "run_id": "9083424a9eea4ccfa479717ad5e0f7cf",
+  "created_at": "2026-10-14T03:52:03+00:00",
+  "renames": [
+    {
+      "unit": "dolphin/os_exi",
+      "old": "fn_801C17C4",
+      "name": "OnReset",
+      "address": "0x801C17C4",
+      "source": "libs/dolphin/os/OSMemory.c"
+    },
+    {
+      "unit": "dolphin/os_exi",
+      "old": "fn_801C3050",
+      "name": "__OSGetEffectivePriority",
+      "address": "0x801C3050",
+      "source": "libs/dolphin/os/OSThread.c"
+    },
+    {
+      "unit": "dolphin/os_exi",
+      "old": "func_801BF0A8",
+      "name": "LCEnable",
+      "address": "0x801BF0A8",
+      "source": "libs/dolphin/os/OSCache.c"
+    },
+    {
+      "unit": "dolphin/os_exi",
+      "old": "fn_801C15A8",
+      "name": "__OSModuleInit",
+      "address": "0x801C15A8",
+      "source": "libs/dolphin/os/OSLink.c"
+    }
+  ],
+  "names_deferred": []
+}

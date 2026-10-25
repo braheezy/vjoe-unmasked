@@ -231,3 +231,79 @@ SDKu32 EXIClearInterrupts(SDKs32 chan, BOOL exi, BOOL tc, BOOL ext)
     __EXIRegs[((chan)*5) + (0)] = cpr;
     return prev;
 }
+
+
+
+
+
+extern volatile u16 __MEMRegs[64] : 0xCC004000;
+
+extern SDKu32 fn_801C1104(SDKu32 global);
+
+BOOL OnReset(BOOL final) {
+  /* MKDD OnReset — libs/dolphin/os/OSMemory.c; CC0-1.0.
+   * Snapshot 04a102e3ddcf8ebbd76c26b5eb870b7b54d44a94e29a770422f4015076091f4c
+   * Source SHA256 770b49e4e7bdf70d74f43da12141e5cae3515a583c29d64f3d635ca1b1a668b0 */
+  if (final != 0) {
+    __MEMRegs[8] = 0xFF;
+    fn_801C1104(0xf0000000);
+  }
+  return 1;
+}
+
+typedef struct OSMutexLink { OSMutex* next; OSMutex* prev; } OSMutexLink;
+
+struct OSMutex { OSThreadQueue queue; OSThread* thread; SDKs32 count; OSMutexLink link; };
+
+OSPriority __OSGetEffectivePriority(OSThread* thread) {
+  /* MKDD __OSGetEffectivePriority — libs/dolphin/os/OSThread.c; CC0-1.0.
+   * Snapshot 04a102e3ddcf8ebbd76c26b5eb870b7b54d44a94e29a770422f4015076091f4c
+   * Source SHA256 1bc60152c73182bae99aaf58b1a0575a646533f3b1facb3ae6d054cf1e65ab41 */
+  OSPriority priority;
+  OSMutex* mutex;
+  OSThread* blocked;
+
+  priority = thread->base;
+  for (mutex = thread->queueMutex.head; mutex; mutex = mutex->link.next) {
+    blocked = mutex->queue.head;
+    if (blocked && blocked->priority < priority) {
+      priority = blocked->priority;
+    }
+  }
+  return priority;
+}
+
+extern BOOL fn_801C0D3C(void);
+
+extern void func_801BEFDC(void);
+
+extern BOOL fn_801C0D64(BOOL level);
+
+void LCEnable() {
+  /* MKDD LCEnable — libs/dolphin/os/OSCache.c; CC0-1.0.
+   * Snapshot 04a102e3ddcf8ebbd76c26b5eb870b7b54d44a94e29a770422f4015076091f4c
+   * Source SHA256 3dea78fcadd3511029a709d694920991af5ab89c75d99352b1eff00393ccc51f */
+  BOOL enabled;
+
+  enabled = fn_801C0D3C();
+  func_801BEFDC();
+  fn_801C0D64(enabled);
+}
+
+
+
+typedef struct OSModuleInfo OSModuleInfo;
+
+typedef struct OSModuleQueue { OSModuleInfo* head; OSModuleInfo* tail; } OSModuleQueue;
+
+extern OSModuleQueue __OSModuleInfoList : 0x800030C8;
+
+extern const void* __OSStringTable : 0x800030D0;
+
+void __OSModuleInit(void) {
+  /* MKDD __OSModuleInit — libs/dolphin/os/OSLink.c; CC0-1.0.
+   * Snapshot 04a102e3ddcf8ebbd76c26b5eb870b7b54d44a94e29a770422f4015076091f4c
+   * Source SHA256 ac503ad04902c5d4a367b11aa93d9ab588088fa628eeb1dec0741ee59ba2c956 */
+  __OSModuleInfoList.head = __OSModuleInfoList.tail = 0;
+  __OSStringTable = 0;
+}

@@ -872,7 +872,7 @@ void fn_800E1758(void) {
     extern void fn_800F8D34(void);
     extern void fn_801298D8(void);
     extern void fn_800E3164(void);
-    extern void func_801BF0A8(void);
+    extern void LCEnable(void);
     extern void fn_800DA094(void);
     extern void *lbl_803381BC;
     extern int lbl_803381C0;
@@ -933,7 +933,7 @@ void fn_800E1758(void) {
     fn_800F8D34();
     fn_801298D8();
     fn_800E3164();
-    func_801BF0A8();
+    LCEnable();
     fn_800DA094();
 }
 

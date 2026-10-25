@@ -1,0 +1,250 @@
+{
+  "donor": "tww",
+  "snapshot": {
+    "id": "301b62c3b425b5f6d433405ff47e363fa54cba1c77807fed8ab29a8c2dfc2f19",
+    "donor": "tww",
+    "commit": "8b93b372dc8e841f12ddfb7e0215626f62b05417",
+    "license_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+  },
+  "imports": [
+    {
+      "donor": "tww",
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "function": "fn_801E41EC",
+      "source": "src/dolphin/card/CARDOpen.c",
+      "donor_name": "__CARDIsPublic",
+      "identity_ambiguous": false,
+      "adaptation": "Retained upstream C and required types; expanded header macros and hardware constants; bound independently verified calls to existing original symbols.",
+      "snapshot": "301b62c3b425b5f6d433405ff47e363fa54cba1c77807fed8ab29a8c2dfc2f19",
+      "source_sha256": "6445964bb8d2762227a8812b5aeb9c26a793b0941d1608abd818f7deda891b0c"
+    },
+    {
+      "donor": "tww",
+      "unit": "dolphin/gx",
+      "function": "fn_801E9BD0",
+      "source": "src/dolphin/gx/GXAttr.c",
+      "donor_name": "GXInvalidateVtxCache",
+      "identity_ambiguous": false,
+      "adaptation": "Retained upstream C and required types; expanded header macros and hardware constants; bound independently verified calls to existing original symbols.",
+      "snapshot": "301b62c3b425b5f6d433405ff47e363fa54cba1c77807fed8ab29a8c2dfc2f19",
+      "source_sha256": "bf8d557b2f1dda0dd9106d0f8be374ad3e7baed7c3b82de4dd3cf6e8d1706faf"
+    },
+    {
+      "donor": "tww",
+      "unit": "dolphin/gx",
+      "function": "fn_801E8060",
+      "source": "src/dolphin/gx/GXFifo.c",
+      "donor_name": "GXInitFifoLimits",
+      "identity_ambiguous": false,
+      "adaptation": "Retained upstream C and required types; expanded header macros and hardware constants; bound independently verified calls to existing original symbols.",
+      "snapshot": "301b62c3b425b5f6d433405ff47e363fa54cba1c77807fed8ab29a8c2dfc2f19",
+      "source_sha256": "4a003796c20c9cde9215776cc0382bcc9fec7e440309521a6b4a8e1ba15b12a8"
+    },
+    {
+      "donor": "tww",
+      "unit": "dolphin/gx",
+      "function": "GXInitFifoBase",
+      "source": "src/dolphin/gx/GXFifo.c",
+      "donor_name": "GXInitFifoBase",
+      "identity_ambiguous": false,
+      "adaptation": "Retained upstream C and required types; expanded header macros and hardware constants; bound independently verified calls to existing original symbols.",
+      "snapshot": "301b62c3b425b5f6d433405ff47e363fa54cba1c77807fed8ab29a8c2dfc2f19",
+      "source_sha256": "4a003796c20c9cde9215776cc0382bcc9fec7e440309521a6b4a8e1ba15b12a8"
+    },
+    {
+      "donor": "tww",
+      "unit": "dolphin/gx",
+      "function": "fn_801E7FF0",
+      "source": "src/dolphin/gx/GXFifo.c",
+      "donor_name": "GXInitFifoPtrs",
+      "identity_ambiguous": false,
+      "adaptation": "Retained upstream C and required types; expanded header macros and hardware constants; bound independently verified calls to existing original symbols.",
+      "snapshot": "301b62c3b425b5f6d433405ff47e363fa54cba1c77807fed8ab29a8c2dfc2f19",
+      "source_sha256": "4a003796c20c9cde9215776cc0382bcc9fec7e440309521a6b4a8e1ba15b12a8"
+    },
+    {
+      "donor": "tww",
+      "unit": "dolphin/gx",
+      "function": "fn_801EB428",
+      "source": "src/dolphin/gx/GXLight.c",
+      "donor_name": "GXInitLightAttn",
+      "identity_ambiguous": false,
+      "adaptation": "Retained upstream C and required types; expanded header macros and hardware constants; bound independently verified calls to existing original symbols.",
+      "snapshot": "301b62c3b425b5f6d433405ff47e363fa54cba1c77807fed8ab29a8c2dfc2f19",
+      "source_sha256": "d34c5997eae57fba21703323eaaa792651ea3f39a5bc96d9ee793c17cc125e48"
+    },
+    {
+      "donor": "tww",
+      "unit": "dolphin/gx",
+      "function": "fn_801EB5D4",
+      "source": "src/dolphin/gx/GXLight.c",
+      "donor_name": "GXInitLightPos",
+      "identity_ambiguous": false,
+      "adaptation": "Retained upstream C and required types; expanded header macros and hardware constants; bound independently verified calls to existing original symbols.",
+      "snapshot": "301b62c3b425b5f6d433405ff47e363fa54cba1c77807fed8ab29a8c2dfc2f19",
+      "source_sha256": "d34c5997eae57fba21703323eaaa792651ea3f39a5bc96d9ee793c17cc125e48"
+    },
+    {
+      "donor": "tww",
+      "unit": "dolphin/gx",
+      "function": "fn_801EB5E4",
+      "source": "src/dolphin/gx/GXLight.c",
+      "donor_name": "GXInitLightDir",
+      "identity_ambiguous": false,
+      "adaptation": "Retained upstream C and required types; expanded header macros and hardware constants; bound independently verified calls to existing original symbols.",
+      "snapshot": "301b62c3b425b5f6d433405ff47e363fa54cba1c77807fed8ab29a8c2dfc2f19",
+      "source_sha256": "d34c5997eae57fba21703323eaaa792651ea3f39a5bc96d9ee793c17cc125e48"
+    },
+    {
+      "donor": "tww",
+      "unit": "dolphin/gx",
+      "function": "fn_801EB600",
+      "source": "src/dolphin/gx/GXLight.c",
+      "donor_name": "GXInitLightColor",
+      "identity_ambiguous": false,
+      "adaptation": "Retained upstream C and required types; expanded header macros and hardware constants; bound independently verified calls to existing original symbols.",
+      "snapshot": "301b62c3b425b5f6d433405ff47e363fa54cba1c77807fed8ab29a8c2dfc2f19",
+      "source_sha256": "d34c5997eae57fba21703323eaaa792651ea3f39a5bc96d9ee793c17cc125e48"
+    },
+    {
+      "donor": "tww",
+      "unit": "dolphin/gx",
+      "function": "fn_801EC058",
+      "source": "src/dolphin/gx/GXTexture.c",
+      "donor_name": "GXGetTexObjFmt",
+      "identity_ambiguous": false,
+      "adaptation": "Retained upstream C and required types; expanded header macros and hardware constants; bound independently verified calls to existing original symbols.",
+      "snapshot": "301b62c3b425b5f6d433405ff47e363fa54cba1c77807fed8ab29a8c2dfc2f19",
+      "source_sha256": "b52092553f56941fcdbaafff97eb2a30b8b848b5b37eca31fa2cdebac1baabbe"
+    },
+    {
+      "donor": "tww",
+      "unit": "dolphin/gx",
+      "function": "GXInitTexCacheRegion",
+      "source": "src/dolphin/gx/GXTexture.c",
+      "donor_name": "GXInitTexCacheRegion",
+      "identity_ambiguous": false,
+      "adaptation": "Retained upstream C and required types; expanded header macros and hardware constants; bound independently verified calls to existing original symbols.",
+      "snapshot": "301b62c3b425b5f6d433405ff47e363fa54cba1c77807fed8ab29a8c2dfc2f19",
+      "source_sha256": "b52092553f56941fcdbaafff97eb2a30b8b848b5b37eca31fa2cdebac1baabbe"
+    },
+    {
+      "donor": "tww",
+      "unit": "dolphin/gx",
+      "function": "GXInitTlutRegion",
+      "source": "src/dolphin/gx/GXTexture.c",
+      "donor_name": "GXInitTlutRegion",
+      "identity_ambiguous": false,
+      "adaptation": "Retained upstream C and required types; expanded header macros and hardware constants; bound independently verified calls to existing original symbols.",
+      "snapshot": "301b62c3b425b5f6d433405ff47e363fa54cba1c77807fed8ab29a8c2dfc2f19",
+      "source_sha256": "b52092553f56941fcdbaafff97eb2a30b8b848b5b37eca31fa2cdebac1baabbe"
+    },
+    {
+      "donor": "tww",
+      "unit": "dolphin/gx",
+      "function": "__GXSetTmemConfig",
+      "source": "src/dolphin/gx/GXTexture.c",
+      "donor_name": "__GXSetTmemConfig",
+      "identity_ambiguous": false,
+      "adaptation": "Retained upstream C and required types; expanded header macros and hardware constants; bound independently verified calls to existing original symbols.",
+      "snapshot": "301b62c3b425b5f6d433405ff47e363fa54cba1c77807fed8ab29a8c2dfc2f19",
+      "source_sha256": "b52092553f56941fcdbaafff97eb2a30b8b848b5b37eca31fa2cdebac1baabbe"
+    },
+    {
+      "donor": "tww",
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "function": "fn_801D0E20",
+      "source": "src/dolphin/pad/Pad.c",
+      "donor_name": "__PADDisableRecalibration",
+      "identity_ambiguous": false,
+      "adaptation": "Retained upstream C and required types; expanded header macros and hardware constants; bound independently verified calls to existing original symbols.",
+      "snapshot": "301b62c3b425b5f6d433405ff47e363fa54cba1c77807fed8ab29a8c2dfc2f19",
+      "source_sha256": "cc66936f5926b472f10b5c48b4f062c982b13837199d2bc447686acbe655c3d7"
+    }
+  ],
+  "renames": [
+    {
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "old": "fn_801E41EC",
+      "name": "__CARDIsPublic",
+      "address": "0x801E41EC",
+      "source": "src/dolphin/card/CARDOpen.c"
+    },
+    {
+      "unit": "dolphin/gx",
+      "old": "fn_801E9BD0",
+      "name": "GXInvalidateVtxCache",
+      "address": "0x801E9BD0",
+      "source": "src/dolphin/gx/GXAttr.c"
+    },
+    {
+      "unit": "dolphin/gx",
+      "old": "fn_801E8060",
+      "name": "GXInitFifoLimits",
+      "address": "0x801E8060",
+      "source": "src/dolphin/gx/GXFifo.c"
+    },
+    {
+      "unit": "dolphin/gx",
+      "old": "fn_801E7FF0",
+      "name": "GXInitFifoPtrs",
+      "address": "0x801E7FF0",
+      "source": "src/dolphin/gx/GXFifo.c"
+    },
+    {
+      "unit": "dolphin/gx",
+      "old": "fn_801EB428",
+      "name": "GXInitLightAttn",
+      "address": "0x801EB428",
+      "source": "src/dolphin/gx/GXLight.c"
+    },
+    {
+      "unit": "dolphin/gx",
+      "old": "fn_801EB5D4",
+      "name": "GXInitLightPos",
+      "address": "0x801EB5D4",
+      "source": "src/dolphin/gx/GXLight.c"
+    },
+    {
+      "unit": "dolphin/gx",
+      "old": "fn_801EB5E4",
+      "name": "GXInitLightDir",
+      "address": "0x801EB5E4",
+      "source": "src/dolphin/gx/GXLight.c"
+    },
+    {
+      "unit": "dolphin/gx",
+      "old": "fn_801EB600",
+      "name": "GXInitLightColor",
+      "address": "0x801EB600",
+      "source": "src/dolphin/gx/GXLight.c"
+    },
+    {
+      "unit": "dolphin/gx",
+      "old": "fn_801EC058",
+      "name": "GXGetTexObjFmt",
+      "address": "0x801EC058",
+      "source": "src/dolphin/gx/GXTexture.c"
+    },
+    {
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "old": "fn_801D0E20",
+      "name": "__PADDisableRecalibration",
+      "address": "0x801D0E20",
+      "source": "src/dolphin/pad/Pad.c"
+    }
+  ],
+  "names_deferred": [],
+  "dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "run_id": "670e6101f081add5907d4e571172187b",
+  "created_at": "2026-10-17T07:06:28+00:00",
+  "review": {
+    "approved": true,
+    "summary": "Approved. The current patch contains only the 14 imports, their replacement entries, and assembly scaffolds. The earlier attribution-comment objection is absent: the existing source is unchanged before line 127. Donor files and LICENSE match the supplied snapshot manifest; source, ABI, identity, and original-assembly evidence support the imports. All 14 functions pass exact byte checks, including resolved calls, and the rebuilt DOL SHA-1 is d146bb1d3ee33a3350a5c22117f64b65cd19296d, matching the original.",
+    "issues": []
+  },
+  "imported_bytes": 1448,
+  "deferred": [
+    "GXLoadPosMtxImm, GXLoadNrmMtxImm, GXLoadTexMtxImm: handwritten assembly helpers"
+  ]
+}
