@@ -1,0 +1,87 @@
+{
+  "unit": "unknown/pre_main_00_0",
+  "summary": "Mapped all 149 functions / 63,940 bytes into five reconstructed game-service groups. Eleven ProDG 3.9.3 -O3 probes match 1,520 bytes exactly. Report, function map, receipts, proposal.json and proposal.splits.txt are saved under research/regions/unknown_pre_main_00_0-e80021a7/. Coverage and proposal validation passed. Admission awaits independent review; canonical files, compiler settings and data ownership remain unchanged.",
+  "segments": [
+    {
+      "unit": "game/camera_and_stage_coordinates",
+      "start": "0x80003480",
+      "end": "0x80007A40",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_800036E8",
+      "evidence": [
+        "0x80004214: 3,556-byte camera handler updates eye/target, smoothing, modes and stage-relative coordinates; 0x80004200 calls the look-at matrix service.",
+        "0x800067D0 / 0x80006A60 share route data at context +0xC90 and wrap period +0xC9C with the later coordinate helpers.",
+        "0x800036E8: exact 204-byte camera sequence probe covering frame indexing, six-float arguments, degrees-to-radians arithmetic and completion branches; corroborating probes match 0x80006D98 (64 bytes) and 0x8000783C (132 bytes).",
+        "Primary ProDG 3.9.3 -c -O3 receipt: scratch/unknown/pre_main_00_0/fn_800036E8/experiments/2cbbc4129f8c4cbcaebe3134b21fdd8d/result.json."
+      ],
+      "reason": "Camera setup, sequencing, view construction, shake/smoothing and stage-coordinate helpers form a coherent procedural game service. Three exact probes and inspected large handlers support the pinned C lane. The name is reconstructed; original camera/route file boundaries remain unresolved."
+    },
+    {
+      "unit": "game/save_card_service",
+      "start": "0x80007A40",
+      "end": "0x80009AB4",
+      "category": "game_c",
+      "confidence": "high",
+      "factory_ready": true,
+      "probe_function": "fn_80008AAC",
+      "evidence": [
+        "0x80007C20/0x80007C24 and 0x80008448/0x8000844C reference VIEWTIFULJOEUSA at 0x801F6E38 while calling separate SDK CARD services.",
+        "0x80008250 dispatches the 14-entry global state table at 0x8020E4A0; 0x80009384 / 0x80009728 construct and process save/load dialogs.",
+        "0x80008AAC: exact 132-byte availability/dialog/state probe; 0x80009080 also matches its 64-byte checksum loop with seed 0x20030528.",
+        "Primary ProDG 3.9.3 -c -O3 receipt: scratch/unknown/pre_main_00_0/fn_80008AAC/experiments/8853b2f39c554189b42249bcedef1295/result.json."
+      ],
+      "reason": "Application-specific saves, shadow recovery, controller input and dialog state distinguish this group from its SDK callees. Two exact probes and substantial state handlers support game C admission. Recover operation enums and persistent-data semantics during matching; the original filename is unknown."
+    },
+    {
+      "unit": "game/primitive_and_overlay_render",
+      "start": "0x80009AB4",
+      "end": "0x8000A898",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8000A3F0",
+      "evidence": [
+        "0x80009AB4 / 0x80009B30 / 0x80009BF4 initialize shared primitive descriptors; relocations at 0x8020DC38 identify four rendering callbacks consumed by fn_801A45EC.",
+        "0x8000A018..0x8000A078 emits three vertices through the GX FIFO; 0x8000A76C / 0x8000A7F0 draw fixed 512-by-448 overlays.",
+        "0x8000A3F0: exact 348-byte branch/call/matrix setup probe, with matrix/vector pointer signatures checked against fn_800F8B00.",
+        "Primary ProDG 3.9.3 -c -O3 receipt: scratch/unknown/pre_main_00_0/fn_8000A3F0/experiments/917f377deb184bdb91c9c65c5d94ba45/result.json."
+      ],
+      "reason": "Descriptors, queued callbacks, camera matrices and external GX/MTX calls establish procedural game rendering responsibility. The substantial exact probe supports the C lane. Recover complete descriptor types and the remaining FIFO address-expression codegen; no original filename or SDK implementation identity is claimed."
+    },
+    {
+      "unit": "game/disc_loader_and_loading_display",
+      "start": "0x8000A898",
+      "end": "0x8000C4E0",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8000B844",
+      "evidence": [
+        "0x8000A8B8/0x8000A8BC reference the FST diagnostic at 0x801F6ED8; 0x8000A99C queues game file requests and invokes loading presentation.",
+        "0x8000B298 / 0x8000B424 dispatch global transfer-backend/request-stage tables at 0x8020E700 / 0x8020E708.",
+        "0x8000C0BC loads disc-error text pointers through 0x80213FD8; 0x8000C0F8 invokes the glyph helper, and 0x8000B9D8 invokes message rendering.",
+        "Exact probes: 0x8000B844 request-status query (116 bytes), 0x8000AE3C DVD callback (84 bytes), and 0x8000C14C glyph helper (92 bytes).",
+        "Primary ProDG 3.9.3 -c -O3 receipt: scratch/unknown/pre_main_00_0/fn_8000B844/experiments/c8fba3426702416f9638195d891aa87b/result.json."
+      ],
+      "reason": "Queued DVD/ARAM transfers, completion slots, loading effects and disc-error/font display form one coarse application subsystem. Three exact probes corroborate both transfer and font portions. Recover request enums and callback types during matching; finer loading/font ownership lacks sufficient historical boundary evidence."
+    },
+    {
+      "unit": "game/actor_common_actions_front",
+      "start": "0x8000C4E0",
+      "end": "0x80012E44",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_80011488",
+      "evidence": [
+        "0x8021CFC8/0x8021CFCC and repeated registry pairs identify 0x8000C4E0 update / 0x8000C8E4 contact callbacks; engine consumers use selector byte +0x9A and 0x1270 actor stride.",
+        "0x8000C69C dispatches major states through 0x80214040; 0x8000D700 dispatches actions through 0x8021405C; 0x800124DC uses its reaction suffix at 0x802140FC.",
+        "0x80011488: exact 156-byte staged animation probe; corroborating cleanup probe 0x80012724 matches 128 bytes. Large handlers 0x8000CEC4, 0x8000DE04 and 0x8001171C share the actor layout and procedural action API.",
+        "Primary ProDG 3.9.3 -c -O3 receipt: scratch/unknown/pre_main_00_0/fn_80011488/experiments/ebb7715daee549de86fc72c8fbfe3ee9/result.json."
+      ],
+      "reason": "Common actor dispatch, initialization, actions and reactions continue into the existing actor_common_actions_tail beyond the supplied end. Exact probes and large-handler evidence support game C. Recover shared actor types and resource identities during matching; combining with the existing tail requires a separate history-preserving migration."
+    }
+  ]
+}

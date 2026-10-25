@@ -1,0 +1,17 @@
+# Proposed text ownership only. Reconstructed responsibilities; no original filenames claimed.
+# Retain all existing data ownership, including unknown/pre_main_00_0 .rodata.
+
+game/camera_and_stage_coordinates:
+    .text       start:0x80003480 end:0x80007A40
+
+game/save_card_service:
+    .text       start:0x80007A40 end:0x80009AB4
+
+game/primitive_and_overlay_render:
+    .text       start:0x80009AB4 end:0x8000A898
+
+game/disc_loader_and_loading_display:
+    .text       start:0x8000A898 end:0x8000C4E0
+
+game/actor_common_actions_front:
+    .text       start:0x8000C4E0 end:0x80012E44

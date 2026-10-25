@@ -2693,6 +2693,132 @@
       }
     }
   },
+  "game/camera_and_stage_coordinates": {
+    "functions": {
+      "fn_800036DC": {
+        "source": "src/game/camera_and_stage_coordinates.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800037C8": {
+        "source": "src/game/camera_and_stage_coordinates.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800037B4": {
+        "source": "src/game/camera_and_stage_coordinates.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800050EC": {
+        "source": "src/game/camera_and_stage_coordinates.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80003480": {
+        "source": "src/game/camera_and_stage_coordinates.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800036B8": {
+        "source": "src/game/camera_and_stage_coordinates.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80006D98": {
+        "source": "src/game/camera_and_stage_coordinates.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80003B90": {
+        "source": "src/game/camera_and_stage_coordinates.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
+  "game/disc_loader_and_loading_display": {
+    "functions": {
+      "fn_8000ACF8": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000B6AC": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000AC3C": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000AC70": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000AD88": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000A898": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
+  "game/save_card_service": {
+    "functions": {
+      "fn_80008264": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80007FB8": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80009050": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80009A7C": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80009080": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80009194": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
+  "game/actor_common_actions_front": {
+    "functions": {
+      "fn_80012E04": {
+        "source": "src/game/actor_common_actions_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80012DE4": {
+        "source": "src/game/actor_common_actions_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
   "dolphin/gx": {
     "functions": {
       "GXInitFifoBase": {
