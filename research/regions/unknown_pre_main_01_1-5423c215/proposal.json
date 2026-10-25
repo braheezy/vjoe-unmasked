@@ -1,0 +1,81 @@
+{
+  "unit": "unknown/pre_main_01_1",
+  "summary": "Five proposed segments exactly cover 118 functions / 66,496 bytes. Nine exact ProDG 3.9.3 -O3 probes reproduce 1,800 bytes. Report, proposal.json, proposal.splits.txt and validation receipts are saved under research/regions/unknown_pre_main_01_1-5423c215/. All segments are recommended for independent admission review. Names reconstruct responsibilities; no canonical changes or full builds were performed.",
+  "segments": [
+    {
+      "unit": "game/actor_controller_05_tail",
+      "start": "0x800300D4",
+      "end": "0x80032CF8",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_80031868",
+      "evidence": [
+        "0x80215864 action slots 8..13/15/16 reference scoped handlers; major/response arrays 0x80215844, 0x802158D0 and 0x802158F4 connect them to registered controller 05.",
+        "Large procedural handlers at 0x80030AA0, 0x80031A20 and 0x800324C0 implement actor patterns, decisions and effects. PCs 0x80031B0C/0x80031B14 reference level:%d at 0x801F89EC.",
+        "0x80031868 matches all 112 linked bytes with ProDG 3.9.3 -c -O3; supplemental 0x80030F5C matches 108 bytes of handle cleanup."
+      ],
+      "reason": "Controller-05 action/response continuation and connected effect support. Static membership, large actor handlers and two exact probes support admission review. Complete interfaces and historical character/file identity remain unresolved."
+    },
+    {
+      "unit": "game/wrapped_actor_geometry",
+      "start": "0x80032CF8",
+      "end": "0x8003330C",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_80032F30",
+      "evidence": [
+        "0x80032EF8 wraps coordinates using context period +0xC9C; 0x80033188 performs integer remainder before wrapping.",
+        "0x80032D24, 0x80032FC0 and 0x8003320C combine corrected coordinate differences with vector services. The segment has 165 outside direct call sites.",
+        "0x80032F30 matches all 144 linked bytes; supplemental wrapping loop 0x80032EF8 matches 56 bytes with the pinned compiler."
+      ],
+      "reason": "Shared game-specific target-relative coordinate and vector helpers. Exact predicate/wrapping probes corroborate the conversion/vector bodies. Original file identity, complete vector ABI and coordinate convention remain unresolved."
+    },
+    {
+      "unit": "game/actor_controller_06_0c_da",
+      "start": "0x8003330C",
+      "end": "0x8003D3CC",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_80039050",
+      "evidence": [
+        "Registry pairs 0x8021CFF8, 0x8021D028 and 0x8021D698 share update/response 0x8003330C/0x800337A0.",
+        "Major dispatch at 0x8003350C uses 0x80216898; action dispatch at 0x80033FEC uses 20 entries at 0x802168C0. Large handlers include 0x80036EC0, 0x80039A30 and 0x8003A370.",
+        "0x80039050 matches all 276 linked bytes of frame-scaled motion, wrapping and substage dispatch. Supplemental 0x80033FA4/0x80036B58 match 96/100 bytes."
+      ],
+      "reason": "Aliased 06/0C/DA controller with staged actions, responses and shared effect support. Registry roots, six static dispatch views, large procedural bodies and three exact probes support admission review. Shared types, later variant-major reachability and asset identity remain unresolved."
+    },
+    {
+      "unit": "game/actor_controller_07_e9",
+      "start": "0x8003D3CC",
+      "end": "0x8003FCAC",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8003D574",
+      "evidence": [
+        "Registry pairs 0x8021D000 and 0x8021D710 share update/response 0x8003D3CC/0x8003D574.",
+        "0x8003D4D8 dispatches seven major entries at 0x802169BC; 0x8003D910 dispatches six actions at 0x802169D8. Large handlers include 0x8003E024, 0x8003E5E4 and 0x8003ECA0.",
+        "0x8003D574 matches all 240 linked bytes of RNG-selected responses, context flags and health transitions, preserving the unsigned RNG declaration."
+      ],
+      "reason": "Distinct aliased 07/E9 actor controller with six staged actions. Registry/table membership, substantial handlers and the exact response probe support admission review. Shared effect/model/creation interfaces and historical identity remain unresolved."
+    },
+    {
+      "unit": "game/actor_common_actions_12_13",
+      "start": "0x8003FCAC",
+      "end": "0x80040494",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8003FCAC",
+      "evidence": [
+        "0x8021408C/0x80214090 are common-action slots 12/13, pointing to 0x8003FCAC/0x8003FF48. Their common dispatcher calls through the table at 0x8000D700.",
+        "0x8003FCAC contains six animation/target-facing substages; 0x8003FF48 contains substantial staged contact/effect behavior. Slot 14 continues outside scope at 0x80040494.",
+        "The complete 668-byte 0x8003FCAC matches compiled-and-relocated linked instructions with ProDG 3.9.3 -c -O3."
+      ],
+      "reason": "Common actor actions continuing across the supplied right boundary. A complete substantial exact match and inspection of the second 1,356-byte handler support admission review. Model/contact/audio types and original action/file names remain unresolved."
+    }
+  ]
+}

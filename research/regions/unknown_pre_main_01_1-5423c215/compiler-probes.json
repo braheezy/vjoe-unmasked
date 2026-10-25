@@ -1,0 +1,210 @@
+{
+  "exact_probes": 9,
+  "exact_bytes": 1800,
+  "compiler": "prodg",
+  "version": "3.9.3",
+  "flags": [
+    "-c",
+    "-O3"
+  ],
+  "probes": [
+    {
+      "function": "fn_80030F5C",
+      "bytes": 108,
+      "sha256": "2a1b3610640181b78cc8ce55fceee9f8dc79773d3204f0e90a1ff49bba514dcf",
+      "receipt": "scratch/unknown/pre_main_01_1/fn_80030F5C/experiments/ade8324441a947e286d488ab046941db/result.json",
+      "saved_receipt": "probes/fn_80030F5C/result.json",
+      "files": {
+        "fn_80030F5C.c": "e941dc7b35cd43e79f27f9e0d517f0c7a61e029dfe37294043727f8b7b4a6730",
+        "fn_80030F5C.h": "fb7ebd36fdb773ea5a4546cc96de0bc605f49ab7cbb662918598322335dd5527",
+        "fn_80030F5C.notes.md": "5c13a1b635f06b37febdc2beba81cb202c60feb7b88ddf9f3263b009b9d3bdaf"
+      },
+      "inputs": {
+        "tools/decomp_function.py": "9002835fb0d2c48bbe6ec05559a37340dac0e4d97f4c6cd7ad4cc792c58bb565",
+        "tools/relink.py": "336ff857dcf6c381c466f0475b778c2a28ecd8dd22a0b6f7047077d4827d5683",
+        "tools/decomp_progress.py": "4ef31aeff1cc56834fbe072c8722e203689854a9499c1dd3abc569159b11a438",
+        "tools/compiler_config.py": "16da608dd25d4d6909f6744a6ad310c2624fb123ffe56fd6fe1a67d9f449c342",
+        "config/GVJE08/compiler.json": "b6789eb8b0b7067c001df99c1b1aa69c885fa0bf3ac45118c9edbe524d936a77",
+        "config/GVJE08/symbols.txt": "96cca8293153118d2873b90223f65eede80cc008542df683462e064cc8e55c9e",
+        "config/GVJE08/symbol_aliases.json": "650c79528524ac8e8ad00f5e4df84382fbdb2226386c2a70deb40c4850e6c658",
+        "build/GVJE08/obj/unknown/pre_main_01_1.o": "52a6f2fb7224eb1f20b580caddee793da5dba6fe68d29e56a08fc357cc64a740"
+      }
+    },
+    {
+      "function": "fn_80031868",
+      "bytes": 112,
+      "sha256": "73deb6a0efeffc6527e59c5b12b00e665620d90bde9c219e119347818008e0bf",
+      "receipt": "scratch/unknown/pre_main_01_1/fn_80031868/experiments/17081b699acd44cc96781f1c2dfac11b/result.json",
+      "saved_receipt": "probes/fn_80031868/result.json",
+      "files": {
+        "fn_80031868.c": "123f2c7f6a9105c22b04c47bd824778e7607514f9109bd7df1fc4f392e606b19",
+        "fn_80031868.h": "6dfe6d4a08cde846d6a9a5c67e909ea5e91d0cb5d1a637b51bdda8e9c82b79b5",
+        "fn_80031868.notes.md": "5295185620f51e4df050725c0bd30bb12f9569d673fe8bd09dbc28042209330b"
+      },
+      "inputs": {
+        "tools/decomp_function.py": "9002835fb0d2c48bbe6ec05559a37340dac0e4d97f4c6cd7ad4cc792c58bb565",
+        "tools/relink.py": "336ff857dcf6c381c466f0475b778c2a28ecd8dd22a0b6f7047077d4827d5683",
+        "tools/decomp_progress.py": "4ef31aeff1cc56834fbe072c8722e203689854a9499c1dd3abc569159b11a438",
+        "tools/compiler_config.py": "16da608dd25d4d6909f6744a6ad310c2624fb123ffe56fd6fe1a67d9f449c342",
+        "config/GVJE08/compiler.json": "b6789eb8b0b7067c001df99c1b1aa69c885fa0bf3ac45118c9edbe524d936a77",
+        "config/GVJE08/symbols.txt": "96cca8293153118d2873b90223f65eede80cc008542df683462e064cc8e55c9e",
+        "config/GVJE08/symbol_aliases.json": "650c79528524ac8e8ad00f5e4df84382fbdb2226386c2a70deb40c4850e6c658",
+        "build/GVJE08/obj/unknown/pre_main_01_1.o": "52a6f2fb7224eb1f20b580caddee793da5dba6fe68d29e56a08fc357cc64a740"
+      }
+    },
+    {
+      "function": "fn_80032EF8",
+      "bytes": 56,
+      "sha256": "4cf7121c834a1725c8dec8db24a82cbdd28b85b86af0aa6c715a6f41242d0d9c",
+      "receipt": "scratch/unknown/pre_main_01_1/fn_80032EF8/experiments/1fe7ccbf7ea14145b850fad4c7c90253/result.json",
+      "saved_receipt": "probes/fn_80032EF8/result.json",
+      "files": {
+        "fn_80032EF8.c": "950e118615e11be7426ba7c17c4a97f03a7e7c24782ba745db8d87de399be297",
+        "fn_80032EF8.h": "c533a60a8fff2d79e5e9632e2f9e432caba65a67de36ee108336a10465e30146",
+        "fn_80032EF8.notes.md": "de3728db146a69b7fcbce0283722d41c9464d32ee9fce30b3882e389809f43c6"
+      },
+      "inputs": {
+        "tools/decomp_function.py": "9002835fb0d2c48bbe6ec05559a37340dac0e4d97f4c6cd7ad4cc792c58bb565",
+        "tools/relink.py": "336ff857dcf6c381c466f0475b778c2a28ecd8dd22a0b6f7047077d4827d5683",
+        "tools/decomp_progress.py": "4ef31aeff1cc56834fbe072c8722e203689854a9499c1dd3abc569159b11a438",
+        "tools/compiler_config.py": "16da608dd25d4d6909f6744a6ad310c2624fb123ffe56fd6fe1a67d9f449c342",
+        "config/GVJE08/compiler.json": "b6789eb8b0b7067c001df99c1b1aa69c885fa0bf3ac45118c9edbe524d936a77",
+        "config/GVJE08/symbols.txt": "96cca8293153118d2873b90223f65eede80cc008542df683462e064cc8e55c9e",
+        "config/GVJE08/symbol_aliases.json": "650c79528524ac8e8ad00f5e4df84382fbdb2226386c2a70deb40c4850e6c658",
+        "build/GVJE08/obj/unknown/pre_main_01_1.o": "52a6f2fb7224eb1f20b580caddee793da5dba6fe68d29e56a08fc357cc64a740"
+      }
+    },
+    {
+      "function": "fn_80032F30",
+      "bytes": 144,
+      "sha256": "439146c9aae9c5ffaf1740b5735325d701ac624c89808ef6bb21e6632f38bd85",
+      "receipt": "scratch/unknown/pre_main_01_1/fn_80032F30/experiments/b832f4297c144e6d9a2fa1747cbe04ba/result.json",
+      "saved_receipt": "probes/fn_80032F30/result.json",
+      "files": {
+        "fn_80032F30.c": "f5d79f042675b4e5bb791a8f59e478a4b757fb9454da2744b64d35b8cc479dbb",
+        "fn_80032F30.h": "f9d441855fcf288f5d4166420b8d2eec564474b49c065c08450f255609f110c7",
+        "fn_80032F30.notes.md": "b6073f8c78b2f033877dec3eb429ea04253ce90f88e3b747c7b34bf84d4a1792"
+      },
+      "inputs": {
+        "tools/decomp_function.py": "9002835fb0d2c48bbe6ec05559a37340dac0e4d97f4c6cd7ad4cc792c58bb565",
+        "tools/relink.py": "336ff857dcf6c381c466f0475b778c2a28ecd8dd22a0b6f7047077d4827d5683",
+        "tools/decomp_progress.py": "4ef31aeff1cc56834fbe072c8722e203689854a9499c1dd3abc569159b11a438",
+        "tools/compiler_config.py": "16da608dd25d4d6909f6744a6ad310c2624fb123ffe56fd6fe1a67d9f449c342",
+        "config/GVJE08/compiler.json": "b6789eb8b0b7067c001df99c1b1aa69c885fa0bf3ac45118c9edbe524d936a77",
+        "config/GVJE08/symbols.txt": "96cca8293153118d2873b90223f65eede80cc008542df683462e064cc8e55c9e",
+        "config/GVJE08/symbol_aliases.json": "650c79528524ac8e8ad00f5e4df84382fbdb2226386c2a70deb40c4850e6c658",
+        "build/GVJE08/obj/unknown/pre_main_01_1.o": "52a6f2fb7224eb1f20b580caddee793da5dba6fe68d29e56a08fc357cc64a740"
+      }
+    },
+    {
+      "function": "fn_80033FA4",
+      "bytes": 96,
+      "sha256": "02df9262925e2e763861ef8c00566f4a98e123cd0a51c5a1893f1bc12a2c58ac",
+      "receipt": "scratch/unknown/pre_main_01_1/fn_80033FA4/experiments/bfe8abc5efb249668a9ecb06c66aa931/result.json",
+      "saved_receipt": "probes/fn_80033FA4/result.json",
+      "files": {
+        "fn_80033FA4.c": "d6b5380edb3a5928317bcaf9108ab047d3792cb31638a45d7d48ac6101987c6f",
+        "fn_80033FA4.h": "dadbfd85cc2c46985440efa4ddc0932b408e5d89f2d44b66e786c513e71cc171",
+        "fn_80033FA4.notes.md": "db235ab86175b94cc449c65352186de64dc4a276ee2d29d2f79428d1f4cba926"
+      },
+      "inputs": {
+        "tools/decomp_function.py": "9002835fb0d2c48bbe6ec05559a37340dac0e4d97f4c6cd7ad4cc792c58bb565",
+        "tools/relink.py": "336ff857dcf6c381c466f0475b778c2a28ecd8dd22a0b6f7047077d4827d5683",
+        "tools/decomp_progress.py": "4ef31aeff1cc56834fbe072c8722e203689854a9499c1dd3abc569159b11a438",
+        "tools/compiler_config.py": "16da608dd25d4d6909f6744a6ad310c2624fb123ffe56fd6fe1a67d9f449c342",
+        "config/GVJE08/compiler.json": "b6789eb8b0b7067c001df99c1b1aa69c885fa0bf3ac45118c9edbe524d936a77",
+        "config/GVJE08/symbols.txt": "96cca8293153118d2873b90223f65eede80cc008542df683462e064cc8e55c9e",
+        "config/GVJE08/symbol_aliases.json": "650c79528524ac8e8ad00f5e4df84382fbdb2226386c2a70deb40c4850e6c658",
+        "build/GVJE08/obj/unknown/pre_main_01_1.o": "52a6f2fb7224eb1f20b580caddee793da5dba6fe68d29e56a08fc357cc64a740"
+      }
+    },
+    {
+      "function": "fn_80036B58",
+      "bytes": 100,
+      "sha256": "c0ec8a7fb173b6ae56fc294fb7401fccb65ab98ae33aeca2f1141f8ed4df3e2e",
+      "receipt": "scratch/unknown/pre_main_01_1/fn_80036B58/experiments/ef51db163026420682156e968d33bcf5/result.json",
+      "saved_receipt": "probes/fn_80036B58/result.json",
+      "files": {
+        "fn_80036B58.c": "f50700140281f325c03856ebeed9668a816eefd3972675a1143afe988b32fbbf",
+        "fn_80036B58.h": "658cb8953eb30937d4db6740bc765c55b878f5e806bdefc124ae3030a13aeaf2",
+        "fn_80036B58.notes.md": "c21895c09b460ad80baefc416d5ba8798c104c703afdffa02c349c8331ebd5c7"
+      },
+      "inputs": {
+        "tools/decomp_function.py": "9002835fb0d2c48bbe6ec05559a37340dac0e4d97f4c6cd7ad4cc792c58bb565",
+        "tools/relink.py": "336ff857dcf6c381c466f0475b778c2a28ecd8dd22a0b6f7047077d4827d5683",
+        "tools/decomp_progress.py": "4ef31aeff1cc56834fbe072c8722e203689854a9499c1dd3abc569159b11a438",
+        "tools/compiler_config.py": "16da608dd25d4d6909f6744a6ad310c2624fb123ffe56fd6fe1a67d9f449c342",
+        "config/GVJE08/compiler.json": "b6789eb8b0b7067c001df99c1b1aa69c885fa0bf3ac45118c9edbe524d936a77",
+        "config/GVJE08/symbols.txt": "96cca8293153118d2873b90223f65eede80cc008542df683462e064cc8e55c9e",
+        "config/GVJE08/symbol_aliases.json": "650c79528524ac8e8ad00f5e4df84382fbdb2226386c2a70deb40c4850e6c658",
+        "build/GVJE08/obj/unknown/pre_main_01_1.o": "52a6f2fb7224eb1f20b580caddee793da5dba6fe68d29e56a08fc357cc64a740"
+      }
+    },
+    {
+      "function": "fn_80039050",
+      "bytes": 276,
+      "sha256": "44d83324611478a4194f292f017c6cc74a0aaa68e04485f316f03a10ed823b6b",
+      "receipt": "scratch/unknown/pre_main_01_1/fn_80039050/experiments/b2120e6ddd1b413caf593984c2603428/result.json",
+      "saved_receipt": "probes/fn_80039050/result.json",
+      "files": {
+        "fn_80039050.c": "c1dc4c9ce201be9834e97fd08f8d9eb7ba28970c5b1ccb6cf9b891a053a69edd",
+        "fn_80039050.h": "ce52c3ae8e249636fe65755dca80ee7322c9724bbb4dd519aa245dbb2effb4a6",
+        "fn_80039050.notes.md": "32acef1e0065a9c88797ff08c8ec266c506b5a901275f2a9fee6b0ff2013cd13"
+      },
+      "inputs": {
+        "tools/decomp_function.py": "9002835fb0d2c48bbe6ec05559a37340dac0e4d97f4c6cd7ad4cc792c58bb565",
+        "tools/relink.py": "336ff857dcf6c381c466f0475b778c2a28ecd8dd22a0b6f7047077d4827d5683",
+        "tools/decomp_progress.py": "4ef31aeff1cc56834fbe072c8722e203689854a9499c1dd3abc569159b11a438",
+        "tools/compiler_config.py": "16da608dd25d4d6909f6744a6ad310c2624fb123ffe56fd6fe1a67d9f449c342",
+        "config/GVJE08/compiler.json": "b6789eb8b0b7067c001df99c1b1aa69c885fa0bf3ac45118c9edbe524d936a77",
+        "config/GVJE08/symbols.txt": "96cca8293153118d2873b90223f65eede80cc008542df683462e064cc8e55c9e",
+        "config/GVJE08/symbol_aliases.json": "650c79528524ac8e8ad00f5e4df84382fbdb2226386c2a70deb40c4850e6c658",
+        "build/GVJE08/obj/unknown/pre_main_01_1.o": "52a6f2fb7224eb1f20b580caddee793da5dba6fe68d29e56a08fc357cc64a740"
+      }
+    },
+    {
+      "function": "fn_8003D574",
+      "bytes": 240,
+      "sha256": "e2bcaf19afef2d651953dc302851958692eb16e157512a1626a524be25ee94e1",
+      "receipt": "scratch/unknown/pre_main_01_1/fn_8003D574/experiments/976dd56e33bd442a84152375c3526d29/result.json",
+      "saved_receipt": "probes/fn_8003D574/result.json",
+      "files": {
+        "fn_8003D574.c": "7d1d697bf216ef98f726e9d389f26cebf7eaf730ffc1952e1bb7af6e2cd23b7b",
+        "fn_8003D574.h": "a7ac601c2b0e30fa186ecc1569d27e43d9fa8bff5a508158e5e01c5c27e57297",
+        "fn_8003D574.notes.md": "15ec7afc52f5a84463304cfc33cd11246f1e4156ac2da7034ea3e577a98285ab"
+      },
+      "inputs": {
+        "tools/decomp_function.py": "9002835fb0d2c48bbe6ec05559a37340dac0e4d97f4c6cd7ad4cc792c58bb565",
+        "tools/relink.py": "336ff857dcf6c381c466f0475b778c2a28ecd8dd22a0b6f7047077d4827d5683",
+        "tools/decomp_progress.py": "4ef31aeff1cc56834fbe072c8722e203689854a9499c1dd3abc569159b11a438",
+        "tools/compiler_config.py": "16da608dd25d4d6909f6744a6ad310c2624fb123ffe56fd6fe1a67d9f449c342",
+        "config/GVJE08/compiler.json": "b6789eb8b0b7067c001df99c1b1aa69c885fa0bf3ac45118c9edbe524d936a77",
+        "config/GVJE08/symbols.txt": "96cca8293153118d2873b90223f65eede80cc008542df683462e064cc8e55c9e",
+        "config/GVJE08/symbol_aliases.json": "650c79528524ac8e8ad00f5e4df84382fbdb2226386c2a70deb40c4850e6c658",
+        "build/GVJE08/obj/unknown/pre_main_01_1.o": "52a6f2fb7224eb1f20b580caddee793da5dba6fe68d29e56a08fc357cc64a740"
+      }
+    },
+    {
+      "function": "fn_8003FCAC",
+      "bytes": 668,
+      "sha256": "201f8b65b9a65103d626db6d2736030a4c7680480c822c9cff83188d99c1026e",
+      "receipt": "scratch/unknown/pre_main_01_1/fn_8003FCAC/experiments/c8fe7be2621946b59c6fe33ca23e7f0a/result.json",
+      "saved_receipt": "probes/fn_8003FCAC/result.json",
+      "files": {
+        "fn_8003FCAC.c": "35d67b145d9a80ee925afe502e51e82f6d5b43b14b0b43ed5dd80befc246a5c6",
+        "fn_8003FCAC.h": "2a0142f8223f91050eb6b39098a5145d21a8051221dc14d5b1551f722e3365fd",
+        "fn_8003FCAC.notes.md": "69131fcb3bbc74c3df631802da11c5ae822e864bfcee712fe4fd12ee22368e3d"
+      },
+      "inputs": {
+        "tools/decomp_function.py": "9002835fb0d2c48bbe6ec05559a37340dac0e4d97f4c6cd7ad4cc792c58bb565",
+        "tools/relink.py": "336ff857dcf6c381c466f0475b778c2a28ecd8dd22a0b6f7047077d4827d5683",
+        "tools/decomp_progress.py": "4ef31aeff1cc56834fbe072c8722e203689854a9499c1dd3abc569159b11a438",
+        "tools/compiler_config.py": "16da608dd25d4d6909f6744a6ad310c2624fb123ffe56fd6fe1a67d9f449c342",
+        "config/GVJE08/compiler.json": "b6789eb8b0b7067c001df99c1b1aa69c885fa0bf3ac45118c9edbe524d936a77",
+        "config/GVJE08/symbols.txt": "96cca8293153118d2873b90223f65eede80cc008542df683462e064cc8e55c9e",
+        "config/GVJE08/symbol_aliases.json": "650c79528524ac8e8ad00f5e4df84382fbdb2226386c2a70deb40c4850e6c658",
+        "build/GVJE08/obj/unknown/pre_main_01_1.o": "52a6f2fb7224eb1f20b580caddee793da5dba6fe68d29e56a08fc357cc64a740"
+      }
+    }
+  ]
+}

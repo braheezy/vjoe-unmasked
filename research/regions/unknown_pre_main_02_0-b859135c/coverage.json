@@ -1,0 +1,65 @@
+{
+  "unit": "unknown/pre_main_02_0",
+  "start": "0x80040494",
+  "end": "0x8004F998",
+  "functions": 101,
+  "bytes": 62724,
+  "exact_coverage": true,
+  "all_original_assembly_bytes_match_dol": true,
+  "dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "proposal_validation": "harness.regions.validate_plan passed",
+  "unique_names": true,
+  "data_ownership_changes": false,
+  "exact_probes": 7,
+  "exact_probe_bytes": 1676,
+  "current_source_header_notes_and_input_hashes_verified": true,
+  "segments": [
+    {
+      "unit": "game/actor_common_actions_14_16",
+      "start": "0x80040494",
+      "end": "0x8004147C",
+      "functions": 3,
+      "bytes": 4072,
+      "factory_ready": true,
+      "probe": "fn_8004093C"
+    },
+    {
+      "unit": "game/actor_controller_09",
+      "start": "0x8004147C",
+      "end": "0x800457B0",
+      "functions": 22,
+      "bytes": 17204,
+      "factory_ready": true,
+      "probe": "fn_80043FB4"
+    },
+    {
+      "unit": "game/actor_controller_0b",
+      "start": "0x800457B0",
+      "end": "0x8004C8B8",
+      "functions": 42,
+      "bytes": 28936,
+      "factory_ready": true,
+      "probe": "fn_80047AD0"
+    },
+    {
+      "unit": "game/actor_variant_actions",
+      "start": "0x8004C8B8",
+      "end": "0x8004D6F4",
+      "functions": 15,
+      "bytes": 3644,
+      "factory_ready": true,
+      "probe": "fn_8004CA10"
+    },
+    {
+      "unit": "game/actor_controller_0d_front",
+      "start": "0x8004D6F4",
+      "end": "0x8004F998",
+      "functions": 19,
+      "bytes": 8868,
+      "factory_ready": true,
+      "probe": "fn_8004EB24"
+    }
+  ],
+  "applied": false,
+  "full_build_performed": false
+}

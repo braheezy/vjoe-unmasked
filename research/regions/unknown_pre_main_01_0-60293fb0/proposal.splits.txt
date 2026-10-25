@@ -1,0 +1,13 @@
+# Proposed text ownership only; original data ownership retained.
+
+game/actor_controller_02_b2_tail:
+    .text       start:0x800200EC end:0x800237F8
+
+game/actor_controller_03_b4:
+    .text       start:0x800237F8 end:0x80028150
+
+game/actor_controller_04_b5:
+    .text       start:0x80028150 end:0x8002DDA0
+
+game/actor_controller_05_front:
+    .text       start:0x8002DDA0 end:0x800300D4

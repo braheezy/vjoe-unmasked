@@ -1,0 +1,78 @@
+{
+  "unit": "unknown/pre_main_01_1",
+  "start": "0x800300D4",
+  "end": "0x80040494",
+  "functions": 118,
+  "bytes": 66496,
+  "exact_coverage": true,
+  "all_original_assembly_bytes_match_dol": true,
+  "dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "proposal_validation": "harness.regions.validate_plan passed",
+  "unique_new_unit_names": true,
+  "every_function_has_observed_membership_witness": true,
+  "table_consumers_and_words_checked": true,
+  "exact_probes": 9,
+  "exact_probe_bytes": 1800,
+  "current_source_header_notes_and_oracle_input_hashes_verified": true,
+  "toolchain_sha256": {
+    "build/tools/compilers/ProDG/3.9.3/CPP.exe": "8dd945d1c4ffabeb116440cce43435782daf9922a9f5c7f159348e1a4a9ba4ea",
+    "build/tools/compilers/ProDG/3.9.3/NgcAs.exe": "83978d5025899b39a6d532a6e54cb79fcb80838fab756130f8529b29e6048679",
+    "build/tools/compilers/ProDG/3.9.3/cc1.exe": "f72f09daad839440d8bed38b766e0207fcb8c9eacf0be1ca04e91dc60a91bdba",
+    "build/tools/compilers/ProDG/3.9.3/cc1plus.exe": "4144aa022769bdd25edf59af606e89e8dc80704ea92c80a43cf824ffebb84841",
+    "build/tools/compilers/ProDG/3.9.3/ngcasm.exe": "222046d9baf5b38faba202263805ad17f4af161c221888ee2d2c5a3a654c01d5",
+    "build/tools/compilers/ProDG/3.9.3/ngccc.exe": "78c8cba5bdc4512908425629539b8a3510a8fa464b4ad784cd7b6715e7057c13",
+    "build/tools/compilers/ProDG/3.9.3/ngccc.orig.exe": "4b44f15ae5545e96c4f5ae65144125feba1e3be9fd1740eab62f1a6f264443e4",
+    "build/tools/compilers/ProDG/3.9.3/ngcld.exe": "36a864a81dcfbf36807ded66bba519b27e8882fa60b4cd158ed706b1fc8f9265",
+    "build/native-tools/wibo": "50ad29513e70e652a7a54f59fa1e9eee3b549d7d830405a6887a13dd511f5943"
+  },
+  "segments": [
+    {
+      "unit": "game/actor_controller_05_tail",
+      "start": "0x800300D4",
+      "end": "0x80032CF8",
+      "functions": 25,
+      "bytes": 11300,
+      "factory_ready": true,
+      "probe": "fn_80031868"
+    },
+    {
+      "unit": "game/wrapped_actor_geometry",
+      "start": "0x80032CF8",
+      "end": "0x8003330C",
+      "functions": 12,
+      "bytes": 1556,
+      "factory_ready": true,
+      "probe": "fn_80032F30"
+    },
+    {
+      "unit": "game/actor_controller_06_0c_da",
+      "start": "0x8003330C",
+      "end": "0x8003D3CC",
+      "functions": 64,
+      "bytes": 41152,
+      "factory_ready": true,
+      "probe": "fn_80039050"
+    },
+    {
+      "unit": "game/actor_controller_07_e9",
+      "start": "0x8003D3CC",
+      "end": "0x8003FCAC",
+      "functions": 15,
+      "bytes": 10464,
+      "factory_ready": true,
+      "probe": "fn_8003D574"
+    },
+    {
+      "unit": "game/actor_common_actions_12_13",
+      "start": "0x8003FCAC",
+      "end": "0x80040494",
+      "functions": 2,
+      "bytes": 2024,
+      "factory_ready": true,
+      "probe": "fn_8003FCAC"
+    }
+  ],
+  "data_ownership_changes": false,
+  "applied": false,
+  "full_build_performed": false
+}

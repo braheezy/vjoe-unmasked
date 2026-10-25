@@ -1,0 +1,72 @@
+{
+  "schema_valid": true,
+  "harness_validate_plan_passed": true,
+  "exact_function_coverage": true,
+  "names_unique_and_not_preexisting": true,
+  "split_fragment_matches": true,
+  "text_only": true,
+  "original_assembly_bytes_verified": 65512,
+  "original_dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "exact_probe_count": 5,
+  "exact_compiled_bytes": 1000,
+  "primary_probes_exact_and_current": true,
+  "compiler_settings": [
+    "prodg",
+    "3.9.3",
+    "-c",
+    "-O3"
+  ],
+  "splits_applied": false,
+  "full_build_run": false,
+  "queue_opened": false,
+  "journal_appended": false,
+  "proposal_sha256": "d299bd8d69a7ebdcecdb2925b4fcf47118a0fa4f601d69ba9c07f00d2997fd47",
+  "split_fragment_sha256": "09e50da1d897df1836471c24123be8ca8afbaf9ff26f03e7684cae047b6902ea",
+  "compiler_config_sha256": "b6789eb8b0b7067c001df99c1b1aa69c885fa0bf3ac45118c9edbe524d936a77",
+  "segments": [
+    {
+      "unit": "game/actor_controller_02_b2_tail",
+      "start": "0x800200EC",
+      "end": "0x800237F8",
+      "functions": 19,
+      "bytes": 14092,
+      "factory_ready": true,
+      "probe": "fn_800232C4",
+      "probe_bytes": 172,
+      "receipt": "scratch/unknown/pre_main_01_0/fn_800232C4/experiments/74243a3641344563a47436bf0da9836c/result.json"
+    },
+    {
+      "unit": "game/actor_controller_03_b4",
+      "start": "0x800237F8",
+      "end": "0x80028150",
+      "functions": 27,
+      "bytes": 18776,
+      "factory_ready": true,
+      "probe": "fn_800276F8",
+      "probe_bytes": 140,
+      "receipt": "scratch/unknown/pre_main_01_0/fn_800276F8/experiments/dace654835004697a6df78c47b040413/result.json"
+    },
+    {
+      "unit": "game/actor_controller_04_b5",
+      "start": "0x80028150",
+      "end": "0x8002DDA0",
+      "functions": 38,
+      "bytes": 23632,
+      "factory_ready": true,
+      "probe": "fn_80028980",
+      "probe_bytes": 148,
+      "receipt": "scratch/unknown/pre_main_01_0/fn_80028980/experiments/9fc9db15f5994496b7292786c205b41b/result.json"
+    },
+    {
+      "unit": "game/actor_controller_05_front",
+      "start": "0x8002DDA0",
+      "end": "0x800300D4",
+      "functions": 13,
+      "bytes": 9012,
+      "factory_ready": true,
+      "probe": "fn_8002E4B0",
+      "probe_bytes": 264,
+      "receipt": "scratch/unknown/pre_main_01_0/fn_8002E4B0/experiments/784ec33653a146e89519d9b3e6cc97e7/result.json"
+    }
+  ]
+}

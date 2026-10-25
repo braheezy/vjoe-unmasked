@@ -1,0 +1,72 @@
+{
+  "unit": "unknown/pre_main_01_0",
+  "summary": "Four reconstructed actor-controller portions cover all 97 functions / 65,512 bytes exactly: 02/B2 tail, 03/B4, 04/B5, and 05 front. Each has a nontrivial exact ProDG 3.9.3 -O3 probe; five probes reproduce 1,000 bytes. Proposed for independent factory-admission review only. Report, full function map, generators and receipts are in research/regions/unknown_pre_main_01_0-60293fb0/. No splits or compiler settings changed.",
+  "segments": [
+    {
+      "unit": "game/actor_controller_02_b2_tail",
+      "start": "0x800200EC",
+      "end": "0x800237F8",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_800232C4",
+      "evidence": [
+        "0x800232C4: exact 172-byte ordinary-C probe; ProDG 3.9.3 -c -O3, zero differing linked bytes; scratch/unknown/pre_main_01_0/fn_800232C4/experiments/74243a3641344563a47436bf0da9836c/result.json.",
+        "0x80214DD0..0x80214DF0 continues 02/B2 action/reaction pointers from preceding front; major table 0x80214DA8 includes 0x80021BF4 and 0x80022F70.",
+        "0x800200EC (2672 bytes) and 0x80022564 (1956 bytes) are staged actor movement/attack/reaction handlers; 0x800202A0 supplies bone-effect callback 0x8002316C.",
+        "0x80023370 frame-effect helper ends at 0x800237F8; all five external direct call sites into this tail belong to the preceding 02/B2 front."
+      ],
+      "reason": "Continuation of controller 02/B2 actions, reactions, effect helpers and terminal states. Registered-table membership, shared actor layout, large-handler inspection and exact branch-rich C probe support pinned C-lane review. New tail name preserves the existing front. Original character/resource names remain unresolved; later consolidation requires a separate history-preserving migration."
+    },
+    {
+      "unit": "game/actor_controller_03_b4",
+      "start": "0x800237F8",
+      "end": "0x80028150",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_800276F8",
+      "evidence": [
+        "0x800276F8: exact 140-byte ordinary-C probe; ProDG 3.9.3 -c -O3, zero differing linked bytes; scratch/unknown/pre_main_01_0/fn_800276F8/experiments/dace654835004697a6df78c47b040413/result.json.",
+        "0x8021CFE0/0x8021D568 register update/contact pair 0x800237F8/0x80023AC4 for selectors 03/B4; engine indexes registry by actor +0x9A at 0x8009F5FC..0x8009F618.",
+        "0x80214F7C/0x80214F98/0x80214FC4 hold seven major, eleven action and nine reaction entries, all within this segment; indirect calls at 0x800239B8/0x80023F6C/0x80027728.",
+        "0x800242AC (2556 bytes) and 0x80024EAC (2536 bytes) show sector-aware target movement, animation, effects and collision; final cleanup 0x800280D0 expires nine controller-owned effects."
+      ],
+      "reason": "Coherent controller 03/B4 initialization, movement/attacks, damage reactions and local effect support. Exact static-dispatch/float-timer C probe plus large procedural handlers support ProDG lane admission review. All callback entries remain local; character identity and original filename are unproved. Resolve resources and full compatible actor types during matching."
+    },
+    {
+      "unit": "game/actor_controller_04_b5",
+      "start": "0x80028150",
+      "end": "0x8002DDA0",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_80028980",
+      "evidence": [
+        "0x80028980: exact 148-byte ordinary-C probe; ProDG 3.9.3 -c -O3, zero differing linked bytes; scratch/unknown/pre_main_01_0/fn_80028980/experiments/9fc9db15f5994496b7292786c205b41b/result.json.",
+        "0x8021CFE8/0x8021D570 register 04/B5 pair 0x80028150/0x800285F4; tables 0x802155F8/0x80215618/0x802156AC drive major/action/reaction behavior.",
+        "0x8002AA94 (2212 bytes) and 0x8002B338 (1760 bytes) implement phase-dependent actor spawning, effects and coordinate-table logic; 0x802153E8 contains 44 position triples.",
+        "0x8002DBE0 also matches exactly for 276 bytes (experiment f8f7c5bab41c494d9dbee8b6c395f071). It and 0x8002DCF4 have outside reuse; action slots 11/12 target 0x8003C398/0x8003BF24 outside scope.",
+        "0x8002DCF4 ends at 0x8002DDA0; all callers of the following state-forwarder belong to controller 05, supporting this boundary."
+      ],
+      "reason": "Registered controller 04/B5 plus nearby spawning, phase, reaction and coordinate support. Two nontrivial exact C probes and representative large handlers support pinned C-lane review. Shared outside callbacks/helpers are explicit and retain linkage/data ownership. Original source boundaries and subtype identities remain unresolved; investigate resources before finer splits."
+    },
+    {
+      "unit": "game/actor_controller_05_front",
+      "start": "0x8002DDA0",
+      "end": "0x800300D4",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8002E4B0",
+      "evidence": [
+        "0x8002E4B0: exact 264-byte ordinary-C probe; ProDG 3.9.3 -c -O3, zero differing linked bytes; scratch/unknown/pre_main_01_0/fn_8002E4B0/experiments/784ec33653a146e89519d9b3e6cc97e7/result.json.",
+        "0x8021CFF0 registers selector-05 pair 0x8002DDC0/0x8002E06C; tables 0x80215844/0x80215864 drive major/action states and continue beyond scope.",
+        "0x8002DDA0 has 43 direct calls, all in controller 05 and its continuation; its 32-byte forwarding body is not used as compiler proof.",
+        "0x8002F080 (1272 bytes) and 0x8002F854 (2176 bytes) show health-phase attacks, animation/movement, effect callbacks and collision descriptors 0x80215F24/0x80217544/0x8021757C.",
+        "0x80215884 points to next action 0x800300D4; original-DOL-verified neighbor calls 0x8002DDA0 at 0x80030114/0x800302DC. Shared action slot 14 uses 0x8004F3F0 outside scope."
+      ],
+      "reason": "Controller 05 front, including its preceding state helper, registered callbacks, initialization and first actions. Exact 264-byte dispatch/collision/health C probe and substantial procedural handlers support pinned lane review. Right edge cuts a continuing controller. Research the continuation, secondary gauge and shared effect helpers before historical naming or consolidation."
+    }
+  ]
+}

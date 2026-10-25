@@ -1,0 +1,173 @@
+[
+  {
+    "function": "fn_8004093C",
+    "experiment": "scratch/unknown/pre_main_02_0/fn_8004093C/experiments/655cdeae77c94453b455d4c17cb64fea/result.json",
+    "status": "diff",
+    "expected_size": 836,
+    "actual_size": 840,
+    "mismatched_bytes": 678,
+    "error": null
+  },
+  {
+    "function": "fn_8004093C",
+    "experiment": "scratch/unknown/pre_main_02_0/fn_8004093C/experiments/69d3d84c43d5473ba5e8e08e45ad9d94/result.json",
+    "status": "diff",
+    "expected_size": 836,
+    "actual_size": 840,
+    "mismatched_bytes": 682,
+    "error": null
+  },
+  {
+    "function": "fn_8004093C",
+    "experiment": "scratch/unknown/pre_main_02_0/fn_8004093C/experiments/95f930718a174437a88d2d9eeec2e4df/result.json",
+    "status": "diff",
+    "expected_size": 836,
+    "actual_size": 840,
+    "mismatched_bytes": 678,
+    "error": null
+  },
+  {
+    "function": "fn_8004093C",
+    "experiment": "scratch/unknown/pre_main_02_0/fn_8004093C/experiments/b1d6bfc438dc47aea40224cec4b96aaa/result.json",
+    "status": "diff",
+    "expected_size": 836,
+    "actual_size": 840,
+    "mismatched_bytes": 717,
+    "error": null
+  },
+  {
+    "function": "fn_8004093C",
+    "experiment": "scratch/unknown/pre_main_02_0/fn_8004093C/experiments/b4262c45ec3f4987b8818fad35d2ae78/result.json",
+    "status": "diff",
+    "expected_size": 836,
+    "actual_size": 840,
+    "mismatched_bytes": 682,
+    "error": null
+  },
+  {
+    "function": "fn_8004093C",
+    "experiment": "scratch/unknown/pre_main_02_0/fn_8004093C/experiments/c86471c08e92403892f79976489960f5/result.json",
+    "status": "diff",
+    "expected_size": 836,
+    "actual_size": 840,
+    "mismatched_bytes": 678,
+    "error": null
+  },
+  {
+    "function": "fn_8004093C",
+    "experiment": "scratch/unknown/pre_main_02_0/fn_8004093C/experiments/fb8a691806e24847b2cfff08e16e4ba7/result.json",
+    "status": "diff",
+    "expected_size": 836,
+    "actual_size": 840,
+    "mismatched_bytes": 678,
+    "error": null
+  },
+  {
+    "function": "fn_8004093C",
+    "experiment": "scratch/unknown/pre_main_02_0/fn_8004093C/experiments/fbc268a1592f481895837b6a074a88ce/result.json",
+    "status": "match",
+    "expected_size": 836,
+    "actual_size": 836,
+    "mismatched_bytes": 0,
+    "error": null
+  },
+  {
+    "function": "fn_80043FB4",
+    "experiment": "scratch/unknown/pre_main_02_0/fn_80043FB4/experiments/e945c57fb8cf40eab59f10cf8424bf54/result.json",
+    "status": "match",
+    "expected_size": 104,
+    "actual_size": 104,
+    "mismatched_bytes": 0,
+    "error": null
+  },
+  {
+    "function": "fn_80044E8C",
+    "experiment": "scratch/unknown/pre_main_02_0/fn_80044E8C/experiments/406457cfe1cb42aaa864554178a3009b/result.json",
+    "status": "diff",
+    "expected_size": 128,
+    "actual_size": 128,
+    "mismatched_bytes": 1,
+    "error": null
+  },
+  {
+    "function": "fn_80044E8C",
+    "experiment": "scratch/unknown/pre_main_02_0/fn_80044E8C/experiments/5d19709809f44fa99b0f7df55161d25f/result.json",
+    "status": "match",
+    "expected_size": 128,
+    "actual_size": 128,
+    "mismatched_bytes": 0,
+    "error": null
+  },
+  {
+    "function": "fn_80047AD0",
+    "experiment": "scratch/unknown/pre_main_02_0/fn_80047AD0/experiments/46bee3addb044aaca7f7370d974eb8e1/result.json",
+    "status": "match",
+    "expected_size": 196,
+    "actual_size": 196,
+    "mismatched_bytes": 0,
+    "error": null
+  },
+  {
+    "function": "fn_80047AD0",
+    "experiment": "scratch/unknown/pre_main_02_0/fn_80047AD0/experiments/f02727c65f5b4c709aa2db21f581bea3/result.json",
+    "status": "match",
+    "expected_size": 196,
+    "actual_size": 196,
+    "mismatched_bytes": 0,
+    "error": null
+  },
+  {
+    "function": "fn_8004B370",
+    "experiment": "scratch/unknown/pre_main_02_0/fn_8004B370/experiments/2b1ed9921e794e7db8fa3d9ba3e3939a/result.json",
+    "status": "match",
+    "expected_size": 128,
+    "actual_size": 128,
+    "mismatched_bytes": 0,
+    "error": null
+  },
+  {
+    "function": "fn_8004B370",
+    "experiment": "scratch/unknown/pre_main_02_0/fn_8004B370/experiments/7648e5fa1c9c4a029d5828514b457aaa/result.json",
+    "status": "error",
+    "expected_size": 128,
+    "actual_size": null,
+    "mismatched_bytes": null,
+    "error": "Local .rodata+0x0 (3f733333): expected one original literal address, found 0 in build/GVJE08/obj/unknown/pre_main_02_0.o"
+  },
+  {
+    "function": "fn_8004B370",
+    "experiment": "scratch/unknown/pre_main_02_0/fn_8004B370/experiments/a281d32df69c45509f2c5290d11a75b1/result.json",
+    "status": "diff",
+    "expected_size": 128,
+    "actual_size": 124,
+    "mismatched_bytes": 54,
+    "error": null
+  },
+  {
+    "function": "fn_8004B370",
+    "experiment": "scratch/unknown/pre_main_02_0/fn_8004B370/experiments/eb877f4077894de5a5fcd106c01d5852/result.json",
+    "status": "diff",
+    "expected_size": 128,
+    "actual_size": 124,
+    "mismatched_bytes": 64,
+    "error": null
+  },
+  {
+    "function": "fn_8004CA10",
+    "experiment": "scratch/unknown/pre_main_02_0/fn_8004CA10/experiments/8383bd1547934e7bbd0cfaabd102ee5c/result.json",
+    "status": "match",
+    "expected_size": 108,
+    "actual_size": 108,
+    "mismatched_bytes": 0,
+    "error": null
+  },
+  {
+    "function": "fn_8004EB24",
+    "experiment": "scratch/unknown/pre_main_02_0/fn_8004EB24/experiments/3dbc19146fd24b828972d4cac4ff029a/result.json",
+    "status": "match",
+    "expected_size": 176,
+    "actual_size": 176,
+    "mismatched_bytes": 0,
+    "error": null
+  }
+]

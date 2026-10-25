@@ -1,0 +1,16 @@
+# Proposed text ownership only; all existing data ownership retained.
+
+game/actor_controller_05_tail:
+	.text       start:0x800300D4 end:0x80032CF8
+
+game/wrapped_actor_geometry:
+	.text       start:0x80032CF8 end:0x8003330C
+
+game/actor_controller_06_0c_da:
+	.text       start:0x8003330C end:0x8003D3CC
+
+game/actor_controller_07_e9:
+	.text       start:0x8003D3CC end:0x8003FCAC
+
+game/actor_common_actions_12_13:
+	.text       start:0x8003FCAC end:0x80040494

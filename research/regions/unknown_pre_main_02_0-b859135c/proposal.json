@@ -1,0 +1,85 @@
+{
+  "unit": "unknown/pre_main_02_0",
+  "summary": "Saved report.md, proposal.json and proposal.splits.txt under research/regions/unknown_pre_main_02_0-b859135c/. Five proposed groups cover all 101 functions and 62,724 bytes. Seven exact ProDG 3.9.3 -O3 probes cover 1,676 bytes. Read-only harness validation passed. Application awaits independent review.",
+  "segments": [
+    {
+      "unit": "game/actor_common_actions_14_16",
+      "start": "0x80040494",
+      "end": "0x8004147C",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8004093C",
+      "evidence": [
+        "0x80214094/0x80214098/0x8021409C contain common action slots 14/15/16, dispatched at 0x8000D700.",
+        "0x8004093C: exact 836-byte ProDG probe covering six stages, animation, floating-point motion, contacts and transitions.",
+        "0x80040494 and 0x80040C80 implement substantial procedural actor handlers; 0x8004147C begins registered controller 09."
+      ],
+      "reason": "Reconstructed common-action block supported for game C admission. Recover complete actor/contact/audio interfaces and asset identities; historical filename remains unknown."
+    },
+    {
+      "unit": "game/actor_controller_09",
+      "start": "0x8004147C",
+      "end": "0x800457B0",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_80043FB4",
+      "evidence": [
+        "Registry pair 0x8021D010 identifies update 0x8004147C and response 0x800416D0.",
+        "0x80043FB4 matches 104 bytes exactly; supplemental cleanup 0x80044E8C matches 128 bytes.",
+        "Large handlers 0x800421B0, 0x80042E64 and 0x80044F0C implement staged movement, attached effects, spawning and terminal behavior.",
+        "Three indirect calls use fixed tables 0x80216B40, 0x80216B5C and 0x80216B6C."
+      ],
+      "reason": "Procedural selector 09 controller and support functions are compatible with the pinned C lane. Complete actor/model/effect layouts and callback signatures remain matching work; character identity is unrecovered."
+    },
+    {
+      "unit": "game/actor_controller_0b",
+      "start": "0x800457B0",
+      "end": "0x8004C8B8",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_80047AD0",
+      "evidence": [
+        "Registry pair 0x8021D020 identifies update 0x800457B0 and response 0x80045A84.",
+        "0x80047AD0 matches 196 bytes exactly; supplemental 32-link cleanup 0x8004B370 matches 128 bytes.",
+        "Large handlers 0x80046D34, 0x800496E4, 0x8004A1D0 and 0x8004BE84 use procedural attack, reaction, contact and effect logic.",
+        "Nested dispatcher 0x8004B654 uses table 0x80217020; final helper 0x8004C82C serves this family."
+      ],
+      "reason": "Coherent selector 0B controller with nested actions and reaction support, recommended for C-lane admission. Recover contact/spawn ABI and shared types; preserve the observed 32-slot cleanup extent."
+    },
+    {
+      "unit": "game/actor_variant_actions",
+      "start": "0x8004C8B8",
+      "end": "0x8004D6F4",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8004CA10",
+      "evidence": [
+        "Alternate major array 0x80217068 and tables 0x8021708C/0x802170C8/0x802170DC connect local and earlier actor callbacks.",
+        "0x8004CA10: exact 108-byte ProDG static-dispatch and signed-health-tier probe.",
+        "0x8004C8B8, 0x8004CC44, 0x8004D1B0 and 0x8004D508 implement actor initialization, target decisions, staged motion and terminal effects.",
+        "No confirmed major-array consumer was found; selector 0C association and runtime reachability remain hypotheses."
+      ],
+      "reason": "Exact compiler evidence and substantial procedural actor bodies support C-lane admission under a neutral reconstructed name. Trace the major-array consumer before assigning a selector or claiming unused code; audit shared helper 0x8004D6D4's ABI."
+    },
+    {
+      "unit": "game/actor_controller_0d_front",
+      "start": "0x8004D6F4",
+      "end": "0x8004F998",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8004EB24",
+      "evidence": [
+        "Registry pair 0x8021D030 identifies update 0x8004D714 and response 0x8004DB70.",
+        "Transition helper 0x8004D6F4 has only observed 0D-family callers, supporting its inclusion here.",
+        "0x8004EB24 matches 176 bytes exactly; substantial handlers include 0x8004D714, 0x8004E598 and 0x8004F3F0.",
+        "Table word 0x80217154 identifies excluded 0x8004F998 as continuing action 7."
+      ],
+      "reason": "Procedural front portion of selector 0D is supported for C-lane admission. Continue identification through later callbacks and recover actor/projectile/model interfaces; the supplied endpoint is not a recovered file boundary."
+    }
+  ]
+}

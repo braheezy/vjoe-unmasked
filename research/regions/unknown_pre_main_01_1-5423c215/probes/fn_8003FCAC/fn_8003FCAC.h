@@ -1,0 +1,20 @@
+typedef struct Vec { float x, y, z; } Vec;
+typedef struct Actor {
+    unsigned char pad0[0x60]; Vec position;
+    unsigned char pad6c[4]; float heading;
+    unsigned char pad74[0x10]; void *model;
+    unsigned char pad88[8]; unsigned char major, action, stage, substage, kind;
+    unsigned char pad95[0xE7]; unsigned int model_flags;
+    unsigned char pad180[0x654]; unsigned char special;
+} Actor;
+typedef struct Context { unsigned char pad[0x52484]; float frame; } Context;
+extern Context *lbl_803381B0;
+extern Actor lbl_802C6280;
+extern int fn_800E348C(Actor *, unsigned int, unsigned int, int, unsigned int);
+extern int fn_800E36CC(Actor *);
+extern Actor *fn_8019D610(void *, unsigned int);
+extern float fn_800E90A4(const Vec *, const Vec *);
+extern float fn_800E9358(const Vec *, const Vec *, float, float);
+extern void fn_8005D564(Actor *, int, int);
+extern void fn_80018CF0(Actor *, int, int);
+extern void fn_800FE8D8(Actor *, int, int, int, int);
