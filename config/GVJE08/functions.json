@@ -2444,6 +2444,126 @@
         "source": "src/audio/stream_and_sound_support.c",
         "compiler": "prodg",
         "version": "3.9.3"
+      },
+      "fn_801265D4": {
+        "source": "src/audio/stream_and_sound_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80126908": {
+        "source": "src/audio/stream_and_sound_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80126AC0": {
+        "source": "src/audio/stream_and_sound_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80125EE4": {
+        "source": "src/audio/stream_and_sound_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80125F40": {
+        "source": "src/audio/stream_and_sound_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801268AC": {
+        "source": "src/audio/stream_and_sound_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801245A4": {
+        "source": "src/audio/stream_and_sound_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80124810": {
+        "source": "src/audio/stream_and_sound_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012695C": {
+        "source": "src/audio/stream_and_sound_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012532C": {
+        "source": "src/audio/stream_and_sound_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801261E4": {
+        "source": "src/audio/stream_and_sound_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012453C": {
+        "source": "src/audio/stream_and_sound_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012478C": {
+        "source": "src/audio/stream_and_sound_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80126740": {
+        "source": "src/audio/stream_and_sound_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80126628": {
+        "source": "src/audio/stream_and_sound_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80125904": {
+        "source": "src/audio/stream_and_sound_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80124434": {
+        "source": "src/audio/stream_and_sound_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80126248": {
+        "source": "src/audio/stream_and_sound_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801262CC": {
+        "source": "src/audio/stream_and_sound_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80124604": {
+        "source": "src/audio/stream_and_sound_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80124870": {
+        "source": "src/audio/stream_and_sound_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012587C": {
+        "source": "src/audio/stream_and_sound_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80125978": {
+        "source": "src/audio/stream_and_sound_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801244B0": {
+        "source": "src/audio/stream_and_sound_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
       }
     }
   },
@@ -2453,12 +2573,37 @@
         "source": "src/audio/sound_debugger_body.c",
         "compiler": "prodg",
         "version": "3.9.3"
+      },
+      "fn_80128F6C": {
+        "source": "src/audio/sound_debugger_body.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80126D80": {
+        "source": "src/audio/sound_debugger_body.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
       }
     }
   },
   "game/stage_audio_controls_front": {
     "functions": {
       "fn_80129B5C": {
+        "source": "src/game/stage_audio_controls_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80129DC8": {
+        "source": "src/game/stage_audio_controls_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80129C9C": {
+        "source": "src/game/stage_audio_controls_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80129C20": {
         "source": "src/game/stage_audio_controls_front.c",
         "compiler": "prodg",
         "version": "3.9.3"
