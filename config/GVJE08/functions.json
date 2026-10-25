@@ -1379,6 +1379,11 @@
         "source": "src/redhot/mvpl_sub.c",
         "compiler": "prodg",
         "version": "3.9.3"
+      },
+      "fn_800EB188": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
       }
     }
   },

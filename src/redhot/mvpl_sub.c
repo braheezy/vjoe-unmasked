@@ -1013,9 +1013,156 @@ transition:
     }
 }
 
-INCLUDE_ASM(fn_800EB188)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EB188.s"
+void fn_800EB188(unsigned char* mvpl) {
+    typedef struct Vector { float x, y, z; } Vector;
+    extern int fn_800E348C(unsigned char*, unsigned int, unsigned int, int, unsigned int);
+    extern int fn_80129D10(int, int);
+    extern void fn_800F89C4(float*, void*);
+    extern void fn_801C8A50(float*, float*, float*);
+    extern void fn_801C8C60(float*, float*, float*);
+    extern void fn_800EA618(void*, void*, int);
+    extern float fn_800E9124(float*, float*);
+    extern float fn_800E93E8(float, float, float);
+    extern void fn_800EBA14(void*, void*);
+    extern void fn_800FE8C0(void*, int, int);
+    extern void* fn_800FE970(void*, void*, int, float*, int, int, float);
+    Vector movement;
+    Vector angle;
+    Vector from;
+    Vector to;
+    float matrix[12];
+    Vector rotation;
+    u8* global = lbl_802C6280;
+    float step = *(float*)((char*)lbl_803381B0 + 0x52484);
+    typedef struct Table { u8 pad[0x2940]; u8* entries[5]; } Table;
+    u8* parent;
+    u8* target;
+
+    switch (mvpl[0x92]) {
+    case 0:
+        fn_800E348C(mvpl, 3, 0, 1, 0);
+        fn_80129D10(0, 59);
+        *(u32*)(mvpl + 0x8c) |= 0x40000;
+        parent = *(u8**)(mvpl + 0x250);
+        mvpl[0x794] = parent[0x794];
+        *(float*)(mvpl + 0x70) = *(float*)(parent + 0x70);
+        rotation = *(Vector*)(parent + 0x6c);
+        fn_800F89C4(matrix, &rotation);
+        fn_801C8A50(matrix, (float*)(mvpl + 0x60), (float*)(mvpl + 0x60));
+        fn_801C8C60((float*)(mvpl + 0x60), (float*)(parent + 0x60), (float*)(mvpl + 0x60));
+        fn_800EA618(mvpl + 0x250, 0, 0);
+        *(float*)(mvpl + 0x2e0) = *(float*)(parent + 0x2e0);
+        *(Vector*)(mvpl + 0x25c) = *(Vector*)(mvpl + 0x60);
+        *(float*)(mvpl + 0x2d4) = *(float*)(parent + 0x2d4);
+        *(float*)(mvpl + 0x7ac) = *(float*)(global + 0x60);
+        *(float*)(mvpl + 0x7b0) = *(float*)(global + 0x64) + 100.0f;
+        if (*(float*)(global + 0x70) > 1.5707964f)
+            *(float*)(mvpl + 0x7b4) = *(float*)(global + 0x68) - 500.0f;
+        else
+            *(float*)(mvpl + 0x7b4) = *(float*)(global + 0x68) + 500.0f;
+        *(float*)(mvpl + 0x7c0) = -fn_800E9124((float*)(mvpl + 0x60), (float*)(mvpl + 0x7ac));
+        *(float*)(mvpl + 0x6c) = 0.0f;
+        *(float*)(mvpl + 0x74) = 0.0f;
+        *(float*)(mvpl + 0x78) = 1.0f;
+        *(float*)(mvpl + 0x7c) = 1.0f;
+        *(float*)(mvpl + 0x80) = 1.0f;
+        mvpl[0x2c0] = 0;
+        *(float*)(mvpl + 0xa4) = 0.0f;
+        *(short*)(mvpl + 0xa2) = 0;
+        fn_800EBA14(mvpl, global);
+        ++mvpl[0x92];
+    case 1:
+        *(float*)(mvpl + 0xa4) += step;
+        if (*(float*)(mvpl + 0xa4) > 15.0f) ++mvpl[0x92];
+        break;
+    case 2:
+        fn_800E348C(mvpl, 2, (u32)(*(float*)(mvpl + 0xf4) + 2.0f), 1, 6);
+        *(u32*)(mvpl + 0x8c) |= 0x800000;
+        mvpl[0x93] = 0;
+        ++mvpl[0x92];
+    case 3:
+        if (!((Table*)global)->entries[mvpl[0x93]]) goto chase;
+        *(float*)(mvpl + 0xa4) = 0.0f;
+        *(float*)(mvpl + 0xac) = 0.0f;
+        ++mvpl[0x92];
+    case 4:
+        target = ((Table*)global)->entries[mvpl[0x93]];
+        if (target) {
+            if (*(u32*)(target + 0x8c) & 1) {
+                *(float*)(mvpl + 0x7ac) = *(float*)(target + 0x60);
+                *(float*)(mvpl + 0x7b0) = *(float*)(target + 0x64) + 80.0f;
+                *(float*)(mvpl + 0x7b4) = *(float*)(target + 0x68);
+            } else {
+                ((Table*)global)->entries[mvpl[0x93]] = 0;
+            }
+        }
+chase:
+        *(float*)(mvpl + 0xac) += step;
+        from = *(Vector*)(mvpl + 0x60);
+        from.x = 0.0f;
+        to = *(Vector*)(mvpl + 0x7ac);
+        to.x = 0.0f;
+        if (fn_800E90A4((float*)&from, (float*)&to) <= 10000.0f ||
+            *(float*)(mvpl + 0xac) > 100.0f) {
+            mvpl[0x92] = 3;
+            ++mvpl[0x93];
+            if (mvpl[0x93] > 4) {
+                mvpl[0x92] = 200;
+                *(float*)(mvpl + 0xa8) = 228.0f;
+            }
+        }
+        break;
+    }
+    fn_800E36CC(mvpl);
+    movement.x = 0.0f;
+    movement.y = 0.0f;
+    movement.z = 20.0f;
+    if (mvpl[0x92] < 200) {
+        from = *(Vector*)(mvpl + 0x60);
+        from.x = 0.0f;
+        to = *(Vector*)(mvpl + 0x7ac);
+        to.x = 0.0f;
+        {
+            float desired = -fn_800E9124((float*)&from, (float*)&to);
+            *(float*)(mvpl + 0x7c0) += fn_800E93E8(*(float*)(mvpl + 0x7c0),
+                desired, step * 0.13962634f);
+        }
+    }
+    angle.x = *(float*)(mvpl + 0x7c0);
+    angle.y = 0.0f;
+    angle.z = 0.0f;
+    rotation = angle;
+    fn_800F89C4(matrix, &rotation);
+    fn_801C8A50(matrix, (float*)&movement, (float*)&movement);
+    *(float*)(mvpl + 0x60) += movement.x * step;
+    *(float*)(mvpl + 0x64) += movement.y * step;
+    *(float*)(mvpl + 0x68) += movement.z * step;
+    if (*(float*)(mvpl + 0x64) < *(float*)(mvpl + 0x2d4) &&
+        (*(u32*)(mvpl + 0x2fc) & 0xff000000) != 0x7f000000) {
+        *(float*)(mvpl + 0x260) = *(float*)(mvpl + 0x2d4);
+        *(float*)(mvpl + 0x64) = *(float*)(mvpl + 0x2d4);
+    }
+    *(float*)(mvpl + 0xa8) += step;
+    if (mvpl[0x2c0]) {
+        ++*(short*)(mvpl + 0xa2);
+        mvpl[0x2c0] = 0;
+        if (mvpl[0x94] == 0xf8) {
+            if (*(short*)(mvpl + 0xa2) > 9) {
+                fn_800FE8C0(mvpl, 2, 0);
+                return;
+            }
+        } else if (*(short*)(mvpl + 0xa2) > 4) {
+            fn_800FE8C0(mvpl, 2, 0);
+            return;
+        }
+    }
+    if (*(float*)(mvpl + 0xa8) > 240.0f) {
+        fn_800FE8C0(mvpl, 2, 0);
+    } else if (mvpl[0x94] == 0xf8) {
+        fn_800FE970(global, mvpl, 0, 0, 0x20a800, 10, 35.0f);
+    } else {
+        fn_800FE970(global, mvpl, 0, 0, 0x20a800, 20, 35.0f);
+    }
 }
 
 INCLUDE_ASM(fn_800EB7D8)
