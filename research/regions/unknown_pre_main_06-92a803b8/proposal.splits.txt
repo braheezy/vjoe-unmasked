@@ -1,0 +1,12 @@
+# Proposed text ownership only; data ownership remains unchanged.
+# See research/regions/unknown_pre_main_06-92a803b8/report.md.
+
+game/actor_controllers_db_fa_tail:
+	.text       start:0x800C0264 end:0x800C2610
+
+game/debug_text_format_queue:
+	.text       start:0x800C2610 end:0x800C3358
+
+game/esp_effects_front:
+	.text       start:0x800C3358 end:0x800CFE14
+

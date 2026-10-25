@@ -1,0 +1,140 @@
+{
+  "status": "passed",
+  "unit": "unknown/pre_main_06",
+  "section": ".text",
+  "start": "0x800C0264",
+  "end": "0x800CFE14",
+  "functions": 227,
+  "bytes": 64432,
+  "exact_original_coverage": true,
+  "all_assembly_equals_original_dol": true,
+  "all_symbol_extents_equal_inventory": true,
+  "proposal_fragment_map_agree": true,
+  "unique_unused_unit_names": true,
+  "dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "compiler": {
+    "compiler": "prodg",
+    "version": "3.9.3",
+    "flags": [
+      "-c",
+      "-O3"
+    ]
+  },
+  "segments": [
+    {
+      "unit": "game/actor_controllers_db_fa_tail",
+      "start": "0x800C0264",
+      "end": "0x800C2610",
+      "functions": 48,
+      "bytes": 9132,
+      "primary_probe": "fn_800C0EBC"
+    },
+    {
+      "unit": "game/debug_text_format_queue",
+      "start": "0x800C2610",
+      "end": "0x800C3358",
+      "functions": 7,
+      "bytes": 3400,
+      "primary_probe": "fn_800C3294"
+    },
+    {
+      "unit": "game/esp_effects_front",
+      "start": "0x800C3358",
+      "end": "0x800CFE14",
+      "functions": 172,
+      "bytes": 51900,
+      "primary_probe": "fn_800C5C84"
+    }
+  ],
+  "exact_probe_count": 10,
+  "exact_probe_bytes": 1292,
+  "probes": [
+    {
+      "function": "fn_800C0264",
+      "bytes": 80,
+      "linked_sha256": "4d5361aae26e85d735563a2a79850d66d9483b3b2d674225d9e986b38d255943",
+      "source_sha256": "542d91b491d131b0e970aa7eac2640967b979985f7969212f10aad63f8522538",
+      "header_sha256": "468317e4023de9f577c3a7189bd10ed45c1a06e66eec133c3410f5cbf2fbd3fc",
+      "receipt": "scratch/unknown/pre_main_06/fn_800C0264/experiments/a4e129f3de7847b88c575d57e5af0534/result.json"
+    },
+    {
+      "function": "fn_800C04C0",
+      "bytes": 120,
+      "linked_sha256": "e4a67d1bdb8c7c78b81729afb915e20e064cf5fc1444c5474ceb5618a7788bb1",
+      "source_sha256": "d6ac6a20beca6323f83dd0f5ee9c4b0ee56ad4a2ee655aa7d54ea50fd5ca7d9f",
+      "header_sha256": "74a99d876e0c0d4809fb2a5e3ad73433d73225539f833bfe62b01e3f907dfaff",
+      "receipt": "scratch/unknown/pre_main_06/fn_800C04C0/experiments/e2d3595a4d124df094d99169497a450b/result.json"
+    },
+    {
+      "function": "fn_800C0EBC",
+      "bytes": 260,
+      "linked_sha256": "c18ae833dae788d3ddbceaa3e953a57d6b77858cb3b045d36130fb111fbd6381",
+      "source_sha256": "e3fb1bfa01f7e180dd4ad3ddd337bf5a1922316b53dbce991a0ea2c4a22bc3d0",
+      "header_sha256": "fb08a1df7dd7db90554af8af0841d0d898ac82c68e7a8354a7a8edb5183a4bee",
+      "receipt": "scratch/unknown/pre_main_06/fn_800C0EBC/experiments/fd6f9140de6640a3b3704326020a9c4d/result.json"
+    },
+    {
+      "function": "fn_800C1A14",
+      "bytes": 120,
+      "linked_sha256": "1bc45946b7dbb53378da175472926f334baab110f7bc0d6c327e5e5f579a5e3e",
+      "source_sha256": "381186afd15dd9b9b43294ff5952f846bb241eadfcbf4e4e807b63c24b3326aa",
+      "header_sha256": "bfffeebbe45a74bf8d7a6b4371617cd164bed4b3032bc7446a6dc6948b44c725",
+      "receipt": "scratch/unknown/pre_main_06/fn_800C1A14/experiments/09594f148cc742e0abb2e311971bb25a/result.json"
+    },
+    {
+      "function": "fn_800C2344",
+      "bytes": 88,
+      "linked_sha256": "0b2d27862c568fa56cb2a42271750298fbee83c329e65cfb29592b5fcafa4c53",
+      "source_sha256": "b559061c850237328dd833ed0202db41d2d29404b1385f78a33820566e1303ed",
+      "header_sha256": "d8750bd9185dbea29f121e246b9ce613da9054089444ad6a0370a94cca771011",
+      "receipt": "scratch/unknown/pre_main_06/fn_800C2344/experiments/78ece153fdb842e5b60b6caac28fc2d9/result.json"
+    },
+    {
+      "function": "fn_800C2560",
+      "bytes": 88,
+      "linked_sha256": "12d69c9cc8edfb9391d7aa5c391afa5fbac72fb0877f0abecc31fb58cc30480d",
+      "source_sha256": "606cfba999fe270f08b8c6cde459b4bb91b36c0aa166f5bbdaeb0b35972d05af",
+      "header_sha256": "1ffc770ea8ea77e30e1f8faa9b58f6f5bd0c23365e6edcfc5a82fcfa11e0d668",
+      "receipt": "scratch/unknown/pre_main_06/fn_800C2560/experiments/b557fc92b1ef4fee863fd21aac482abd/result.json"
+    },
+    {
+      "function": "fn_800C3294",
+      "bytes": 196,
+      "linked_sha256": "80dbdf226e4406fcb7af147bee4a1ab340b6e406ef1d303e97ed680a1f20b625",
+      "source_sha256": "f909f2434a16a97a097dabacc2e905f9a8353c5f0e16e0ee7013968d5345d7c8",
+      "header_sha256": "a373ac50d709975d470f0b6dc995ebfe0d4d5719f0702269b6e19e66ee903a77",
+      "receipt": "scratch/unknown/pre_main_06/fn_800C3294/experiments/def082f0893f49248be68a57bad0a09a/result.json"
+    },
+    {
+      "function": "fn_800C53F8",
+      "bytes": 56,
+      "linked_sha256": "91d69faa44618b7895c7e799b5faed2c225e2702d6d02cbce38af2a02e4685a0",
+      "source_sha256": "d1cfdd6f7a511e9591deab41958c5ab58c44d6310787b9adebaf2c374a82022d",
+      "header_sha256": "6a4c363f48f227897f0cd78204d876f57b90edc5c902115a555ce4cf924204d8",
+      "receipt": "scratch/unknown/pre_main_06/fn_800C53F8/experiments/d805726ba99445e0a740ca5eaee94e11/result.json"
+    },
+    {
+      "function": "fn_800C5C84",
+      "bytes": 180,
+      "linked_sha256": "c2f027c46dc93c318e7460a6d2bcb2564b347e8c132541178ab5fc99f88745fc",
+      "source_sha256": "c3764c6a2ec9ce0381b020d004de510f254aa82f70a0bb341a7dcbca7712c983",
+      "header_sha256": "6a78ed651456cbfbf0e374da0b3f8cb5bee6b5f7f2871c470842c9d1aec82145",
+      "receipt": "scratch/unknown/pre_main_06/fn_800C5C84/experiments/0b7f854bfc7e42ebae5f3ffea1e53e4f/result.json"
+    },
+    {
+      "function": "fn_800CEB24",
+      "bytes": 104,
+      "linked_sha256": "04d106193c49a7915f91035ff1decb26fadb551927aa85854761d3506143a06c",
+      "source_sha256": "d0b9ef055d2d9d948b1dca009cac12ceda6a80f66427b9659cd62bd8088442e0",
+      "header_sha256": "6a4c363f48f227897f0cd78204d876f57b90edc5c902115a555ce4cf924204d8",
+      "receipt": "scratch/unknown/pre_main_06/fn_800CEB24/experiments/9d2fb67ea1fa4538a2397c846643cd4c/result.json"
+    }
+  ],
+  "unmatched_excluded": [
+    "fn_800C45D4",
+    "fn_800C4898"
+  ],
+  "application": "not applied; independent harness review, recompilation and full DOL comparison required",
+  "full_build": "not run",
+  "journal_entry_added": false
+}

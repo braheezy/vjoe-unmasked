@@ -200,8 +200,18 @@ game/actor_controllers_c1_db_front:
 unknown/pre_main_05_2:
 	.rodata     start:0x801FF85C end:0x80200544
 
+# Researched text ownership; see research/regions/unknown_pre_main_06-92a803b8/report.md. Data ownership retained.
+
+game/actor_controllers_db_fa_tail:
+	.text       start:0x800C0264 end:0x800C2610
+
+game/debug_text_format_queue:
+	.text       start:0x800C2610 end:0x800C3358
+
+game/esp_effects_front:
+	.text       start:0x800C3358 end:0x800CFE14
+
 unknown/pre_main_06:
-	.text       start:0x800C0264 end:0x800CFE14
 	.rodata     start:0x80200544 end:0x80201014
 
 unknown/pre_main_07:

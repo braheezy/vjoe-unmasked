@@ -1,0 +1,55 @@
+{
+  "unit": "unknown/pre_main_06",
+  "summary": "Prepared report.md, proposal.json and proposal.splits.txt under research/regions/unknown_pre_main_06-92a803b8/. Three proposed game C groups exactly cover 227 functions and 64,432 bytes. Ten exact ProDG 3.9.3 -O3 probes cover 1,292 bytes. Coverage, names and probe receipts validated. Admission requires independent review; splits remain unapplied.",
+  "segments": [
+    {
+      "unit": "game/actor_controllers_db_fa_tail",
+      "start": "0x800C0264",
+      "end": "0x800C2610",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_800C0EBC",
+      "evidence": [
+        "0x800C0EBC: exact 260-byte update/gate/static-dispatch/contact probe with pinned ProDG 3.9.3 -c -O3. Five supporting actor probes also match; 756 exact bytes total.",
+        "Registry pairs 0x8021D6A0, 0x8021D6A8, 0x8021D6B0, 0x8021D790 and 0x8021D798 establish DB/DC/DD/F9/FA controller membership. Shared defaults dispatch table 0x8021F614.",
+        "Substantial handlers 0x800C0560, 0x800C1288 and 0x800C1B68 implement contact sweeps, staged spawning, target-relative motion and geometry history. All six actor indirect calls use fixed arrays.",
+        "0x800C0264 is DB major entry 2 at 0x8021F26C, dispatched by preceding 0x800BF258. Final actor wrapper 0x800C25F0 ends where debug text begins."
+      ],
+      "reason": "48 procedural actor functions form a reconstructed controller tail and shared defaults. Exact probes across all constituent families support admission. Recover preceding DB extent, asset identities, complete actor/model types and spawn ABI before finer ownership decisions."
+    },
+    {
+      "unit": "game/debug_text_format_queue",
+      "start": "0x800C2610",
+      "end": "0x800C3358",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_800C3294",
+      "evidence": [
+        "0x800C3294: exact 196-byte ProDG 3.9.3 -c -O3 probe covering a 128-slot queue search, seven-byte header, string copying and allocation cursor.",
+        "0x800C2790 and 0x800C2ED4 implement custom formatting, including four-float %v conversion. Digit alphabets at 0x8021F630 and 0x8021F641 have direct code references.",
+        "Font initializer 0x800C3194 is called at 0x800E1A34. State 0x80263680, queue 0x80264710 and cursor 0x80338184 establish a custom game service.",
+        "Queue function returns at 0x800C3354; 0x800C3358 begins an ESP animation-id predicate."
+      ],
+      "reason": "Seven functions provide game debug-text formatting, queuing and font setup. Nontrivial exact C codegen and game-specific state/callers support admission. Trace aggregate-based draw/flush/reset consumers and recover full font/variadic declarations; original filename remains unknown."
+    },
+    {
+      "unit": "game/esp_effects_front",
+      "start": "0x800C3358",
+      "end": "0x800CFE14",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_800C5C84",
+      "evidence": [
+        "0x800C5C84: exact 180-byte ProDG 3.9.3 -c -O3 dispatch/lifetime/removal probe. Supporting 0x800C53F8 (56 bytes) and 0x800CEB24 (104 bytes) also match.",
+        "0x800C4A34, 0x800C4C4C and allocation wrappers reference ESP/ANM diagnostics at 0x80200800, 0x8020082C, 0x80200854 and 0x80200890.",
+        "0x800C46C4 dispatches the 53-entry static type table 0x80220F40 at 0x800C4794. All 35 effect indirect sites resolve to fixed arrays or local copies.",
+        "Large inspected bodies include 0x800C3C08, 0x800C5940, 0x800C95D0, 0x800CA86C, 0x800CC1F0, 0x800CE1B4 and 0x800CF8E0.",
+        "Type 40 is scoped 0x800CF8E0; table word 0x80220FE4 identifies next-container 0x800CFE14 as type 41, proving continuation."
+      ],
+      "reason": "172 functions form a coherent ESP resource/render/animation system with visual, pickup and numeric-overlay callbacks. Exact probes and substantial procedural inspection support admission. Recover complete effect/animation/GX interfaces and later types before refinement. Two unsuccessful supporting probes remain explicitly excluded from exact evidence."
+    }
+  ]
+}
