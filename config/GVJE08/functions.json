@@ -3395,6 +3395,35 @@
       }
     }
   },
+  "game/screen_effects_tail": {
+    "functions": {
+      "fn_801AD03C": {
+        "source": "src/game/screen_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801AE348": {
+        "source": "src/game/screen_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801AE36C": {
+        "source": "src/game/screen_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801AE390": {
+        "source": "src/game/screen_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801AE3B4": {
+        "source": "src/game/screen_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
   "game/actor_controller_a9_front": {
     "functions": {
       "fn_800AED08": {
@@ -3432,6 +3461,15 @@
     "functions": {
       "fn_80080DB4": {
         "source": "src/game/common_action35_effect_support_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
+  "game/screen_capture_effects_tail": {
+    "functions": {
+      "fn_801AA0D0": {
+        "source": "src/game/screen_capture_effects_tail.c",
         "compiler": "prodg",
         "version": "3.9.3"
       }

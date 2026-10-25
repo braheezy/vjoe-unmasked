@@ -55,9 +55,11 @@ INCLUDE_ASM(fn_801ACA14)
 #include "asm/nonmatchings/game/screen_effects_tail/fn_801ACA14.s"
 }
 
-INCLUDE_ASM(fn_801AD03C)
+extern void fn_801AD060(int count);
+
+void fn_801AD03C(void)
 {
-#include "asm/nonmatchings/game/screen_effects_tail/fn_801AD03C.s"
+    fn_801AD060(4);
 }
 
 INCLUDE_ASM(fn_801AD060)
@@ -95,24 +97,29 @@ INCLUDE_ASM(fn_801ADFEC)
 #include "asm/nonmatchings/game/screen_effects_tail/fn_801ADFEC.s"
 }
 
-INCLUDE_ASM(fn_801AE348)
-{
-#include "asm/nonmatchings/game/screen_effects_tail/fn_801AE348.s"
+extern void fn_801ADAB4(int index, int mode);
+
+void fn_801AE348(int index) {
+    fn_801ADAB4(index, 0);
 }
 
-INCLUDE_ASM(fn_801AE36C)
-{
-#include "asm/nonmatchings/game/screen_effects_tail/fn_801AE36C.s"
+extern void fn_801ADFEC(int effect, int mode);
+
+void fn_801AE36C(int effect) {
+    fn_801ADFEC(effect, 0);
 }
 
-INCLUDE_ASM(fn_801AE390)
+extern void fn_801ADAB4(int index, int mode);
+
+void fn_801AE390(int index)
 {
-#include "asm/nonmatchings/game/screen_effects_tail/fn_801AE390.s"
+    fn_801ADAB4(index, 1);
 }
 
-INCLUDE_ASM(fn_801AE3B4)
-{
-#include "asm/nonmatchings/game/screen_effects_tail/fn_801AE3B4.s"
+extern void fn_801ADFEC(int index, int mode);
+
+void fn_801AE3B4(int index) {
+    fn_801ADFEC(index, 1);
 }
 
 INCLUDE_ASM(fn_801AE3D8)
