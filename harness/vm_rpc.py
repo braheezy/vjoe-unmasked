@@ -23,6 +23,7 @@ def main() -> None:
         app = Dashboard(root)
         actions = {
             "snapshot": app.snapshot, "runs": app.runs,
+            "analytics": app.analytics,
             "active": lambda: {"active": app.active()},
             "queue-present": lambda: {"exists": default_db(root).exists()},
             "task": lambda: task_detail(root, body["unit"], body["function"]),

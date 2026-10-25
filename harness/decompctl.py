@@ -1288,6 +1288,11 @@ def capture_worker_result(
     attempt = row["attempts"]
     checkpoint = save_checkpoint(root, row)
     result = classify_result(result)
+    # Keep size/profile evidence with each receipt so history survives later
+    # task renames or inventory changes without guessing historical settings.
+    result.setdefault("function_size", row["size"])
+    result.setdefault("compiler", row["compiler"])
+    result.setdefault("compiler_version", row["version"])
     result["usage"] = None if shared_session else event_usage(events_file)
     if shared_session:
         result["attempt_kind"] = "dedicated"

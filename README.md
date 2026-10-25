@@ -224,6 +224,17 @@ failures, and other infrastructure failures stop the factory and retain the
 task's evidence. See the harness README for `audit`, `history`, and
 `blockers` commands and dependency resolution.
 
+The dashboard's **Insights** tab reads all saved attempt and session receipts:
+function size versus recorded matching time, factory/dedicated session wall
+clocks, region research yield, and SDK donor scan exactness versus verified import
+conversion. Filter by unit/function or attempt origin, switch between cumulative
+function time and individual attempts, and select chart points to inspect their
+history. Missing older timings remain unknown; shared dedicated passes are not
+charged once per function. Session clocks include setup, review, builds and
+coordinator waits after admission; queue wait is shown separately. Concurrent
+job durations are summed stage time, not batch wall time. Token counts are partial
+receipt measurements, not subscription percentages or dollar estimates.
+
 Fast replacement checks run with `task replacement-bytes`; use
 `task vm-build` for final DOL verification. `task vm-versions` verifies the
 pinned ProDG 3.5, 3.7, and 3.9.3 compilers inside the guest.

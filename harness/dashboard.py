@@ -87,6 +87,18 @@ class Dashboard:
         self.directory = self.root / "build/GVJE08/harness/dashboard"
         self.vm = BuildVM(self.root)
         self.remote = remote
+        self.analytics_cached = None
+        self.analytics_cached_at = 0.0
+
+    def analytics(self) -> dict:
+        # Deliberately separate from the three-second inventory poll. All saved
+        # runs are included, rather than the recent-run list's thirty-row cap.
+        with self.lock:
+            if self.analytics_cached is None or time.monotonic() - self.analytics_cached_at > 30:
+                from harness.analytics import history_snapshot
+                self.analytics_cached = self.vm.request("analytics") if self.remote else history_snapshot(self.root)
+                self.analytics_cached_at = time.monotonic()
+            return self.analytics_cached
 
     def runs(self) -> list[dict]:
         if self.remote:
@@ -464,6 +476,8 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if parsed.path == "/api/state":
                 self.json(self.app.snapshot())
+            elif parsed.path == "/api/analytics":
+                self.json(self.app.analytics())
             elif parsed.path == "/api/vm":
                 self.json(self.app.vm.state())
             elif parsed.path == "/api/task":
@@ -476,7 +490,7 @@ class Handler(BaseHTTPRequestHandler):
                 body = {"key": query.get("key", [""])[0]}
                 self.json(self.app.vm.request("blocker", body) if self.app.remote
                           else blocker_detail(self.app.root, body["key"]))
-            elif parsed.path in {"/", "/index.html", "/app.js", "/layout.js", "/style.css"}:
+            elif parsed.path in {"/", "/index.html", "/app.js", "/layout.js", "/analytics.js", "/style.css"}:
                 path = STATIC / ("index.html" if parsed.path == "/" else parsed.path[1:])
                 self.send(200, path.read_bytes(), mimetypes.guess_type(path.name)[0] or "text/plain")
             else:

@@ -1,4 +1,5 @@
 import {treemap, formatBytes, filterFunctions, filterUnits} from './layout.js';
+import {createInsights} from './analytics.js';
 
 const $ = id => document.getElementById(id);
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));
@@ -17,6 +18,11 @@ let detailTask = null, detailRequest = 0, mapItems = [];
 let blockerRequest = 0;
 let vmState = null, vmPending = '', vmConnected = false, vmPolling = false, vmRequestError = '';
 const PAGE_SIZE = 12;
+let insights = null;
+function refreshInsights() {
+  insights ||= createInsights($('view-insights'), {request: api, openFunction});
+  insights.refresh();
+}
 
 async function api(path, body) {
   const response = await fetch(path, body === undefined ? {cache:'no-store'} : {
@@ -493,12 +499,13 @@ function renderBlockers() {
 
 function setTab(tab) {
   currentTab = tab;
-  for (const name of ['functions','blockers','regions','runs']) {
+  for (const name of ['functions','blockers','regions','runs','insights']) {
     $(`view-${name}`).hidden = name !== tab;
     $(`tab-${name}`).setAttribute('aria-selected', String(name === tab));
     $(`tab-${name}`).tabIndex = name === tab ? 0 : -1;
   }
   if (tab === 'runs') renderRuns();
+  if (tab === 'insights') refreshInsights();
 }
 
 async function renderRuns() {
@@ -649,6 +656,7 @@ async function refresh() {
     $('connection-dot').classList.add('online');
     renderSummary(); renderControls(); renderMap(); renderFunctions(); renderBlockers();
     await renderRuns();
+    if (currentTab === 'insights') refreshInsights();
   } catch (error) {
     fail(error);
     $('connection').textContent = 'DISCONNECTED';
@@ -720,7 +728,7 @@ $('page-next').addEventListener('click', () => {page++; renderFunctions();});
 $('functions-body').addEventListener('click', event => {const button = event.target.closest('[data-function]'); if (button) openFunction(button.dataset.unit, button.dataset.function);});
 for (const button of document.querySelectorAll('[data-tab]')) {
   button.addEventListener('click', () => setTab(button.dataset.tab));
-  button.addEventListener('keydown', event => {if (!['ArrowLeft','ArrowRight'].includes(event.key)) return; event.preventDefault(); const tabs = ['functions','blockers','regions','runs']; const next = tabs[(tabs.indexOf(currentTab) + (event.key === 'ArrowRight' ? 1 : tabs.length-1)) % tabs.length]; setTab(next); $(`tab-${next}`).focus();});
+  button.addEventListener('keydown', event => {if (!['ArrowLeft','ArrowRight'].includes(event.key)) return; event.preventDefault(); const tabs = ['functions','blockers','regions','runs','insights']; const next = tabs[(tabs.indexOf(currentTab) + (event.key === 'ArrowRight' ? 1 : tabs.length-1)) % tabs.length]; setTab(next); $(`tab-${next}`).focus();});
 }
 function activateMap(event) {
   const cell = event.target.closest('[data-map]');
