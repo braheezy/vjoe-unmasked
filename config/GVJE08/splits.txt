@@ -174,12 +174,30 @@ unknown/pre_main_05_0:
 	.text       start:0x8009A538 end:0x800AB2D0
 	.rodata     start:0x801FE780 end:0x801FF368
 
+# Researched text ownership; see research/regions/unknown_pre_main_05_1-45ff391b/report.md. Data ownership retained.
+game/actor_controller_a5_tail:
+	.text       start:0x800AB2D0 end:0x800AC5D4
+
+game/actor_controllers_a7_a8:
+	.text       start:0x800AC5D4 end:0x800AD3DC
+
+game/actor_controller_a9_front:
+	.text       start:0x800AD3DC end:0x800B1524
+
 unknown/pre_main_05_1:
-	.text       start:0x800AB2D0 end:0x800B1524
 	.rodata     start:0x801FF368 end:0x801FF85C
 
+# Researched text ownership; see research/regions/unknown_pre_main_05_2-3e54a2f9/report.md. Data ownership retained.
+game/actor_controller_a9_tail:
+	.text       start:0x800B1524 end:0x800B5BF0
+
+game/actor_controllers_ad_be:
+	.text       start:0x800B5BF0 end:0x800BAE20
+
+game/actor_controllers_c1_db_front:
+	.text       start:0x800BAE20 end:0x800C0264
+
 unknown/pre_main_05_2:
-	.text       start:0x800B1524 end:0x800C0264
 	.rodata     start:0x801FF85C end:0x80200544
 
 unknown/pre_main_06:

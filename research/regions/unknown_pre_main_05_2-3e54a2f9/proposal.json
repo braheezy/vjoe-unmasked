@@ -1,0 +1,54 @@
+{
+  "unit": "unknown/pre_main_05_2",
+  "summary": "Saved report.md, proposal.json, proposal.splits.txt, complete function map and probe receipts under research/regions/unknown_pre_main_05_2-3e54a2f9/. All 191 functions and 60,736 bytes are covered exactly. Eleven exact ProDG 3.9.3 -O3 C probes reproduce 2,100 linked bytes. Validation passed. Factory admission is recommended pending independent review; no canonical changes or full builds were performed.",
+  "segments": [
+    {
+      "unit": "game/actor_controller_a9_tail",
+      "start": "0x800B1524",
+      "end": "0x800B5BF0",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_800B2618",
+      "evidence": [
+        "A9 major/action arrays 0x8021E36C and 0x8021E3D8 establish membership; word 0x8021E400 points to scope-start 0x800B1524.",
+        "Large handlers 0x800B1524, 0x800B2854 and 0x800B3DB8 implement procedural actor states, linked children, animation, motion and effects.",
+        "Final helpers have concrete preceding A9 callers at 0x800ADB24, 0x800AF7EC and 0x800AD420; independently registered AD update starts at 0x800B5BF0.",
+        "fn_800B2618 matches all 276 linked bytes with pinned ProDG C; fn_800B58B0 corroborates with 68 exact bytes."
+      ],
+      "reason": "Recommend 26 A9 state/helper functions for the game C lane. The name describes reconstructed responsibility; original filename and character identity remain unresolved. Independent review and probe reproduction are required."
+    },
+    {
+      "unit": "game/actor_controllers_ad_be",
+      "start": "0x800B5BF0",
+      "end": "0x800BAE20",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_800B8EF4",
+      "evidence": [
+        "Registry families AD/AE/AF/B0/B8/BA/BC/BD/BE use scoped callbacks and fixed state arrays 0x8021E6B4 through 0x8021EB84.",
+        "Representative handlers 0x800B693C, 0x800B7490, 0x800B7CB0, 0x800B93E4 and 0x800BA894 implement health/contact, surface or target motion, children and effect teardown.",
+        "BE tables close before 0x800BAE20, where C1 registry word 0x8021D5D0 begins another primary callback.",
+        "fn_800B8EF4 matches all 428 linked bytes. Exact AD, AE and B0 probes add 176, 88 and 136 bytes respectively."
+      ],
+      "reason": "Recommend all 83 functions as a coarse aggregation of procedural gameplay controllers. Substantial handler inspection and four exact C probes support compatibility. Historical file boundaries, resources and complete actor/contact types remain unresolved."
+    },
+    {
+      "unit": "game/actor_controllers_c1_db_front",
+      "start": "0x800BAE20",
+      "end": "0x800C0264",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_800BF258",
+      "evidence": [
+        "Registry families use fixed actor-state arrays 0x8021EF7C through 0x8021F280; CE/EA explicitly share callback 0x800BD5AC.",
+        "Large handlers 0x800BAF44, 0x800BB654, 0x800BC304, 0x800BD998, 0x800BE2D0 and 0x800BEDA0 implement geometry/effect sequences, composite children, damage bitsets and moving contact volumes.",
+        "Final 0x800BFF0C ends at 0x800C0264; DB major-table word 0x8021F26C points to that neighboring function, proving continuation beyond scope.",
+        "fn_800BF258 matches all 292 linked bytes; C1, C6, composite-controller and D9 probes add 180, 112, 248 and 96 exact bytes."
+      ],
+      "reason": "Recommend all 82 functions as game C compatible stage, composite and linked actor controllers. The reconstructed name records partial DB ownership and includes the CE/EA alias. Complete types, asset identities and independent admission/application checks remain outstanding."
+    }
+  ]
+}

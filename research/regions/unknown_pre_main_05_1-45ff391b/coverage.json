@@ -1,0 +1,77 @@
+{
+  "status": "pass",
+  "method": "harness.regions.validate_plan plus independent DOL/archive/source/hash checks",
+  "region": {
+    "unit": "unknown/pre_main_05_1",
+    "section": ".text",
+    "start": 2148184784,
+    "end": 2148209956
+  },
+  "functions": 51,
+  "original_bytes": 25172,
+  "ordered_exact_coverage": true,
+  "function_extents_agree_with_symbols": true,
+  "unique_new_units": true,
+  "text_only_fragment_agrees": true,
+  "exact_probes": 5,
+  "exact_probe_bytes": 772,
+  "all_exact_probes_equal_original_dol": true,
+  "primary_probe_bytes": 580,
+  "primary_probes": [
+    {
+      "unit": "game/actor_controller_a5_tail",
+      "function": "fn_800AC39C",
+      "bytes": 184,
+      "receipt": "scratch/unknown/pre_main_05_1/fn_800AC39C/experiments/845fd2dfcecf4cfc9461b44c78a2de8b/result.json",
+      "archive": "probes/fn_800AC39C",
+      "zero_differences": true
+    },
+    {
+      "unit": "game/actor_controllers_a7_a8",
+      "function": "fn_800AC5D4",
+      "bytes": 244,
+      "receipt": "scratch/unknown/pre_main_05_1/fn_800AC5D4/experiments/65b5581603d54911abfa8634c5935e33/result.json",
+      "archive": "probes/fn_800AC5D4",
+      "zero_differences": true
+    },
+    {
+      "unit": "game/actor_controller_a9_front",
+      "function": "fn_800AEF38",
+      "bytes": 152,
+      "receipt": "scratch/unknown/pre_main_05_1/fn_800AEF38/experiments/4f7ba3cbc580406783dcc7dcd81506e9/result.json",
+      "archive": "probes/fn_800AEF38",
+      "zero_differences": true
+    }
+  ],
+  "current_primary_oracle_and_config_hashes_agree": true,
+  "all_json_strict": true,
+  "report_local_links_resolve": true,
+  "proposal_applied": false,
+  "full_build_run": false,
+  "segments": [
+    {
+      "unit": "game/actor_controller_a5_tail",
+      "start": "0x800AB2D0",
+      "end": "0x800AC5D4",
+      "functions": 7,
+      "bytes": 4868,
+      "factory_ready": true
+    },
+    {
+      "unit": "game/actor_controllers_a7_a8",
+      "start": "0x800AC5D4",
+      "end": "0x800AD3DC",
+      "functions": 16,
+      "bytes": 3592,
+      "factory_ready": true
+    },
+    {
+      "unit": "game/actor_controller_a9_front",
+      "start": "0x800AD3DC",
+      "end": "0x800B1524",
+      "functions": 28,
+      "bytes": 16712,
+      "factory_ready": true
+    }
+  ]
+}

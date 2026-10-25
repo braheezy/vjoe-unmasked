@@ -1,0 +1,11 @@
+# Proposed .text ownership; independent review and harness application required.
+# Existing data ownership retained. See this session report.md.
+game/actor_controller_a5_tail:
+	.text       start:0x800AB2D0 end:0x800AC5D4
+
+game/actor_controllers_a7_a8:
+	.text       start:0x800AC5D4 end:0x800AD3DC
+
+game/actor_controller_a9_front:
+	.text       start:0x800AD3DC end:0x800B1524
+

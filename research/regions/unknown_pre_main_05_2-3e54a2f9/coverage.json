@@ -1,0 +1,148 @@
+{
+  "status": "passed",
+  "unit": "unknown/pre_main_05_2",
+  "section": ".text",
+  "start": "0x800B1524",
+  "end": "0x800C0264",
+  "functions": 191,
+  "bytes": 60736,
+  "exact_original_coverage": true,
+  "all_assembly_equals_original_dol": true,
+  "all_symbol_extents_equal_inventory": true,
+  "proposal_fragment_map_agree": true,
+  "unique_unused_unit_names": true,
+  "dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "compiler": {
+    "compiler": "prodg",
+    "version": "3.9.3",
+    "flags": [
+      "-c",
+      "-O3"
+    ]
+  },
+  "segments": [
+    {
+      "unit": "game/actor_controller_a9_tail",
+      "start": "0x800B1524",
+      "end": "0x800B5BF0",
+      "functions": 26,
+      "bytes": 18124,
+      "primary_probe": "fn_800B2618"
+    },
+    {
+      "unit": "game/actor_controllers_ad_be",
+      "start": "0x800B5BF0",
+      "end": "0x800BAE20",
+      "functions": 83,
+      "bytes": 21040,
+      "primary_probe": "fn_800B8EF4"
+    },
+    {
+      "unit": "game/actor_controllers_c1_db_front",
+      "start": "0x800BAE20",
+      "end": "0x800C0264",
+      "functions": 82,
+      "bytes": 21572,
+      "primary_probe": "fn_800BF258"
+    }
+  ],
+  "exact_probe_count": 11,
+  "exact_probe_bytes": 2100,
+  "probes": [
+    {
+      "function": "fn_800B2618",
+      "bytes": 276,
+      "linked_sha256": "2026cbafc8816029aab2f0f9b2fee54912030967e13a58e74abd4713324b3f56",
+      "source_sha256": "af73fadbcb2f72f4fd1f3977ef829b663185e683282e6275d2b1c5a9cb813f68",
+      "header_sha256": "807c1e38153936ead4afb3254edc61158f459750b3a7ec63f35eaf0ba9ad9d9b",
+      "receipt": "scratch/unknown/pre_main_05_2/fn_800B2618/experiments/da460c9f0b8e4ea29b246c5faa2b2e82/result.json"
+    },
+    {
+      "function": "fn_800B58B0",
+      "bytes": 68,
+      "linked_sha256": "32bfd5af8d7f00002267404ed7315b99b4e23678852c6178b80de3e4026d3a42",
+      "source_sha256": "5efd3f7690202a8b1a0ea486a7521a89c52d4b0dc7ddbe2c46947b3d4b46cc1b",
+      "header_sha256": "99faa6b48750a1c05480dafb5f310a6c07f05f71b74bd30792b0f2f7371a97ad",
+      "receipt": "scratch/unknown/pre_main_05_2/fn_800B58B0/experiments/f886c9ff0c864d1aad9a03da19dbab66/result.json"
+    },
+    {
+      "function": "fn_800B5BF0",
+      "bytes": 176,
+      "linked_sha256": "b7a8c58a1e78ea476dfd3b782d6e5efc4e8419b0fda943cb28155df19e47b954",
+      "source_sha256": "4d693384f2adf9910b89c758e4935d5cd7dcdca73875e334ac3cce4c538d59e2",
+      "header_sha256": "bcb9c6ac737cc41c8d0252719987496a74b6082e54572e636cf8b55e357c1ae2",
+      "receipt": "scratch/unknown/pre_main_05_2/fn_800B5BF0/experiments/7a63b2ac35b34513816ec54e6b9b24da/result.json"
+    },
+    {
+      "function": "fn_800B6010",
+      "bytes": 88,
+      "linked_sha256": "7afbad908947501a3fb1a9c257bda13d520ec3fe1ca7ecb1bd6386285af02d30",
+      "source_sha256": "95f2039effa2c9649edd62b3c3bb2dc071f6f7431c8875da5916c9bb0ee186ea",
+      "header_sha256": "33707d720ba749287178468c0c1e906aa934409d8fe280229916ffca979f217e",
+      "receipt": "scratch/unknown/pre_main_05_2/fn_800B6010/experiments/2b740b3f332d4dbea9aff2cc5141125c/result.json"
+    },
+    {
+      "function": "fn_800B7880",
+      "bytes": 136,
+      "linked_sha256": "1c71fde6ad7d7f19351665dd17b7f6d4cb8373418046af76eede9c54b459d2f3",
+      "source_sha256": "13d34b1f6bfcbdd34c3eaaa0d614e5bb7b107489bf30dd0181046fe60314cb93",
+      "header_sha256": "99faa6b48750a1c05480dafb5f310a6c07f05f71b74bd30792b0f2f7371a97ad",
+      "receipt": "scratch/unknown/pre_main_05_2/fn_800B7880/experiments/52b69d89792142de95b4f572ed939992/result.json"
+    },
+    {
+      "function": "fn_800B8EF4",
+      "bytes": 428,
+      "linked_sha256": "7cc9d2fa1df8dc1a3189f65de41a391801b95d45b5e9071eabc188708975bd89",
+      "source_sha256": "1712d634ca36adb6ceaceeb91d385d1370e2139e7564d2cac2468a2bb0293edd",
+      "header_sha256": "72161949e9adb6c4ee65159edeeb8533abd24cc1c59e93e0e19619d590a2fb43",
+      "receipt": "scratch/unknown/pre_main_05_2/fn_800B8EF4/experiments/1e05d324dc8a476f94bd474ae71a1f6d/result.json"
+    },
+    {
+      "function": "fn_800BAE20",
+      "bytes": 180,
+      "linked_sha256": "b51280f08d55fa53339ab49efb5f4ab89502412d14ffe82bebe1b6ac6ebd5e9c",
+      "source_sha256": "c6bedaff81a32aa8429b58816473fe181d5cd0ba0d8cef183f641ddca6f6fa1c",
+      "header_sha256": "ddc5c8f27feef8e904d46988000f06c70b0fe70e16f783c035390ce3eee5fb33",
+      "receipt": "scratch/unknown/pre_main_05_2/fn_800BAE20/experiments/15cb33e78dd141c69a932e32b76dad31/result.json"
+    },
+    {
+      "function": "fn_800BBE50",
+      "bytes": 112,
+      "linked_sha256": "1be5d64edee3f86aaf6c486af31ae41bbe21cbe99e0383d743506ab0f4993daa",
+      "source_sha256": "59a5b2c8fa8e140156c433aae5de24a2f479d12e4069854ebc5c1d79dd97d999",
+      "header_sha256": "99faa6b48750a1c05480dafb5f310a6c07f05f71b74bd30792b0f2f7371a97ad",
+      "receipt": "scratch/unknown/pre_main_05_2/fn_800BBE50/experiments/77cf9a2fcb3c43889a5525d7649cb505/result.json"
+    },
+    {
+      "function": "fn_800BD89C",
+      "bytes": 248,
+      "linked_sha256": "69b39b737f1004a570a5f739381446c5d5be4f673c4539e7533c8628ebf85b39",
+      "source_sha256": "5df68e1a61ba73b414a845e56eb04c9c127c64fcd813be6cb039a5b6e8b1a8bf",
+      "header_sha256": "e9e28d1cd5ce08790906234a0a95281ee276631f7a7dd8d20a0383efa9a505c5",
+      "receipt": "scratch/unknown/pre_main_05_2/fn_800BD89C/experiments/9107149b700a4453a3bc2a2741d1f48f/result.json"
+    },
+    {
+      "function": "fn_800BEC4C",
+      "bytes": 96,
+      "linked_sha256": "70001f89fede901427da7b77cf87d2bab8c93ff57d260cdcd6db78748331163c",
+      "source_sha256": "5714c5df3b9e2fdfe751e3b52a4f076291230b2ea6cfd868089419ecc7fe974f",
+      "header_sha256": "b5c51b60ce62a216e9408648ad940029f493c13609ead1166968bea29c20b8fd",
+      "receipt": "scratch/unknown/pre_main_05_2/fn_800BEC4C/experiments/91a6e62f15b6487fab1df2aebbe54adf/result.json"
+    },
+    {
+      "function": "fn_800BF258",
+      "bytes": 292,
+      "linked_sha256": "49486db7e386328b6445cc5d00c5b27ca76f47063fe2578878bd653323381731",
+      "source_sha256": "f93f5f7ac63f6fb831726f6a8bbbadbd9579a7546c6cb060317f50de50b7cdc2",
+      "header_sha256": "9a480bc17400f473a62d7a9d8720fb2eddee0e5bda13d85423f48b286b270009",
+      "receipt": "scratch/unknown/pre_main_05_2/fn_800BF258/experiments/4d0d4f06bef8443eba47e1e57cf44ab3/result.json"
+    }
+  ],
+  "unmatched_excluded": [
+    "fn_800B3608",
+    "fn_800B44E4"
+  ],
+  "application": "not applied; independent harness review, recompilation and full DOL comparison required",
+  "full_build": "not run",
+  "journal_entry_added": false
+}

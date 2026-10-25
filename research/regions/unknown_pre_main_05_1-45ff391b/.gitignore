@@ -1,0 +1,3 @@
+artifacts/
+probes/*/relocated-disassembly.txt
+probes/*/*.bin

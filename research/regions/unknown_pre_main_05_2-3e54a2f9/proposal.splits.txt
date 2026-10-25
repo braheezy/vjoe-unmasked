@@ -1,0 +1,12 @@
+# Proposed .text ownership only. All existing data ownership is retained.
+# Reconstructed responsibilities, not recovered original source filenames.
+# See report.md; application belongs to the harness after independent review.
+
+game/actor_controller_a9_tail:
+	.text       start:0x800B1524 end:0x800B5BF0
+
+game/actor_controllers_ad_be:
+	.text       start:0x800B5BF0 end:0x800BAE20
+
+game/actor_controllers_c1_db_front:
+	.text       start:0x800BAE20 end:0x800C0264

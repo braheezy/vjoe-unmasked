@@ -1,0 +1,53 @@
+{
+  "unit": "unknown/pre_main_05_1",
+  "summary": "Researched all 51 functions and 25,172 bytes. Three reconstructed gameplay groups exactly cover the scope. Five exact ProDG 3.9.3 -O3 C probes reproduce 772 bytes. Report, proposal.json, proposal.splits.txt and validation receipts are saved under research/regions/unknown_pre_main_05_1-45ff391b/. Validation passed; admission awaits independent review and harness application. No canonical splits, source or compiler settings changed.",
+  "segments": [
+    {
+      "unit": "game/actor_controller_a5_tail",
+      "start": "0x800AB2D0",
+      "end": "0x800AC5D4",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_800AC39C",
+      "evidence": [
+        "0x800AC39C: exact 184-byte child-spawn/configuration C probe; ProDG 3.9.3 -c -O3 receipt 845fd2dfcecf4cfc9461b44c78a2de8b.",
+        "Registry 0x8021D4F0 identifies A5 callbacks 0x800AA66C/0x800AA73C. Their major/action arrays 0x8021E0E8/0x8021E164 connect the scoped handlers to the preceding controller.",
+        "0x800AB2D0/0x800ABB84 implement substantial movement/substage/spawning sequences; 0x800ABF9C creates six randomized effects and cleans up actor links."
+      ],
+      "reason": "Seven functions form a reconstructed A5 controller tail with spawn helpers. Exact C probing and substantial handler inspection support admission. The left boundary cuts a continuing family; 0x800AC5D4 begins registered A7. Recover preceding states and resource identities before extending ownership or claiming an original filename."
+    },
+    {
+      "unit": "game/actor_controllers_a7_a8",
+      "start": "0x800AC5D4",
+      "end": "0x800AD3DC",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_800AC5D4",
+      "evidence": [
+        "0x800AC5D4: exact 244-byte frame/gate/clamp/static-dispatch callback; receipt 65b5581603d54911abfa8634c5935e33.",
+        "0x800AD15C: independent exact 96-byte subtype-indexed context-bitset initializer; receipt 35cdaeaae8a0414090a88f9dddaabdbd. Both probes use ProDG 3.9.3 -c -O3.",
+        "Registry 0x8021D500/0x8021D508 and arrays 0x8021E258/0x8021E274/0x8021E35C establish two distinct internal controller families.",
+        "0x800AC8B8: 1,888-byte staged gravity/motion/scale handler. 0x800AD1BC: 520-byte proximity-triggered rotation/timer/audio handler."
+      ],
+      "reason": "Sixteen procedural gameplay functions comprise two small controller families retained as one coarse unit. Independent exact probes and substantial bodies support both families\u2019 C compatibility. Registered A9 begins at 0x800AD3DC. Original files and asset identities remain unresolved; trace field meanings, event lifetimes and resource records before finer splits."
+    },
+    {
+      "unit": "game/actor_controller_a9_front",
+      "start": "0x800AD3DC",
+      "end": "0x800B1524",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_800AEF38",
+      "evidence": [
+        "0x800AEF38: exact 152-byte staged animation/effect/audio transition probe; receipt 4f7ba3cbc580406783dcc7dcd81506e9. Corroborating 0x800ADC24 matches 96 bytes; receipt dc87e335039e4665bc8863af327a155f.",
+        "Registry 0x8021D510 identifies callbacks 0x800AD3DC/0x800AD870; major/action arrays 0x8021E36C/0x8021E3D8 establish controller membership.",
+        "Inspected substantial handlers include 0x800AD3DC, 0x800ADD54, 0x800AE3B4, 0x800AF4A4, 0x800AFF0C and 0x800B04F4.",
+        "Action-table word 0x8021E400 points to neighboring 0x800B1524, which calls scoped helpers 0x800B0E1C/0x800B0FD0."
+      ],
+      "reason": "Twenty-eight functions form the front of a continuing actor controller and its spawning/effect helpers. Two exact C probes and inspection across its substantial handlers support admission. The right edge lies inside the same action family, reflected by front. Trace remaining states and resources to establish full extent and identity; external SDK/runtime/audio callees remain separately classified."
+    }
+  ]
+}
