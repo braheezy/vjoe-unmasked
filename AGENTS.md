@@ -219,6 +219,18 @@ worker's saved checkout. Preserve the per-function baseline blobs used for
 three-way merges. `--workers` counts matching slots; a separate reviewer pool
 uses `max(1, workers // 2)` slots.
 
+Transient provider 429 failures share a batch-wide cooldown across matching,
+review and blocker agents: 5, 10, 20, then 30 minutes, plus up to 30 seconds of
+jitter. Concurrent failures share one cooldown; recovery launches are spaced
+30 seconds apart for ten minutes. Retry the same workspace and function attempt,
+preserving source, scratch and event logs; waiting does not spend agent runtime.
+Six failed recovery windows or explicit subscription/quota exhaustion stop the
+batch with the provider diagnostic. Stop and weekly-budget limits cancel waiting
+retries. Already-running agents may finish; compilation/integration can continue.
+The dashboard pipeline shows the cooldown and automatic retry time. This gate
+belongs to each batch; independently launched dedicated/research sessions do not
+share it. Existing processes must finish or restart to load harness changes.
+
 Dashboard batches may be queued while another dashboard or external coordinator
 runs. Detached runners admit batches in submission order and hold the coordinator
 lock through their factory child using an inherited descriptor. Keep queued runs

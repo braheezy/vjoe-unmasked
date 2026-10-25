@@ -234,6 +234,7 @@ def call_agent(args, root, workspace, directory, key, context, review=False):
         result = run_agent_process(command, cwd=workspace, input=prompt, text=True, stdout=log,
                                    stderr=subprocess.STDOUT,
                                    timeout=getattr(args, "blocker_timeout_seconds", 1800),
+                                   rate_limit=getattr(args, "_rate_limit", None),
                                    abort_event=getattr(args, "_abort_event", None))
     if result.returncode:
         raise ValueError(f"{role} exited {result.returncode}; evidence retained")

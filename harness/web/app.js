@@ -176,7 +176,7 @@ function weeklyBudgetDetails(run) {
 
 function runOutcome(run) {
   if (run.status === 'queued') return {label: run.stop_requested ? 'Cancelling' : 'Queued', className: 'claimed'};
-  if (['starting', 'running'].includes(run.status)) return {label: run.stop_requested || weeklyBudget(run)?.stop_reason ? 'Stopping' : 'Running', className: 'claimed'};
+  if (['starting', 'running'].includes(run.status)) return {label: run.stop_requested || weeklyBudget(run)?.stop_reason ? 'Stopping' : run.pipeline?.rate_limit?.paused ? 'Cooling down' : 'Running', className: 'claimed'};
   if (run.status === 'failed' || (Number.isInteger(run.exit_code) && run.exit_code !== 0)
       || run.summary?.halted_reason || run.summary?.final_check === 'failed') return {label: 'Failed', className: 'failed'};
   if (run.status === 'interrupted') return {label: state?.factory_available === false ? 'Unavailable' : 'Interrupted', className: 'blocked'};
@@ -200,6 +200,10 @@ function runDetails(run) {
   if (run.kind === 'factory') details.push(`${run.options.workers} workers · ${run.options.max_tasks} attempt budget`);
   if (['starting', 'running'].includes(run.status) && run.pipeline) {
     const pipeline = run.pipeline;
+    if (pipeline.rate_limit?.paused) {
+      const retryAt = new Date(pipeline.rate_limit.retry_at).toLocaleTimeString();
+      details.push(`Codex rate limit · paused until ${retryAt} · automatic retry (cooldown ${pipeline.rate_limit.cooldown}/6)`);
+    }
     if (run.kind === 'focused') details.push(`${pipeline.stage} · ${run.options?.functions ? 'pass' : 'attempt'} ${pipeline.attempt}/${pipeline.attempt_limit}`);
     else if (['region','submission','donor'].includes(run.kind)) details.push(pipeline.stage);
     else details.push(`${count(pipeline.matching)} working · ${count(pipeline.reviewing)} reviewing · ${count(pipeline.integrating)} integrating`);

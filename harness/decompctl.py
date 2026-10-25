@@ -95,7 +95,18 @@ def ensure_executable(command: str) -> None:
 
 
 def run_agent_process(command: list[str], *, input: str, timeout: int,
-                      abort_event: threading.Event | None = None, **kwargs) -> subprocess.CompletedProcess:
+                      abort_event: threading.Event | None = None,
+                      rate_limit=None, **kwargs) -> subprocess.CompletedProcess:
+    if rate_limit is not None:
+        from harness.rate_limit import run_with_backoff
+        return run_with_backoff(_run_agent_process, command, input=input, timeout=timeout,
+                                cooldown=rate_limit, abort_event=abort_event, **kwargs)
+    return _run_agent_process(command, input=input, timeout=timeout,
+                              abort_event=abort_event, **kwargs)
+
+
+def _run_agent_process(command: list[str], *, input: str, timeout: float,
+                       abort_event: threading.Event | None = None, **kwargs) -> subprocess.CompletedProcess:
     """Stop the agent's whole process group before archiving/removing its workspace."""
     kwargs.pop("check", None)
     with subprocess.Popen(command, stdin=subprocess.PIPE, start_new_session=True, **kwargs) as process:
@@ -1444,6 +1455,7 @@ def _run_worker_without_cleanup(args: argparse.Namespace, root: Path, queue: Que
                 stderr=subprocess.STDOUT,
                 env=worker_env,
                 timeout=args.agent_timeout_seconds,
+                rate_limit=getattr(args, "_rate_limit", None),
                 abort_event=getattr(args, "_abort_event", None),
                 check=False,
             )
@@ -1958,6 +1970,7 @@ def _run_review(args: argparse.Namespace, root: Path, queue: Queue) -> int:
                 stdout=events,
                 stderr=subprocess.STDOUT,
                 timeout=args.agent_timeout_seconds,
+                rate_limit=getattr(args, "_rate_limit", None),
                 abort_event=getattr(args, "_abort_event", None),
                 check=False,
             )

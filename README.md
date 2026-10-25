@@ -212,8 +212,16 @@ The factory dispatches parallel workers, preserves compiler experiments and
 partial candidates, resumes useful attempts within explicit limits, reviews
 source-only patches, and integrates approved matches serially before final
 verification. Shared compiler/type/tooling blockers are tracked separately.
-Integration or Codex infrastructure failures stop the factory and retain the
-failed task's evidence. See the harness README for `audit`, `history`, and
+Transient Codex 429 responses pause all batch agent launches for 5 minutes,
+then 10, 20, and up to 30 minutes on repeated throttling, with small random
+delays and staggered recovery. Workers and reviewers retry in the same checkout
+without spending another function attempt; cooldown time is excluded from agent
+timeouts. The dashboard shows **Cooling down** and the next retry time. Active
+agents can finish, and Stop cancels waiting retries. This applies to new batches,
+not already-running processes or independent dedicated/research sessions.
+Explicit usage exhaustion, persistent throttling after six cooldowns, integration
+failures, and other infrastructure failures stop the factory and retain the
+task's evidence. See the harness README for `audit`, `history`, and
 `blockers` commands and dependency resolution.
 
 Fast replacement checks run with `task replacement-bytes`; use

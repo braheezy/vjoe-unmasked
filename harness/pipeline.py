@@ -26,6 +26,9 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
     wake = threading.Event()
     budget = getattr(args, "_weekly_budget", None)
     stop_file = getattr(args, "stop_file", None)
+    from harness.rate_limit import RateLimitCooldown
+    rate_limit = RateLimitCooldown(abort_event=abort_event, halt_event=halt_event,
+                                   stop_file=stop_file, budget=budget)
     status_path = (Path(stop_file).parent if stop_file else
                    root / "build/GVJE08/harness") / "pipeline.json"
     reviewer_limit = max(1, args.workers // 2)
@@ -40,6 +43,7 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
     specialist_args._source_lock = source_lock
     specialist_args._halt_event = halt_event
     specialist_args._abort_event = abort_event
+    specialist_args._rate_limit = rate_limit
     specialist_args.stop_file = stop_file
     workers, reviews = {}, {}
     integration = None
@@ -107,6 +111,7 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
             _abort_event=abort_event,
             _source_lock=source_lock,
             _weekly_budget=budget,
+            _rate_limit=rate_limit,
         )
         started = time.monotonic()
         try:
@@ -153,9 +158,9 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
         metrics["worker_seconds"] += elapsed
         if workspace:
             retained.add(workspace)
-        if code == 2 and not progress["interrupted"]:
+        if code == 2 and not progress["interrupted"] and not stop_requested():
             args._failure_detail = args._failure_detail or failure
-            halt("worker infrastructure failure")
+            halt(rate_limit.snapshot()["terminal"] or "worker infrastructure failure")
 
     def record_review(future):
         code, elapsed, failure = future.result()
@@ -165,9 +170,9 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
         elif code == 3:
             progress["review_failures"] += 1
             print("decompctl: review interrupted; retrying the saved match without a new function attempt", flush=True)
-        elif code == 2 and not progress["interrupted"]:
+        elif code == 2 and not progress["interrupted"] and not stop_requested():
             args._failure_detail = args._failure_detail or failure
-            halt("review infrastructure failure")
+            halt(rate_limit.snapshot()["terminal"] or "review infrastructure failure")
 
     def record_integration(future):
         result, elapsed = future.result()
@@ -189,6 +194,7 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
         metrics["peak_matching"] = max(metrics["peak_matching"], len(workers))
         state = dict(matching=len(workers), reviewing=len(reviews), integrating=int(integration is not None),
                      investigating=int(specialist is not None),
+                     rate_limit=rate_limit.snapshot(),
                      blocker_investigations=progress["blocker_investigations"],
                      blockers_resolved=progress["blockers_resolved"],
                      pending=submitted, dispatched=progress["dispatched"],
@@ -201,6 +207,11 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
         while True:
             wake.clear()
             stop = stop_requested()
+            terminal = rate_limit.snapshot()["terminal"]
+            if terminal and not halt_event.is_set():
+                args._failure_detail = args._failure_detail or dict(
+                    task="Factory", stage="Provider", message=terminal)
+                halt(terminal)
             if specialist is not None and specialist.done():
                 specialist.result()
                 specialist = None
@@ -267,6 +278,7 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
                         _weekly_budget=budget, _source_lock=source_lock, _halt_event=halt_event,
                         _retain_workspace=True,
                         _abort_event=abort_event,
+                        _rate_limit=rate_limit,
                     )
                     workers[submit(worker_pool, match, worker_args)] = worker_args
             publish(len(rows))
@@ -326,10 +338,12 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
         stop_requested()
         pending = len(queue.list_rows(unit=args.unit, limit=100000, status="submitted"))
         queue.close()
-    progress["pipeline"] = {**metrics, "worker_seconds": round(metrics["worker_seconds"], 2),
+    progress["pipeline"] = {**metrics, "rate_limit": rate_limit.snapshot(),
+                            "worker_seconds": round(metrics["worker_seconds"], 2),
                             "review_seconds": round(metrics["review_seconds"], 2),
                             "integration_seconds": round(metrics["integration_seconds"], 2)}
     atomic_json(status_path, {**metrics, "matching": 0, "reviewing": 0,
+                             "rate_limit": rate_limit.snapshot(),
                              "investigating": 0,
                              "blocker_investigations": progress["blocker_investigations"],
                              "blockers_resolved": progress["blockers_resolved"],
