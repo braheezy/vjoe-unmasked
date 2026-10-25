@@ -1,5 +1,6 @@
 import {treemap, formatBytes, filterFunctions, filterUnits} from './layout.js';
 import {createInsights} from './analytics.js';
+import {createObservatory, observatoryCoverage} from './observatory.js';
 
 const $ = id => document.getElementById(id);
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));
@@ -8,7 +9,7 @@ const percent = value => Number(value || 0).toFixed(2) + '%';
 const date = value => value ? new Date(value).toLocaleString(undefined, {month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'}) : '—';
 const visualStatus = f => f.needs_deeper_work && ['blocked','ready'].includes(f.status) ? 'stubborn' : f.status;
 const statusNames = {stubborn:'Needs deeper work',integrated:'In C', ready:'Ready', claimed:'Working', submitted:'In review', blocked:'Blocked', unclassified:'Needs compiler', unscaffolded:'Outside inventory'};
-const colors = {stubborn:'#b44f55',integrated:'#3b9976', ready:'#303d4d', claimed:'#439bbf', submitted:'#8971b8', blocked:'#a87d43', unclassified:'#494136', unscaffolded:'#29333f'};
+const colors = {stubborn:'#b44f55',integrated:'#3b9976', completeUnit:'#226347', ready:'#303d4d', claimed:'#439bbf', submitted:'#8971b8', blocked:'#a87d43', unclassified:'#494136', unscaffolded:'#29333f'};
 const badge = status => `<span class="badge ${escape(status)}">${escape(statusNames[status] || status)}</span>`;
 let state = null, selectedUnit = '', page = 0, descending = true, currentTab = 'functions';
 let selectedRun = '', pending = false, connected = false, polling = false, mapSignature = '', toastTimer;
@@ -19,19 +20,133 @@ let blockerRequest = 0;
 let vmState = null, vmPending = '', vmConnected = false, vmPolling = false, vmRequestError = '';
 const PAGE_SIZE = 12;
 let insights = null;
+let floorSeen = new Map(), floorFinished = [], floorSignature = '', floorCheckedAt = 0;
+const floorLive = run => ['queued', 'starting', 'running'].includes(run.status);
+const floorKinds = {factory:'Matching batch', focused:'Dedicated attempt', region:'Region researcher', donor:'SDK source reuse', submission:'Source review', preflight:'Setup check'};
+const observatory = createObservatory($('observatory-canvas'), {
+  motionButton: $('observatory-motion'), expandButton: $('observatory-expand'),
+  openRun: openFloorRun,
+});
+
+function floorElapsed(start) {
+  const seconds = Math.max(0, Math.floor((Date.now() - Date.parse(start)) / 1000));
+  if (!Number.isFinite(seconds)) return 'Starting';
+  return seconds < 60 ? `${seconds}s` : seconds < 3600 ? `${Math.floor(seconds / 60)}m ${seconds % 60}s` : `${Math.floor(seconds / 3600)}h ${Math.floor(seconds % 3600 / 60)}m`;
+}
+
+function updateFloorClock() {
+  const floor = $('factory-floor');
+  const age = floorCheckedAt ? Math.floor((Date.now() - floorCheckedAt) / 1000) : null;
+  const stale = age !== null && age > 30;
+  floor.classList.toggle('is-stale', stale || !connected || state?.factory_available === false);
+  observatory.setStale(stale || !connected || state?.factory_available === false);
+  floor.classList.toggle('is-checking', polling);
+  $('floor-sync').textContent = !connected ? (age === null && polling ? 'Connecting…' : 'Disconnected · retrying')
+    : state?.factory_available === false ? 'VM unavailable · retrying'
+    : stale ? `Status ${age}s old · reconnecting…`
+    : polling ? 'Checking for updates…' : `Live · checked ${age || 0}s ago`;
+  $('refresh').classList.toggle('is-refreshing', polling);
+  $('refresh').setAttribute('aria-busy', String(polling));
+  floor.querySelectorAll('[data-elapsed]').forEach(node => {node.textContent = floorElapsed(node.dataset.elapsed);});
+}
+
+function renderFactoryFloor(fresh = false) {
+  const runs = state?.runs || [];
+  const available = connected && state?.factory_available !== false;
+  if (fresh && available) {
+    floorCheckedAt = Date.now();
+    const newlyFinished = runs.filter(run => floorSeen.has(run.id) && floorSeen.get(run.id) && !floorLive(run));
+    if (newlyFinished.some(run => runOutcome(run).className === 'integrated')) observatory.celebrate();
+    floorFinished = [...newlyFinished, ...floorFinished].slice(0, 20);
+    floorSeen = new Map(runs.map(run => [run.id, floorLive(run)]));
+  }
+  const active = runs.filter(run => ['starting','running'].includes(run.status));
+  const queued = runs.filter(run => run.status === 'queued');
+  const cooldown = active.length && active.every(run => run.pipeline?.rate_limit?.paused);
+  const working = active.length || state?.coordinator_busy;
+  observatory.update({ready:available&&Boolean(state), runs:active, units:state?.units || [], total:state?.totals?.registered_functions});
+  const coverage=observatoryCoverage(state?.units || []);
+  $('observatory-percent').innerHTML = `${state ? (coverage.decompile*100).toFixed(2) : '—'}<small>%</small>`;
+  $('observatory-discovery').innerHTML = `${state ? (coverage.discovery*100).toFixed(2) : '—'}<small>%</small>`;
+  $('observatory-landed').textContent = state ? `${count(state.totals.registered_functions)} functions recovered` : '';
+  $('observatory-key').textContent = state ? `${count(state.units.filter(u => u.code_bytes > 0).length)} modules · orbiting lights are runners` : 'Points are modules · orbiting lights are runners';
+  $('factory-floor').dataset.mode = !available ? 'offline' : cooldown ? 'paused' : working ? 'working' : queued.length ? 'waiting' : 'idle';
+  $('floor-heading').textContent = !state ? 'Warming up the display…' : !available ? 'Waiting for a fresh signal'
+    : cooldown ? 'Taking a breather' : active.length ? `${active.length} runner${active.length === 1 ? '' : 's'} exploring`
+    : state.coordinator_busy ? coordinatorActivity().label : queued.length ? 'Next batch is lined up' : 'Ready for the next take';
+  $('floor-caption').textContent = !available ? floorCheckedAt ? 'Last known activity stays below. Reconnecting automatically.' : 'Gathering the first live snapshot. The ambient scene is ready; runners will appear when connected.'
+    : cooldown ? 'Provider cooldown. Runners will retry automatically.'
+    : working ? `${queued.length ? `${queued.length} batch${queued.length === 1 ? '' : 'es'} queued. ` : ''}Live stages below · select a runner to open its log.`
+    : queued.length ? 'Queued work starts automatically when the coordinator is free.' : 'All quiet. The next discovery starts with a new batch.';
+  $('floor-launch').disabled = batchUnavailable();
+  $('floor-launch').textContent = working || queued.length ? 'Queue more work ↗' : 'Set up a batch ↗';
+  const html = [...active, ...queued].map(run => {
+    const p = run.pipeline || {}, paused = p.rate_limit?.paused, waiting = run.status === 'queued';
+    const phase = run.stop_requested ? 'Finishing active work' : paused ? `Cooling down${p.rate_limit.retry_at ? ` · retry ${new Date(p.rate_limit.retry_at).toLocaleTimeString()}` : ''}`
+      : waiting ? `Queue position ${run.queue_position || 'pending'}` : p.stage || (run.kind === 'factory' ? `${count(p.matching)} matching · ${count(p.reviewing)} reviewing · ${count(p.integrating)} integrating${p.investigating ? ` · ${count(p.investigating)} investigating` : ''}` : 'Starting session');
+    const progress = run.kind === 'factory' && !waiting ? `${count(p.dispatched)} / ${count(run.options?.max_tasks)} attempts dispatched · ${count(p.integrated)} integrated`
+      : Number.isInteger(p.matched) ? `${count(p.matched)} matched${p.targeted ? ` / ${count(p.targeted)} targets` : ''}` : 'Open live log →';
+    return `<button class="floor-runner ${paused || waiting ? 'is-waiting' : ''}" data-floor-run="${escape(run.id)}" ${available ? '' : 'disabled'}><span class="floor-runner-top"><span class="floor-beacon" aria-hidden="true"></span><strong>${escape(floorKinds[run.kind] || run.kind)}</strong><time data-elapsed="${escape(run.started_at || run.created_at)}"></time></span><span class="floor-scope" title="${escape(runScope(run))}">${escape(runScope(run))}</span><span class="floor-phase">${escape(phase)}</span><span class="floor-progress">${escape(progress)}</span></button>`;
+  }).join('');
+  // Keep the animated nodes alive between identical polls.
+  if (html !== floorSignature) {$('floor-runners').innerHTML = html; floorSignature = html;}
+  const finished = floorFinished[0];
+  $('floor-finished').hidden = !finished;
+  if (finished) {
+    const outcome = runOutcome(finished);
+    $('floor-finished').dataset.outcome = outcome.className === 'integrated' ? 'success' : 'attention';
+    $('floor-finished').querySelector('.floor-finish-icon').textContent = outcome.className === 'integrated' ? '✓' : '!';
+    const result = `${floorKinds[finished.kind] || 'Run'} · ${outcome.label}. ${runScope(finished)}${Number.isInteger(finished.summary?.integrated_this_run) ? ` · ${finished.summary.integrated_this_run} integrated` : ''}${floorFinished.length > 1 ? ` · ${floorFinished.length - 1} more finished` : ''}`;
+    if ($('floor-result').textContent !== result) $('floor-result').textContent = result;
+    $('floor-result-log').disabled = !available;
+  }
+  document.title = !available ? 'Connecting · Decomp Factory' : active.length ? `${active.length} running · Decomp Factory`
+    : finished ? `${runOutcome(finished).label} · Decomp Factory` : 'Ready · Decomp Factory';
+  updateFloorClock();
+}
+
+function openFloorRun(id) {
+  selectedRun = id;
+  setTab('runs');
+  $('view-runs').scrollIntoView({block:'nearest'});
+}
+$('floor-runners').addEventListener('click', event => {
+  const button = event.target.closest('[data-floor-run]');
+  if (button && !button.disabled) openFloorRun(button.dataset.floorRun);
+});
+$('floor-result-log').addEventListener('click', () => {if (floorFinished[0]) openFloorRun(floorFinished[0].id);});
+$('floor-dismiss').addEventListener('click', () => {floorFinished.shift(); renderFactoryFloor();});
+$('floor-launch').addEventListener('click', () => {
+  $('control-heading').scrollIntoView({block:'center'});
+  $('choose-run-unit').focus({preventScroll:true});
+});
+setInterval(() => {if (!document.hidden) updateFloorClock();}, 1000);
+
 function refreshInsights() {
   insights ||= createInsights($('view-insights'), {request: api, openFunction});
   insights.refresh();
 }
 
 async function api(path, body) {
-  const response = await fetch(path, body === undefined ? {cache:'no-store'} : {
-    method:'POST', headers:{'Content-Type':'application/json', 'X-Factory-Token':state?.csrf_token || ''}, body:JSON.stringify(body)
-  });
-  let value;
-  try { value = await response.json(); } catch { throw new Error(`Server returned ${response.status}; check the dashboard terminal.`); }
-  if (!response.ok) throw new Error(value.error || `Request failed (${response.status})`);
-  return value;
+  // A hung status request must release the polling loop so it can reconnect.
+  // Mutation requests keep their existing lifetime; don't encourage duplicate work.
+  const controller = body === undefined ? new AbortController() : null;
+  const timeout = controller ? setTimeout(() => controller.abort(), 45000) : null;
+  try {
+    const response = await fetch(path, body === undefined ? {cache:'no-store', signal:controller.signal} : {
+      method:'POST', headers:{'Content-Type':'application/json', 'X-Factory-Token':state?.csrf_token || ''}, body:JSON.stringify(body)
+    });
+    let value;
+    try { value = await response.json(); } catch (error) {
+      if (error.name === 'AbortError') throw error;
+      throw new Error(`Server returned ${response.status}; check the dashboard terminal.`);
+    }
+    if (!response.ok) throw new Error(value.error || `Request failed (${response.status})`);
+    return value;
+  } catch (error) {
+    if (error.name === 'AbortError') throw new Error('Status request timed out. Live polling will retry automatically.');
+    throw error;
+  } finally { if (timeout !== null) clearTimeout(timeout); }
 }
 
 function notify(message) {
@@ -262,6 +377,7 @@ function renderBatchHistory() {
 }
 
 function renderControls() {
+  renderFactoryFloor();
   renderDonor();
   renderGroupAction();
   renderRegions();
@@ -456,14 +572,15 @@ function renderMap() {
   $('treemap').innerHTML = mapItems.map((item, index) => {
     const x = item.x + 1, y = item.y + 1, width = Math.max(0, item.width - 2), height = Math.max(0, item.height - 2);
     const ratio = item.unit ? item.unit.registered_bytes / item.unit.code_bytes : item.task.registered ? 1 : 0;
+    const completeUnit = item.unit && item.unit.code_bytes > 0 && item.unit.registered_bytes === item.unit.code_bytes;
     const status = item.task ? visualStatus(item.task) : 'unscaffolded';
     const text = item.unit ? item.unit.name : item.task.name;
     const short = text.length > Math.floor((width - 14) / 6.4) ? text.slice(0, Math.max(0, Math.floor((width - 14) / 6.4) - 1)) + '…' : text;
-    const tooltip = `${text}\n${formatBytes(item.value)} · ${item.unit ? `${percent(ratio * 100)} source coverage · ${item.unit.ready} ready · ${item.unit.blocked} blocked · ${item.unit.needs_deeper_work || 0} need deeper work` : statusNames[status]}`;
+    const tooltip = `${text}\n${formatBytes(item.value)} · ${item.unit ? `${completeUnit ? 'Complete · 100%' : percent(ratio * 100)} source coverage · ${item.unit.ready} ready · ${item.unit.blocked} blocked · ${item.unit.needs_deeper_work || 0} need deeper work` : statusNames[status]}`;
     const blocked = item.unit?.blocked || 0;
     const deeper = item.unit?.needs_deeper_work || 0;
     const attention = blocked || deeper ? `<rect class="blocked-outline ${deeper ? 'stubborn-outline' : ''}" x="${x + 1}" y="${y + 1}" width="${Math.max(0,width-2)}" height="${Math.max(0,height-2)}" rx="2"/>${width > 88 && height > 76 ? `<text class="blocked-count ${deeper ? 'stubborn-count' : ''}" x="${x + 8}" y="${y + height - 12}">! ${deeper ? `${deeper} deeper work` : `${blocked} blocked`}</text>` : width > 15 && height > 15 ? `<path class="blocked-corner ${deeper ? 'stubborn-corner' : ''}" d="M${x+width-12},${y+2}h10v10z"/>` : ''}` : '';
-    return `<g class="map-cell" data-map="${index}" tabindex="0" role="button" aria-label="${escape(tooltip)}"><title>${escape(tooltip)}</title><rect x="${x}" y="${y}" width="${width}" height="${height}" rx="2" fill="${colors[status]}"/>${item.unit && ratio > 0 ? `<rect x="${x}" y="${y}" width="${width * ratio}" height="${height}" rx="1" fill="${colors.integrated}" stroke="none"/>` : ''}${width > 65 && height > 27 ? `<text x="${x + 8}" y="${y + 18}">${escape(short)}</text>${height > 46 ? `<text class="cell-sub" x="${x + 8}" y="${y + 35}">${escape(formatBytes(item.value))}${width > 145 && item.unit ? ` · ${percent(ratio * 100)}` : ''}</text>` : ''}` : ''}${attention}</g>`;
+    return `<g class="map-cell" data-map="${index}" tabindex="0" role="button" aria-label="${escape(tooltip)}"><title>${escape(tooltip)}</title><rect x="${x}" y="${y}" width="${width}" height="${height}" rx="2" fill="${colors[status]}"/>${item.unit && ratio > 0 ? `<rect x="${x}" y="${y}" width="${width * ratio}" height="${height}" rx="1" fill="${completeUnit ? colors.completeUnit : colors.integrated}" stroke="none"/>` : ''}${width > 65 && height > 27 ? `<text x="${x + 8}" y="${y + 18}">${escape(short)}</text>${height > 46 ? `<text class="cell-sub" x="${x + 8}" y="${y + 35}">${escape(formatBytes(item.value))}${width > 145 && item.unit ? ` · ${percent(ratio * 100)}` : ''}</text>` : ''}` : ''}${attention}</g>`;
   }).join('');
 }
 
@@ -650,14 +767,16 @@ async function openFunction(unit, name) {
 async function refresh() {
   if (polling) return;
   polling = true;
+  updateFloorClock();
   try {
     state = await api('/api/state');
     connected = true;
+    renderFactoryFloor(true);
     $('error').hidden = true;
     $('connection').textContent = 'LOCAL · CONNECTED';
     $('connection-dot').classList.add('online');
     renderSummary(); renderControls(); renderMap(); renderFunctions(); renderBlockers();
-    await renderRuns();
+    if (currentTab === 'runs') await renderRuns();
     if (currentTab === 'insights') refreshInsights();
   } catch (error) {
     fail(error);
@@ -665,7 +784,7 @@ async function refresh() {
     $('connection-dot').classList.remove('online');
     connected = false;
     renderControls();
-  } finally { polling = false; }
+  } finally { polling = false; updateFloorClock(); }
 }
 
 $('refresh').addEventListener('click', refresh);

@@ -18,6 +18,19 @@
     <p class="compiler-summary muted" id="compiler-summary">Reading game C compiler settings…</p>
     <div id="error" class="notice error" role="alert" hidden></div>
     <div id="toast" class="notice" role="status" hidden></div>
+    <section class="factory-floor" id="factory-floor" aria-labelledby="floor-heading" data-mode="loading">
+      <div class="observatory-stage" id="observatory-stage">
+        <canvas id="observatory-canvas" aria-hidden="true"></canvas>
+        <div class="observatory-vignette" aria-hidden="true"></div>
+        <div class="observatory-topline"><span class="observatory-wordmark"><i aria-hidden="true">✦</i> THE OBSERVATORY <span> / LIVE</span></span><div class="observatory-tools"><button class="text-button" id="observatory-motion" aria-pressed="false">Pause motion</button><button class="text-button" id="observatory-expand" aria-expanded="false" aria-controls="observatory-stage">Expand ↗</button></div></div>
+        <div class="observatory-copy"><p class="eyebrow">FROM ASSEMBLY TO UNDERSTANDING</p><h2>Something beautiful,<br><em>taking shape.</em></h2><p class="observatory-intro">A constellation of recovered code.<br>One small discovery at a time.</p><button class="button" id="floor-launch" disabled>Set up a batch ↗</button></div>
+        <div class="observatory-reading"><span class="observatory-coordinate">GVJE08 · MAIN.DOL</span><div class="observatory-metric" title="Code bytes in named modules, outside unknown/ regions. Discovery gives the cloud density and structure; it does not imply factory readiness."><strong id="observatory-discovery">—<small>%</small></strong><span class="observatory-reading-label">discovered · density</span></div><div class="observatory-metric" title="Registered C replacement bytes divided by all code bytes. Decompilation gives the cloud mint light, clarity and calmer motion."><strong id="observatory-percent">—<small>%</small></strong><span class="observatory-reading-label">decompiled · light</span></div></div>
+        <div class="observatory-bottomline"><span id="observatory-key">Points are modules · orbiting lights are runners</span><span class="floor-sync"><i aria-hidden="true"></i><span id="floor-sync">Connecting…</span></span></div>
+      </div>
+      <div class="floor-heading"><span class="observatory-status-light" aria-hidden="true"></span><div class="floor-copy"><h3 id="floor-heading">Waiting for a fresh signal</h3><p id="floor-caption">Runner status updates automatically.</p></div><span class="observatory-landed" id="observatory-landed"></span></div>
+      <div class="floor-runners" id="floor-runners"></div>
+      <div class="floor-finished" id="floor-finished" hidden><span aria-hidden="true" class="floor-finish-icon">✓</span><div id="floor-result" role="status" aria-live="polite" aria-atomic="true"></div><button class="text-button" id="floor-result-log">Open log →</button><button class="text-button" id="floor-dismiss" aria-label="Dismiss finished run">✕</button></div>
+    </section>
     <section class="stats" aria-label="Decompilation progress">
       <article class="stat"><span class="stat-label">SOURCE COVERAGE</span><strong id="coverage">—</strong><div class="meter"><span id="coverage-meter"></span></div><small id="coverage-caption">Reading registered replacements…</small></article>
       <article class="stat"><span class="stat-label">FUNCTIONS IN C</span><strong id="matched">—</strong><small id="matched-caption">Across the entire executable</small></article>
@@ -31,7 +44,7 @@
           <div class="map-actions"><span id="unit-summary" class="muted"></span><button class="button quiet small" id="show-unit-blocked" hidden></button><button class="button quiet small" id="batch-map-unit" hidden>Use for batch</button><button class="button quiet small" id="research-map-region" hidden>Research and prepare region</button><button class="button quiet small" id="donor-map-unit" hidden>Import SDK matches</button><button class="button quiet small" id="unblock-unit" hidden></button></div>
           <div class="map-help"><span id="map-caption">Area represents code size. Select a unit to explore its functions.</span><span id="map-bytes" class="mono"></span></div>
           <p id="map-empty" class="empty" hidden>No units match. Try another name or clear the filters.</p><div class="map-wrap"><svg id="treemap" viewBox="0 0 1100 480" aria-label="Code size and source coverage by unit" role="group"></svg><div id="map-tooltip" class="map-tooltip" hidden></div></div>
-          <div class="legend"><span><i class="integrated"></i>In C</span><span><i class="claimed"></i>Working</span><span><i class="submitted"></i>In review</span><span><i class="blocked"></i>Blocked</span><span><i class="stubborn"></i>Needs deeper work</span><span><i class="ready"></i>Assembly</span><span><i class="blocked-unit-key"></i>Contains blocked functions</span><span class="legend-note">Unit fill = source coverage · amber outline = blocked · red outline = deeper work</span></div>
+          <div class="legend"><span><i class="integrated"></i>In C</span><span><i class="complete-unit"></i>Complete module</span><span><i class="claimed"></i>Working</span><span><i class="submitted"></i>In review</span><span><i class="blocked"></i>Blocked</span><span><i class="stubborn"></i>Needs deeper work</span><span><i class="ready"></i>Assembly</span><span><i class="blocked-unit-key"></i>Contains blocked functions</span><span class="legend-note">Unit fill = source coverage · amber outline = blocked · red outline = deeper work</span></div>
         </section>
       <div class="main-column">
         <section class="panel work-panel" aria-label="Factory work">

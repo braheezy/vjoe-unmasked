@@ -160,6 +160,10 @@ def project_snapshot(root: Path, *, ledger_view: tuple | None = None) -> dict:
                                        "ready": 0, "blocked": 0, "active": 0, "needs_deeper_work": 0})
         entry["code_bytes"] += item["end"] - item["start"]
     functions = []
+    # Compiler profiles belong to units. Resolve once per unit in this snapshot
+    # instead of reopening shared config files for every unfinished function.
+    # Keep this cache request-local so later polls see configuration changes.
+    unit_compilers = {}
     symbols = re.compile(r"^(\S+) = (\.text|\.init):0x([0-9A-Fa-f]+);.*\btype:function\b.*\bsize:0x([0-9A-Fa-f]+)")
     for line in (root / "config/GVJE08/symbols.txt").read_text().splitlines():
         match = symbols.match(line)
@@ -174,7 +178,14 @@ def project_snapshot(root: Path, *, ledger_view: tuple | None = None) -> dict:
         task = ledger.get(key, {})
         replacement = replacements.get(key)
         in_inventory = key in scaffold
-        compiler = replacement.compiler if replacement else unit_compiler(unit)[0] if in_inventory else "unclassified"
+        if replacement:
+            compiler = replacement.compiler
+        elif in_inventory:
+            if unit not in unit_compilers:
+                unit_compilers[unit] = unit_compiler(unit)[0]
+            compiler = unit_compilers[unit]
+        else:
+            compiler = "unclassified"
         # Manifest source coverage takes precedence over stale queue rows. A queue
         # 'integrated' flag without a replacement does not count as source coverage.
         status = "integrated" if replacement else task.get("status", "ready" if in_inventory else "unscaffolded")
