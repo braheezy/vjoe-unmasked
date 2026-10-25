@@ -1,0 +1,121 @@
+{
+  "status": "pass",
+  "method": "harness.regions.validate_plan plus authoritative symbol, original DOL, archived source/header and exact experiment receipt checks",
+  "scope": {
+    "unit": "unknown/pre_main_04_1",
+    "section": ".text",
+    "start": "0x8008CB18",
+    "end": "0x8009A538"
+  },
+  "functions": 209,
+  "bytes": 55840,
+  "exact_ascending_coverage": true,
+  "all_original_bodies_equal_dol": true,
+  "symbol_extents_agree": true,
+  "unique_new_names": true,
+  "text_only_fragment_agrees": true,
+  "complete_function_map": true,
+  "families": 22,
+  "static_indirect_sites": 30,
+  "exact_probes": 9,
+  "exact_probe_bytes": 1632,
+  "primary_probe_bytes": 932,
+  "primary_probes": [
+    {
+      "unit": "game/actor_controller_76_tail",
+      "function": "fn_8008DC48",
+      "bytes": 208,
+      "receipt": "scratch/unknown/pre_main_04_1/fn_8008DC48/experiments/211d6f9e646c4f82bf5ecb368a0f0c9b/result.json",
+      "archive": "probes/fn_8008DC48",
+      "zero_differences": true
+    },
+    {
+      "unit": "game/stage_actor_controllers_77_7d",
+      "function": "fn_8008E1DC",
+      "bytes": 180,
+      "receipt": "scratch/unknown/pre_main_04_1/fn_8008E1DC/experiments/ad8a5f553d1a46fda959219723a76ffe/result.json",
+      "archive": "probes/fn_8008E1DC",
+      "zero_differences": true
+    },
+    {
+      "unit": "game/actor_controller_7e",
+      "function": "fn_8009348C",
+      "bytes": 168,
+      "receipt": "scratch/unknown/pre_main_04_1/fn_8009348C/experiments/fc7c7c59ab2541d48e4a349cfa783d92/result.json",
+      "archive": "probes/fn_8009348C",
+      "zero_differences": true
+    },
+    {
+      "unit": "game/stage_actor_controllers_7f_8f",
+      "function": "fn_80093534",
+      "bytes": 200,
+      "receipt": "scratch/unknown/pre_main_04_1/fn_80093534/experiments/c1e4c1a5ae3341ab917fce559f3465bf/result.json",
+      "archive": "probes/fn_80093534",
+      "zero_differences": true
+    },
+    {
+      "unit": "game/actor_controller_91_96_b9_front",
+      "function": "fn_8009A450",
+      "bytes": 176,
+      "receipt": "scratch/unknown/pre_main_04_1/fn_8009A450/experiments/74e4278e8f65495c95aa9066aec92904/result.json",
+      "archive": "probes/fn_8009A450",
+      "zero_differences": true
+    }
+  ],
+  "current_scratch_equals_archives": true,
+  "current_oracle_compiler_object_hashes_agree": true,
+  "all_json_strict": true,
+  "all_local_report_links_resolve": true,
+  "unmatched_probes": [
+    {
+      "function": "fn_80091098",
+      "expected": 196,
+      "actual": 200,
+      "archive": "unmatched-probes/fn_80091098"
+    }
+  ],
+  "proposal_applied": false,
+  "full_build_run": false,
+  "segments": [
+    {
+      "unit": "game/actor_controller_76_tail",
+      "start": "0x8008CB18",
+      "end": "0x8008DEA0",
+      "functions": 13,
+      "bytes": 5000,
+      "factory_ready": true
+    },
+    {
+      "unit": "game/stage_actor_controllers_77_7d",
+      "start": "0x8008DEA0",
+      "end": "0x80090938",
+      "functions": 45,
+      "bytes": 10904,
+      "factory_ready": true
+    },
+    {
+      "unit": "game/actor_controller_7e",
+      "start": "0x80090938",
+      "end": "0x80093534",
+      "functions": 19,
+      "bytes": 11260,
+      "factory_ready": true
+    },
+    {
+      "unit": "game/stage_actor_controllers_7f_8f",
+      "start": "0x80093534",
+      "end": "0x80099F94",
+      "functions": 126,
+      "bytes": 27232,
+      "factory_ready": true
+    },
+    {
+      "unit": "game/actor_controller_91_96_b9_front",
+      "start": "0x80099F94",
+      "end": "0x8009A538",
+      "functions": 6,
+      "bytes": 1444,
+      "factory_ready": true
+    }
+  ]
+}

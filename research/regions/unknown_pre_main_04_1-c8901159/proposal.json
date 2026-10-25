@@ -1,0 +1,81 @@
+{
+  "unit": "unknown/pre_main_04_1",
+  "summary": "Prepared report.md, proposal.json and proposal.splits.txt under research/regions/unknown_pre_main_04_1-c8901159/. Five groups exactly cover 209 functions and 55,840 bytes. Nine exact ProDG probes cover 1,632 bytes. Validation passed; admission requires independent review. No splits applied or full build run.",
+  "segments": [
+    {
+      "unit": "game/actor_controller_76_tail",
+      "start": "0x8008CB18",
+      "end": "0x8008DEA0",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8008DC48",
+      "evidence": [
+        "0x8021BD4C/0x8021BD68/0x8021BD70 link all 13 functions to the preceding selector-76 controller.",
+        "0x8008CB18 and 0x8008D074 implement staged motion; 0x8008DD18 performs terminal effect/fragment cleanup.",
+        "0x8008DC48 exactly matches 208 bytes with ProDG 3.9.3 -O3."
+      ],
+      "reason": "Recommend C-lane review for this reconstructed controller tail. Recover complete actor types and asset identity during matching; preserve the existing front unit."
+    },
+    {
+      "unit": "game/stage_actor_controllers_77_7d",
+      "start": "0x8008DEA0",
+      "end": "0x80090938",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8008E1DC",
+      "evidence": [
+        "0x8021D380..0x8021D3B0 register six procedural controller families covering 45 functions.",
+        "0x8008EE4C is a 4,528-byte linked-actor breakup/effect handler; 0x800904C4 handles fragment and child cleanup.",
+        "0x8008E1DC and 0x800900E8 exactly match 180 and 152 bytes with the pinned compiler."
+      ],
+      "reason": "Recommend C-lane review for timed actor, linked-motion and effect responsibilities. Original filenames and assets remain unresolved; recover spawn/model/effect types before finer naming."
+    },
+    {
+      "unit": "game/actor_controller_7e",
+      "start": "0x80090938",
+      "end": "0x80093534",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8009348C",
+      "evidence": [
+        "0x8021D3B8 registers update/response 0x80090938/0x80090AE8; three fixed state arrays explain the 19-function family.",
+        "0x8009115C and 0x80091D80 implement substantial staged bounce, scale and linked-transform behavior.",
+        "0x8009348C exactly matches 168 bytes of attached-effect logic; the separate 0x80091098 gravity probe remains unmatched."
+      ],
+      "reason": "Recommend C-lane review based on the exact helper and inspected procedural callers. Reconstruct actor/template layouts and resolve the gravity source-shape difference during matching."
+    },
+    {
+      "unit": "game/stage_actor_controllers_7f_8f",
+      "start": "0x80093534",
+      "end": "0x80099F94",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_80093534",
+      "evidence": [
+        "Registry/state tables explain 126 functions across 13 update families and the shared 0x800999D0 response.",
+        "0x800950B4 maintains swept geometry/history; 0x8009681C handles three-child outcomes; 0x800979A4 implements substantial contextual motion.",
+        "0x80093534/0x80096594/0x8009752C/0x800998E0 exactly match 200/136/172/240 bytes."
+      ],
+      "reason": "Recommend C-lane review with distributed compiler evidence across these procedural families. Asset identities and finer source boundaries remain hypotheses; reconcile actor, geometry, audio and spawn interfaces during matching."
+    },
+    {
+      "unit": "game/actor_controller_91_96_b9_front",
+      "start": "0x80099F94",
+      "end": "0x8009A538",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8009A450",
+      "evidence": [
+        "0x8021D450/0x8021D478/0x8021D590 share update/response 0x80099F94/0x8009A108.",
+        "0x8009A2F0 performs subtype-dependent initialization; 0x8009A450 exactly matches 176 bytes of variant-effect logic.",
+        "0x8009A500 dispatches 0x8021C960, whose first action starts at the excluded neighbor 0x8009A538."
+      ],
+      "reason": "Recommend C-lane review for these six front functions. Inspect subsequent actions and terminal callbacks before extending ownership; original filenames and assets remain unresolved."
+    }
+  ]
+}

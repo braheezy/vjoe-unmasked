@@ -534,6 +534,12 @@ both callers, with exact checks covering the registered audio functions.
 
 - Region preparation session: [unknown_pre_main_02_0-b859135c](research/regions/unknown_pre_main_02_0-b859135c/report.md).
 
+- Region preparation session: [unknown_pre_main_04_1-c8901159](research/regions/unknown_pre_main_04_1-c8901159/report.md).
+
 - Region preparation session: [unknown_pre_main_01_0-60293fb0](research/regions/unknown_pre_main_01_0-60293fb0/report.md).
 
+- Region preparation session: [unknown_pre_main_03_0-36b6fabb](research/regions/unknown_pre_main_03_0-36b6fabb/report.md).
+
 - Region preparation session: [unknown_pre_main_01_1-5423c215](research/regions/unknown_pre_main_01_1-5423c215/report.md).
+
+- Region preparation session: [unknown_pre_main_03_1-0c101f22](research/regions/unknown_pre_main_03_1-0c101f22/report.md).

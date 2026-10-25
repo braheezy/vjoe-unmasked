@@ -1,0 +1,339 @@
+{
+  "unit": "unknown/pre_main_04_1",
+  "function": "fn_80091098",
+  "compiler": "prodg",
+  "compiler_version": "3.9.3",
+  "flags": [
+    "-c",
+    "-O3"
+  ],
+  "created_at": "2026-10-17T15:53:15.438052+00:00",
+  "status": "diff",
+  "files": {
+    "fn_80091098.c": "3b9440ea1af5f2991e2037e45f9910da13e371ac2694f759c2422de17ada3324",
+    "fn_80091098.h": "b41740340cea354226c4809b9d435ba19b487d0851071b1748cb4262f8509a01",
+    "fn_80091098.notes.md": "e03f94317000a7fff3019d0aec2127dc3cf9086f31903c871c9477c80b4d5a32"
+  },
+  "inputs": {
+    "tools/decomp_function.py": "9002835fb0d2c48bbe6ec05559a37340dac0e4d97f4c6cd7ad4cc792c58bb565",
+    "tools/relink.py": "336ff857dcf6c381c466f0475b778c2a28ecd8dd22a0b6f7047077d4827d5683",
+    "tools/decomp_progress.py": "4ef31aeff1cc56834fbe072c8722e203689854a9499c1dd3abc569159b11a438",
+    "tools/compiler_config.py": "16da608dd25d4d6909f6744a6ad310c2624fb123ffe56fd6fe1a67d9f449c342",
+    "config/GVJE08/compiler.json": "b6789eb8b0b7067c001df99c1b1aa69c885fa0bf3ac45118c9edbe524d936a77",
+    "config/GVJE08/symbols.txt": "96cca8293153118d2873b90223f65eede80cc008542df683462e064cc8e55c9e",
+    "config/GVJE08/symbol_aliases.json": "650c79528524ac8e8ad00f5e4df84382fbdb2226386c2a70deb40c4850e6c658",
+    "build/GVJE08/obj/unknown/pre_main_04_1.o": "3cbe4a0d2c3f795388b4036a27337d41c97a5ebfd31af822ac5a8801bb4e1359"
+  },
+  "target_sha256": "ae64f5fbfe1501608ae9d34b531f3c52363afa51077380de255ea6961bcc9ca2",
+  "expected_size": 196,
+  "actual_size": 200,
+  "mismatched_bytes": 65,
+  "actual_sha256": "d9d54b0e1f25b8eb2f963650d33cad117d3947ce0a470bbdd9d2ca7286c486e8",
+  "differences": [
+    {
+      "offset": 17,
+      "expected": 107,
+      "actual": 106
+    },
+    {
+      "offset": 41,
+      "expected": 11,
+      "actual": 10
+    },
+    {
+      "offset": 65,
+      "expected": 11,
+      "actual": 10
+    },
+    {
+      "offset": 73,
+      "expected": 107,
+      "actual": 106
+    },
+    {
+      "offset": 77,
+      "expected": 171,
+      "actual": 170
+    },
+    {
+      "offset": 81,
+      "expected": 11,
+      "actual": 10
+    },
+    {
+      "offset": 89,
+      "expected": 11,
+      "actual": 10
+    },
+    {
+      "offset": 93,
+      "expected": 11,
+      "actual": 10
+    },
+    {
+      "offset": 97,
+      "expected": 171,
+      "actual": 170
+    },
+    {
+      "offset": 101,
+      "expected": 107,
+      "actual": 106
+    },
+    {
+      "offset": 109,
+      "expected": 139,
+      "actual": 138
+    },
+    {
+      "offset": 123,
+      "expected": 40,
+      "actual": 44
+    },
+    {
+      "offset": 136,
+      "expected": 209,
+      "actual": 57
+    },
+    {
+      "offset": 137,
+      "expected": 107,
+      "actual": 96
+    },
+    {
+      "offset": 139,
+      "expected": 100,
+      "actual": 0
+    },
+    {
+      "offset": 140,
+      "expected": 208,
+      "actual": 152
+    },
+    {
+      "offset": 141,
+      "expected": 11,
+      "actual": 10
+    },
+    {
+      "offset": 143,
+      "expected": 240,
+      "actual": 231
+    },
+    {
+      "offset": 144,
+      "expected": 152,
+      "actual": 208
+    },
+    {
+      "offset": 145,
+      "expected": 11,
+      "actual": 10
+    },
+    {
+      "offset": 147,
+      "expected": 231,
+      "actual": 236
+    },
+    {
+      "offset": 149,
+      "expected": 107,
+      "actual": 106
+    },
+    {
+      "offset": 152,
+      "expected": 144,
+      "actual": 145
+    },
+    {
+      "offset": 153,
+      "expected": 11,
+      "actual": 106
+    },
+    {
+      "offset": 156,
+      "expected": 208,
+      "actual": 209
+    },
+    {
+      "offset": 157,
+      "expected": 11,
+      "actual": 106
+    },
+    {
+      "offset": 158,
+      "expected": 7,
+      "actual": 0
+    },
+    {
+      "offset": 159,
+      "expected": 236,
+      "actual": 100
+    },
+    {
+      "offset": 160,
+      "expected": 128,
+      "actual": 208
+    },
+    {
+      "offset": 161,
+      "expected": 11,
+      "actual": 10
+    },
+    {
+      "offset": 163,
+      "expected": 168,
+      "actual": 240
+    },
+    {
+      "offset": 164,
+      "expected": 125,
+      "actual": 128
+    },
+    {
+      "offset": 165,
+      "expected": 99,
+      "actual": 10
+    },
+    {
+      "offset": 166,
+      "expected": 91,
+      "actual": 7
+    },
+    {
+      "offset": 167,
+      "expected": 120,
+      "actual": 168
+    },
+    {
+      "offset": 168,
+      "expected": 84,
+      "actual": 125
+    },
+    {
+      "offset": 169,
+      "expected": 0,
+      "actual": 67
+    },
+    {
+      "offset": 170,
+      "expected": 7,
+      "actual": 83
+    },
+    {
+      "offset": 171,
+      "expected": 52,
+      "actual": 120
+    },
+    {
+      "offset": 172,
+      "expected": 144,
+      "actual": 84
+    },
+    {
+      "offset": 173,
+      "expected": 11,
+      "actual": 0
+    },
+    {
+      "offset": 175,
+      "expected": 168,
+      "actual": 52
+    },
+    {
+      "offset": 176,
+      "expected": 72,
+      "actual": 144
+    },
+    {
+      "offset": 177,
+      "expected": 5,
+      "actual": 10
+    },
+    {
+      "offset": 178,
+      "expected": 37,
+      "actual": 7
+    },
+    {
+      "offset": 179,
+      "expected": 133,
+      "actual": 168
+    },
+    {
+      "offset": 180,
+      "expected": 128,
+      "actual": 72
+    },
+    {
+      "offset": 181,
+      "expected": 1,
+      "actual": 5
+    },
+    {
+      "offset": 182,
+      "expected": 0,
+      "actual": 37
+    },
+    {
+      "offset": 183,
+      "expected": 12,
+      "actual": 129
+    },
+    {
+      "offset": 184,
+      "expected": 124,
+      "actual": 128
+    },
+    {
+      "offset": 185,
+      "expected": 8,
+      "actual": 1
+    },
+    {
+      "offset": 186,
+      "expected": 3,
+      "actual": 0
+    },
+    {
+      "offset": 187,
+      "expected": 166,
+      "actual": 12
+    },
+    {
+      "offset": 188,
+      "expected": 56,
+      "actual": 124
+    },
+    {
+      "offset": 189,
+      "expected": 33,
+      "actual": 8
+    },
+    {
+      "offset": 190,
+      "expected": 0,
+      "actual": 3
+    },
+    {
+      "offset": 191,
+      "expected": 8,
+      "actual": 166
+    },
+    {
+      "offset": 192,
+      "expected": 78,
+      "actual": 56
+    },
+    {
+      "offset": 193,
+      "expected": 128,
+      "actual": 33
+    },
+    {
+      "offset": 195,
+      "expected": 32,
+      "actual": 8
+    }
+  ]
+}

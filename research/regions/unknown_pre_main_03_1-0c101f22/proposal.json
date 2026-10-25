@@ -1,0 +1,38 @@
+{
+  "unit": "unknown/pre_main_03_1",
+  "summary": "Saved report.md, proposal.json and proposal.splits.txt under research/regions/unknown_pre_main_03_1-0c101f22/. Two proposed units exactly cover 220 functions and 65,556 bytes. Seven exact ProDG probes cover 1,256 bytes. Validation passed; independent review and application remain pending. No canonical changes or full build performed.",
+  "segments": [
+    {
+      "unit": "game/stage_actor_controllers_26_4b",
+      "start": "0x80070094",
+      "end": "0x8007C9D8",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_80070C50",
+      "evidence": [
+        "0x8021CFC8 registry connects 34 selectors to 23 scoped updates; consumer 0x8009F618 dispatches by actor +0x9A.",
+        "Large handlers 0x8007152C, 0x800722A0, 0x80078220 and 0x8007A898 implement procedural actor movement, contact and effects. All 28 indirect sites use static arrays.",
+        "Five exact ProDG 3.9.3 -O3 probes total 820 bytes, including the 224-byte occupancy loop at 0x80070C50.",
+        "Dormant support at 0x80075034..0x8007514C has explicit actor-state operations and table 0x80219FE0; its current consumer remains unresolved."
+      ],
+      "reason": "Recommend game C admission review. The name describes reconstructed responsibilities; asset identities, original filenames, complete types and dormant-table reachability require further research."
+    },
+    {
+      "unit": "game/common_actions27_30_effect_support",
+      "start": "0x8007C9D8",
+      "end": "0x800800A8",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8007D898",
+      "evidence": [
+        "0x802140C8..0x802140D4 identify common actions 27\u201330; consumer 0x8000D700 dispatches by actor +0x91.",
+        "0x8021AAB0 connects nine substage callbacks; substantial handlers 0x8007EFF8 and 0x8007F4C8 coordinate animation, movement and effects.",
+        "0x8007D898 and 0x8007C9D8 exactly match 252 and 184 bytes with pinned ProDG 3.9.3 -O3.",
+        "0x8007C9D4 ends controller-4B callbacks; 0x8007C9D8 begins common-action effect support. Right neighbor 0x800800A8 is separately owned common action 35."
+      ],
+      "reason": "Recommend game C admission review for common actions and effect support. Recover animation identities and shared callback signatures during matching; preserve existing neighboring source and data ownership."
+    }
+  ]
+}

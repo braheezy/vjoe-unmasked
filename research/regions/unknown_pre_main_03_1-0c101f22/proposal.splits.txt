@@ -1,0 +1,9 @@
+# Proposed .text ownership only; retain all existing data ownership.
+# See report.md. Independent review and harness application still required.
+
+game/stage_actor_controllers_26_4b:
+	.text       start:0x80070094 end:0x8007C9D8
+
+game/common_actions27_30_effect_support:
+	.text       start:0x8007C9D8 end:0x800800A8
+

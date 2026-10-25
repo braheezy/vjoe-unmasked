@@ -1,0 +1,14 @@
+{
+  "start": "0x8008cb18",
+  "end": "0x8009a538",
+  "functions": 209,
+  "bytes": 55840,
+  "exact_coverage": true,
+  "all_assembly_matches_dol": true,
+  "stale_functions_excluded": 125,
+  "zero_sized_aliases_excluded": [
+    "func_801BC720"
+  ],
+  "current_text_owners_only": true,
+  "dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d"
+}

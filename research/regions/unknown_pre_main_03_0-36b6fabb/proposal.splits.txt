@@ -1,0 +1,15 @@
+# Proposed only; .text ownership within unknown/pre_main_03_0.
+# Reconstructed responsibilities, not recovered original filenames.
+# Retain ALL existing data ownership, including original .rodata 0x801FB1C4..0x801FC36C.
+
+game/actor_controllers_15_tail_16:
+	.text       start:0x80060094 end:0x800619F0
+
+game/actor_controller_17_d1:
+	.text       start:0x800619F0 end:0x80065A98
+
+game/actor_controller_18_97:
+	.text       start:0x80065A98 end:0x80069AC8
+
+game/actor_controllers_1a_25_and_aliases:
+	.text       start:0x80069AC8 end:0x80070094

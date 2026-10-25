@@ -1,0 +1,14 @@
+game/actor_controller_76_tail:
+    .text       start:0x8008CB18 end:0x8008DEA0
+
+game/stage_actor_controllers_77_7d:
+    .text       start:0x8008DEA0 end:0x80090938
+
+game/actor_controller_7e:
+    .text       start:0x80090938 end:0x80093534
+
+game/stage_actor_controllers_7f_8f:
+    .text       start:0x80093534 end:0x80099F94
+
+game/actor_controller_91_96_b9_front:
+    .text       start:0x80099F94 end:0x8009A538

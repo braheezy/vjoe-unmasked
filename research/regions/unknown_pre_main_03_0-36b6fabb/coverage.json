@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "harness_validate_plan": "passed",
+  "segments": 4,
+  "functions": 186,
+  "bytes": 65536,
+  "exact_coverage": true,
+  "no_bisected_functions": true,
+  "unique_new_names": true,
+  "all_original_bytes_checked": true,
+  "probes": 8,
+  "exact_probe_bytes": 1408,
+  "current_and_archived_probe_sources_equal": true,
+  "probe_oracle_inputs_unchanged": true,
+  "split_fragment_matches_json": true,
+  "data_ownership_changes": false,
+  "canonical_edits": false,
+  "builds_run": false
+}

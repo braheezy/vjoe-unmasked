@@ -1,0 +1,67 @@
+{
+  "unit": "unknown/pre_main_03_0",
+  "summary": "Saved report.md, proposal.json and proposal.splits.txt under research/regions/unknown_pre_main_03_0-36b6fabb/. Four proposed game C groups exactly cover 186 functions and 65,536 bytes. Eight exact ProDG 3.9.3 -O3 probes cover 1,408 bytes. Coverage and read-only harness validation passed. Independent review remains required; no canonical changes or builds were performed.",
+  "segments": [
+    {
+      "unit": "game/actor_controllers_15_tail_16",
+      "start": "0x80060094",
+      "end": "0x800619F0",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_80060250",
+      "evidence": [
+        "0x80060250: exact 156-byte ProDG 3.9.3 -c -O3 contact/subtype/state-transition probe. Supporting 0x80060094 matches 96 bytes.",
+        "Registry 0x8021D078 identifies selector 16; arrays 0x80218010/2C/3C/44 explain its dispatch graph. Large handler 0x80060C7C implements staged movement, contact and effects.",
+        "0x8005FD8C calls leftmost helper 0x80060094 from preceding selector-15 action 8. Final selector-16 orientation helper 0x8006186C ends at 0x800619F0."
+      ],
+      "reason": "22 procedural actor/effect functions support C admission review. The reconstructed name explicitly preserves the selector-15 support tail. Recover complete actor/contact/animation interfaces and asset identities before finer ownership decisions."
+    },
+    {
+      "unit": "game/actor_controller_17_d1",
+      "start": "0x800619F0",
+      "end": "0x80065A98",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_80064F54",
+      "evidence": [
+        "0x80064F54: exact 324-byte ProDG 3.9.3 -c -O3 parent/four-child dispatch and timer-clamp probe. Supporting 0x80065098 matches 140 bytes.",
+        "Registry pairs 0x8021D080/0x8021D650 share update/response callbacks. Tables 0x80218504/520/540/550/560/570 establish the linked controller graph.",
+        "0x80061D7C creates seven linked actors; 0x800627D4 and 0x80065124 implement substantial staged motion and effects. Final helper 0x800658EC ends at 0x80065A98."
+      ],
+      "reason": "40 linked actor functions support C admission review. Recover spawn/template and parent-child interfaces. Shared contact helper 0x80061C60 has three callers from the next group; this is a responsibility boundary, not a recovered original file."
+    },
+    {
+      "unit": "game/actor_controller_18_97",
+      "start": "0x80065A98",
+      "end": "0x80069AC8",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8006915C",
+      "evidence": [
+        "0x8006915C: exact 192-byte ProDG 3.9.3 -c -O3 action-dispatch, epsilon-clamp and vector-displacement probe.",
+        "Registry pairs 0x8021D088/0x8021D480 share callbacks; arrays 0x80218908/924/958 establish major/action membership and kind-97 variants.",
+        "Large inspected bodies 0x80068020, 0x800686BC and 0x800692CC implement timed effects, height/motion and terminal sequences. Final callback 0x800699C0 ends at selector-1A update 0x80069AC8."
+      ],
+      "reason": "40 procedural linked-actor motion/action/effect functions support C admission review. Complete attachment/contact/resource declarations and preserve the earlier shared-response dependency. Asset identities and original filenames remain unresolved."
+    },
+    {
+      "unit": "game/actor_controllers_1a_25_and_aliases",
+      "start": "0x80069AC8",
+      "end": "0x80070094",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8006F674",
+      "evidence": [
+        "0x8006F674: exact 228-byte ProDG 3.9.3 -c -O3 aggregate/vector/matrix actor-motion probe. Supporting 0x8006B878 and 0x8006FD88 match 108 and 164 bytes.",
+        "Registry 0x8021D098..0x8021D0F0 identifies eight scoped update families; 0x8021D108/120 establish aliases 28/2B. Selectors 1F/20 have external updates; external 2E shares response 0x8006B878.",
+        "Large handlers 0x8006C2EC, 0x8006DE00, 0x8006E1C0 and 0x8006EDB0 show procedural contact, linked-object construction, movement, events and effects. All indirect calls resolve to static arrays or the local copy of 0x801FBE10.",
+        "Final callback 0x80070090 ends where separately registered selector-26 update 0x80070094 begins."
+      ],
+      "reason": "84 functions support coarse C admission review. Names describe reconstructed registry responsibilities with explicit aliases and gaps. Retain data ownership; recover template strides, aggregate/spawn interfaces, linked-resource types and assets before finer splits."
+    }
+  ]
+}

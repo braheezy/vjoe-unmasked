@@ -15,9 +15,14 @@ INCLUDE_ASM(fn_8008C7F8)
 #include "asm/nonmatchings/game/actor_controller_76_front/fn_8008C7F8.s"
 }
 
-INCLUDE_ASM(fn_8008C8BC)
+extern void (*lbl_8021BD68[])(void*);
+
+void fn_8008C8BC(void* actor)
 {
-#include "asm/nonmatchings/game/actor_controller_76_front/fn_8008C8BC.s"
+    if (*(unsigned int*)((unsigned char*)actor + 0x174) & 0x40) {
+        *((unsigned char*)actor + 0x7D0) = 1;
+    }
+    lbl_8021BD68[*((unsigned char*)actor + 0x91)](actor);
 }
 
 INCLUDE_ASM(fn_8008C908)
