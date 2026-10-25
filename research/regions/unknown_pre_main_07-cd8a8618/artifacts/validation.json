@@ -1,0 +1,9 @@
+{
+  "start": "0x800cfe14",
+  "end": "0x800e0178",
+  "functions": 167,
+  "bytes": 66404,
+  "exact_coverage": true,
+  "all_assembly_matches_dol": true,
+  "dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d"
+}

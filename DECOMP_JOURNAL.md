@@ -194,3 +194,15 @@ review and verification workflow.
 **Evidence:** research/sdk/tww-comparison/README.md, matches.jsonl, summary.json and compile-receipts.jsonl: 79 files compiled, 125 total exact locations including assembly, 71 exact C definitions (68 excluding three known assembly-helper wrappers). Original bytes checked against DOL SHA1 d146bb1d3ee33a3350a5c22117f64b65cd19296d. Compile plus comparison took 257.15 seconds without Codex workers.
 
 **Limits:** This is donor comparison, not integration. Whole translation-unit matches can change when isolated; retain headers and inline context. Relocation-masked candidates do not qualify as matches. Eight library banners agree, but OS/EXI/DVD/GX revisions differ; TWW is not a full SDK replacement. No canonical code, symbols, or compiler pins changed.
+
+
+<!-- finding: d6d33c43dce81d1575d671c5555d030ab66c40ac6b4f1b657e0c3ba47b49d087 -->
+## 2026-10-25 — Labeled allocations identify game-context work-pool pointers
+
+**Applies to:** GVJE08 game-context interpretation through the pointer at 0x803381B0; identification evidence independent of compiler matching.
+
+**Finding:** Use fn_800DA094 allocation arguments and returned-pointer stores to anchor pool identities: context +0x00/04/08/0C/10/14/18/1C/20/24/28/2C/30 are labeled MU/EM/OM/SCR/ESP/PRIM/LIGHT/COLLISION/SCE/PARTS/MODEL/MEMORY/ETASK_WORK. +0x9C and +0xA0 share TEXOBJ_SCR. In particular, the 0x120-stride pool at +0x30 is ETASK_WORK, while OM_WORK is +0x08; shared state-byte offsets do not identify a pool.
+
+**Evidence:** Original-DOL-checked fn_800DA094 pairs fourteen strings at 0x80201734..0x802017C8 with fifteen allocations. ETASK label formed at 0x800DA2A4, allocation at 0x800DA2B0, returned pointer stored to context+0x30 at 0x800DA2BC. Stores at 0x800DA120 and 0x800DA164 establish 0x1200 bytes and 16 records, agreeing with fn_800D5FC4 stride 0x120. DOL SHA1 d146bb1d3ee33a3350a5c22117f64b65cd19296d. Durable generator/report: research/regions/unknown_pre_main_07-cd8a8618/evidence.py (pool-labels.json) and report.md, named work buffers.
+
+**Limits:** These are recovered allocation tags and pointer fields, not original type declarations, acronym expansions, complete buffer lifetimes, original source-file boundaries or compiler proof for every consumer. Do not infer an unrelated record identity from a shared offset. No source, symbol, split or compiler changes are authorized by this finding.

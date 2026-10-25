@@ -1,0 +1,65 @@
+{
+  "unit": "unknown/pre_main_07",
+  "start": "0x800CFE14",
+  "end": "0x800E0178",
+  "functions": 167,
+  "bytes": 66404,
+  "exact_coverage": true,
+  "all_boundaries_at_function_starts": true,
+  "canonical_symbol_extents_agree": true,
+  "harness_validate_plan_passed": true,
+  "text_only_fragment": true,
+  "data_ownership_changes": false,
+  "applied": false,
+  "full_build_run": false,
+  "original_dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "distinct_exact_probes": 11,
+  "distinct_exact_bytes": 1584,
+  "segments": [
+    {
+      "unit": "game/esp_effects_tail",
+      "start": "0x800CFE14",
+      "end": "0x800D31B8",
+      "functions": 31,
+      "bytes": 13220,
+      "factory_ready": true,
+      "probe": "fn_800D1760"
+    },
+    {
+      "unit": "game/draw_order_queue",
+      "start": "0x800D31B8",
+      "end": "0x800D35EC",
+      "functions": 5,
+      "bytes": 1076,
+      "factory_ready": true,
+      "probe": "fn_800D31B8"
+    },
+    {
+      "unit": "game/etask_stage_control",
+      "start": "0x800D35EC",
+      "end": "0x800D7E1C",
+      "functions": 42,
+      "bytes": 18480,
+      "factory_ready": true,
+      "probe": "fn_800D6204"
+    },
+    {
+      "unit": "game/stage_lifecycle_support",
+      "start": "0x800D7E1C",
+      "end": "0x800DA3EC",
+      "functions": 33,
+      "bytes": 9680,
+      "factory_ready": true,
+      "probe": "fn_800D9AB4"
+    },
+    {
+      "unit": "game/contact_collision_service",
+      "start": "0x800DA3EC",
+      "end": "0x800E0178",
+      "functions": 56,
+      "bytes": 23948,
+      "factory_ready": true,
+      "probe": "fn_800DD43C"
+    }
+  ]
+}

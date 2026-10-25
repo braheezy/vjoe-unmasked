@@ -1,0 +1,83 @@
+{
+  "unit": "unknown/pre_main_07",
+  "summary": "Prepared report.md, proposal.json and proposal.splits.txt under research/regions/unknown_pre_main_07-cd8a8618/. Five proposed groups exactly cover 167 functions and 66,404 bytes. Eleven exact ProDG 3.9.3 -O3 probes reproduce 1,584 bytes. Coverage and harness plan validation pass. Admission awaits independent review; splits remain unapplied and data ownership unchanged.",
+  "segments": [
+    {
+      "unit": "game/esp_effects_tail",
+      "start": "0x800CFE14",
+      "end": "0x800D31B8",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_800D1760",
+      "evidence": [
+        "0x800D1760: exact 196-byte dispatch, lifetime and removal probe with pinned ProDG 3.9.3 -O3.",
+        "Table 0x80220F40 identifies scoped ESP types 41..52, continuing the preceding region; type 49 reuses 0x800CBEF0.",
+        "Large handlers 0x800CFE14, 0x800D12A8 and 0x800D1F14 implement linked effects, randomized emission and position histories through procedural state arrays."
+      ],
+      "reason": "31 ESP callbacks and emission helpers support game C admission. Name is reconstructed. Recover complete effect/contact layouts, resource identities and mixed spawn interfaces during matching."
+    },
+    {
+      "unit": "game/draw_order_queue",
+      "start": "0x800D31B8",
+      "end": "0x800D35EC",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_800D31B8",
+      "evidence": [
+        "0x800D31B8: exact 176-byte camera-relative depth computation, conversion and bounds probe.",
+        "0x800D3268 and 0x800D3580 also match exactly, covering insertion and initialization.",
+        "0x800D3440 traverses 16-byte queue nodes at context +0x4E1EC; draw callbacks are explicitly installed at node +4."
+      ],
+      "reason": "Five procedural render-order helpers have substantive exact C support. Recover queue lifetime, depth conventions and render-pass flags; original filename remains unknown."
+    },
+    {
+      "unit": "game/etask_stage_control",
+      "start": "0x800D35EC",
+      "end": "0x800D7E1C",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_800D6204",
+      "evidence": [
+        "0x800D6204: exact 96-byte typed lookup with signed-short iteration and 0x120-byte record stride.",
+        "0x800DA2A4..0x800DA2BC connects ETASK_WORK at 0x802017BC to context +0x30; allocation holds sixteen records.",
+        "0x800D5FC4 dispatches fixed type table 0x80221254; large handlers 0x800D3634, 0x800D430C and 0x800D67D8 manage task completion, counters and results."
+      ],
+      "reason": "42 functions provide ETASK activation, progression, status/results and related stage helpers. ETASK is recovered allocation vocabulary. Recover descriptor layouts, selector meanings and grade/resource identities before finer naming."
+    },
+    {
+      "unit": "game/stage_lifecycle_support",
+      "start": "0x800D7E1C",
+      "end": "0x800DA3EC",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_800D9AB4",
+      "evidence": [
+        "0x800D9AB4: exact 188-byte conditional stage/checkpoint reset probe.",
+        "Supporting route and actor-cue probes 0x800D7F10, 0x800D8318 and 0x800D8414 match 152, 252 and 80 bytes.",
+        "0x800E1A4C..0x800E1A54 selects gameplay loop 0x800D868C through scheduler helper 0x800E3380.",
+        "0x800D8D60 orchestrates gameplay services; 0x800D94E0 loads stages; 0x800DA094 allocates fourteen explicitly labeled work-buffer families."
+      ],
+      "reason": "33 functions form a coarse route, actor-cue and gameplay-lifecycle support neighborhood. Separate exact probes support its constituent families. Original internal file boundaries, complete context types and cue semantics remain unresolved."
+    },
+    {
+      "unit": "game/contact_collision_service",
+      "start": "0x800DA3EC",
+      "end": "0x800E0178",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_800DD43C",
+      "evidence": [
+        "0x800DD43C: exact 136-byte contact-bank toggle and pool-reset probe; 0x800DFDBC also matches its 132-byte floating-return query.",
+        "0x800DDBAC selects contact pools; 0x800DD5F8 creates 0x60-byte contacts; 0x800DD9A0 has 593 observed direct call sites.",
+        "Large handlers 0x800DA3EC, 0x800DBE2C, 0x800DC5D8 and 0x800DDE20 implement actor contacts and swept triangle geometry.",
+        "0x800DF928 rebuilds collision geometry/bounds; final 0x800DFFE0 provides related linked-part constraint support."
+      ],
+      "reason": "56 procedural game contact/collision functions have exact C and substantive geometry evidence. Recover mesh/contact formats, masks, numerical edge cases and constraint interfaces. The supplied right edge does not establish an original source-file boundary."
+    }
+  ]
+}

@@ -214,8 +214,23 @@ game/esp_effects_front:
 unknown/pre_main_06:
 	.rodata     start:0x80200544 end:0x80201014
 
+# Researched text ownership; see research/regions/unknown_pre_main_07-cd8a8618/report.md. Data ownership retained.
+game/esp_effects_tail:
+	.text       start:0x800CFE14 end:0x800D31B8
+
+game/draw_order_queue:
+	.text       start:0x800D31B8 end:0x800D35EC
+
+game/etask_stage_control:
+	.text       start:0x800D35EC end:0x800D7E1C
+
+game/stage_lifecycle_support:
+	.text       start:0x800D7E1C end:0x800DA3EC
+
+game/contact_collision_service:
+	.text       start:0x800DA3EC end:0x800E0178
+
 unknown/pre_main_07:
-	.text       start:0x800CFE14 end:0x800E0178
 	.rodata     start:0x80201014 end:0x80201A60
 
 redhot/main_or_core:

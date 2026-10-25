@@ -1,0 +1,17 @@
+# Proposed .text ownership only; retain all existing data ownership.
+# Reconstructed responsibilities, not original source filenames.
+
+game/esp_effects_tail:
+	.text start:0x800CFE14 end:0x800D31B8
+
+game/draw_order_queue:
+	.text start:0x800D31B8 end:0x800D35EC
+
+game/etask_stage_control:
+	.text start:0x800D35EC end:0x800D7E1C
+
+game/stage_lifecycle_support:
+	.text start:0x800D7E1C end:0x800DA3EC
+
+game/contact_collision_service:
+	.text start:0x800DA3EC end:0x800E0178

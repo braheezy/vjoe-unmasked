@@ -1,0 +1,1 @@
+Late contact-pool world-height query. The caller fn_800CFE14 consumes f1; selector 7 uses context +0x1DDC, 0x60 stride and count64. Matrix transform output Y plus contact extent Y. ProDG baseline fixed; no source promotion.

@@ -1,0 +1,239 @@
+{
+  "original_unit": "unknown/pre_main_07",
+  "compiler": "prodg",
+  "version": "3.9.3",
+  "flags": [
+    "-c",
+    "-O3"
+  ],
+  "distinct_exact_functions": 11,
+  "distinct_exact_bytes": 1584,
+  "primary_exact_bytes": 792,
+  "tools": {
+    "build/native-tools/wibo": "50ad29513e70e652a7a54f59fa1e9eee3b549d7d830405a6887a13dd511f5943",
+    "build/tools/compilers/ProDG/3.9.3/ngccc.exe": "78c8cba5bdc4512908425629539b8a3510a8fa464b4ad784cd7b6715e7057c13",
+    "build/tools/compilers/ProDG/3.9.3/cc1.exe": "f72f09daad839440d8bed38b766e0207fcb8c9eacf0be1ca04e91dc60a91bdba"
+  },
+  "probes": [
+    {
+      "function": "fn_800D1760",
+      "address": "0x800D1760",
+      "bytes": 196,
+      "status": "match",
+      "compiler": "prodg",
+      "version": "3.9.3",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "source": "scratch/unknown/pre_main_07/fn_800D1760.c",
+      "header": "scratch/unknown/pre_main_07/fn_800D1760.h",
+      "durable_source": "research/regions/unknown_pre_main_07-cd8a8618/probes/fn_800D1760/fn_800D1760.c",
+      "experiment": "scratch/unknown/pre_main_07/fn_800D1760/experiments/04689a40ebb24c80af716524848bb4ea",
+      "target_sha256": "a65666ea52de84e011ebe351b9f49514ba1eeb7b3a5c5f6755824aabeb9c3a13",
+      "source_sha256": "9176a290cb5d141c65b3ea61ee5c90dbee4707775958b1bf931b0a10b49f8028",
+      "header_sha256": "34e5edc232362761a6eee6b6da83702e5ee3f7856f4e91de925deafc1634e033",
+      "primary_for": "game/esp_effects_tail"
+    },
+    {
+      "function": "fn_800D31B8",
+      "address": "0x800D31B8",
+      "bytes": 176,
+      "status": "match",
+      "compiler": "prodg",
+      "version": "3.9.3",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "source": "scratch/unknown/pre_main_07/fn_800D31B8.c",
+      "header": "scratch/unknown/pre_main_07/fn_800D31B8.h",
+      "durable_source": "research/regions/unknown_pre_main_07-cd8a8618/probes/fn_800D31B8/fn_800D31B8.c",
+      "experiment": "scratch/unknown/pre_main_07/fn_800D31B8/experiments/5a9bff33386e4a12878d24d5bf572a29",
+      "target_sha256": "5bdd8e0867d7c2792c3a266765805849c151af5de031e18f0ae16e8f11c1003a",
+      "source_sha256": "533b563088d85ed5358eadb2ffd642502c173dbf760ac7793af4157a552b8333",
+      "header_sha256": "d0b305bbbade2c23c14e422c3d2e88ecc42fa3d748bc015f2d482c31dedadcb7",
+      "primary_for": "game/draw_order_queue"
+    },
+    {
+      "function": "fn_800D3268",
+      "address": "0x800D3268",
+      "bytes": 68,
+      "status": "match",
+      "compiler": "prodg",
+      "version": "3.9.3",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "source": "scratch/unknown/pre_main_07/fn_800D3268.c",
+      "header": "scratch/unknown/pre_main_07/fn_800D3268.h",
+      "durable_source": "research/regions/unknown_pre_main_07-cd8a8618/probes/fn_800D3268/fn_800D3268.c",
+      "experiment": "scratch/unknown/pre_main_07/fn_800D3268/experiments/cf054562871d42fb91b8e358fa00b668",
+      "target_sha256": "96a67a43c4b146d1fbf370038078c05403e7ae58d6c201eff13385a13f3b9ed5",
+      "source_sha256": "74718af8136ff04b31b3f2922bbf00aff5d69990ecc0999a50ba89ecd17981fd",
+      "header_sha256": "0dcea0a88efebc09b1f2c733a47cd4c2f5c3a1ffe7839656c078d81423f200d4",
+      "primary_for": null
+    },
+    {
+      "function": "fn_800D3580",
+      "address": "0x800D3580",
+      "bytes": 108,
+      "status": "match",
+      "compiler": "prodg",
+      "version": "3.9.3",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "source": "scratch/unknown/pre_main_07/fn_800D3580.c",
+      "header": "scratch/unknown/pre_main_07/fn_800D3580.h",
+      "durable_source": "research/regions/unknown_pre_main_07-cd8a8618/probes/fn_800D3580/fn_800D3580.c",
+      "experiment": "scratch/unknown/pre_main_07/fn_800D3580/experiments/baa7056061a74b84a413cdcb2fbc5004",
+      "target_sha256": "af12aa51bbd863743c92e3f912719b7e2e1f968824328934340de59a1ce367d0",
+      "source_sha256": "89b2cc80c4f1cc21ed373b4755067d9f0d8a2bc13a1f92daea3adb44dbbbf86c",
+      "header_sha256": "0dcea0a88efebc09b1f2c733a47cd4c2f5c3a1ffe7839656c078d81423f200d4",
+      "primary_for": null
+    },
+    {
+      "function": "fn_800D6204",
+      "address": "0x800D6204",
+      "bytes": 96,
+      "status": "match",
+      "compiler": "prodg",
+      "version": "3.9.3",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "source": "scratch/unknown/pre_main_07/fn_800D6204.c",
+      "header": "scratch/unknown/pre_main_07/fn_800D6204.h",
+      "durable_source": "research/regions/unknown_pre_main_07-cd8a8618/probes/fn_800D6204/fn_800D6204.c",
+      "experiment": "scratch/unknown/pre_main_07/fn_800D6204/experiments/09ab314056604153bba9881cb9ac86b5",
+      "target_sha256": "918ad8f764e3954da9aec6b1d4eca139596bf2e49e39855b8c9daa61624c9594",
+      "source_sha256": "dcc19f675d9e1ae2711158eb4bff439663b72f5726d73c7f6a4e0293ff6b6b62",
+      "header_sha256": "c6460f35f821bb93704f8f65616ded7dd843bd38eee90d3664c9082c469b600a",
+      "primary_for": "game/etask_stage_control"
+    },
+    {
+      "function": "fn_800D7F10",
+      "address": "0x800D7F10",
+      "bytes": 152,
+      "status": "match",
+      "compiler": "prodg",
+      "version": "3.9.3",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "source": "scratch/unknown/pre_main_07/fn_800D7F10.c",
+      "header": "scratch/unknown/pre_main_07/fn_800D7F10.h",
+      "durable_source": "research/regions/unknown_pre_main_07-cd8a8618/probes/fn_800D7F10/fn_800D7F10.c",
+      "experiment": "scratch/unknown/pre_main_07/fn_800D7F10/experiments/817146e6d8734f05b19e958e61d650fc",
+      "target_sha256": "df2097bc6cc59504a9febbb5f700657a4c7887e563932ec83fdbd76e18ac1cd1",
+      "source_sha256": "abca4860816388ca97a379b484e1526d0c8e3e2acf86398ba9ffaf72ed9be313",
+      "header_sha256": "c4c64b4b478ffb329eaa94d04e7a5fc7201d16e110ad101277aa38530b3ec59d",
+      "primary_for": null
+    },
+    {
+      "function": "fn_800D8318",
+      "address": "0x800D8318",
+      "bytes": 252,
+      "status": "match",
+      "compiler": "prodg",
+      "version": "3.9.3",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "source": "scratch/unknown/pre_main_07/fn_800D8318.c",
+      "header": "scratch/unknown/pre_main_07/fn_800D8318.h",
+      "durable_source": "research/regions/unknown_pre_main_07-cd8a8618/probes/fn_800D8318/fn_800D8318.c",
+      "experiment": "scratch/unknown/pre_main_07/fn_800D8318/experiments/2cf11e326bf04c45a3c9be94af6d73af",
+      "target_sha256": "df2a4938a806998f0f4d158793570dae133b262c557ef86ca44f399830c86573",
+      "source_sha256": "e38560adc954259be2c5a9d9050f125f65838f3ea409f528efd7b665383e758a",
+      "header_sha256": "c0790182ac94cf97115ca664f48703f5cafc09cfeb57ec63408e964f4b7eac5d",
+      "primary_for": null
+    },
+    {
+      "function": "fn_800D8414",
+      "address": "0x800D8414",
+      "bytes": 80,
+      "status": "match",
+      "compiler": "prodg",
+      "version": "3.9.3",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "source": "scratch/unknown/pre_main_07/fn_800D8414.c",
+      "header": "scratch/unknown/pre_main_07/fn_800D8414.h",
+      "durable_source": "research/regions/unknown_pre_main_07-cd8a8618/probes/fn_800D8414/fn_800D8414.c",
+      "experiment": "scratch/unknown/pre_main_07/fn_800D8414/experiments/9a6dc1399d714409bab387e0d41d851d",
+      "target_sha256": "707e33815ade141d25a1b8e91acfbf51230cd9a064dacd793e8ed0577b02bde0",
+      "source_sha256": "2b9f47a6b463f729bd1f55a960158c717c5aaaec126dac93fa807b1032cacfb8",
+      "header_sha256": "e8091511ee389879b35b5f0ae792ff40338bb312a021687e5d7b5a0b6c2aa731",
+      "primary_for": null
+    },
+    {
+      "function": "fn_800D9AB4",
+      "address": "0x800D9AB4",
+      "bytes": 188,
+      "status": "match",
+      "compiler": "prodg",
+      "version": "3.9.3",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "source": "scratch/unknown/pre_main_07/fn_800D9AB4.c",
+      "header": "scratch/unknown/pre_main_07/fn_800D9AB4.h",
+      "durable_source": "research/regions/unknown_pre_main_07-cd8a8618/probes/fn_800D9AB4/fn_800D9AB4.c",
+      "experiment": "scratch/unknown/pre_main_07/fn_800D9AB4/experiments/e24793aecbcc49e4a2d049f1d7205308",
+      "target_sha256": "357ac1d91b7aa01436f449fcd2fd53312cbc1e583b38b262056d73c6261e84d7",
+      "source_sha256": "3efa6015983adada7100c973ea209afe7f7dde10c2058b6100782eadc7964fd7",
+      "header_sha256": "93f97ad433a10393f9a22d0cf10adb8d98ec9f0e941df409be4af2f8226a0b23",
+      "primary_for": "game/stage_lifecycle_support"
+    },
+    {
+      "function": "fn_800DD43C",
+      "address": "0x800DD43C",
+      "bytes": 136,
+      "status": "match",
+      "compiler": "prodg",
+      "version": "3.9.3",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "source": "scratch/unknown/pre_main_07/fn_800DD43C.c",
+      "header": "scratch/unknown/pre_main_07/fn_800DD43C.h",
+      "durable_source": "research/regions/unknown_pre_main_07-cd8a8618/probes/fn_800DD43C/fn_800DD43C.c",
+      "experiment": "scratch/unknown/pre_main_07/fn_800DD43C/experiments/afaccd84dacf4928b8e1c632d25f18d6",
+      "target_sha256": "ea03b9ddbff809e5565b855fbad4c691ba1aefe37085bf417d334399b55d90a2",
+      "source_sha256": "cca1cab6d8e6c2afb40589650278217c9fd8a34f22b9cdf83864fccd70a9a2d6",
+      "header_sha256": "d25494b645f24f654df856734543ea528e8f38cb80861fcead46d8661337b6f7",
+      "primary_for": "game/contact_collision_service"
+    },
+    {
+      "function": "fn_800DFDBC",
+      "address": "0x800DFDBC",
+      "bytes": 132,
+      "status": "match",
+      "compiler": "prodg",
+      "version": "3.9.3",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "source": "scratch/unknown/pre_main_07/fn_800DFDBC.c",
+      "header": "scratch/unknown/pre_main_07/fn_800DFDBC.h",
+      "durable_source": "research/regions/unknown_pre_main_07-cd8a8618/probes/fn_800DFDBC/fn_800DFDBC.c",
+      "experiment": "scratch/unknown/pre_main_07/fn_800DFDBC/experiments/abae0c681c8047439d82895597aa44cf",
+      "target_sha256": "7bcfbcff2c26b0daf0c961f9930ba560dad8fa2641ca29d98e745a6d4613779d",
+      "source_sha256": "a6d6404a20f5d29791243bd61b4bd5ebd555d1cae2731f59026222e28a301f57",
+      "header_sha256": "b32f616828db124a065471090ba02743d6f2e7f87bc10e663539bcb0930d2ad3",
+      "primary_for": null
+    }
+  ]
+}
