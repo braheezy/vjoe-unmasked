@@ -1,0 +1,25 @@
+{
+  "unit": "unknown/game_or_lib_1_1",
+  "summary": "Prepared report.md, proposal.json and proposal.splits.txt under research/regions/unknown_game_or_lib_1_1-a83df1d0/. All 15 functions and 20,084 bytes are covered. Three exact ProDG probes total 904 bytes. Validation passed; independent review and harness application remain pending.",
+  "segments": [
+    {
+      "unit": "game/stage_scene_events_f8_103",
+      "start": "0x8017B1BC",
+      "end": "0x80180030",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8017FE64",
+      "evidence": [
+        "Registry 0x802495CC entries at selected addresses 0x802499AC..0x802499D8 identify callbacks F8/F9/FA/FB/FC/100/101/103. Their direct-call closure covers all 15 functions.",
+        "0x80189DD0/0x80189DFC load event selectors; 0x80189DDC/0x80189E08 index global callbacks. Event records have stride 0x208.",
+        "0x8017B1BC contains a 10,032-byte, 48-state actor/camera/voice controller; voice setup occurs at 0x8017B8EC.",
+        "0x8017E9D4 and 0x8017F504 share camera/timer and Z-limit helpers. Call 0x8017EFE4 enables existing event-101 records.",
+        "fn_8017FE64 matches all 460 bytes with ProDG 3.9.3 -c -O3; receipt afa86d97e171440b8fcbdc92c05e0635.",
+        "Independent exact probes: fn_8017D8EC, 228 bytes, receipt cbf23c18bb79417aa65ba294e91e032c; fn_8017E720, 216 bytes, receipt 716db3b4f3ba4d2d94e1becc0ad2d3f3.",
+        "Preceding fn_8017B184 is event F7; following fn_80180030 is event 102 with its own helper. Both boundaries preserve whole functions."
+      ],
+      "reason": "Reconstructed coarse group of scripted game scene events. Inspected procedural handlers, actor pools, camera/voice dependencies and three nontrivial exact C probes support pinned-lane admission. Original filenames, scene identities and complete shared types remain unresolved. Retain all data ownership; application requires independent review and harness verification."
+    }
+  ]
+}

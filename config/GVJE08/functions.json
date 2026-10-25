@@ -2546,6 +2546,166 @@
         "source": "src/game/stage_actor_environment_events.c",
         "compiler": "prodg",
         "version": "3.9.3"
+      },
+      "fn_80158C24": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80158C5C": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80159040": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8015B794": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8015C858": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8015D0B8": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8015D664": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8015E8A0": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8015E8D8": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8015D97C": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80156D44": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8015D92C": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8015C5B8": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8015D554": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8015D5A8": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80156024": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80158E48": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80156E5C": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8015C558": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80158B80": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8015709C": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8015D050": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8015D5FC": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8015988C": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801598F8": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80159964": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801599D0": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80156808": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8015BD7C": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8015ADAC": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80154844": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80159458": {
+        "source": "src/game/stage_actor_environment_events.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
       }
     }
   },
@@ -3424,6 +3584,15 @@
     "functions": {
       "fn_800C2770": {
         "source": "src/game/debug_text_format_queue.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
+  "game/stage_scene_events_f8_103": {
+    "functions": {
+      "fn_8017DF54": {
+        "source": "src/game/stage_scene_events_f8_103.c",
         "compiler": "prodg",
         "version": "3.9.3"
       }
@@ -5160,6 +5329,60 @@
       },
       "fn_80074E34": {
         "source": "src/game/stage_actor_controllers_26_4b.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
+  "game/stage_scene_events_028_054_front": {
+    "functions": {
+      "fn_80144318": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8014E984": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8013F2A0": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80144190": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80149ACC": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80149B48": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80149EDC": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8014E774": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8014A04C": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8014A064": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
         "compiler": "prodg",
         "version": "3.9.3"
       }

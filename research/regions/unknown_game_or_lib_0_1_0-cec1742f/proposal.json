@@ -1,0 +1,38 @@
+{
+  "unit": "unknown/game_or_lib_0_1_0",
+  "summary": "Prepared report.md, proposal.json and proposal.splits.txt under research/regions/unknown_game_or_lib_0_1_0-cec1742f/. Two proposed units cover all 151 functions and 76,684 bytes. Five exact ProDG probes total 1,396 bytes. Coverage and evidence validation passed; independent review and harness application remain pending.",
+  "segments": [
+    {
+      "unit": "game/stage_event_027_sequence",
+      "start": "0x8013C228",
+      "end": "0x8013F268",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8013F024",
+      "evidence": [
+        "Registry slot 0x27 at 0x80249668 identifies controller 0x8013C228; its helper closure accounts for all eight functions and 12,352 bytes.",
+        "fn_8013F024 exactly matches 264 linked bytes with ProDG 3.9.3 -O3, combining object flag updates, float-to-integer timing and signed-short state changes.",
+        "fn_8013ED90 independently matches 660 bytes; large controller 0x8013C228 coordinates actors, camera, audio, effects and resource table 0x8023E558.",
+        "0x8013F268 starts independently registered event 0x28 through table 0x8023E6D8. No scoped call/table edge crosses this boundary."
+      ],
+      "reason": "Complete procedural event-sequence cluster with substantial exact C probes and supporting controller evidence. Proposed for pinned-lane admission; names are reconstructed responsibilities, while original filename and scene identity remain unresolved."
+    },
+    {
+      "unit": "game/stage_scene_events_028_054_front",
+      "start": "0x8013F268",
+      "end": "0x8014EDB4",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8014B54C",
+      "evidence": [
+        "Registry 0x802495CC identifies 45 roots for events 0x28..0x54; static-table/direct-call closure explains all 143 functions and 64,332 bytes.",
+        "fn_8014B54C exactly matches 196 bytes with ProDG 3.9.3 -O3; complementary exact probes are fn_80141DB8 (172 bytes) and fn_8014A0CC (104 bytes).",
+        "Large handlers 0x8013FF2C, 0x801436CC, 0x80145A60, 0x8014A784 and 0x8014DAA8 implement procedural actor/environment, camera, resource and spawn phases. All 29 indirect sites use fixed global state tables.",
+        "Event 0x54 table 0x80240B5C links scoped setup 0x8014E9E8 and cleanup 0x8014EBE0 to outside active handler 0x8014EDB4, establishing continuation beyond scope."
+      ],
+      "reason": "Coarse gameplay-event group supported by complementary exact C probes and broad handler/table inspection. The front suffix preserves the incomplete event 0x54 boundary. Original files, scenes and complete layouts remain unresolved. Proposed admission requires independent review; data ownership remains unchanged."
+    }
+  ]
+}

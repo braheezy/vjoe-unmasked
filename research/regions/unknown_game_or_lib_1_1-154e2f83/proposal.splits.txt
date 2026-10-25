@@ -1,0 +1,4 @@
+# Proposed .text ownership only; retain every current data owner.
+# See report.md; not applied by this research session.
+game/stage_scene_events_f8_103:
+	.text       start:0x8017B1BC end:0x80180030

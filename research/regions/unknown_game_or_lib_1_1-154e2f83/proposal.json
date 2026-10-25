@@ -1,0 +1,26 @@
+{
+  "unit": "unknown/game_or_lib_1_1",
+  "summary": "Created report.md, proposal.json and proposal.splits.txt under research/regions/unknown_game_or_lib_1_1-154e2f83/. All 15 functions and 20,084 bytes are covered. Three fresh exact ProDG probes reproduce 904 bytes. Validation passed; independent review and harness application remain pending.",
+  "segments": [
+    {
+      "unit": "game/stage_scene_events_f8_103",
+      "start": "0x8017B1BC",
+      "end": "0x80180030",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8017FE64",
+      "evidence": [
+        "Registry 0x802495CC registers eight scoped callbacks; their direct-call closure accounts for all 15 functions.",
+        "Dispatcher 0x80189D78 selects callbacks using field +0x200 in 0x208-byte event records.",
+        "0x8017B1BC contains a 10,032-byte, 48-state actor/camera/voice controller; 0x8017B8EC calls voice setup.",
+        "Large handlers at 0x8017D9D0, 0x8017E0C8, 0x8017E9D4 and 0x8017F504 implement procedural actor spawning, camera control and event progression.",
+        "fn_8017FE64 matches all 460 bytes with ProDG 3.9.3 -c -O3. Corroborating exact probes fn_8017D8EC and fn_8017E720 reproduce 228 and 216 bytes.",
+        "Calls at 0x8017EE40, 0x8017EF40, 0x8017F97C and 0x8017FA3C share fn_8017FE64; 0x8017EFE4 enables existing event-101 records.",
+        "Preceding 0x8017B184 is event F7; following 0x80180030 is event 102 with its own helper. Both edges preserve complete functions.",
+        "All scoped instructions and 65 outside related functions match the original DOL. Coverage, probe hashes and 1,634 protected-file checks passed."
+      ],
+      "reason": "Reconstructed scene-event responsibility name, not a recovered filename. Large-handler inspection, callback relationships and complementary exact C probes support proposed admission to the pinned game C lane. Original scene identities and complete shared types remain unresolved. Retain all data ownership; independent review and harness full-DOL verification precede application."
+    }
+  ]
+}

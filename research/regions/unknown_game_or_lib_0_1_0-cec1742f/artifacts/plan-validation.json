@@ -1,0 +1,65 @@
+{
+  "status": "pass",
+  "schema_validation": "Local required/type/enum/additional-property checks against harness schema",
+  "start": "0x8013c228",
+  "end": "0x8014edb4",
+  "functions": 151,
+  "bytes": 76684,
+  "segments": [
+    {
+      "unit": "game/stage_event_027_sequence",
+      "functions": 8,
+      "bytes": 12352,
+      "factory_ready": true
+    },
+    {
+      "unit": "game/stage_scene_events_028_054_front",
+      "functions": 143,
+      "bytes": 64332,
+      "factory_ready": true
+    }
+  ],
+  "exact_coverage": true,
+  "all_scoped_instructions_equal_original_dol": true,
+  "related_bodies_validated": 118,
+  "compiler_pin_unchanged": true,
+  "probes": [
+    {
+      "function": "fn_8013F024",
+      "bytes": 264,
+      "exact": true,
+      "experiment": "scratch/unknown/game_or_lib_0_1_0/fn_8013F024/experiments/237090b613d647fcace9f835d31109e2/result.json"
+    },
+    {
+      "function": "fn_8013ED90",
+      "bytes": 660,
+      "exact": true,
+      "experiment": "scratch/unknown/game_or_lib_0_1_0/fn_8013ED90/experiments/84a439299c7f463d8cb5bef550e3a506/result.json"
+    },
+    {
+      "function": "fn_80141DB8",
+      "bytes": 172,
+      "exact": true,
+      "experiment": "scratch/unknown/game_or_lib_0_1_0/fn_80141DB8/experiments/b53a61e76bf64565bd621274b94d9e5e/result.json"
+    },
+    {
+      "function": "fn_8014A0CC",
+      "bytes": 104,
+      "exact": true,
+      "experiment": "scratch/unknown/game_or_lib_0_1_0/fn_8014A0CC/experiments/8b4acf11392f427ebd03747456d13525/result.json"
+    },
+    {
+      "function": "fn_8014B54C",
+      "bytes": 196,
+      "exact": true,
+      "experiment": "scratch/unknown/game_or_lib_0_1_0/fn_8014B54C/experiments/9974df8d9a6544fd8c1325e21eeff739/result.json"
+    }
+  ],
+  "total_exact_probe_bytes": 1396,
+  "probe_sources_headers_notes_and_oracle_hashes_valid": true,
+  "all_functions_explained_by_event_closure": true,
+  "unique_new_unit_names": true,
+  "text_only": true,
+  "inherited_tracked_files_preserved": 1634,
+  "full_build": "Not run: independent harness review/application owns native DOL checks"
+}

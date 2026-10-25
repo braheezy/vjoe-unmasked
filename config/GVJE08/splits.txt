@@ -297,8 +297,12 @@ unknown/game_or_lib_0_0_1:
 unknown/game_or_lib_0_1_rodata:
 	.rodata     start:0x80207E00 end:0x8020A250
 
-unknown/game_or_lib_0_1_0:
-	.text       start:0x8013C228 end:0x8014EDB4
+# Researched text ownership; see research/regions/unknown_game_or_lib_0_1_0-cec1742f/report.md. Data ownership retained.
+game/stage_event_027_sequence:
+	.text       start:0x8013C228 end:0x8013F268
+
+game/stage_scene_events_028_054_front:
+	.text       start:0x8013F268 end:0x8014EDB4
 
 unknown/game_or_lib_0_1_1:
 	.text       start:0x8014EDB4 end:0x80152B30
@@ -314,8 +318,11 @@ unknown/game_or_lib_1_0:
 	.text       start:0x80161128 end:0x8017B1BC
 	.rodata     start:0x8020A250 end:0x8020C1B8
 
-unknown/game_or_lib_1_1:
+# Researched text ownership; see research/regions/unknown_game_or_lib_1_1-154e2f83/report.md. Data ownership retained.
+game/stage_scene_events_f8_103:
 	.text       start:0x8017B1BC end:0x80180030
+
+unknown/game_or_lib_1_1:
 	.rodata     start:0x8020C1B8 end:0x8020C56C
 
 unknown/game_or_lib_1_2_0:

@@ -1,0 +1,30 @@
+{
+  "unit": "unknown/game_or_lib_1_1",
+  "function": "fn_8017DF94",
+  "compiler": "prodg",
+  "compiler_version": "3.9.3",
+  "flags": [
+    "-c",
+    "-O3"
+  ],
+  "created_at": "2026-10-17T00:50:57.234520+00:00",
+  "status": "error",
+  "files": {
+    "fn_8017DF94.c": "c46f81fae36773d1d049ec33dffcab92dcb81aa052e24e717d48db3a4611ad26",
+    "fn_8017DF94.h": "e83be7067bdcf708c466542253349d2c1748da3e638e7ef35d3b78ff0c2db58d",
+    "fn_8017DF94.notes.md": "a36b3466856a8794d06316e2bd2615c1d6e507ee406bca9428b405da7b8c388c"
+  },
+  "inputs": {
+    "tools/decomp_function.py": "9002835fb0d2c48bbe6ec05559a37340dac0e4d97f4c6cd7ad4cc792c58bb565",
+    "tools/relink.py": "336ff857dcf6c381c466f0475b778c2a28ecd8dd22a0b6f7047077d4827d5683",
+    "tools/decomp_progress.py": "4ef31aeff1cc56834fbe072c8722e203689854a9499c1dd3abc569159b11a438",
+    "tools/compiler_config.py": "16da608dd25d4d6909f6744a6ad310c2624fb123ffe56fd6fe1a67d9f449c342",
+    "config/GVJE08/compiler.json": "1dbf0a4161973438b9b21b114e19b864eebbb13f9d15cefc057031b0a5df7fa6",
+    "config/GVJE08/symbols.txt": "565d3abba40b894028d8521cdc768b12b5e6ad61d0f18f5dcb186140327ec9b0",
+    "config/GVJE08/symbol_aliases.json": "face980612e0a2411e002a091459666bac13f8f2de024a73cd5fde8039341b46",
+    "build/GVJE08/obj/unknown/game_or_lib_1_1.o": "947d500c3f494e907fe83d571d2c0987b45d529fc1499dd687d2fd6cce389071"
+  },
+  "target_sha256": "e6180563fd689abe2fdf3d20411ccf4690535e188d480d27b8ae9196b6e6d55d",
+  "expected_size": 308,
+  "error": "Local .rodata+0x10 (0000000000000000): expected one original literal address, found 0 in build/GVJE08/obj/unknown/game_or_lib_1_1.o"
+}

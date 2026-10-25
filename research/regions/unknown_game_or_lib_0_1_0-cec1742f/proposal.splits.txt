@@ -1,0 +1,9 @@
+# Proposed .text ownership only; original data ownership retained.
+# Reconstructed responsibility names; see report.md. Not applied.
+
+game/stage_event_027_sequence:
+	.text       start:0x8013C228 end:0x8013F268
+
+game/stage_scene_events_028_054_front:
+	.text       start:0x8013F268 end:0x8014EDB4
+

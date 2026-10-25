@@ -1,0 +1,135 @@
+{
+  "function": "fn_8017DF94",
+  "admission_evidence": false,
+  "compiler": "prodg",
+  "version": "3.9.3",
+  "flags": [
+    "-c",
+    "-O3"
+  ],
+  "current_experiment": "6357f060e4f2426b9bc3daa532056332",
+  "current_status": "diff",
+  "expected_size": 308,
+  "actual_size": 304,
+  "mismatched_bytes": 123,
+  "experiments": [
+    {
+      "experiment": "08ae048041bc42a5bca36086b1a82051",
+      "status": "diff",
+      "expected_size": 308,
+      "actual_size": 304,
+      "mismatched_bytes": 123,
+      "error": null,
+      "receipt": "unmatched-probes/fn_8017DF94/experiments/08ae048041bc42a5bca36086b1a82051/result.json"
+    },
+    {
+      "experiment": "2a58628253d849a6b9e6cdb46b040ae1",
+      "status": "diff",
+      "expected_size": 308,
+      "actual_size": 304,
+      "mismatched_bytes": 123,
+      "error": null,
+      "receipt": "unmatched-probes/fn_8017DF94/experiments/2a58628253d849a6b9e6cdb46b040ae1/result.json"
+    },
+    {
+      "experiment": "537b885c371d4aa29f8b19c5cb57bb2f",
+      "status": "diff",
+      "expected_size": 308,
+      "actual_size": 304,
+      "mismatched_bytes": 123,
+      "error": null,
+      "receipt": "unmatched-probes/fn_8017DF94/experiments/537b885c371d4aa29f8b19c5cb57bb2f/result.json"
+    },
+    {
+      "experiment": "54417beec24141abadcd4c1eaf259f2b",
+      "status": "diff",
+      "expected_size": 308,
+      "actual_size": 308,
+      "mismatched_bytes": 39,
+      "error": null,
+      "receipt": "unmatched-probes/fn_8017DF94/experiments/54417beec24141abadcd4c1eaf259f2b/result.json"
+    },
+    {
+      "experiment": "5897a7d7000f44e0ae127ab28441975b",
+      "status": "diff",
+      "expected_size": 308,
+      "actual_size": 320,
+      "mismatched_bytes": 157,
+      "error": null,
+      "receipt": "unmatched-probes/fn_8017DF94/experiments/5897a7d7000f44e0ae127ab28441975b/result.json"
+    },
+    {
+      "experiment": "6072dee5c9dc4d89b10b8b7fce80c493",
+      "status": "diff",
+      "expected_size": 308,
+      "actual_size": 308,
+      "mismatched_bytes": 18,
+      "error": null,
+      "receipt": "unmatched-probes/fn_8017DF94/experiments/6072dee5c9dc4d89b10b8b7fce80c493/result.json"
+    },
+    {
+      "experiment": "6357f060e4f2426b9bc3daa532056332",
+      "status": "diff",
+      "expected_size": 308,
+      "actual_size": 304,
+      "mismatched_bytes": 123,
+      "error": null,
+      "receipt": "unmatched-probes/fn_8017DF94/experiments/6357f060e4f2426b9bc3daa532056332/result.json"
+    },
+    {
+      "experiment": "6f09095ac56c492ba0d09235563b37cc",
+      "status": "diff",
+      "expected_size": 308,
+      "actual_size": 304,
+      "mismatched_bytes": 123,
+      "error": null,
+      "receipt": "unmatched-probes/fn_8017DF94/experiments/6f09095ac56c492ba0d09235563b37cc/result.json"
+    },
+    {
+      "experiment": "8378252366c24de4be898c5924cb270a",
+      "status": "diff",
+      "expected_size": 308,
+      "actual_size": 304,
+      "mismatched_bytes": 123,
+      "error": null,
+      "receipt": "unmatched-probes/fn_8017DF94/experiments/8378252366c24de4be898c5924cb270a/result.json"
+    },
+    {
+      "experiment": "8d04011ca17d44389e3e5434d828f721",
+      "status": "diff",
+      "expected_size": 308,
+      "actual_size": 304,
+      "mismatched_bytes": 123,
+      "error": null,
+      "receipt": "unmatched-probes/fn_8017DF94/experiments/8d04011ca17d44389e3e5434d828f721/result.json"
+    },
+    {
+      "experiment": "bc882a413deb4afeb3466072c3b6a011",
+      "status": "diff",
+      "expected_size": 308,
+      "actual_size": 304,
+      "mismatched_bytes": 123,
+      "error": null,
+      "receipt": "unmatched-probes/fn_8017DF94/experiments/bc882a413deb4afeb3466072c3b6a011/result.json"
+    },
+    {
+      "experiment": "d261f0be8c7d4f18b109ac2d3ad46e07",
+      "status": "diff",
+      "expected_size": 308,
+      "actual_size": 312,
+      "mismatched_bytes": 216,
+      "error": null,
+      "receipt": "unmatched-probes/fn_8017DF94/experiments/d261f0be8c7d4f18b109ac2d3ad46e07/result.json"
+    },
+    {
+      "experiment": "ecf4f52543be4381a917cdf1aa87a756",
+      "status": "error",
+      "expected_size": 308,
+      "actual_size": null,
+      "mismatched_bytes": null,
+      "error": "Local .rodata+0x10 (0000000000000000): expected one original literal address, found 0 in build/GVJE08/obj/unknown/game_or_lib_1_1.o",
+      "receipt": "unmatched-probes/fn_8017DF94/experiments/ecf4f52543be4381a917cdf1aa87a756/result.json"
+    }
+  ],
+  "limit": "No candidate matched. Same-size >= ternary has different comparison handling and has no replacement or admission status."
+}

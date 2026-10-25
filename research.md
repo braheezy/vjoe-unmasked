@@ -534,6 +534,10 @@ both callers, with exact checks covering the registered audio functions.
 
 - Region preparation session: [unknown_pre_main_06-92a803b8](research/regions/unknown_pre_main_06-92a803b8/report.md).
 
+- Region preparation session: [unknown_game_or_lib_1_1-a83df1d0](research/regions/unknown_game_or_lib_1_1-a83df1d0/report.md).
+
+- Region preparation session: [unknown_game_or_lib_1_1-154e2f83](research/regions/unknown_game_or_lib_1_1-154e2f83/report.md).
+
 - Region preparation session: [unknown_pre_main_00_0-e80021a7](research/regions/unknown_pre_main_00_0-e80021a7/report.md).
 
 - Region preparation session: [unknown_pre_main_02_0-b859135c](research/regions/unknown_pre_main_02_0-b859135c/report.md).
@@ -549,5 +553,7 @@ both callers, with exact checks covering the registered audio functions.
 - Region preparation session: [unknown_pre_main_01_1-5423c215](research/regions/unknown_pre_main_01_1-5423c215/report.md).
 
 - Region preparation session: [unknown_pre_main_03_1-0c101f22](research/regions/unknown_pre_main_03_1-0c101f22/report.md).
+
+- Region preparation session: [unknown_game_or_lib_0_1_0-cec1742f](research/regions/unknown_game_or_lib_0_1_0-cec1742f/report.md).
 
 - Region preparation session: [unknown_pre_main_07-cd8a8618](research/regions/unknown_pre_main_07-cd8a8618/report.md).

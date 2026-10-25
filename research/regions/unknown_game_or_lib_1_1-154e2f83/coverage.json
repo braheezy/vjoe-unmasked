@@ -1,0 +1,63 @@
+{
+  "unit": "unknown/game_or_lib_1_1",
+  "section": ".text",
+  "start": "0x8017B1BC",
+  "end": "0x80180030",
+  "functions": 15,
+  "bytes": 20084,
+  "exact_function_coverage": true,
+  "ascending_function_boundaries": true,
+  "unique_new_unit_names": true,
+  "text_only_fragment_agrees": true,
+  "existing_source_absent": true,
+  "all_scoped_bytes_equal_original_dol": true,
+  "related_functions": 72,
+  "all_related_bytes_equal_original_dol": true,
+  "callback_roots": 8,
+  "callback_closure_covers_all": true,
+  "compiler": {
+    "compiler": "prodg",
+    "version": "3.9.3",
+    "flags": [
+      "-c",
+      "-O3"
+    ]
+  },
+  "probes": [
+    {
+      "function": "fn_8017D8EC",
+      "bytes": 228,
+      "status": "match",
+      "receipt": "probes/fn_8017D8EC/result.json",
+      "sha256": "f8215cacf3b1062ff2ae06872ac2b0664afe4196990edfd047a8c2afea7a195a"
+    },
+    {
+      "function": "fn_8017E720",
+      "bytes": 216,
+      "status": "match",
+      "receipt": "probes/fn_8017E720/result.json",
+      "sha256": "0005e92a6182ad8a42d1dadcbc8da9ef9b8d0002ec05064d941d4281dcf6f069"
+    },
+    {
+      "function": "fn_8017FE64",
+      "bytes": 460,
+      "status": "match",
+      "receipt": "probes/fn_8017FE64/result.json",
+      "sha256": "1e4cd44fd7221ba0c588912b6e93154fd092dd6136556ee5193bcfcc2e8e8549"
+    }
+  ],
+  "exact_probe_bytes": 904,
+  "current_source_header_notes_and_input_hashes_match_receipts": true,
+  "primary_probe": "fn_8017FE64",
+  "dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "canonical_changes_applied": false,
+  "full_dol_relink": "Not run: reserved for harness application after independent review",
+  "validation": "passed",
+  "protected_tracked_files": 1634,
+  "protected_file_changes": [],
+  "all_referenced_symbol_data_matches_dol": true,
+  "unmatched_probe_retained": true,
+  "unmatched_probe_admission_credit": false,
+  "related_outside_scope": 65,
+  "related_overlapping_scoped_helpers": 7
+}
