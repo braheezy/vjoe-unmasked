@@ -187,10 +187,10 @@ class Dashboard:
         if self.remote:
             self.vm.migrate_legacy()
             if body.get("kind") == "donor":
-                from harness.donor_sources import donor_units, snapshot
+                from harness.donor_sources import donor_units, snapshots
                 if body.get('unit') not in donor_units(self.root):
                     raise ValueError('Select a supported Dolphin SDK module on the code map')
-                body = {**body, "donor_snapshot": snapshot(self.root)}
+                body = {**body, "donor_snapshots": snapshots(self.root)}
             result = self.vm.request("start", body)
             self.cached = None
             return result
@@ -204,7 +204,7 @@ class Dashboard:
                 pass
             elif kind == "donor":
                 if any(r["kind"] == "donor" for r in live):
-                    raise Conflict("An MKDD import session is already active; open its log first")
+                    raise Conflict("An SDK import session is already active; open its log first")
             elif kind == "focused":
                 if any(r["kind"] == "focused" for r in live):
                     raise Conflict("A dedicated attempt is already running; open its log first")
@@ -238,16 +238,20 @@ class Dashboard:
                 from harness.agent_roles import load_role
                 if options['unit'] not in donor_units(self.root):
                     raise ValueError('Choose an SDK unit with an assigned CodeWarrior profile')
-                identity = body.get('donor_snapshot')
-                if not isinstance(identity, str) or not re.fullmatch('[a-f0-9]{64}', identity):
-                    raise ValueError('Start donor imports from the host dashboard to snapshot the local MKDD checkout')
-                if not (self.root/'scratch/donor-snapshots'/identity/'snapshot.json').is_file():
-                    raise ValueError('The local MKDD snapshot is unavailable in the VM')
+                from harness.donor_sources import DONORS
+                identities = body.get('donor_snapshots') or {'mkdd': body.get('donor_snapshot')}
+                if not isinstance(identities, dict) or not identities or set(identities) - DONORS.keys():
+                    raise ValueError('Choose supported SDK donor snapshots')
+                for donor, identity in identities.items():
+                    if not isinstance(identity, str) or not re.fullmatch('[a-f0-9]{64}', identity):
+                        raise ValueError('Start SDK imports from the host dashboard to snapshot the local checkouts')
+                    if not (self.root/'scratch/donor-snapshots'/identity/'snapshot.json').is_file():
+                        raise ValueError(f'The {donor} snapshot is unavailable in the VM')
                 mode = body.get('mode', 'import')
                 if mode not in {'scan', 'import'}:
                     raise ValueError('Choose scan or import mode')
                 role = load_role(self.root, 'donor_importer')
-                options.update(donor_snapshot=identity, mode=mode,
+                options.update(donor_snapshots=identities, mode=mode,
                                max_functions=integer(body.get('max_functions', 8), 'Import limit', 1, 32),
                                agent_timeout_seconds=integer(body.get('agent_timeout_seconds', 1200), 'Shared import time limit', 60, 3600),
                                model=role.get('model'), reasoning_effort=role.get('model_reasoning_effort'))

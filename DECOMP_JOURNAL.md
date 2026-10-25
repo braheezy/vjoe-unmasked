@@ -182,3 +182,15 @@ review and verification workflow.
 **Evidence:** research/sdk/mkdd-comparison/README.md and functions.jsonl: 67 source files, 115 distinct byte-exact original locations (9,348 bytes), plus 159 relocation-normalized candidates requiring further checks. Raw C examples include 728-byte SetInterruptMask and 432-byte __CARDCheckSum.
 
 **Limits:** MKDD is a later SDK revision; GX files are placeholders. Some matches are upstream handwritten assembly or identical short stubs. Pattern-only results do not prove relocations or symbol identity. Nothing was promoted; SDK integration needs its own compiler/relocation adapter and exact/full-DOL checks. Keep the ProDG game compiler pin.
+
+
+<!-- finding: 33202d55fde92beaad31578d0dadd7297ff439f9be9d5048c079e0358c85e5af -->
+## 2026-10-17 — Wind Waker adds GX donor matches beyond MKDD
+
+**Applies to:** Dolphin SDK donor selection with GC/1.2.5n; use the pinned TWW release settings in research/sdk/tww-comparison/provenance.json.
+
+**Finding:** Choose donors per library. Unmodified Wind Waker SDK source adds 17 exact original locations beyond the MKDD scan (15 GX, one CARD, one PAD), and 12 further unique relocation-pattern candidates. Three of the new GX matches are C wrappers around inline paired-single assembly; preserve and identify those dependencies. The larger pure-C GX texture and FIFO matches are useful import starting points.
+
+**Evidence:** research/sdk/tww-comparison/README.md, matches.jsonl, summary.json and compile-receipts.jsonl: 79 files compiled, 125 total exact locations including assembly, 71 exact C definitions (68 excluding three known assembly-helper wrappers). Original bytes checked against DOL SHA1 d146bb1d3ee33a3350a5c22117f64b65cd19296d. Compile plus comparison took 257.15 seconds without Codex workers.
+
+**Limits:** This is donor comparison, not integration. Whole translation-unit matches can change when isolated; retain headers and inline context. Relocation-masked candidates do not qualify as matches. Eight library banners agree, but OS/EXI/DVD/GX revisions differ; TWW is not a full SDK replacement. No canonical code, symbols, or compiler pins changed.

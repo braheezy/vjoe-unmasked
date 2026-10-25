@@ -1,4 +1,4 @@
-Import existing MKDD Dolphin SDK C into the isolated workspace using this context:
+Import existing Dolphin SDK C from MKDD and Wind Waker into the isolated workspace using this context:
 
 {{CONTEXT}}
 
@@ -9,6 +9,16 @@ The compiler-only scan has freshly compiled this exact local source snapshot.
 `exact` describes the compiled donor function before adapting it to our standalone
 replacement path. Other candidates have equal instruction shapes but UNVERIFIED
 relocations; neither class is permission to promote without the ordinary check.
+
+Each candidate names its donor and donor_root. Try its exact preferred source first;
+its alternatives describe the same target from the other project. Inspect both
+when the preferred form loses its match during extraction. Keep each import tied
+to the donor/source/name actually used. Do not combine conflicting identities.
+Snapshots have no donor .git directory; use their manifest hashes for provenance,
+not the parent repository discovered by git commands inside the snapshot.
+Known wrappers around handwritten assembly helpers are excluded by discovery;
+inspect transitive inline helpers too. Preserve pure-C inline helper behavior when
+isolating a function; losing that context is not evidence of a different SDK.
 
 1. Read AGENTS.md and DECOMP_JOURNAL.md. Inspect donor source, its declarations and
    headers, LICENSE, and each candidate's original assembly. Only actual C bodies
@@ -44,7 +54,7 @@ relocations; neither class is permission to promote without the ordinary check.
    harness. Do not write Git or run another batch.
 6. Write the structured result at the supplied result path incrementally after
    each verified promotion, then return it. Include only promoted exact functions
-   in imports. Each needs unit, function, source (donor-relative path), donor_name
+   in imports. Each needs donor (mkdd or tww), unit, function, source (donor-relative path), donor_name
    and a short adaptation explanation. Preserve notes/failed experiments in
    scratch so a later session can inspect them. The harness repeats byte checks,
    requests an independent batch review and verifies the full original DOL.

@@ -15,7 +15,7 @@ from harness.agent_roles import role_arguments
 from harness.blockers import code_snapshot, private_workspace, write_changes
 from harness.decompctl import (CoordinatorBusy, Queue, coordinator_lock, default_db,
                                ensure_worker_cli, in_build_vm, run_agent_process, source_patch, utc_now)
-from harness.donor_scan import scan, ScanStopped
+from harness.donor_scan import scan_projects, ScanStopped
 from harness.donor_sources import donor_units, verified_snapshot, digest
 from harness.donor_symbols import plan as plan_names, migrate_queue, validate_queue, require_idle, SYMBOLS, ALIASES
 from harness.experiments import read_json, event_usage
@@ -273,7 +273,8 @@ def execute(root, record):
         print(f'Donor import · {name}', flush=True)
     try:
         (directory/'donor.pid').write_text(str(os.getpid()))
-        donor, provenance = verified_snapshot(root, options['donor_snapshot'])
+        identities = options.get('donor_snapshots') or {'mkdd': options['donor_snapshot']}
+        donors = {key: verified_snapshot(root, identity) for key, identity in identities.items()}
         units = [options['unit']] if options.get('unit') else donor_units(root)
         if not units or any(u not in donor_units(root) for u in units):
             raise ValueError('Choose a Dolphin SDK unit with an assigned CodeWarrior profile')
@@ -282,9 +283,10 @@ def execute(root, record):
         with source_lock(root):
             private_workspace(root, workspace)
         stage('scanning donor C')
-        report = scan(workspace, donor, provenance, units, directory, stop, cache_root=root)
+        report = scan_projects(workspace, donors, units, directory, stop, cache_root=root)
         summary.update(candidates=len(report['candidates']), exact_candidates=report['exact_candidates'],
-                       compiled_files=report['compiled_files'], compile_failures=len(report['failed_files']))
+                       compiled_files=report['compiled_files'], compile_failures=len(report['failed_files']),
+                       donors=report['donors'])
         if stop.exists():
             raise ScanStopped()
         if not report['compiled_files']:
@@ -296,11 +298,14 @@ def execute(root, record):
         baseline = code_snapshot(workspace)
         introduced = scaffold(workspace, candidates)
         prepared = code_snapshot(workspace)
-        compact_provenance = dict(donor='mkdd', snapshot=provenance['id'], source=provenance['source'],
+        choices = [choice for c in candidates for choice in [c, *c.get('alternatives', [])]]
+        compact_provenance = {key: dict(donor=key, snapshot=provenance['id'], source=provenance['source'],
                                   license_sha256=provenance['files']['LICENSE'],
-                                  sources={c['source']:provenance['files'][c['source']] for c in candidates})
-        context = dict(donor=str(donor), provenance=compact_provenance, candidates=candidates,
-                       snapshot_manifest=str(donor/'snapshot.json'),
+                                  sources={c['source']:provenance['files'][c['source']] for c in choices if c['donor'] == key})
+                              for key, (_, provenance) in donors.items()}
+        context = dict(donors={key: str(path) for key, (path, _) in donors.items()},
+                       provenance=compact_provenance, candidates=candidates,
+                       snapshot_manifests={key: str(path/'snapshot.json') for key, (path, _) in donors.items()},
                        max_functions=options['max_functions'], minutes=options['agent_timeout_seconds']/60,
                        workspace=str(workspace), result=str(directory/'import.json'),
                        allowed_sources=sorted({f'src/{c["target"]["unit"]}.c' for c in candidates}),
@@ -308,7 +313,9 @@ def execute(root, record):
         previous = []
         for path in sorted(directory.parent.glob('*/context.json'), key=lambda p:p.stat().st_mtime, reverse=True):
             earlier = read_json(path)
-            if earlier.get('provenance', {}).get('snapshot') != provenance['id']:
+            old = earlier.get('provenance', {})
+            snapshots = {old.get('snapshot')} | {v.get('snapshot') for v in old.values() if isinstance(v, dict)}
+            if not snapshots.intersection(identities.values()):
                 continue
             result_path = path.parent/'import.json'
             previous.append(dict(result=str(result_path), workspace=earlier.get('workspace'),
@@ -335,10 +342,15 @@ def execute(root, record):
         if len(names) != len(imports) or not names <= wanted.keys():
             raise ValueError('Importer returned duplicates or functions outside its shortlist')
         for item in imports:
-            evidence = wanted[item['unit'], item['function']]
-            if item['source'] != evidence['source'] or item['donor_name'] != evidence['donor_name']:
+            candidate = wanted[item['unit'], item['function']]
+            evidence = next((c for c in [candidate, *candidate.get('alternatives', [])]
+                             if item.get('donor') == c['donor'] and item['source'] == c['source']
+                             and item['donor_name'] == c['donor_name']), None)
+            if evidence is None:
                 raise ValueError('Importer provenance differs from the fresh compiler scan')
-            item['identity_ambiguous'] = evidence.get('identity_ambiguous', True)
+            item['identity_ambiguous'] = candidate.get('identity_ambiguous', True)
+            item['snapshot'] = evidence['snapshot']
+            item['source_sha256'] = donors[item['donor']][1]['files'][item['source']]
         after = code_snapshot(workspace)
         allowed = {Path(p) for p in context['allowed_sources']} | {MANIFEST}
         changed = {p for p in prepared.keys() | after.keys() if prepared.get(p) != after.get(p)}
@@ -387,7 +399,8 @@ def execute(root, record):
         if review.get('approved') is not True:
             summary.update(final_check='proposal preserved', reason=review.get('summary') or 'Independent review did not approve')
             return 0
-        verified_snapshot(root, options['donor_snapshot'])
+        for identity in identities.values():
+            verified_snapshot(root, identity)
         stage('waiting to integrate donor imports', matched=len(imports))
         settings = {u:initial_settings[u] for u in affected}
         while not stop.exists():
@@ -414,7 +427,7 @@ def execute(root, record):
         summary.update(stopped=True, final_check='proposal preserved', stop_reason='user requested stop')
         return 0
     except Exception as error:
-        summary.update(final_check='failed', failure=dict(task='MKDD imports', stage=stage_name, message=str(error)))
+        summary.update(final_check='failed', failure=dict(task='SDK imports', stage=stage_name, message=str(error)))
         print(f'Donor import failed: {error}', flush=True)
         return 1
     finally:

@@ -1,17 +1,59 @@
 {
-  "type": "object", "additionalProperties": false,
-  "required": ["summary", "imports", "deferred"],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "summary",
+    "imports",
+    "deferred"
+  ],
   "properties": {
-    "summary": {"type": "string"},
-    "imports": {"type": "array", "items": {
-      "type": "object", "additionalProperties": false,
-      "required": ["unit", "function", "source", "donor_name", "adaptation"],
-      "properties": {
-        "unit": {"type": "string"}, "function": {"type": "string"},
-        "source": {"type": "string"}, "donor_name": {"type": "string"},
-        "adaptation": {"type": "string"}
+    "summary": {
+      "type": "string"
+    },
+    "imports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "unit",
+          "function",
+          "source",
+          "donor_name",
+          "adaptation",
+          "donor"
+        ],
+        "properties": {
+          "unit": {
+            "type": "string"
+          },
+          "function": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "donor_name": {
+            "type": "string"
+          },
+          "adaptation": {
+            "type": "string"
+          },
+          "donor": {
+            "type": "string",
+            "enum": [
+              "mkdd",
+              "tww"
+            ]
+          }
+        }
       }
-    }},
-    "deferred": {"type": "array", "items": {"type": "string"}}
+    },
+    "deferred": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
   }
 }

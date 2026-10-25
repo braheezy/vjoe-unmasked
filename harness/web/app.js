@@ -65,7 +65,7 @@ function runScope(run) {
   const unit = run.options?.unit || 'All units';
   if (run.kind === 'submission') return `${unit}/${run.options.function} · Submitted C`;
   if (run.kind === 'region') return `${unit} · Region preparation`;
-  if (run.kind === 'donor') return `${run.options?.unit || 'Supported SDK units'} · MKDD ${run.options?.mode === 'scan' ? 'scan' : 'import'}`;
+  if (run.kind === 'donor') return `${run.options?.unit || 'Supported SDK units'} · SDK ${run.options?.mode === 'scan' ? 'scan' : 'import'}`;
   if (run.kind !== 'focused') return unit;
   return run.options?.functions ? `${unit} · ${dedicatedTargets(run).length} functions · Unblock` : `${unit}/${run.options.function}`;
 }
@@ -125,10 +125,10 @@ function renderDonor() {
   const own = active?.options?.unit === selectedUnit;
   const button = $('donor-map-unit');
   button.hidden = !(source?.units || []).includes(selectedUnit);
-  button.textContent = own ? 'View MKDD session' : 'Import MKDD matches';
+  button.textContent = own ? 'View SDK session' : 'Import SDK matches';
   button.disabled = batchUnavailable() || (!!active && !own);
-  button.title = active && !own ? `An MKDD session is running for ${active.options?.unit || 'SDK units'}. See Run log.` : '';
-  $('donor-path').textContent = source?.path ? `Local checkout: ${source.path}${source.available ? '' : ' · checkout not found'}` : 'Restart the host dashboard server to load the local MKDD checkout.';
+  button.title = active && !own ? `An SDK session is running for ${active.options?.unit || 'SDK units'}. See Run log.` : '';
+  $('donor-path').textContent = (source?.projects || []).map(p => `${p.name}: ${p.path}${p.available ? '' : ' · checkout not found'}`).join('\n') || 'Restart the host dashboard server to load the SDK checkouts.';
   $('start-donor').disabled = batchUnavailable() || !source?.available || !!active;
 }
 function openDonor() {
@@ -157,7 +157,7 @@ function coordinatorActivity() {
   const run = state?.runs.find(r => ['starting', 'running'].includes(r.status)
     && phases[r.kind]?.includes((r.pipeline?.stage || '').toLowerCase()));
   const labels = {donor: 'Importing SDK', region: 'Preparing units', focused: 'Integrating matches', submission: 'Integrating source'};
-  const names = {donor: 'MKDD import', region: 'Region preparation', focused: 'Dedicated attempt', submission: 'Source submission'};
+  const names = {donor: 'SDK import', region: 'Region preparation', focused: 'Dedicated attempt', submission: 'Source submission'};
   return run ? {
     label: labels[run.kind],
     message: `${names[run.kind]}${run.options?.unit ? ` for ${run.options.unit}` : ''} is integrating and verifying source. Progress is in Run log. You can queue batches to start when it finishes.`,
@@ -225,6 +225,8 @@ function runDetails(run) {
   if (run.kind === 'region') details.push(`Researcher · ${run.options.model || 'project role'} · ${run.options.reasoning_effort || 'xhigh'}`);
   if (run.kind === 'donor') {
     details.push(run.options.mode === 'scan' ? 'Compiler scan · no agents' : `Up to ${run.options.max_functions} functions · ${run.options.agent_timeout_seconds / 60} shared minutes`);
+    const donors = Object.keys(run.options.donor_snapshots || {mkdd: run.options.donor_snapshot});
+    details.push(donors.map(name => name === 'tww' ? 'Wind Waker' : 'MKDD').join(' + '));
     if (summary) {
       details.push(`${summary.candidates || 0} candidates · ${summary.exact_candidates || 0} exact before adaptation`);
       if (summary.compile_failures) details.push(`${summary.compile_failures} donor files failed to compile`);
@@ -689,13 +691,13 @@ $('close-donor').addEventListener('click', () => $('donor-dialog').close());
 $('donor-mode').addEventListener('change', () => {
   const scan = $('donor-mode').value === 'scan';
   $('donor-limits').disabled = scan;
-  $('start-donor').textContent = scan ? 'Scan MKDD source' : 'Scan and import';
+  $('start-donor').textContent = scan ? 'Scan SDK sources' : 'Scan and import';
 });
 $('donor-form').addEventListener('submit', async event => {
   event.preventDefault();
   const result = await action('/api/run/start', {kind:'donor', unit:donorUnit, mode:$('donor-mode').value,
     max_functions:Number($('donor-limit').value), agent_timeout_seconds:Number($('donor-minutes').value)*60},
-    'MKDD session started. Compiler scan results and import progress are in Run log.');
+    'SDK session started. Compiler scan results and import progress are in Run log.');
   if (result) {$('donor-dialog').close(); selectedRun = result.id; setTab('runs');}
   else $('donor-error').textContent = $('error').textContent;
 });

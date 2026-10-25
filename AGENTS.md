@@ -331,11 +331,16 @@ blocked counts. Only one dedicated session runs at once, beside the ordinary bat
 
 ## Dashboard donor imports
 
-`harness/donor_session.py` supports a separate MKDD source-reuse workflow. The
+`harness/donor_session.py` supports a separate MKDD + Wind Waker source-reuse workflow. The
 code map offers imports only within supported `dolphin/` modules, scoped to the
-selected module. The host resolves and snapshots `../mkdd` SDK C/headers/license;
-guest metadata must not resolve that host path from `/work`. VM compiler scans use cached
-objects keyed by source and tool hashes. Only unique C candidates in assigned
+selected module. The host resolves and snapshots `../mkdd` and `../tww` SDK C/headers/license
+(and uses the pinned `scratch/tww-sdk-comparison/upstream` archive when `../tww` is absent or lacks SDK libraries);
+guest metadata must not resolve host checkout paths from `/work`. VM compiler scans use cached
+objects keyed by source, donor-specific release flags, and tool hashes. Results are
+deduplicated per target across both projects; exact candidates take priority and
+the other source is retained as an explicit alternative. Each import must name
+its selected donor, snapshot, source hash and upstream symbol. Known GX wrappers
+around handwritten paired-single assembly are excluded from C imports. Only unique C candidates in assigned
 SDK compiler units reach the bounded `donor_importer` role. One agent adapts a
 group, then one independent reviewer checks it. Exact promoted/unit checks and
 private/canonical full DOL checks precede integration under coordinator/source

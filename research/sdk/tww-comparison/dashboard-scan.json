@@ -1,0 +1,23 @@
+{
+  "scope": "All three assigned SDK units, before the 14 Wind Waker imports",
+  "distinct_targets": 184,
+  "exact_before_adaptation": 48,
+  "targets_with_both_donors": 150,
+  "compiled_files": 146,
+  "failed_files": [],
+  "donors": {
+    "mkdd": {
+      "snapshot": "8fd0fec089c6746f0da37c2957ef9c9589e34ef4ae30efa44ef08c1a8d1e065c",
+      "compiled_files": 67,
+      "exact_candidates": 34,
+      "candidate_count": 158
+    },
+    "tww": {
+      "snapshot": "301b62c3b425b5f6d433405ff47e363fa54cba1c77807fed8ab29a8c2dfc2f19",
+      "compiled_files": 79,
+      "exact_candidates": 48,
+      "candidate_count": 176
+    }
+  },
+  "original_dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d"
+}

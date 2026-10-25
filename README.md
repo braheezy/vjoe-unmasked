@@ -224,6 +224,16 @@ failures, and other infrastructure failures stop the factory and retain the
 task's evidence. See the harness README for `audit`, `history`, and
 `blockers` commands and dependency resolution.
 
+Inside a supported Dolphin module, **Import SDK matches** scans both local
+`../mkdd` and `../tww` checkouts. Wind Waker can also use the pinned research
+archive at `scratch/tww-sdk-comparison/upstream` when the sibling checkout is
+missing or lacks SDK libraries. The dialog shows each resolved
+path and availability; missing checkouts are skipped. Sources are snapshotted,
+compiled with their donor's release settings, and deduplicated per target, keeping
+the other project's candidate as an alternative. Imports use the target's assigned
+compiler profile and retain donor/source hashes and verified SDK names. Scan-only
+uses no Codex quota. Known handwritten-assembly wrappers are not C candidates.
+
 The dashboard's **Insights** tab reads all saved attempt and session receipts:
 function size versus recorded matching time, factory/dedicated session wall
 clocks, region research yield, and SDK donor scan exactness versus verified import

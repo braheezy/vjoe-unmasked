@@ -1,0 +1,290 @@
+{
+  "original_functions": 1100,
+  "compiled_functions": 922,
+  "components": {
+    "ai": {
+      "compiled": 21,
+      "exact": 9,
+      "c_exact": 9,
+      "c_pattern_only": 3,
+      "c_new_exact_vs_mkdd": 0,
+      "c_new_unique_vs_mkdd": 0
+    },
+    "ar": {
+      "compiled": 18,
+      "exact": 2,
+      "c_exact": 2,
+      "c_pattern_only": 0,
+      "c_new_exact_vs_mkdd": 0,
+      "c_new_unique_vs_mkdd": 0
+    },
+    "base": {
+      "compiled": 16,
+      "exact": 16,
+      "c_exact": 1,
+      "c_pattern_only": 0,
+      "c_new_exact_vs_mkdd": 0,
+      "c_new_unique_vs_mkdd": 0
+    },
+    "card": {
+      "compiled": 93,
+      "exact": 8,
+      "c_exact": 8,
+      "c_pattern_only": 61,
+      "c_new_exact_vs_mkdd": 1,
+      "c_new_unique_vs_mkdd": 6
+    },
+    "db": {
+      "compiled": 5,
+      "exact": 0,
+      "c_exact": 0,
+      "c_pattern_only": 1,
+      "c_new_exact_vs_mkdd": 0,
+      "c_new_unique_vs_mkdd": 0
+    },
+    "dsp": {
+      "compiled": 12,
+      "exact": 5,
+      "c_exact": 5,
+      "c_pattern_only": 1,
+      "c_new_exact_vs_mkdd": 0,
+      "c_new_unique_vs_mkdd": 0
+    },
+    "dvd": {
+      "compiled": 161,
+      "exact": 4,
+      "c_exact": 4,
+      "c_pattern_only": 12,
+      "c_new_exact_vs_mkdd": 0,
+      "c_new_unique_vs_mkdd": 0
+    },
+    "exi": {
+      "compiled": 33,
+      "exact": 1,
+      "c_exact": 1,
+      "c_pattern_only": 19,
+      "c_new_exact_vs_mkdd": 0,
+      "c_new_unique_vs_mkdd": 0
+    },
+    "gx": {
+      "compiled": 194,
+      "exact": 15,
+      "c_exact": 15,
+      "c_pattern_only": 5,
+      "c_new_exact_vs_mkdd": 15,
+      "c_new_unique_vs_mkdd": 20
+    },
+    "mtx": {
+      "compiled": 76,
+      "exact": 8,
+      "c_exact": 0,
+      "c_pattern_only": 2,
+      "c_new_exact_vs_mkdd": 0,
+      "c_new_unique_vs_mkdd": 0
+    },
+    "os": {
+      "compiled": 201,
+      "exact": 50,
+      "c_exact": 19,
+      "c_pattern_only": 33,
+      "c_new_exact_vs_mkdd": 0,
+      "c_new_unique_vs_mkdd": 2
+    },
+    "pad": {
+      "compiled": 29,
+      "exact": 4,
+      "c_exact": 4,
+      "c_pattern_only": 1,
+      "c_new_exact_vs_mkdd": 1,
+      "c_new_unique_vs_mkdd": 1
+    },
+    "si": {
+      "compiled": 30,
+      "exact": 2,
+      "c_exact": 2,
+      "c_pattern_only": 16,
+      "c_new_exact_vs_mkdd": 0,
+      "c_new_unique_vs_mkdd": 0
+    },
+    "vi": {
+      "compiled": 33,
+      "exact": 1,
+      "c_exact": 1,
+      "c_pattern_only": 3,
+      "c_new_exact_vs_mkdd": 0,
+      "c_new_unique_vs_mkdd": 0
+    }
+  },
+  "total": {
+    "exact_locations": 125,
+    "exact_bytes": 11004,
+    "pattern_only_locations": 163,
+    "new_exact_vs_mkdd": 17,
+    "new_unique_vs_mkdd": 29,
+    "ambiguous_records": 21,
+    "no_match_records": 604
+  },
+  "c_definitions": {
+    "exact_locations": 71,
+    "exact_bytes": 7920,
+    "pattern_only_locations": 157,
+    "new_exact_vs_mkdd": 17,
+    "new_unique_vs_mkdd": 29,
+    "ambiguous_records": 19,
+    "no_match_records": 571
+  },
+  "c_without_known_asm_helpers": {
+    "exact_locations": 68,
+    "exact_bytes": 7580,
+    "pattern_only_locations": 157,
+    "new_exact_vs_mkdd": 14,
+    "new_unique_vs_mkdd": 26,
+    "ambiguous_records": 19,
+    "no_match_records": 571
+  },
+  "new_exact_c_examples": [
+    {
+      "name": "__GXSetTmemConfig",
+      "source": "dolphin/gx/GXTexture.c",
+      "address": "0x801ec73c",
+      "size": 576,
+      "check": "raw bytes, no relocations",
+      "inline_assembly_helpers": []
+    },
+    {
+      "name": "GXInitTexCacheRegion",
+      "source": "dolphin/gx/GXTexture.c",
+      "address": "0x801ec330",
+      "size": 288,
+      "check": "raw bytes, no relocations",
+      "inline_assembly_helpers": []
+    },
+    {
+      "name": "GXLoadTexMtxImm",
+      "source": "dolphin/gx/GXTransform.c",
+      "address": "0x801ee11c",
+      "size": 180,
+      "check": "raw bytes, no relocations",
+      "inline_assembly_helpers": [
+        "WriteMTXPS4x3",
+        "WriteMTXPS4x2"
+      ]
+    },
+    {
+      "name": "__PADDisableRecalibration",
+      "source": "dolphin/pad/Pad.c",
+      "address": "0x801d0e20",
+      "size": 124,
+      "check": "all bytes after REL24 calls to independently byte-verified functions",
+      "inline_assembly_helpers": []
+    },
+    {
+      "name": "GXInitFifoPtrs",
+      "source": "dolphin/gx/GXFifo.c",
+      "address": "0x801e7ff0",
+      "size": 112,
+      "check": "all bytes after REL24 calls to independently byte-verified functions",
+      "inline_assembly_helpers": []
+    },
+    {
+      "name": "GXInitFifoBase",
+      "source": "dolphin/gx/GXFifo.c",
+      "address": "0x801e7f84",
+      "size": 108,
+      "check": "all bytes after REL24 calls to independently byte-verified functions",
+      "inline_assembly_helpers": []
+    },
+    {
+      "name": "GXLoadPosMtxImm",
+      "source": "dolphin/gx/GXTransform.c",
+      "address": "0x801ee044",
+      "size": 80,
+      "check": "raw bytes, no relocations",
+      "inline_assembly_helpers": [
+        "WriteMTXPS4x3"
+      ]
+    },
+    {
+      "name": "GXLoadNrmMtxImm",
+      "source": "dolphin/gx/GXTransform.c",
+      "address": "0x801ee094",
+      "size": 80,
+      "check": "raw bytes, no relocations",
+      "inline_assembly_helpers": [
+        "WriteMTXPS3x3"
+      ]
+    },
+    {
+      "name": "GXInitTlutRegion",
+      "source": "dolphin/gx/GXTexture.c",
+      "address": "0x801ec450",
+      "size": 72,
+      "check": "raw bytes, no relocations",
+      "inline_assembly_helpers": []
+    },
+    {
+      "name": "__CARDIsPublic",
+      "source": "dolphin/card/CARDOpen.c",
+      "address": "0x801e41ec",
+      "size": 48,
+      "check": "raw bytes, no relocations",
+      "inline_assembly_helpers": []
+    },
+    {
+      "name": "GXInitLightAttn",
+      "source": "dolphin/gx/GXLight.c",
+      "address": "0x801eb428",
+      "size": 28,
+      "check": "raw bytes, no relocations",
+      "inline_assembly_helpers": []
+    },
+    {
+      "name": "GXInitLightDir",
+      "source": "dolphin/gx/GXLight.c",
+      "address": "0x801eb5e4",
+      "size": 28,
+      "check": "raw bytes, no relocations",
+      "inline_assembly_helpers": []
+    },
+    {
+      "name": "GXInvalidateVtxCache",
+      "source": "dolphin/gx/GXAttr.c",
+      "address": "0x801e9bd0",
+      "size": 16,
+      "check": "raw bytes, no relocations",
+      "inline_assembly_helpers": []
+    },
+    {
+      "name": "GXInitLightPos",
+      "source": "dolphin/gx/GXLight.c",
+      "address": "0x801eb5d4",
+      "size": 16,
+      "check": "raw bytes, no relocations",
+      "inline_assembly_helpers": []
+    },
+    {
+      "name": "GXInitFifoLimits",
+      "source": "dolphin/gx/GXFifo.c",
+      "address": "0x801e8060",
+      "size": 12,
+      "check": "raw bytes, no relocations",
+      "inline_assembly_helpers": []
+    },
+    {
+      "name": "GXInitLightColor",
+      "source": "dolphin/gx/GXLight.c",
+      "address": "0x801eb600",
+      "size": 12,
+      "check": "raw bytes, no relocations",
+      "inline_assembly_helpers": []
+    },
+    {
+      "name": "GXGetTexObjFmt",
+      "source": "dolphin/gx/GXTexture.c",
+      "address": "0x801ec058",
+      "size": 8,
+      "check": "raw bytes, no relocations",
+      "inline_assembly_helpers": []
+    }
+  ]
+}

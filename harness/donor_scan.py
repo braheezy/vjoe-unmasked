@@ -10,7 +10,7 @@ import struct
 import subprocess
 import sys
 
-from harness.donor_sources import digest
+from harness.donor_sources import digest, compile_flags, source_files, assembly_helpers
 from harness.experiments import read_json
 from tools.compiler_config import compiler_settings, compiler_command
 from tools.decomp_progress import atomic_json
@@ -59,22 +59,24 @@ def normalized(code, relocs, start):
 
 
 def scan(root, donor, manifest, units, directory, stop, *, cache_root=None):
+    donor_id = manifest['donor']
+    directory.mkdir(parents=True, exist_ok=True)
     settings = compiler_settings(units[0])
     if any(compiler_settings(u) != settings for u in units):
         raise ValueError('A donor scan requires one shared compiler profile')
     executable, _ = compiler_command(root / 'build/tools/compilers', settings)
     wibo = root / 'build/native-tools/wibo'
     tool_hashes = {p.name: digest(p.read_bytes()) for p in executable.parent.iterdir() if p.is_file()}
-    key = digest(json.dumps(dict(snapshot=manifest['id'], flags=settings['flags'],
+    recipes = {str(s.relative_to(donor)): compile_flags(donor_id, donor, settings, s)
+               for s in source_files(donor, donor_id)}
+    key = digest(json.dumps(dict(snapshot=manifest['id'], donor=donor_id, recipes=recipes,
                                  tools=tool_hashes, wibo=digest(wibo.read_bytes())), sort_keys=True).encode())
     cache = (cache_root or root) / 'build/GVJE08/harness/donor-cache' / key
     objects = []
     failed = []
-    for source in sorted((donor / 'libs/dolphin').glob('*/*.c')):
+    for source in source_files(donor, donor_id):
         if stop.exists():
             raise ScanStopped()
-        if not source.stat().st_size or source.parent.name in {'ip', 'eth', 'gd', 'lg', 'hio', 'odenotstub', 'amcstubs'}:
-            continue
         relative = source.relative_to(donor)
         output = cache / relative.with_suffix('.o')
         output.parent.mkdir(parents=True, exist_ok=True)
@@ -82,9 +84,7 @@ def scan(root, donor, manifest, units, directory, stop, *, cache_root=None):
         reused = output.exists() and receipt.get('object_sha256') == digest(output.read_bytes())
         if not reused:
             output.unlink(missing_ok=True)
-            command = [str(wibo), str(executable), *settings['flags'],
-                       '-i', str(donor/'include'), '-i', str(donor/'libs/PowerPC_EABI_Support/include'),
-                       '-DBUILD_VERSION=1', '-DVERSION_Release_eu', '-DMATCHING=1',
+            command = [str(wibo), str(executable), *recipes[str(relative)],
                        str(source), '-o', str(output)]
             try:
                 result = subprocess.run(command, cwd=donor, capture_output=True, text=True, timeout=90)
@@ -96,7 +96,7 @@ def scan(root, donor, manifest, units, directory, stop, *, cache_root=None):
                 continue
             atomic_json(output.with_suffix('.json'), dict(object_sha256=digest(output.read_bytes()), command=command))
         objects.append((source, output))
-        print(f'Donor compile: {relative} ({"cached" if reused else "compiled"})', flush=True)
+        print(f'Donor compile ({donor_id}): {relative} ({"cached" if reused else "compiled"})', flush=True)
 
     dol = (root/'out/P-GVJE/sys/main.dol').read_bytes()
     segments = [(struct.unpack_from('>I', dol, 0x48+4*i)[0], struct.unpack_from('>I', dol, 4*i)[0],
@@ -147,9 +147,11 @@ def scan(root, donor, manifest, units, directory, stop, *, cache_root=None):
             start, size = symbol['value'], symbol['size']
             code = text[start:start+size]
             relocs = [r for r in relocations if start <= r['offset'] < start+size]
-            row = dict(source=source.relative_to(donor).as_posix(), donor_name=symbol['name'], size=size,
+            row = dict(source=source.relative_to(donor).as_posix(), donor=donor_id,
+                       donor_root=str(donor), snapshot=manifest['id'], donor_name=symbol['name'], size=size,
                        c_source=c_definition(source.read_text(), symbol['name']), relocations=len(relocs),
                        compiled_sha256=digest(code), candidates=[])
+            row['assembly_helpers'] = assembly_helpers(donor_id, row['source'], row['donor_name'])
             try:
                 shape = normalized(code, relocs, start)
                 for original in originals[size]:
@@ -209,7 +211,7 @@ def scan(root, donor, manifest, units, directory, stop, *, cache_root=None):
                 identities.setdefault((target['unit'], target['name']), set()).add(row['donor_name'])
     candidates, seen = [], set()
     for row in sorted(rows, key=lambda r:(not r.get('exact'), -r['size'], r['donor_name'])):
-        if not row['c_source'] or len(row['candidates']) != 1:
+        if not row['c_source'] or row['assembly_helpers'] or len(row['candidates']) != 1:
             continue
         target = row['candidates'][0]
         key = target['unit'], target['name']
@@ -217,11 +219,44 @@ def scan(root, donor, manifest, units, directory, stop, *, cache_root=None):
             continue
         candidates.append({**row, 'target': target, 'identity_ambiguous': len(identities[key]) != 1})
         seen.add(key)
-    result = dict(snapshot=manifest['id'], compiler=settings, compiled_files=len(objects), failed_files=failed,
+    result = dict(donor=donor_id, snapshot=manifest['id'], compiler=settings,
+                  compiled_files=len(objects), failed_files=failed,
                   candidates=candidates, exact_candidates=sum(bool(c.get('exact')) for c in candidates),
                   ambiguous=sum(len(r['candidates']) > 1 for r in rows),
-                  assembly_skipped=sum(not r['c_source'] and bool(r['candidates']) for r in rows),
+                  assembly_skipped=sum((not r['c_source'] or bool(r['assembly_helpers'])) and bool(r['candidates']) for r in rows),
                   original_dol_sha1=hashlib.sha1(dol).hexdigest())
     atomic_json(directory/'scan.json', result)
     print(f'Donor scan: {len(candidates)} unique unintegrated C candidates; {result["exact_candidates"]} exact before adaptation.', flush=True)
+    return result
+
+
+def scan_projects(root, donors, units, directory, stop, *, cache_root=None):
+    """Scan each donor, then shortlist each target once with its alternatives."""
+    reports = {}
+    for key, (path, manifest) in donors.items():
+        if manifest['donor'] != key:
+            raise ValueError('SDK donor identity differs from snapshot')
+        reports[key] = scan(root, path, manifest, units, directory/'scans'/key, stop, cache_root=cache_root)
+    grouped = defaultdict(list)
+    for report in reports.values():
+        for candidate in report['candidates']:
+            grouped[candidate['target']['unit'], candidate['target']['name']].append(candidate)
+    candidates = []
+    for choices in grouped.values():
+        choices.sort(key=lambda c: (not c.get('exact'), c['donor'], c['source']))
+        ambiguous = any(c['identity_ambiguous'] for c in choices) or len({c['donor_name'] for c in choices}) != 1
+        candidates.append({**choices[0], 'identity_ambiguous': ambiguous, 'alternatives': choices[1:]})
+    candidates.sort(key=lambda c: (not c.get('exact'), -c['size'], c['donor_name']))
+    hashes = {r['original_dol_sha1'] for r in reports.values()}
+    if len(hashes) != 1:
+        raise ValueError('Donor scans did not use the same original DOL')
+    result = dict(donors={k:{**{field:value for field,value in r.items() if field != 'candidates'},
+                            'candidate_count': len(r['candidates'])}
+                         for k,r in reports.items()}, candidates=candidates,
+                  compiled_files=sum(r['compiled_files'] for r in reports.values()),
+                  failed_files=[dict(f, donor=k) for k,r in reports.items() for f in r['failed_files']],
+                  exact_candidates=sum(bool(c.get('exact')) for c in candidates),
+                  original_dol_sha1=hashes.pop())
+    atomic_json(directory/'scan.json', result)
+    print(f'Combined SDK scan: {len(candidates)} distinct targets; {result["exact_candidates"]} exact; donors: {", ".join(reports)}.', flush=True)
     return result
