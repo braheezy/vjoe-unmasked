@@ -1,0 +1,6 @@
+# Proposed text ownership only; data ownership retained. Not applied.
+game/stage_scene_menu_events:
+	.text       start:0x80180030 end:0x80188D68
+
+game/stage_event_services:
+	.text       start:0x80188D68 end:0x8018F740

@@ -1,0 +1,21 @@
+{
+  "unit": "unknown/game_or_lib_1_2_2",
+  "function": "fn_8019BFA8",
+  "compiler": "prodg",
+  "compiler_version": "3.9.3",
+  "flags": [
+    "-c",
+    "-O3"
+  ],
+  "status": "diff",
+  "files": {
+    "fn_8019BFA8.c": "3559fb4c4e233cec6018ea28a04c5df1c5575f378dc6fb14e161f3f3eab16496",
+    "fn_8019BFA8.h": "89b41778abd88dbbed01d7038addab3494d3fbbcb1345da637742ca9db8d2c6b",
+    "fn_8019BFA8.notes.md": "e4645f334fdc07d3361edbf7c35b71dd41456dbe5321baed196825ba9d504d77"
+  },
+  "target_sha256": "81d9a51094d1192e452ecea8a267a2e588310a95c42e2379ea2c421148863974",
+  "expected_size": 180,
+  "actual_size": 180,
+  "mismatched_bytes": 22,
+  "actual_sha256": "7415103ed376c50c636ad621a61170a2323051e07e5db8bbb9a10c000ac85b3d"
+}

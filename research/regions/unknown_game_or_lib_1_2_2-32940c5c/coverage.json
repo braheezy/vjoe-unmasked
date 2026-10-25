@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "unit": "unknown/game_or_lib_1_2_2",
+  "start": "0x80193110",
+  "end": "0x801a3d84",
+  "functions": 122,
+  "bytes": 68724,
+  "segments": 3,
+  "exact_coverage": true,
+  "original_instruction_bytes_verified": true,
+  "related_bodies_verified": 1071,
+  "harness_validate_plan": "passed",
+  "text_only_fragment": "passed",
+  "unchanged_probe_inputs": true,
+  "exact_probes": 6,
+  "exact_probe_bytes": 908,
+  "original_dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "full_dol_relink": "not run; harness application owns this check",
+  "segment_counts": [
+    {
+      "unit": "game/stage_scene_events_116_11c",
+      "functions": 52,
+      "bytes": 36464
+    },
+    {
+      "unit": "game/entity_pool_and_core_utilities",
+      "functions": 49,
+      "bytes": 6700
+    },
+    {
+      "unit": "game/title_menu_control",
+      "functions": 21,
+      "bytes": 25560
+    }
+  ]
+}

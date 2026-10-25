@@ -1,0 +1,55 @@
+{
+  "unit": "unknown/game_or_lib_1_2_2",
+  "summary": "Saved report, proposal and split fragment under research/regions/unknown_game_or_lib_1_2_2-32940c5c/. Three proposed game C units cover all 122 functions and 68,724 bytes. Six pinned ProDG probes match 908 bytes exactly. Coverage and read-only harness validation pass; independent review and application remain pending.",
+  "segments": [
+    {
+      "unit": "game/stage_scene_events_116_11c",
+      "start": "0x80193110",
+      "end": "0x8019BF80",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_80194208",
+      "evidence": [
+        "Registry slots 0x80249A24..0x80249A3C and associated static state tables account for all 52 scene functions.",
+        "Large controllers at 0x80193110, 0x8019610C and 0x8019B58C coordinate actors, camera, input, audio and effects.",
+        "fn_80194208 matches all 184 bytes; supplemental fn_8019BEFC matches all 132 bytes with ProDG 3.9.3 -O3.",
+        "Event closure ends at 0x8019BF80, where broadly used core services begin."
+      ],
+      "reason": "Recommend admission review for procedural game scene code. The name is reconstructed, and event 116 continues from the preceding unit. Complete ABIs, resource identities and original scene names require further lifting research."
+    },
+    {
+      "unit": "game/entity_pool_and_core_utilities",
+      "start": "0x8019BF80",
+      "end": "0x8019D9AC",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8019CAC0",
+      "evidence": [
+        "0x8019BFA8/0x8019C090/0x8019C378 allocate game pools and reference MODEL_INFO/PARTS/MU diagnostics.",
+        "0x8019C228..0x8019D4E0 implement actor, effect and event lifecycles; 0x8019D630 updates the game-context PRNG.",
+        "fn_8019CAC0 matches all 112 bytes; supplemental fn_8019D8A4 matches all 152 bytes with pinned ProDG C.",
+        "0x8019D9AC begins a separately registered title/menu loop."
+      ],
+      "reason": "Recommend admission review for 49 game engine utilities. Game-specific layouts, callers and complementary exact probes support classification. Pool capacities, common types, descriptor ownership and marker semantics remain unresolved."
+    },
+    {
+      "unit": "game/title_menu_control",
+      "start": "0x8019D9AC",
+      "end": "0x801A3D84",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_801A3C94",
+      "evidence": [
+        "0x800E1A64 registers entry 0x8019D9AC; dispatcher 0x8019DA2C invokes static table 0x8024A9DC.",
+        "Table/direct closure accounts for all 21 functions, including large difficulty and character handlers at 0x8019E9A4/0x801A0E98.",
+        "0x8019E464 references NEW GAME; character confirmation at 0x801A20DC/0x801A22AC identifies context+0x160 codes.",
+        "fn_801A3C94 matches all 240 bytes; supplemental fn_8019E94C matches all 88 bytes with pinned ProDG C.",
+        "The following progressive-scan prompt at 0x801A3D84 is called from 0x8019DD40."
+      ],
+      "reason": "Recommend admission review for game title/menu code. Recover complete UI/save-card ABIs, input details and settings/gallery assets during lifting. Preserve the existing outside prompt history and all data ownership."
+    }
+  ]
+}

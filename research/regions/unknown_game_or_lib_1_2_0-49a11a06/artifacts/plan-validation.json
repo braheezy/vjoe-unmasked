@@ -1,0 +1,66 @@
+{
+  "status": "pass",
+  "schema_validation": "jsonschema",
+  "unit": "unknown/game_or_lib_1_2_0",
+  "start": "0x80180030",
+  "end": "0x8018F740",
+  "functions": 136,
+  "bytes": 63248,
+  "segments": [
+    {
+      "unit": "game/stage_scene_menu_events",
+      "start": "0x80180030",
+      "end": "0x80188D68",
+      "functions": 53,
+      "bytes": 36152
+    },
+    {
+      "unit": "game/stage_event_services",
+      "start": "0x80188D68",
+      "end": "0x8018F740",
+      "functions": 83,
+      "bytes": 27096
+    }
+  ],
+  "exact_function_boundary_coverage": true,
+  "unique_new_unit_names": true,
+  "text_only": true,
+  "data_ownership_retained": true,
+  "original_dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "all_scoped_bytes_equal_dol": true,
+  "related_bodies_checked": 198,
+  "probes": [
+    {
+      "function": "fn_80185120",
+      "bytes": 272,
+      "exact": true,
+      "experiment": "scratch/unknown/game_or_lib_1_2_0/fn_80185120/experiments/24f66d212f23482f86e7e72e625d6121"
+    },
+    {
+      "function": "fn_801877B0",
+      "bytes": 264,
+      "exact": true,
+      "experiment": "scratch/unknown/game_or_lib_1_2_0/fn_801877B0/experiments/ff1ddd0a95454ed2942b4f8ed80aff5a"
+    },
+    {
+      "function": "fn_80189D78",
+      "bytes": 216,
+      "exact": true,
+      "experiment": "scratch/unknown/game_or_lib_1_2_0/fn_80189D78/experiments/f2127b55850e46cda479c34056dca158"
+    },
+    {
+      "function": "fn_8018E070",
+      "bytes": 188,
+      "exact": true,
+      "experiment": "scratch/unknown/game_or_lib_1_2_0/fn_8018E070/experiments/3336936049e747819ab1b9d390e20382"
+    }
+  ],
+  "exact_probe_bytes": 940,
+  "current_probe_sources_headers_notes_and_oracle_hashes_valid": true,
+  "all_functions_have_explicit_dispositions": true,
+  "unexplained_functions": 0,
+  "tracked_working_files_changed_after_baseline": [],
+  "inherited_tracked_diff": "artifacts/inherited-tracked-diff.txt",
+  "canonical_application": "not performed",
+  "full_native_dol_build": "not run; reserved for harness application after independent review"
+}

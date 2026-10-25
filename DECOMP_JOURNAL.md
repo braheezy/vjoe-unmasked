@@ -196,6 +196,30 @@ review and verification workflow.
 **Limits:** This is donor comparison, not integration. Whole translation-unit matches can change when isolated; retain headers and inline context. Relocation-masked candidates do not qualify as matches. Eight library banners agree, but OS/EXI/DVD/GX revisions differ; TWW is not a full SDK replacement. No canonical code, symbols, or compiler pins changed.
 
 
+<!-- finding: 56d9d0baeef8d044e44bd9208e7c146818b6c66bbc00f09e6d2cf5d271c49f7f -->
+## 2026-10-17 — The difficulty menu directly identifies game context byte +0xF1
+
+**Applies to:** GVJE08 event/spawn interpretation using the context pointer at 0x803381B0; independent of compiler matching.
+
+**Finding:** Treat context byte +0xF1 as the difficulty setting rather than an anonymous mode: the handler that displays SELECT DIFFICULTY stores event selection byte +0x92 plus one into that field on confirmation. The common spawn-condition processor branches on this same byte.
+
+**Evidence:** fn_80186AE0 references SELECT DIFFICULTY at 0x8020CB08 through PCs 0x801871C8/0x801871E0. Confirmation PCs 0x80187314..0x80187320 load selection, add one and stb to context+0xF1. fn_8018D1FC at 0x8018D3A4..0x8018D3D8 groups values 1, 2/3 and 0 with condition masks 0x4000, 0x8000 and 0x2000. Original-DOL-checked instructions, complete call/table map and limits: research/regions/unknown_game_or_lib_1_2_0-49a11a06/report.md (difficulty field relationship); generator identification.py.
+
+**Limits:** This identifies the byte responsibility in GVJE08, not original declarations, signedness or all enum labels. The literal @-RATED glyph placeholders do not establish rendered difficulty names. Existing value 0 bypasses a selection path; its complete semantics remain unresolved. Do not transplant this identity to unrelated +0xF1 layouts or change types/compiler/symbols without separate evidence and review.
+
+
+<!-- finding: 4e98dc3efdd044114d6883c38d23139e5d41d6773119393f8a74d9610886a158 -->
+## 2026-10-17 — Character selection identifies game context +0x160 codes
+
+**Applies to:** GVJE08 game-context pointer 0x803381B0; scene/voice/variant interpretation, independent of compiler matching.
+
+**Finding:** The title character selector establishes context byte +0x160 as a character-selection code: JOE=0, SILVIA=6, ALASTOR=8, BLUE=7. The same branches also write +0x15D. Use this direct UI/store relationship when interpreting the earlier scene helpers that branch on 0/6/7/8; their prior generic variant label can now be refined.
+
+**Evidence:** fn_801A0E98 loads labels at 0x8020DA18/1C/24/2C through PCs 0x801A0F64/0FB8/1004/1054 into menu records +0x12C/168/1A4/1E0. Selection +5 is loaded at 0x801A2034 and compared at 0x801A2048/20E4/217C/2210. Code 0 is stored at 0x801A20DC; constants 6/8/7 at 0x801A2174/2208/22A0 reach the shared +0x160 store at 0x801A22AC. All scoped instructions checked against original DOL SHA1 d146bb1d3ee33a3350a5c22117f64b65cd19296d. Durable report and reproducible instruction chain: research/regions/unknown_game_or_lib_1_2_2-32940c5c/report.md and evidence.py (artifacts/character-selection.json).
+
+**Limits:** This recovers four observed menu codes, not a complete enum, original type/name, every transformation/costume value, or the exact role of the parallel +0x15D byte. SUPER has a separate flag path. Keep the literal BLUE spelling; do not infer additional asset/character names or identify an unrelated actor/object +0x160 field by offset alone. This does not authorize canonical renames, type edits, splits or compiler changes.
+
+
 <!-- finding: d6d33c43dce81d1575d671c5555d030ab66c40ac6b4f1b657e0c3ba47b49d087 -->
 ## 2026-10-25 — Labeled allocations identify game-context work-pool pointers
 

@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "tools/decomp_journal.py",
+    "add",
+    "--entry-json",
+    "scratch/unknown/game_or_lib_1_2_2/fn_801A0E98.journal.json"
+  ],
+  "returncode": 0,
+  "stdout": "Added finding to /work/DECOMP_JOURNAL.md\n",
+  "stderr": ""
+}

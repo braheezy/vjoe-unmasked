@@ -1,0 +1,33 @@
+{
+  "unit": "unknown/game_or_lib_1_2_0",
+  "function": "fn_8018E070",
+  "compiler": "prodg",
+  "compiler_version": "3.9.3",
+  "flags": [
+    "-c",
+    "-O3"
+  ],
+  "created_at": "2026-10-17T17:32:50.946644+00:00",
+  "status": "match",
+  "files": {
+    "fn_8018E070.c": "710e16ce40e49c63f558f1f93460727828d0d33d118b4f0a5838c12f32d5cf14",
+    "fn_8018E070.h": "59edf613c52082919379bb14c94a898fffd4d4ee55b31c8072fc8830940b08a4",
+    "fn_8018E070.notes.md": "01752e9673992fb79fdc2d28cdf41d27165ac3109d2fe1dc8299f805b09581e5"
+  },
+  "inputs": {
+    "tools/decomp_function.py": "9002835fb0d2c48bbe6ec05559a37340dac0e4d97f4c6cd7ad4cc792c58bb565",
+    "tools/relink.py": "336ff857dcf6c381c466f0475b778c2a28ecd8dd22a0b6f7047077d4827d5683",
+    "tools/decomp_progress.py": "4ef31aeff1cc56834fbe072c8722e203689854a9499c1dd3abc569159b11a438",
+    "tools/compiler_config.py": "16da608dd25d4d6909f6744a6ad310c2624fb123ffe56fd6fe1a67d9f449c342",
+    "config/GVJE08/compiler.json": "b6789eb8b0b7067c001df99c1b1aa69c885fa0bf3ac45118c9edbe524d936a77",
+    "config/GVJE08/symbols.txt": "96cca8293153118d2873b90223f65eede80cc008542df683462e064cc8e55c9e",
+    "config/GVJE08/symbol_aliases.json": "650c79528524ac8e8ad00f5e4df84382fbdb2226386c2a70deb40c4850e6c658",
+    "build/GVJE08/obj/unknown/game_or_lib_1_2_0.o": "aaca5f5db37c65e2e1a1e559a4e86c55c651590b5ee04f5f59625a32f74f09ab"
+  },
+  "target_sha256": "0c4c0bdf48b12c752fff968f9087422768e787cf1e5be86b0b48b92fea87951f",
+  "expected_size": 188,
+  "actual_size": 188,
+  "mismatched_bytes": 0,
+  "actual_sha256": "0c4c0bdf48b12c752fff968f9087422768e787cf1e5be86b0b48b92fea87951f",
+  "differences": []
+}

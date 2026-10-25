@@ -1,0 +1,22 @@
+{
+  "status": "pass",
+  "validator": "harness.regions.validate_plan",
+  "read_only": true,
+  "functions": 136,
+  "segments": [
+    {
+      "unit": "game/stage_scene_menu_events",
+      "functions": 53,
+      "start": "0x80180030",
+      "end": "0x80188d68",
+      "probe_function": "fn_80185120"
+    },
+    {
+      "unit": "game/stage_event_services",
+      "functions": 83,
+      "start": "0x80188d68",
+      "end": "0x8018f740",
+      "probe_function": "fn_80189D78"
+    }
+  ]
+}

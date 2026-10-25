@@ -1,0 +1,30 @@
+{
+  "compiler": "prodg",
+  "version": "3.9.3",
+  "flags": [
+    "-c",
+    "-O3"
+  ],
+  "tools": [
+    {
+      "path": "build/native-tools/wibo",
+      "sha256": "50ad29513e70e652a7a54f59fa1e9eee3b549d7d830405a6887a13dd511f5943"
+    },
+    {
+      "path": "build/tools/compilers/ProDG/3.9.3/ngccc.exe",
+      "sha256": "78c8cba5bdc4512908425629539b8a3510a8fa464b4ad784cd7b6715e7057c13"
+    },
+    {
+      "path": "build/tools/compilers/ProDG/3.9.3/cc1.exe",
+      "sha256": "f72f09daad839440d8bed38b766e0207fcb8c9eacf0be1ca04e91dc60a91bdba"
+    },
+    {
+      "path": "build/tools/compilers/ProDG/3.9.3/CPP.exe",
+      "sha256": "8dd945d1c4ffabeb116440cce43435782daf9922a9f5c7f159348e1a4a9ba4ea"
+    },
+    {
+      "path": "build/tools/compilers/ProDG/3.9.3/NgcAs.exe",
+      "sha256": "83978d5025899b39a6d532a6e54cb79fcb80838fab756130f8529b29e6048679"
+    }
+  ]
+}

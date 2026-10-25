@@ -1,0 +1,7 @@
+{
+  "status": "added",
+  "canonical_path": "/work/DECOMP_JOURNAL.md",
+  "entry": "journal-entry.json",
+  "helper": "python3 tools/decomp_journal.py add --entry-json scratch/unknown/game_or_lib_1_2_0/identification.journal.json",
+  "scope": "explicitly authorized documentation-only canonical append"
+}

@@ -1,0 +1,7 @@
+{
+  "title": "The difficulty menu directly identifies game context byte +0xF1",
+  "applies_to": "GVJE08 event/spawn interpretation using the context pointer at 0x803381B0; independent of compiler matching.",
+  "finding": "Treat context byte +0xF1 as the difficulty setting rather than an anonymous mode: the handler that displays SELECT DIFFICULTY stores event selection byte +0x92 plus one into that field on confirmation. The common spawn-condition processor branches on this same byte.",
+  "evidence": "fn_80186AE0 references SELECT DIFFICULTY at 0x8020CB08 through PCs 0x801871C8/0x801871E0. Confirmation PCs 0x80187314..0x80187320 load selection, add one and stb to context+0xF1. fn_8018D1FC at 0x8018D3A4..0x8018D3D8 groups values 1, 2/3 and 0 with condition masks 0x4000, 0x8000 and 0x2000. Original-DOL-checked instructions, complete call/table map and limits: research/regions/unknown_game_or_lib_1_2_0-49a11a06/report.md (difficulty field relationship); generator identification.py.",
+  "limits": "This identifies the byte responsibility in GVJE08, not original declarations, signedness or all enum labels. The literal @-RATED glyph placeholders do not establish rendered difficulty names. Existing value 0 bypasses a selection path; its complete semantics remain unresolved. Do not transplant this identity to unrelated +0xF1 layouts or change types/compiler/symbols without separate evidence and review."
+}

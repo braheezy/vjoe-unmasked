@@ -1,0 +1,11 @@
+# Proposed text ownership only; existing data ownership retained.
+# See research/regions/unknown_game_or_lib_1_2_2-32940c5c/report.md.
+
+game/stage_scene_events_116_11c:
+	.text       start:0x80193110 end:0x8019BF80
+
+game/entity_pool_and_core_utilities:
+	.text       start:0x8019BF80 end:0x8019D9AC
+
+game/title_menu_control:
+	.text       start:0x8019D9AC end:0x801A3D84

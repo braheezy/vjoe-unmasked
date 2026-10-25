@@ -1,0 +1,40 @@
+{
+  "unit": "unknown/game_or_lib_1_2_0",
+  "summary": "Propose two reconstructed game C units covering all 136 functions and 63,248 bytes. Four ordinary-C probes match 940 relocated bytes exactly with pinned ProDG 3.9.3 -O3. Report, proposal and text-only split fragment are saved; coverage and read-only harness validation pass. Admission awaits independent review and harness application checks.",
+  "segments": [
+    {
+      "unit": "game/stage_scene_menu_events",
+      "start": "0x80180030",
+      "end": "0x80188D68",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_80185120",
+      "evidence": [
+        "Registry 0x802495CC supplies 23 callback roots; local direct/static-table closure and external status API 0x80185454 account for all 53 functions.",
+        "Large handlers at 0x80180B14, 0x80181C7C and 0x80184250 implement actor, camera and voice state machines.",
+        "Menu handler 0x801858D0 references SAVE/NEXT EPISODE/POWER UP; 0x801871C8 references SELECT DIFFICULTY at 0x8020CB08.",
+        "fn_80185120 matches all 272 bytes; supplemental menu helper fn_801877B0 matches all 264 bytes with ProDG 3.9.3 -c -O3.",
+        "Local event phase fn_80188C68 ends at 0x80188D68; the following helper is referenced by external tables 0x802438D0 and 0x8024558C."
+      ],
+      "reason": "Recommend admission review for 53 procedural scene/menu functions, supported by substantial handler inspection and complementary exact probes. Names and boundary are reconstructed responsibilities. Asset identities, complete shared ABIs and one exploratory function's uninitialized-coordinate semantics remain unresolved."
+    },
+    {
+      "unit": "game/stage_event_services",
+      "start": "0x80188D68",
+      "end": "0x8018F740",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_80189D78",
+      "evidence": [
+        "0x80188D68/0x80188D90/0x80188E78 begin shared scene helpers used by external event controllers.",
+        "fn_80189D78 dispatches 0x208-byte event records through registry 0x802495CC using selector +0x200; all 216 bytes match pinned ProDG C.",
+        "0x8018D1FC processes 12-byte conditions and 8-byte groups through table 0x8020CDD8 and handlers 0x8018CA28/0x8018CB38/0x8018CD04.",
+        "Large handlers 0x8018E65C and 0x8018F10C implement actor contact effects and radial particle emission; supplemental fn_8018E070 matches all 188 bytes.",
+        "Router 0x8018F640 calls 0x8018F740/0x80190690/0x801908C8, demonstrating that the supplied right boundary continues a wider controller."
+      ],
+      "reason": "Recommend admission review for 83 shared event, actor, spawn and effect services. Complete caller/table coverage, procedural gameplay behavior and complementary exact probes support the pinned game C lane. Retain coarse ownership and existing data assignments; resource meanings, complete prototypes and wider controller boundaries require further research."
+    }
+  ]
+}
