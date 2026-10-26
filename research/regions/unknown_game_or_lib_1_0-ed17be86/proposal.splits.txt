@@ -1,0 +1,5 @@
+# Proposed .text ownership only; not applied.
+# See report.md. Retain existing unknown/game_or_lib_1_0 .rodata and all other data ownership.
+# Reconstructed callback-cluster name; original filename is unknown.
+game/stage_scene_events_91_f7:
+	.text       start:0x80161128 end:0x8017B1BC

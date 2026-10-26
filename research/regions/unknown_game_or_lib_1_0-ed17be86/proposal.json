@@ -1,0 +1,24 @@
+{
+  "unit": "unknown/game_or_lib_1_0",
+  "summary": "Prepared report, proposal and text-only split fragment under research/regions/unknown_game_or_lib_1_0-ed17be86/. All 165 functions and 106,644 bytes are accounted for. Four ProDG probes match 964 bytes exactly. Validation passes; application awaits independent review.",
+  "segments": [
+    {
+      "unit": "game/stage_scene_events_91_f7",
+      "start": "0x80161128",
+      "end": "0x8017B1BC",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_80169848",
+      "evidence": [
+        "Registry 0x802495CC supplies 101 scoped callback roots; direct calls and 14 static callback tables reach all 165 functions.",
+        "Dispatcher 0x80189D78 reads selector +0x200 at 0x80189DD0/0x80189DFC and advances records by 0x208 at 0x80189E18.",
+        "Large handlers 0x8016C734, 0x8016F25C, 0x801739A8, 0x80174A58, 0x801768A0 and 0x80179FB0 coordinate actors, presentation, resources and effects through procedural records.",
+        "Pinned ProDG 3.9.3 -c -O3 exact probes: fn_80161938=196 bytes, fn_80169848=284, fn_8016F14C=272 and fn_80179E30=212; zero mismatched relocated bytes.",
+        "Boundary evidence: event91 starts at 0x80161128; eventF7 returns at 0x8017B1B8; independently registered eventF8 starts at 0x8017B1BC.",
+        "Every scoped instruction matches the original DOL. Complete function map, table references, probe sources and validation receipts are preserved in the session directory."
+      ],
+      "reason": "Recommend admission review for this coherent stage actor/environment/presentation callback cluster. The name is reconstructed; exact probes and broader inspection support game C compatibility without proving original filenames or source language. No unexplained remainder remains. Preserve data ownership and symbols; resolve shared ABIs and asset identities during matching. No canonical changes or full builds were performed."
+    }
+  ]
+}
