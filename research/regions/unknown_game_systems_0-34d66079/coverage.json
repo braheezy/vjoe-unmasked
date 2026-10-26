@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "schema": "jsonschema checked",
+  "scope": {
+    "unit": "unknown/game_systems_0",
+    "section": ".text",
+    "start": 2148467188,
+    "end": 2148568144
+  },
+  "functions": 348,
+  "bytes": 100956,
+  "region_linked_sha256": "c642b61285f7d02fddb8f258672590cd36c324d41827449113c61d7474d0c63e",
+  "original_dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "canonical_function_extents_agree": true,
+  "all_scoped_original_assembly_equals_dol": true,
+  "harness_validate_plan": true,
+  "data_ownership_unchanged_in_memory_preview": true,
+  "text_only_fragment": true,
+  "exact_current_probes": 11,
+  "exact_probe_bytes": 1348,
+  "primary_probes": {
+    "game/om_objects": "fn_800F3D74",
+    "game/transform_helpers": "fn_800F89C4",
+    "game/pad_input": "fn_800F9330",
+    "game/player_actions_front": "fn_80102794"
+  },
+  "proposal_sha256": "6a5ae1c4c1f72d63baf88c675f379f94adf164a87f7dcec16620b4f650aebde3",
+  "fragment_sha256": "1014f5974572a9fae4e6930774c39cffeaa8ce23d7e3b366400d2882b3e76406",
+  "full_build_run": false,
+  "ownership_applied": false
+}

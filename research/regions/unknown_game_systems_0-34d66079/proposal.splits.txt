@@ -1,0 +1,15 @@
+# Proposed .text ownership only; no splits applied.
+# See research/regions/unknown_game_systems_0-34d66079/report.md.
+# Retain unknown/game_systems_0 .rodata and all existing data ownership.
+
+game/om_objects:
+	.text       start:0x800F01F4 end:0x800F89C4
+
+game/transform_helpers:
+	.text       start:0x800F89C4 end:0x800F8D34
+
+game/pad_input:
+	.text       start:0x800F8D34 end:0x800F93A4
+
+game/player_actions_front:
+	.text       start:0x800F93A4 end:0x80108C50

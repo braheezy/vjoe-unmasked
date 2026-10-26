@@ -1,0 +1,67 @@
+{
+  "unit": "unknown/game_systems_0",
+  "summary": "Report, complete function map, compiler receipts and text-only proposal saved under research/regions/unknown_game_systems_0-34d66079/. Four reconstructed game C groups cover all 348 functions and 100,956 bytes. Eleven exact pinned ProDG probes total 1,348 bytes. Independent review and harness application remain pending; no splits or compiler settings changed.",
+  "segments": [
+    {
+      "unit": "game/om_objects",
+      "start": "0x800F01F4",
+      "end": "0x800F89C4",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_800F3D74",
+      "evidence": [
+        "OM_WORK +0x08/0x3C, stride 0xA88 at 0x800F46CC..0x800F472C; object registry 0x80225CB0 indexed by byte +0x9A at 0x800F4988..0x800F49A0.",
+        "fn_800F0CD8 exactly matches 88 linked bytes; fn_800F66B4 independently matches 80 bytes with ProDG 3.9.3 -c -O3.",
+        "fn_800F3D74 exactly matches 164 linked bytes: two short-index loops, optional children, bit propagation, alias-sensitive reloads and floating scale stores. OM initialization at 0x800F56A0 spawns and links child objects through 0x800F47C8.",
+        "All 50 indirect sites use fixed global state/type tables; 43 scoped registry roots and shared OM layout support procedural classification. The default animation callback ends at 0x800F89C4, where shared matrix utilities begin. The dormant table at 0x80226234 has no observed consumer; its reachability remains unresolved."
+      ],
+      "reason": "Proposed pinned-lane admission for procedural OM object controllers, spawn, lookup and lifecycle support; large handlers and static registry corroborate exact branch/float and call/state probes. Original source boundaries remain unknown."
+    },
+    {
+      "unit": "game/transform_helpers",
+      "start": "0x800F89C4",
+      "end": "0x800F8D34",
+      "category": "game_c",
+      "confidence": "high",
+      "factory_ready": true,
+      "probe_function": "fn_800F89C4",
+      "evidence": [
+        "0x800F89C4 and 0x800F8A3C exactly match 120 bytes each; 0x800F8AB4 matches 76. Large composer 0x800F8B00 has conditional scale/rotation/translation composition.",
+        "Exact probes use ProDG 3.9.3 -c -O3. The 564-byte composer at 0x800F8B00 uses explicit matrix operations and copies; its return at 0x800F8D30 precedes pad initialization at 0x800F8D34. Collision/rendering callers establish shared utility use."
+      ],
+      "reason": "Procedural game-side transform helpers, separate from their SDK callees. Exact C probes corroborate the observed call and data layouts."
+    },
+    {
+      "unit": "game/pad_input",
+      "start": "0x800F8D34",
+      "end": "0x800F93A4",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_800F9330",
+      "evidence": [
+        "0x800F8D34 exactly matches 72 bytes; 0x800F8D7C reads four 12-byte controller records and generates button edge/repeat state; 0x800F9330 controls port-0 motor state.",
+        "fn_800F9330 exactly matches 116 bytes, including conditional motor control and game-context countdown.",
+        "Both probes use ProDG 3.9.3 -c -O3. Polling writes game input records at 0x8026E940; motor policy ends at 0x800F93A4, where actor animation/resource support begins."
+      ],
+      "reason": "Game input preprocessing and motor policy around external PAD primitives. Two exact C probes and large-handler inspection support proposed pinned-lane admission."
+    },
+    {
+      "unit": "game/player_actions_front",
+      "start": "0x800F93A4",
+      "end": "0x80108C50",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_80102794",
+      "evidence": [
+        "0x8010DF30..0x8010DF68 dispatches through 0x80226908/0x80226998 using actor byte +0x91. Scoped large handlers consume pad globals at 0x8026E940.",
+        "fn_80102794 exactly matches 148 bytes; fn_80105DDC independently matches 104 bytes, including controller masks, float facing selection and action substate transition.",
+        "fn_800FD5D8 independently matches 260 bytes, including a 0x40-byte animation snapshot and replication of 60 records at stride 0x64. Large runners at 0x801003F0, 0x801053C0 and 0x8010836C share procedural state and input layouts.",
+        "All three probes use ProDG 3.9.3 -c -O3. Table index 0x18 pairs scoped selector 0x80108AD4 with external runner 0x80108C50, proving that the supplied end lies inside the continuing bank. Names describe responsibilities, not recovered source files."
+      ],
+      "reason": "Proposed pinned-lane admission for procedural player support and paired action-selector/runner callbacks. Fixed external dispatch tables, large-handler inspection and complementary exact C probes support classification; the right boundary is imposed inside the bank."
+    }
+  ]
+}

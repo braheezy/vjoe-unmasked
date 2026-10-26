@@ -281,8 +281,20 @@ redhot/mvpl_sub:
 	.text       start:0x800E8D88 end:0x800F01F4
 	.rodata     start:0x80202104 end:0x802026B8
 
+# Researched text ownership; see research/regions/unknown_game_systems_0-34d66079/report.md. Data ownership retained.
+game/om_objects:
+	.text       start:0x800F01F4 end:0x800F89C4
+
+game/transform_helpers:
+	.text       start:0x800F89C4 end:0x800F8D34
+
+game/pad_input:
+	.text       start:0x800F8D34 end:0x800F93A4
+
+game/player_actions_front:
+	.text       start:0x800F93A4 end:0x80108C50
+
 unknown/game_systems_0:
-	.text       start:0x800F01F4 end:0x80108C50
 	.rodata     start:0x802026B8 end:0x8020354C
 
 unknown/game_systems_1:
