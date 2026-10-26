@@ -43,4 +43,11 @@ __pycache__/
 
 # Local OS/editor files
 .DS_Store
-*core
+# Crash dumps; do not hide source units such as redhot/main_or_core.
+/core
+/core.[0-9]*
+*.core
+
+# Private LAN runner enrollment, input files, and downloaded exports.
+/runner-local/
+/runner/.env
