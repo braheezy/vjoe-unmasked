@@ -1,0 +1,39 @@
+{
+  "unit": "unknown/pre_main_02_1",
+  "function": "fn_800508F8",
+  "compiler": "prodg",
+  "compiler_version": "3.9.3",
+  "flags": [
+    "-c",
+    "-O3"
+  ],
+  "created_at": "2026-10-25T07:43:09.221609+00:00",
+  "status": "diff",
+  "files": {
+    "fn_800508F8.c": "255d5ec6de01f0684682e7ed96b745777de0a0cbf60fb4d45256c0c97b5d6b4b",
+    "fn_800508F8.h": "199642c90276ea8ffd69344979bf34ed72884bb30d4ef134d9c01a88d56b53e8",
+    "fn_800508F8.notes.md": "b4ce6ca2999d685b19e43f5217d976398a5a2fbb724813fb8eba38c7fcfb326c"
+  },
+  "inputs": {
+    "tools/decomp_function.py": "9002835fb0d2c48bbe6ec05559a37340dac0e4d97f4c6cd7ad4cc792c58bb565",
+    "tools/relink.py": "336ff857dcf6c381c466f0475b778c2a28ecd8dd22a0b6f7047077d4827d5683",
+    "tools/decomp_progress.py": "4ef31aeff1cc56834fbe072c8722e203689854a9499c1dd3abc569159b11a438",
+    "tools/compiler_config.py": "16da608dd25d4d6909f6744a6ad310c2624fb123ffe56fd6fe1a67d9f449c342",
+    "config/GVJE08/compiler.json": "b6789eb8b0b7067c001df99c1b1aa69c885fa0bf3ac45118c9edbe524d936a77",
+    "config/GVJE08/symbols.txt": "96cca8293153118d2873b90223f65eede80cc008542df683462e064cc8e55c9e",
+    "config/GVJE08/symbol_aliases.json": "650c79528524ac8e8ad00f5e4df84382fbdb2226386c2a70deb40c4850e6c658",
+    "build/GVJE08/obj/unknown/pre_main_02_1.o": "1872e47225d9e7461f6c61ff04b702f6540010f91297118f2ff548af75c3de01"
+  },
+  "target_sha256": "da4f87e5ace2abd225ac4f5ee24dd530d860d7c7abf3d747ccac8a7066aa5948",
+  "expected_size": 100,
+  "actual_size": 104,
+  "mismatched_bytes": 36,
+  "actual_sha256": "ce458d8e8bbece9d51778ef97c88dfae5e3bddd25c9f0e76c49186b5eb8772d7",
+  "current_source_hashes": {
+    "fn_800508F8.c": "255d5ec6de01f0684682e7ed96b745777de0a0cbf60fb4d45256c0c97b5d6b4b",
+    "fn_800508F8.h": "0512e389c7d1744de525562fdd5e983659f27cc3a2f245fe906b0bef578eb827",
+    "fn_800508F8.notes.md": "b4ce6ca2999d685b19e43f5217d976398a5a2fbb724813fb8eba38c7fcfb326c"
+  },
+  "current_inputs_not_rechecked_after_declaration_audit": true,
+  "admission_evidence": false
+}

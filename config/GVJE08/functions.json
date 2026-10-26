@@ -5751,5 +5751,225 @@
         "version": "3.9.3"
       }
     }
+  },
+  "game/actor_controller_0d_tail": {
+    "functions": {
+      "fn_800508F4": {
+        "source": "src/game/actor_controller_0d_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80050B58": {
+        "source": "src/game/actor_controller_0d_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80051880": {
+        "source": "src/game/actor_controller_0d_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80051884": {
+        "source": "src/game/actor_controller_0d_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80051888": {
+        "source": "src/game/actor_controller_0d_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80050B5C": {
+        "source": "src/game/actor_controller_0d_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80050B94": {
+        "source": "src/game/actor_controller_0d_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
+  "game/actor_controller_0e_52": {
+    "functions": {
+      "fn_80051988": {
+        "source": "src/game/actor_controller_0e_52.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80051CC4": {
+        "source": "src/game/actor_controller_0e_52.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80051CD8": {
+        "source": "src/game/actor_controller_0e_52.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80051CDC": {
+        "source": "src/game/actor_controller_0e_52.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80051CE0": {
+        "source": "src/game/actor_controller_0e_52.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80051CC8": {
+        "source": "src/game/actor_controller_0e_52.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
+  "game/actor_controllers_10_13_and_1f": {
+    "functions": {
+      "fn_80056350": {
+        "source": "src/game/actor_controllers_10_13_and_1f.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80056354": {
+        "source": "src/game/actor_controllers_10_13_and_1f.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800577A4": {
+        "source": "src/game/actor_controllers_10_13_and_1f.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800577A8": {
+        "source": "src/game/actor_controllers_10_13_and_1f.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800578FC": {
+        "source": "src/game/actor_controllers_10_13_and_1f.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8005874C": {
+        "source": "src/game/actor_controllers_10_13_and_1f.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80058750": {
+        "source": "src/game/actor_controllers_10_13_and_1f.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80058754": {
+        "source": "src/game/actor_controllers_10_13_and_1f.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80059ECC": {
+        "source": "src/game/actor_controllers_10_13_and_1f.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80059ED0": {
+        "source": "src/game/actor_controllers_10_13_and_1f.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80059ED4": {
+        "source": "src/game/actor_controllers_10_13_and_1f.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80056358": {
+        "source": "src/game/actor_controllers_10_13_and_1f.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800577AC": {
+        "source": "src/game/actor_controllers_10_13_and_1f.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800536E0": {
+        "source": "src/game/actor_controllers_10_13_and_1f.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80055E54": {
+        "source": "src/game/actor_controllers_10_13_and_1f.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800557A8": {
+        "source": "src/game/actor_controllers_10_13_and_1f.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80056DB0": {
+        "source": "src/game/actor_controllers_10_13_and_1f.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80056984": {
+        "source": "src/game/actor_controllers_10_13_and_1f.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80057990": {
+        "source": "src/game/actor_controllers_10_13_and_1f.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80058C04": {
+        "source": "src/game/actor_controllers_10_13_and_1f.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
+  "game/actor_common_actions_31_37_support": {
+    "functions": {
+      "fn_8005D0CC": {
+        "source": "src/game/actor_common_actions_31_37_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
+  "game/actor_controller_15_front": {
+    "functions": {
+      "fn_8005FBE0": {
+        "source": "src/game/actor_controller_15_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80060088": {
+        "source": "src/game/actor_controller_15_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8006008C": {
+        "source": "src/game/actor_controller_15_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80060090": {
+        "source": "src/game/actor_controller_15_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8005DBC0": {
+        "source": "src/game/actor_controller_15_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8005FBE4": {
+        "source": "src/game/actor_controller_15_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
   }
 }

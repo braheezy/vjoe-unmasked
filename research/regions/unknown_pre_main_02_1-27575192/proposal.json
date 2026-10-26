@@ -1,0 +1,96 @@
+{
+  "unit": "unknown/pre_main_02_1",
+  "summary": "Saved report.md, proposal.json and proposal.splits.txt under research/regions/unknown_pre_main_02_1-27575192/. Six groups exactly cover 142 functions and 67,324 bytes. Eleven ProDG 3.9.3 -O3 probes match 1,940 bytes exactly. Coverage, probe hashes and read-only harness validation passed. Independent admission review remains required; no canonical changes or full builds.",
+  "segments": [
+    {
+      "unit": "game/actor_controller_0d_tail",
+      "start": "0x8004F998",
+      "end": "0x80051930",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_80051270",
+      "evidence": [
+        "0x80051270: complete 248-byte timer/input/position-shake handler matches ProDG 3.9.3 -c -O3 exactly; supporting 0x800518BC matches 116 bytes.",
+        "Registry 0x8021D030 and arrays 0x80217118/138/17C/19C connect these functions to the preceding selector-0D controller.",
+        "Large handlers 0x8004F998 (2320 bytes) and 0x80051368 (1304 bytes) implement staged actor contact, movement and model-dependent effects. Earlier response calls final helper 0x800518BC at 0x8004DBB4."
+      ],
+      "reason": "19 procedural actor functions support game C admission review. The reconstructed tail name preserves continuity with existing earlier code. Recover complete contact/model/projectile interfaces and assets while preserving shared dependencies and history."
+    },
+    {
+      "unit": "game/actor_controller_0e_52",
+      "start": "0x80051930",
+      "end": "0x80051CE4",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_80051930",
+      "evidence": [
+        "0x80051930: exact 88-byte ProDG 3.9.3 -c -O3 state-dispatch and removal-gate probe.",
+        "Registry pairs 0x8021D038/0x8021D258 share update 0x80051930 and response 0x80051988; static major array 0x80217720 is consumed at 0x8005195C.",
+        "0x800519CC (760 bytes) follows parent +0x250, updates scale/rotation, handles parent state and context input, and marks removal when the parent disappears or becomes terminal."
+      ],
+      "reason": "Nine functions form a registered procedural linked-actor controller. Selector aliases are observed; original filename and actor identity remain unresolved. Audit parent lifetime, field types and input meanings during matching."
+    },
+    {
+      "unit": "game/actor_common_actions_17_19_38",
+      "start": "0x80051CE4",
+      "end": "0x80053160",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_800526C4",
+      "evidence": [
+        "0x800526C4: complete 484-byte staged animation/motion/ground-transition handler matches ProDG 3.9.3 -c -O3 exactly.",
+        "Common array 0x8021405C entries 17/18/19/38, decimal, point to 0x80051CE4/0x800526C4/0x800528A8/0x80052DE0; actual consumer 0x8000D700 indexes actor +0x91.",
+        "Large handlers 0x80051CE4 (2528 bytes), 0x800528A8 (956) and 0x80052DE0 (896) implement staged contact, airborne motion, effects and transformed projectile placement through helper 0x80052C64."
+      ],
+      "reason": "Five common action/support functions support C admission review independently of adjacent registry controllers. Action indices are decimal and noncontiguous. Recover contact records, spawn interfaces and assets; no original filename is claimed."
+    },
+    {
+      "unit": "game/actor_controllers_10_13_and_1f",
+      "start": "0x80053160",
+      "end": "0x80059ED8",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_800585F4",
+      "evidence": [
+        "Each constituent family has exact ProDG 3.9.3 -c -O3 evidence: 0x80056378 (108 bytes, 10/1F), 0x800574E8 (108, 11), 0x800585F4 (168, 12), 0x80059CA4 (96, 13).",
+        "Registry slots 0x8021D048/0x8021D0C0, 0x8021D050, 0x8021D058 and 0x8021D060 identify four controller families with static major arrays 0x8021773C/0x802178B8/0x802179A0/0x80217AB0.",
+        "Inspected large bodies 0x80054B8C (1872 bytes), 0x80056578 (840), 0x80057A4C (1020) and 0x800593B4 (1072) use direct actor layouts and staged motion/contact/effect operations."
+      ],
+      "reason": "72 procedural actor functions support one deliberately coarse game C group. Names describe registry responsibilities, not a recovered translation unit. Preserve per-family interfaces; recover complete contact/effect/spawn types and assets before finer splits."
+    },
+    {
+      "unit": "game/actor_common_actions_31_37_support",
+      "start": "0x80059ED8",
+      "end": "0x8005D778",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8005D4C4",
+      "evidence": [
+        "0x8005D4C4: exact 160-byte ProDG 3.9.3 -c -O3 squared-distance/input/facing predicate; supporting flag-mode helper 0x8005D564 matches 144 bytes.",
+        "Common array 0x8021405C identifies decimal actions 31/32/33/34/36/37. Substage array 0x80217BE0, consumed at 0x8005BA14, connects nine preceding local handlers to action 31.",
+        "Large actions 0x8005BA48 (3008 bytes) and 0x8005C608 (1828) combine contact, movement, effects and state decisions. Shared five-actor helper 0x8005D5F4 has an external caller at 0x8009696C."
+      ],
+      "reason": "19 common combat/motion action and support functions support C admission review. Action 35 remains external at 0x800800A8. The shared spawner's original ownership is unresolved. Recover mixed-register callback ABI, terrain/contact records and spawn interfaces."
+    },
+    {
+      "unit": "game/actor_controller_15_front",
+      "start": "0x8005D778",
+      "end": "0x80060094",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8005E190",
+      "evidence": [
+        "0x8005E190: complete 220-byte staged frame-scaled movement and speed-threshold transition handler matches ProDG 3.9.3 -c -O3 exactly.",
+        "Registry pair 0x8021D070 identifies update/response 0x8005D778/0x8005D8F8. Arrays 0x80217E80/0x80217E9C/0x80217EB8 are consumed at 0x8005D878/0x8005DBE4/0x8005FC08.",
+        "Large handlers 0x8005EC40 (2204 bytes) and 0x8005F4DC (1796) implement staged transforms/effects/movement. Final handler 0x8005FCF0 calls excluded selector-15 support helper 0x80060094 at 0x8005FD8C."
+      ],
+      "reason": "18 procedural actor functions support C admission review as an explicitly partial front. Preserve the next-container helper dependency and existing data ownership. Recover matrix/vector, contact, audio and spawn interfaces; do not extend beyond the supplied end."
+    }
+  ]
+}

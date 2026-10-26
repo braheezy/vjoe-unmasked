@@ -561,3 +561,5 @@ both callers, with exact checks covering the registered audio functions.
 - Region preparation session: [unknown_game_or_lib_0_1_0-cec1742f](research/regions/unknown_game_or_lib_0_1_0-cec1742f/report.md).
 
 - Region preparation session: [unknown_pre_main_07-cd8a8618](research/regions/unknown_pre_main_07-cd8a8618/report.md).
+
+- Region preparation session: [unknown_pre_main_02_1-27575192](research/regions/unknown_pre_main_02_1-27575192/report.md).

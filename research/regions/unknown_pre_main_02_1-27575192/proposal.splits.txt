@@ -1,0 +1,21 @@
+# Proposed .text ownership only. All existing data ownership is retained.
+# See research/regions/unknown_pre_main_02_1-27575192/report.md
+
+game/actor_controller_0d_tail:
+	.text       start:0x8004F998 end:0x80051930
+
+game/actor_controller_0e_52:
+	.text       start:0x80051930 end:0x80051CE4
+
+game/actor_common_actions_17_19_38:
+	.text       start:0x80051CE4 end:0x80053160
+
+game/actor_controllers_10_13_and_1f:
+	.text       start:0x80053160 end:0x80059ED8
+
+game/actor_common_actions_31_37_support:
+	.text       start:0x80059ED8 end:0x8005D778
+
+game/actor_controller_15_front:
+	.text       start:0x8005D778 end:0x80060094
+
