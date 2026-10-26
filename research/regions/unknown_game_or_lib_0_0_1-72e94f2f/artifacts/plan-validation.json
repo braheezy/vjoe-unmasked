@@ -1,0 +1,71 @@
+{
+  "status": "pass",
+  "schema": "harness/schemas/region-result.json",
+  "official_validate_plan": "pass",
+  "functions": 172,
+  "bytes": 74764,
+  "exact_original_dol_coverage": true,
+  "dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "segments": [
+    {
+      "unit": "game/stage_audio_controls_tail",
+      "start": "0x80129E1C",
+      "end": "0x8012A98C",
+      "functions": 24,
+      "bytes": 2928,
+      "factory_ready": true
+    },
+    {
+      "unit": "game/stage_scene_events_001_026",
+      "start": "0x8012A98C",
+      "end": "0x8013C228",
+      "functions": 148,
+      "bytes": 71836,
+      "factory_ready": true
+    }
+  ],
+  "unique_new_units": true,
+  "text_only": true,
+  "compiler_pin_unchanged": true,
+  "exact_probes": [
+    {
+      "function": "fn_8012A688",
+      "bytes": 136,
+      "exact": true,
+      "experiment": "scratch/unknown/game_or_lib_0_0_1/fn_8012A688/experiments/aa2c2e3f7fe8425893a3b356a31089b2/result.json"
+    },
+    {
+      "function": "fn_8012A898",
+      "bytes": 244,
+      "exact": true,
+      "experiment": "scratch/unknown/game_or_lib_0_0_1/fn_8012A898/experiments/358629e8ea554fe5adf96b49e2574a72/result.json"
+    },
+    {
+      "function": "fn_8012DB98",
+      "bytes": 236,
+      "exact": true,
+      "experiment": "scratch/unknown/game_or_lib_0_0_1/fn_8012DB98/experiments/b03a51081cf7484b80046eb72ebe0cd7/result.json"
+    },
+    {
+      "function": "fn_8013A550",
+      "bytes": 104,
+      "exact": true,
+      "experiment": "scratch/unknown/game_or_lib_0_0_1/fn_8013A550/experiments/0bcae5d5ce8a4a6b83363339116f0b9e/result.json"
+    },
+    {
+      "function": "fn_8013B644",
+      "bytes": 128,
+      "exact": true,
+      "experiment": "scratch/unknown/game_or_lib_0_0_1/fn_8013B644/experiments/e1fabcd31c35459985119c6df1ffe78c/result.json"
+    }
+  ],
+  "total_exact_probe_bytes": 848,
+  "probe_sources_headers_notes_and_oracle_inputs_preserved": true,
+  "related_bodies_validated": 624,
+  "saved_assembly_files_validated": 799,
+  "event_bank_functions_associated_once": 148,
+  "global_dispatch_sites_explained": 27,
+  "tracked_files_unchanged_since_snapshot": 4640,
+  "full_native_build": "Not run; independent harness review/application owns full DOL checks",
+  "applied": false
+}

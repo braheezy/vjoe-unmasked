@@ -1,0 +1,7 @@
+# Proposed text ownership only; see report.md. Existing data ownership remains unchanged.
+game/stage_audio_controls_tail:
+	.text       start:0x80129E1C end:0x8012A98C
+
+game/stage_scene_events_001_026:
+	.text       start:0x8012A98C end:0x8013C228
+

@@ -350,8 +350,14 @@ game/stage_audio_controls_front:
 unknown/game_or_lib_0_0_0:
 	.rodata     start:0x802054C0 end:0x802064F0
 
+# Researched text ownership; see research/regions/unknown_game_or_lib_0_0_1-72e94f2f/report.md. Data ownership retained.
+game/stage_audio_controls_tail:
+	.text       start:0x80129E1C end:0x8012A98C
+
+game/stage_scene_events_001_026:
+	.text       start:0x8012A98C end:0x8013C228
+
 unknown/game_or_lib_0_0_1:
-	.text       start:0x80129E1C end:0x8013C228
 	.rodata     start:0x802064F0 end:0x80207E00
 
 unknown/game_or_lib_0_1_rodata:

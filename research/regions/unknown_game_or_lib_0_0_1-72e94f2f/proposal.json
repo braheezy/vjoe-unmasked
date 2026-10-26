@@ -1,0 +1,38 @@
+{
+  "unit": "unknown/game_or_lib_0_0_1",
+  "summary": "Saved report.md, proposal.json and proposal.splits.txt under research/regions/unknown_game_or_lib_0_0_1-72e94f2f/. Two proposed game C groups cover all 172 functions and 74,764 bytes. Five exact ProDG probes total 848 bytes. Coverage, receipts and official proposal validation passed. Independent review and harness application remain pending.",
+  "segments": [
+    {
+      "unit": "game/stage_audio_controls_tail",
+      "start": "0x80129E1C",
+      "end": "0x8012A98C",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8012A898",
+      "evidence": [
+        "0x8012A0E4 references bgm/stage0?.sbb at 0x80206510; 0x8012A368 references voice/st0?_xa.sbb at 0x80206520. Both substitute game-specific path fields and control stream handles.",
+        "fn_8012A898 exactly matches 244 linked bytes with ProDG 3.9.3 -c -O3, covering XZ/XYZ distance selection, floating calls, range scaling and piecewise attenuation. fn_8012A688 independently matches 136 bytes.",
+        "632-byte fn_80129E1C implements actor/listener positional sound. Across 24 functions, all 21 LR-saving entries use stwu/mflr; no indirect dispatch occurs.",
+        "The attenuation helper ends at 0x8012A98C, where independently registered event 0x01 begins through registry slot 0x802495D0."
+      ],
+      "reason": "Game audio controls with complementary exact numeric/control probes and supporting procedural evidence qualify for proposed pinned-lane admission. The reconstructed tail name acknowledges continuation from the neighboring audio front. Original filename and historical compiler release remain unresolved."
+    },
+    {
+      "unit": "game/stage_scene_events_001_026",
+      "start": "0x8012A98C",
+      "end": "0x8013C228",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8012DB98",
+      "evidence": [
+        "Registry 0x802495CC identifies 38 scoped roots for selectors 0x01..0x26. Calls, fixed tables and an explicit function-address association account for all 148 event-bank functions.",
+        "fn_8012DB98 exactly matches 236 linked bytes with ProDG 3.9.3 -c -O3. Supplementary exact probes are fn_8013A550, 104 bytes, and fn_8013B644, 128 bytes.",
+        "Large handlers at 0x8012AF20, 0x8012F444, 0x80131090, 0x80136510 and 0x801399C8 coordinate actors, camera, resources, audio and effects. All 27 indirect sites resolve through fixed global tables; no instance virtual dispatch was observed.",
+        "Event 0x21 uses noncontiguous actor callbacks through 0x8013C030, supporting one coarse bank. Final fn_8013C06C is event 0x26 at registry slot 0x80249664; 0x8013C228 begins event 0x27 outside scope."
+      ],
+      "reason": "Procedural gameplay scene/event bank supported by complete family mapping, large-handler inspection and complementary exact C probes. Proposed for pinned-lane admission. Names are reconstructed responsibilities; scene identities, original source boundaries and complete layouts remain unresolved. Data ownership is unchanged."
+    }
+  ]
+}
