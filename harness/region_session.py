@@ -50,12 +50,19 @@ def execute(root,record):
     slug=options['unit'].replace('/','_')+'-'+run_id[:8]
     summary=dict(final_check='research only',new_functions=0,new_units=[],unprepared_functions=0)
     stage_name='starting'
+    stage_started=time.monotonic()
+    stage_seconds={}
     plan=None
 
     def stage(name,**fields):
-        nonlocal stage_name
+        nonlocal stage_name, stage_started
+        now=time.monotonic()
+        stage_seconds[stage_name]=stage_seconds.get(stage_name,0.0)+now-stage_started
+        stage_started=now
         stage_name=name
-        atomic_json(directory/'pipeline.json',dict(stage=name,updated_at=utc_now(),**fields))
+        summary['timings_seconds']={k:round(v,3) for k,v in stage_seconds.items()}
+        atomic_json(directory/'pipeline.json',dict(stage=name,updated_at=utc_now(),
+                    timings_seconds=summary['timings_seconds'],**fields))
         print(f'Region preparation · {options["unit"]} · {name}',flush=True)
 
     def stopped():
@@ -159,6 +166,7 @@ def execute(root,record):
         if stopped():
             return 0
         stage('waiting to prepare factory units')
+        atomic_json(directory/'region-ready.json', dict(pid=os.getpid(), ready_at=utc_now()))
         while not stop.exists():
             try:
                 with coordinator_lock(root),source_lock(root):
@@ -196,6 +204,7 @@ def execute(root,record):
         print(f'Region preparation failed: {error}',flush=True)
         return 1
     finally:
+        (directory/'region-ready.json').unlink(missing_ok=True)
         stage('finished',new_functions=summary['new_functions'],new_units=summary['new_units'])
         print(json.dumps(summary,indent=2),flush=True)
 

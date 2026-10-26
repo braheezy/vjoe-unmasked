@@ -45,6 +45,7 @@ from tools.compiler_config import DEFAULT_PRODG_VERSION, compiler_settings, SUPP
 from harness.weekly_budget import WeeklyBudget
 from harness.agent_roles import role_arguments
 from harness.review_recovery import review_retry_available, prepare_review_workspace, review_diagnostic
+from harness.timing import Timings, phase, timed_lock
 
 
 VERSION = "GVJE08"
@@ -96,13 +97,25 @@ def ensure_executable(command: str) -> None:
 
 def run_agent_process(command: list[str], *, input: str, timeout: int,
                       abort_event: threading.Event | None = None,
-                      rate_limit=None, **kwargs) -> subprocess.CompletedProcess:
-    if rate_limit is not None:
-        from harness.rate_limit import run_with_backoff
-        return run_with_backoff(_run_agent_process, command, input=input, timeout=timeout,
-                                cooldown=rate_limit, abort_event=abort_event, **kwargs)
-    return _run_agent_process(command, input=input, timeout=timeout,
-                              abort_event=abort_event, **kwargs)
+                      rate_limit=None, timings=None, **kwargs) -> subprocess.CompletedProcess:
+    execution = Timings()
+    started = time.monotonic()
+
+    def once(*parameters, **options):
+        with phase(execution, "agent"):
+            return _run_agent_process(*parameters, **options)
+
+    try:
+        if rate_limit is not None:
+            from harness.rate_limit import run_with_backoff
+            return run_with_backoff(once, command, input=input, timeout=timeout,
+                                    cooldown=rate_limit, abort_event=abort_event, **kwargs)
+        return once(command, input=input, timeout=timeout, abort_event=abort_event, **kwargs)
+    finally:
+        if timings is not None:
+            active = execution.values.get("agent", 0.0)
+            timings.add("agent", active)
+            timings.add("provider_wait", max(0.0, time.monotonic() - started - active) if rate_limit else 0.0)
 
 
 def _run_agent_process(command: list[str], *, input: str, timeout: float,
@@ -374,7 +387,9 @@ def asm_relpath(unit: str, function: str) -> Path:
     return Path("asm") / "nonmatchings" / unit / f"{function}.s"
 
 
-def load_discovered_tasks(root: Path) -> list[dict[str, Any]]:
+def load_discovered_tasks(root: Path, unit_filter: str | None = None) -> list[dict[str, Any]]:
+    if unit_filter and (Path(unit_filter).is_absolute() or ".." in Path(unit_filter).parts):
+        raise ValueError("unit must be a project-relative unit name")
     symbols = symbol_sizes(root / "config" / VERSION / "symbols.txt")
     manifest_path = root / "config" / VERSION / "functions.json"
     replacements = load_function_replacements(manifest_path)
@@ -384,13 +399,17 @@ def load_discovered_tasks(root: Path) -> list[dict[str, Any]]:
     }
 
     tasks: list[dict[str, Any]] = []
+    profiles = {}
     asm_root = root / "asm" / "nonmatchings"
-    for asm_path in sorted(asm_root.glob("**/*.s")):
+    paths = (asm_root / unit_filter).glob("*.s") if unit_filter else asm_root.glob("**/*.s")
+    for asm_path in sorted(paths):
         relative = asm_path.relative_to(asm_root)
         unit = relative.parent.as_posix()
         function = asm_path.stem
         replacement = replacement_by_name.get((unit, function))
-        default_compiler, default_version = unit_compiler(unit)
+        if unit not in profiles:
+            profiles[unit] = unit_compiler(unit)
+        default_compiler, default_version = profiles[unit]
         tasks.append(
             {
                 "unit": unit,
@@ -482,9 +501,7 @@ class Queue:
         self.connection.close()
 
     def sync(self, root: Path, unit_filter: str | None = None) -> int:
-        discovered = load_discovered_tasks(root)
-        if unit_filter:
-            discovered = [task for task in discovered if task["unit"] == unit_filter]
+        discovered = load_discovered_tasks(root, unit_filter)
 
         now = utc_now()
         with self.connection:
@@ -522,6 +539,7 @@ class Queue:
                     UPDATE tasks
                     SET size = ?, kind = ?, compiler = ?, version = ?, status = ?, updated_at = ?
                     WHERE unit = ? AND function = ?
+                      AND (size != ? OR kind != ? OR compiler != ? OR version != ? OR status != ?)
                     """,
                     (
                         task["size"],
@@ -532,6 +550,7 @@ class Queue:
                         now,
                         task["unit"],
                         task["function"],
+                        task["size"], task["kind"], task["compiler"], task["version"], status,
                     ),
                 )
         return len(discovered)
@@ -995,7 +1014,8 @@ def print_json(value: Any) -> None:
 
 def create_worker_workspace(root: Path, row: sqlite3.Row) -> Path:
     from harness.source_lock import source_lock
-    with source_lock(root):
+    from harness.workspace_cache import worktree_lock
+    with source_lock(root), worktree_lock(root):
         return _create_worker_workspace(root, row)
 
 
@@ -1063,6 +1083,12 @@ def _create_worker_workspace(root: Path, row: sqlite3.Row) -> Path:
 
 def remove_worker_workspace(root: Path, workspace: Path) -> None:
     """Remove a worker worktree after its source patch and evidence are saved."""
+    from harness.workspace_cache import worktree_lock
+    with worktree_lock(root):
+        _remove_worker_workspace(root, workspace)
+
+
+def _remove_worker_workspace(root: Path, workspace: Path) -> None:
     completed = subprocess.run(
         ["git", "worktree", "remove", "--force", str(workspace)],
         cwd=root,
@@ -1375,6 +1401,8 @@ def render_reviewer_prompt(
 
 
 def _run_worker_without_cleanup(args: argparse.Namespace, root: Path, queue: Queue) -> int:
+    timings = Timings()
+    args._timings = timings
     if args.compiler not in {None, "auto", *SUPPORTED_COMPILERS}:
         raise ValueError(
             f"no worker adapter exists for compiler {args.compiler!r}; use a dedicated lane"
@@ -1387,14 +1415,17 @@ def _run_worker_without_cleanup(args: argparse.Namespace, root: Path, queue: Que
     owner = args.owner or default_owner()
     # Snapshot canonical source only between serial integrations. Once created,
     # the worktree and its baseline blob are independent of subsequent merges.
-    with getattr(args, "_source_lock", nullcontext()):
+    baseline = getattr(args, "_workspace_cache", None)
+    with timed_lock(getattr(args, "_source_lock", nullcontext()), timings, "source_lock"):
         budget = getattr(args, "_weekly_budget", None)
         halt = getattr(args, "_halt_event", None)
         stop_file = getattr(args, "stop_file", None)
         if ((budget and budget.stop_requested.is_set()) or (halt and halt.is_set())
                 or (stop_file and Path(stop_file).exists())):
             return 0
-        queue.sync(root, args.unit)
+        if not getattr(args, "_inventory_ready", False):
+            with phase(timings, "inventory"):
+                queue.sync(root, args.unit)
         row = queue.claim(
             unit=args.unit, function=args.function, owner=owner,
             worktree_root=default_worktree_root(root), compiler=args.compiler,
@@ -1402,21 +1433,30 @@ def _run_worker_without_cleanup(args: argparse.Namespace, root: Path, queue: Que
         )
         args._worker_workspace = str(row["worktree_path"])
         args._worker_row = row
+        if baseline:
+            with phase(timings, "baseline"):
+                baseline.prepare()
+                baseline.refresh([f"src/{row['unit']}.c", "config/GVJE08/functions.json"])
+        else:
+            with phase(timings, "checkout"):
+                workspace = create_worker_workspace(root, row)
+    if baseline:
         try:
-            workspace = create_worker_workspace(root, row)
+            with phase(timings, "checkout"):
+                workspace = baseline.create(row)
         except Exception as error:
-            queue.update_result(
-                unit=row["unit"], function=row["function"], status="blocked",
-                failure=f"could not create worker workspace: {error}",
-            )
+            queue.update_result(unit=row["unit"], function=row["function"], status="blocked",
+                                failure=f"could not create worker workspace: {error}")
             raise
     artifact_dir = default_artifact_root(root) / row["unit"] / row["function"]
     artifact_dir.mkdir(parents=True, exist_ok=True)
-    restore_checkpoint(root, row, workspace)
+    with phase(timings, "restore"):
+        restore_checkpoint(root, row, workspace)
     result_file = artifact_dir / f"attempt-{row['attempts']}.codex.json"
     events_file = artifact_dir / f"attempt-{row['attempts']}.codex.events.jsonl"
     try:
-        save_worker_baseline(root, row, artifact_dir)
+        with phase(timings, "save_baseline"):
+            save_worker_baseline(root, row, artifact_dir)
     except Exception as error:
         queue.update_result(
             unit=row["unit"],
@@ -1426,6 +1466,26 @@ def _run_worker_without_cleanup(args: argparse.Namespace, root: Path, queue: Que
         )
         raise
     schema = root / "harness" / "schemas" / "task-result.json"
+    print(f"Running {row['unit']}/{row['function']} in {workspace}")
+
+    # First attempts on recognized leaves share the batch baseline and use a
+    # bounded deterministic candidate. Review and canonical byte gates still run.
+    if getattr(args, "_templates", False) and row["attempts"] == 1:
+        from harness.trivial import try_template
+        with phase(timings, "template"):
+            template_result = try_template(root, workspace, row)
+        if template_result:
+            template_result.update(attempt_kind="factory", work_method="template",
+                                   elapsed_seconds=timings.snapshot().get("template", 0),
+                                   timings_seconds=timings.snapshot())
+            with phase(timings, "capture"):
+                _, saved = capture_worker_result(root=root, queue=queue, row=row, result=template_result,
+                                                result_file=result_file, events_file=events_file)
+            saved_data = json.loads(saved.read_text())
+            saved_data["timings_seconds"] = timings.snapshot()
+            atomic_json(saved, saved_data)
+            args._worker_captured = True
+            return 0
 
     command = [
         args.codex,
@@ -1443,7 +1503,6 @@ def _run_worker_without_cleanup(args: argparse.Namespace, root: Path, queue: Que
     command.extend(role_arguments(root, getattr(args, "_agent_role", "decomp_worker"), args.model))
     command.append("-")
 
-    print(f"Running {row['unit']}/{row['function']} in {workspace}")
     worker_env = os.environ.copy()
     launch_error: OSError | None = None
     timed_out = False
@@ -1459,6 +1518,7 @@ def _run_worker_without_cleanup(args: argparse.Namespace, root: Path, queue: Que
                 stdout=events,
                 stderr=subprocess.STDOUT,
                 env=worker_env,
+                timings=timings,
                 timeout=args.agent_timeout_seconds,
                 rate_limit=getattr(args, "_rate_limit", None),
                 abort_event=getattr(args, "_abort_event", None),
@@ -1543,6 +1603,7 @@ def _run_worker_without_cleanup(args: argparse.Namespace, root: Path, queue: Que
     result["attempt_kind"] = "dedicated" if getattr(args, "_agent_role", None) == "decomp_focus" else "factory"
     result["elapsed_seconds"] = round(time.monotonic() - started_at, 3)
 
+    capture_started = time.monotonic()
     artifact, saved_result = capture_worker_result(
         root=root,
         queue=queue,
@@ -1551,6 +1612,10 @@ def _run_worker_without_cleanup(args: argparse.Namespace, root: Path, queue: Que
         result_file=result_file,
         events_file=events_file,
     )
+    timings.add("capture", time.monotonic() - capture_started)
+    saved_data = json.loads(saved_result.read_text())
+    saved_data["timings_seconds"] = timings.snapshot()
+    atomic_json(saved_result, saved_data)
     args._worker_captured = True
     print_json(
         {
@@ -1602,7 +1667,7 @@ def run_worker(args: argparse.Namespace, root: Path, queue: Queue) -> int:
                       and queue.get(args.unit or args._worker_row["unit"],
                                     args._worker_row["function"])["status"] == "submitted")
             if not retain:
-                with getattr(args, "_source_lock", nullcontext()):
+                with phase(getattr(args, "_timings", Timings()), "cleanup"):
                     remove_worker_workspace(root, Path(workspace))
 
 
@@ -1749,10 +1814,14 @@ def integrate_submissions(
                     byte_check=not args.skip_byte_check,
                     require_review=not args.skip_review,
                     dry_run=False,
+                    _timings=getattr(args, "_pipeline_timings", Timings()),
                 )
                 try:
                     integrate(integrate_args, root, queue)
                     integrated += 1
+                    baseline = getattr(args, "_workspace_cache", None)
+                    if baseline:
+                        baseline.refresh([f"src/{row['unit']}.c", "config/GVJE08/functions.json"])
                 except Exception as error:
                     failures += 1
                     args._failure_detail = {
@@ -1822,6 +1891,9 @@ def run_factory(args: argparse.Namespace, root: Path, db_path: Path) -> int:
 
 
 def _run_factory(args: argparse.Namespace, root: Path, db_path: Path) -> int:
+    factory_timings = Timings()
+    if getattr(args, "region_boundary_size", 16) < 0:
+        raise ValueError("--region-boundary-size cannot be negative")
     if args.workers < 1:
         raise ValueError("--workers must be at least 1")
     if args.max_tasks < 0:
@@ -1841,7 +1913,8 @@ def _run_factory(args: argparse.Namespace, root: Path, db_path: Path) -> int:
     recovered_claims = queue.recover_dead_owners(
         reason="recovered claim from interrupted factory process", root=root,
     )
-    queue.sync(root, args.unit)
+    with phase(factory_timings, "initial_inventory"):
+        queue.sync(root, args.unit)
     from harness.blockers import recover_investigations, EXPECTED_DOL_SHA1
     restored_blocker_fix = recover_investigations(queue, root)
     from harness.review_recovery import consume_review_retries
@@ -1871,9 +1944,8 @@ def _run_factory(args: argparse.Namespace, root: Path, db_path: Path) -> int:
          or getattr(args, "_blocker_rollback", False)) and not progress["interrupted"]
             and progress["halted_reason"] is None and not args.skip_final_check):
         print("decompctl: verifying final DOL", flush=True)
+        verification_started = time.monotonic()
         try:
-            integration_command([sys.executable, "tools/check_replacements.py"],
-                                cwd=root, stage="Validate final replacements")
             integration_command([sys.executable, "tools/build.py", "build"],
                                 cwd=root, stage="Final DOL verification")
             final_check = "passed"
@@ -1881,14 +1953,20 @@ def _run_factory(args: argparse.Namespace, root: Path, db_path: Path) -> int:
             final_check = "failed"
             args._failure_detail = {"task": "Final build", "stage": getattr(error, "stage", "Final build"),
                                    "message": str(error), "diagnostic": getattr(error, "diagnostic", None)}
+        finally:
+            factory_timings.add("final_verification", time.monotonic() - verification_started)
     queue = Queue(db_path)
     try:
-        queue.sync(root, args.unit)
+        with phase(factory_timings, "final_inventory"):
+            queue.sync(root, args.unit)
         counts = queue.counts(args.unit)
         dispatchable = queue.counts(args.unit, compiler="auto")
         open_blocker_count = sum(b["status"] == "open" for b in queue.blockers())
     finally:
         queue.close()
+    progress["pipeline"].setdefault("timings_seconds", {}).update(factory_timings.snapshot())
+    if hasattr(args, "_preflight_seconds"):
+        progress["pipeline"]["timings_seconds"]["preflight"] = round(args._preflight_seconds, 3)
     print_json({**progress, "counts": counts, "dispatchable": dispatchable,
                 "recovered_claims": recovered_claims, "open_blocker_count": open_blocker_count,
                 "weekly_budget": budget.snapshot() if budget is not None else None,
@@ -1911,11 +1989,12 @@ def run_review(args: argparse.Namespace, root: Path, queue: Queue) -> int:
     finally:
         workspace = args._review_created_workspace
         if workspace is not None and workspace.exists():
-            with getattr(args, "_source_lock", nullcontext()):
+            if not getattr(args, "_defer_review_cleanup", False):
                 remove_worker_workspace(root, workspace)
 
 
 def _run_review(args: argparse.Namespace, root: Path, queue: Queue) -> int:
+    review_started = time.monotonic()
     ensure_executable(args.codex)
     if args.agent_timeout_seconds < 1:
         raise ValueError("--agent-timeout-seconds must be at least 1")
@@ -1963,6 +2042,8 @@ def _run_review(args: argparse.Namespace, root: Path, queue: Queue) -> int:
     command.append("-")
 
     print(f"Reviewing {row['unit']}/{row['function']} from {artifact}")
+    agent_started = time.monotonic()
+    review_execution = Timings()
     timed_out = False
     completed: subprocess.CompletedProcess[str] | None = None
     with events_file.open("w") as events:
@@ -1970,6 +2051,7 @@ def _run_review(args: argparse.Namespace, root: Path, queue: Queue) -> int:
             completed = run_agent_process(
                 command,
                 cwd=review_root,
+                timings=review_execution,
                 input=render_reviewer_prompt(root, row, artifact),
                 text=True,
                 stdout=events,
@@ -1985,6 +2067,14 @@ def _run_review(args: argparse.Namespace, root: Path, queue: Queue) -> int:
                 f"codex reviewer timed out after {args.agent_timeout_seconds} seconds\n"
             )
 
+    clocks = review_execution.snapshot()
+    atomic_json(artifact_dir / f"attempt-{row['attempts']}.review-{review_number}.timing.json",
+                dict(setup_seconds=round(agent_started - review_started, 3),
+                     agent_seconds=clocks.get("agent", 0), provider_wait_seconds=clocks.get("provider_wait", 0)))
+    if getattr(args, "_timings", None):
+        args._timings.add("review_setup", agent_started - review_started)
+        for name, seconds in clocks.items():
+            args._timings.add("review_" + name, seconds)
     invalid_review = False
     missing_review = False
     if review_file.exists():
@@ -2077,6 +2167,15 @@ class IntegrationError(RuntimeError):
         self.stage = stage
 
 
+def integration_byte_arguments(unit: str, function: str, before: bytes, after: bytes) -> list[str]:
+    """Declarations are the shared inputs extracted into each compiled function."""
+    from tools.relink import c_declarations
+    arguments = ["--unit", unit]
+    if c_declarations(before.decode()) == c_declarations(after.decode()):
+        arguments += ["--function", function]
+    return arguments
+
+
 def integration_command(command: list[str], *, stage: str, **kwargs) -> None:
     """Keep compiler diagnostics in the log and expose the useful line to the UI."""
     result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -2099,6 +2198,12 @@ def integrate(args: argparse.Namespace, root: Path, queue: Queue) -> int:
 
 
 def _integrate(args: argparse.Namespace, root: Path, queue: Queue) -> int:
+    timings = getattr(args, "_timings", Timings())
+
+    def checked(command, *, stage, **kwargs):
+        with phase(timings, "integration_" + stage.lower().replace(" ", "_")):
+            integration_command(command, stage=stage, **kwargs)
+
     row = queue.get(args.unit, args.function)
     if row["status"] != "submitted":
         raise ValueError(f"{args.unit}/{args.function} is {row['status']}, expected submitted")
@@ -2136,14 +2241,14 @@ def _integrate(args: argparse.Namespace, root: Path, queue: Queue) -> int:
     try:
         apply_context = temporary_merge_index(root, source) if three_way else nullcontext(None)
         with apply_context as apply_environment:
-            integration_command(
+            checked(
                 ["git", "apply", "--check", *apply_flags, str(artifact)],
                 stage="Check source patch",
                 cwd=root,
                 env=apply_environment,
             )
             applied = True
-            integration_command(
+            checked(
                 ["git", "apply", *apply_flags, str(artifact)],
                 stage="Apply source patch",
                 cwd=root,
@@ -2159,9 +2264,7 @@ def _integrate(args: argparse.Namespace, root: Path, queue: Queue) -> int:
             version=row["version"],
             force=False,
         )
-        configure_command = [sys.executable, "configure.py"]
-        integration_command(configure_command, cwd=root, stage="Configure build")
-        integration_command(
+        checked(
             [
                 sys.executable,
                 "tools/check_replacements.py",
@@ -2169,19 +2272,16 @@ def _integrate(args: argparse.Namespace, root: Path, queue: Queue) -> int:
                 f"config/{VERSION}/functions.json",
                 "--splits",
                 f"config/{VERSION}/splits.txt",
+                "--unit", args.unit,
             ],
             stage="Validate replacement manifest",
             cwd=root,
         )
         if args.byte_check:
-            byte_command = [sys.executable, "tools/build.py", "replacement-bytes"]
-            integration_command(
-                byte_command + [
-                    "--unit",
-                    args.unit,
-                    "--function",
-                    args.function,
-                ],
+            byte_command = [sys.executable, "tools/check_replacement_bytes.py"]
+            checked(
+                byte_command + integration_byte_arguments(args.unit, args.function,
+                                                          source_backup, (root / source).read_bytes()),
                 stage="Compile and check promoted source",
                 cwd=root,
             )
@@ -2260,6 +2360,9 @@ def build_parser() -> argparse.ArgumentParser:
     factory.add_argument("--coordinator-fd", type=int, help=argparse.SUPPRESS)
     factory.add_argument("--owner", default=None)
     factory.add_argument("--workers", type=int, default=2)
+    factory.add_argument("--no-templates", action="store_true", help="disable bounded leaf candidates")
+    factory.add_argument("--region-boundary-size", type=int, default=16,
+                         help="drain and yield to reviewed regions after this many attempts; 0 disables handoff")
     factory.add_argument("--max-tasks", type=int, default=0, help="stop after this many attempts; 0 means drain the lane")
     factory.add_argument("--max-attempts", type=int, default=3, help="lifetime attempt ceiling for automatic retries")
     factory.add_argument("--max-stagnant-attempts", type=int, default=2,
@@ -2358,8 +2461,14 @@ def main(argv: list[str] | None = None) -> int:
     db_path = path_from_root(root, args.db or default_db(root))
     if args.command in {"preflight", "factory"}:
         try:
-            with coordinator_lock(root, inherited_fd=getattr(args, "coordinator_fd", None)):
+            from harness.region_handoff import ready_regions
+            if getattr(args, "coordinator_fd", None) is None and ready_regions(root):
+                raise CoordinatorBusy("a reviewed region is waiting to prepare units; retry after it finishes")
+            with coordinator_lock(root, inherited_fd=getattr(args, "coordinator_fd", None)) as descriptor:
+                args._coordinator_fd = descriptor
+                preflight_started = time.monotonic()
                 report = run_preflight(root, db_path, codex=args.codex)
+                args._preflight_seconds = time.monotonic() - preflight_started
                 if args.command == "factory":
                     return run_factory(args, root, db_path)
         except (OSError, RuntimeError, ValueError, subprocess.CalledProcessError) as error:

@@ -454,3 +454,53 @@ task decomp-factory UNIT=redhot/mvpl_sub WORKERS=2 MAX_TASKS=4
 
 Use a small worker count while the VM CPU and memory are shared. A blocked or
 stale claim can be returned to the queue with `release` inside the VM.
+
+## Factory throughput and timing
+
+Factory inventory is synchronized at admission and after a region handoff.
+Matching slots claim from that inventory; canonical integration updates the
+claimed row directly. Explicit inventory/status commands still refresh discovery.
+Unit-filtered discovery reads only that unit, and unchanged database rows retain
+their timestamps. Compiler configuration is cached until its file identity changes.
+
+A batch captures staged, unstaged and untracked project inputs once into a
+VM-local baseline. Generated region `artifacts/` are omitted. Isolated Git
+worktrees use independent local copies of that baseline, with canonical source
+and manifest overlays refreshed after integrations and at task admission.
+Shared blocker fixes and region promotions invalidate the baseline. Scratch
+checkpoints, source baseline blobs and three-way merges retain their existing
+recovery behavior. The live shared journal is still read from the primary tree.
+Worktree metadata has a separate lock; completed reviews enqueue cleanup and
+release the reviewer slot immediately.
+
+First attempts at recognized ProDG leaf functions can use bounded C templates
+(empty callbacks, immediate integer returns and simple integer field getters).
+They share batch preparation and run the ordinary scratch compiler/relocation
+comparison. A failed template preserves its candidate and falls through to the
+matching agent. Restored candidates and retry attempts use ordinary matching.
+Every successful template receives independent ABI/scope review, canonical unit
+byte checks and the final full DOL gate. `--no-templates` disables this path.
+
+Canonical integration validates the changed unit and byte-checks the new function.
+When shared declarations change, it also checks all registered replacements in
+that unit, including neighbors affected by those declarations. It
+avoids redundant configure/global validation subprocesses. Final builds still
+configure and validate the complete manifest and compare the full DOL.
+
+Reviewed region sessions publish a `region-ready.json` request. At the next idle
+boundary after 16 completed matching attempts, the coordinator drains agents,
+reviews and integrations, verifies the full DOL and checksum, and releases its
+lock for region preparation. Queued batches give that promotion priority. The
+same factory reacquires the lock, recovers interrupted transactions, refreshes
+inventory and resumes within its original attempt/budget limits. Dedicated
+claims must also finish before the region changes splits. Set
+`--region-boundary-size N` to change the interval or `0` to disable handoffs.
+
+New attempt receipts include `timings_seconds`; pipeline summaries distinguish
+agent execution, inventory, checkout, source-lock waits, capture, reviewer setup,
+cleanup, integration checks and region waits. Region summaries record each
+research/review/verification/wait stage. Analytics session rows expose these
+phase clocks. They are cumulative across slots, and lock-held clocks include
+nested phases: neither their sum nor historical worker/review totals is run wall
+time. Older records retain missing phase measurements rather than estimates.
+Changes to coordinator behavior take effect in newly launched processes.

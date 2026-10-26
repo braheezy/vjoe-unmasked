@@ -8,6 +8,8 @@ import threading
 import time
 
 from tools.decomp_progress import atomic_json
+from harness.timing import Timings, phase, timed_lock
+from harness.workspace_cache import WorkspaceCache
 
 
 def run_pipeline(args, root: Path, db_path: Path) -> dict:
@@ -21,6 +23,10 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
 
     from harness.source_lock import source_lock as shared_source_lock
     source_lock = shared_source_lock(root)
+    timings = Timings()
+    baseline = WorkspaceCache(root)
+    args._workspace_cache = baseline
+    args._pipeline_timings = timings
     halt_event = threading.Event()
     abort_event = threading.Event()
     wake = threading.Event()
@@ -37,6 +43,8 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
     reviewer_pool = ThreadPoolExecutor(max_workers=reviewer_limit)
     integration_pool = ThreadPoolExecutor(max_workers=1)
     specialist_pool = ThreadPoolExecutor(max_workers=1)
+    cleanup_pool = ThreadPoolExecutor(max_workers=1)
+    cleanups = []
     specialist = None
     specialist_limit = getattr(args, "max_blocker_investigations", 2)
     specialist_args = argparse.Namespace(**vars(args))
@@ -60,6 +68,10 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
     last_status = None
     sequence = 0
     owner = args.owner or default_owner()
+    from harness.region_handoff import ready_regions, yield_coordinator
+    boundary_size = getattr(args, "region_boundary_size", 16)
+    next_boundary = boundary_size
+    progress["region_handoffs"] = 0
 
     def stop_requested():
         if budget is not None and budget.stop_requested.is_set():
@@ -93,6 +105,8 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
             print(f"decompctl: worker failed: {error}", flush=True)
         finally:
             worker_queue.close()
+            for name, elapsed in getattr(worker_args, "_timings", Timings()).snapshot().items():
+                timings.add("worker_" + name, elapsed)
         workspace = getattr(worker_args, "_worker_workspace", None)
         saved = getattr(worker_args, "_worker_captured", False)
         return (int(hasattr(worker_args, "_worker_row")), code,
@@ -101,7 +115,7 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
 
     def review(row):
         if budget is not None and budget.stop_requested.is_set():
-            return None, 0.0, None
+            return None, 0.0, None, None
         review_queue = Queue(db_path)
         workspace = Path(row["worktree_path"]) if row["worktree_path"] else None
         review_args = argparse.Namespace(
@@ -112,6 +126,8 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
             _source_lock=source_lock,
             _weekly_budget=budget,
             _rate_limit=rate_limit,
+            _timings=timings,
+            _defer_review_cleanup=True,
         )
         started = time.monotonic()
         try:
@@ -124,13 +140,25 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
             review_queue.close()
         # Fresh workers retain their promoted checkout for a consistent review.
         # Archived submissions from an earlier run use the canonical checkout.
-        if workspace and workspace.exists():
-            with source_lock:
+        cleanup_workspace = getattr(review_args, "_review_created_workspace", None) or workspace
+        return code, time.monotonic() - started, getattr(review_args, "_failure_detail", None), cleanup_workspace
+
+    def cleanup(workspace):
+        with phase(timings, "cleanup"):
+            if workspace.exists():
                 remove_worker_workspace(root, workspace)
-        return code, time.monotonic() - started, getattr(review_args, "_failure_detail", None)
+
+    def record_cleanup(future):
+        try:
+            future.result()
+        except Exception as error:
+            args._failure_detail = args._failure_detail or dict(
+                task="Workspace cleanup", stage="Cleanup", message=str(error))
+            print(f"decompctl: workspace cleanup failed: {error}", flush=True)
+            halt("workspace cleanup failure")
 
     def merge():
-        with source_lock:
+        with timed_lock(source_lock, timings, "integration_lock"):
             started = time.monotonic()
             result = integrate_submissions(args, root, db_path)
             if result[2]:
@@ -140,9 +168,10 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
             return result, time.monotonic() - started
 
     def merge_blocker(job):
-        with source_lock:
+        with timed_lock(source_lock, timings, "blocker_lock"):
             started = time.monotonic()
             accepted = verify_fix(specialist_args, root, db_path, job)
+            baseline.invalidate()
             if getattr(specialist_args, "_blocker_rollback", False):
                 args._blocker_rollback = True
             return {"blocker_resolved": accepted}, time.monotonic() - started
@@ -163,8 +192,13 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
             halt(rate_limit.snapshot()["terminal"] or "worker infrastructure failure")
 
     def record_review(future):
-        code, elapsed, failure = future.result()
+        code, elapsed, failure, workspace = future.result()
         metrics["review_seconds"] += elapsed
+        if workspace:
+            retained.add(workspace)
+        if workspace and code in (0, 1):
+            retained.discard(workspace)
+            cleanups.append(submit(cleanup_pool, cleanup, workspace))
         if code == 1:
             progress["review_failures"] += 1
         elif code == 3:
@@ -199,6 +233,8 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
                      blockers_resolved=progress["blockers_resolved"],
                      pending=submitted, dispatched=progress["dispatched"],
                      integrated=progress["integrated_this_run"], **metrics)
+        state["timings_seconds"] = timings.snapshot()
+        state["stage"] = None
         if state != last_status:
             atomic_json(status_path, {**state, "updated_at": utc_now()})
             last_status = state
@@ -206,6 +242,10 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
     try:
         while True:
             wake.clear()
+            for future in list(cleanups):
+                if future.done():
+                    record_cleanup(future)
+                    cleanups.remove(future)
             stop = stop_requested()
             terminal = rate_limit.snapshot()["terminal"]
             if terminal and not halt_event.is_set():
@@ -248,7 +288,9 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
                 integration = submit(integration_pool, merge)
 
             ready = 0
-            if not stop and not halt_event.is_set():
+            boundary_due = (boundary_size > 0 and getattr(args, "_coordinator_fd", None) is not None
+                            and progress["dispatched"] >= next_boundary and bool(ready_regions(root)))
+            if not stop and not halt_event.is_set() and not boundary_due:
                 if specialist_limit:
                     enqueue_investigations(queue, args.unit)
                 jobs = pending_jobs(queue, args.unit)
@@ -279,10 +321,39 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
                         _retain_workspace=True,
                         _abort_event=abort_event,
                         _rate_limit=rate_limit,
+                        _inventory_ready=True,
+                        _workspace_cache=baseline,
+                        _templates=not getattr(args, "no_templates", False),
                     )
                     workers[submit(worker_pool, match, worker_args)] = worker_args
             publish(len(rows))
             if not workers and not reviews and integration is None and specialist is None:
+                if boundary_due and not rows and not stop and not halt_event.is_set():
+                    from harness.decompctl import integration_command
+                    import sys
+                    # Freeze a fully verified DOL before relinquishing ownership
+                    # of shared split inputs. No saved worker uses them now.
+                    atomic_json(status_path, {**last_status, "stage": "Verifying before region preparation",
+                                              "updated_at": utc_now()})
+                    with source_lock, phase(timings, "boundary_verification"):
+                        integration_command([sys.executable, "tools/build.py", "build"],
+                                            cwd=root, stage="Verify region boundary")
+                        import hashlib
+                        from harness.blockers import EXPECTED_DOL_SHA1
+                        if hashlib.sha1((root / "build/GVJE08/main.dol").read_bytes()).hexdigest() != EXPECTED_DOL_SHA1:
+                            raise ValueError("Region boundary DOL checksum differs from the original")
+                    print("decompctl: yielding idle coordinator to reviewed region preparation", flush=True)
+                    atomic_json(status_path, {**last_status, "stage": "Waiting for region preparation",
+                                              "updated_at": utc_now()})
+                    with phase(timings, "region_wait"):
+                        yield_coordinator(root, args._coordinator_fd, stop_requested)
+                    with source_lock, phase(timings, "inventory"):
+                        queue.sync(root, args.unit)
+                        baseline.invalidate()
+                    progress["region_handoffs"] += 1
+                    next_boundary = progress["dispatched"] + boundary_size
+                    last_status = None
+                    continue
                 # A budget pause or infrastructure failure retains unreviewed
                 # submissions. Manual stop and attempt exhaustion drain reviews.
                 if (stop or halt_event.is_set() or ready == 0
@@ -328,6 +399,9 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
                 record_integration(integration)
             except Exception as error:
                 print(f"decompctl: integration cleanup failed: {error}", flush=True)
+        cleanup_pool.shutdown(wait=True)
+        for future in cleanups:
+            record_cleanup(future)
         for workspace in retained:
             if workspace.exists():
                 try:
@@ -338,11 +412,14 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
         stop_requested()
         pending = len(queue.list_rows(unit=args.unit, limit=100000, status="submitted"))
         queue.close()
+        baseline.close()
     progress["pipeline"] = {**metrics, "rate_limit": rate_limit.snapshot(),
+                            "timings_seconds": timings.snapshot(),
                             "worker_seconds": round(metrics["worker_seconds"], 2),
                             "review_seconds": round(metrics["review_seconds"], 2),
                             "integration_seconds": round(metrics["integration_seconds"], 2)}
     atomic_json(status_path, {**metrics, "matching": 0, "reviewing": 0,
+                             "timings_seconds": timings.snapshot(),
                              "rate_limit": rate_limit.snapshot(),
                              "investigating": 0,
                              "blocker_investigations": progress["blocker_investigations"],

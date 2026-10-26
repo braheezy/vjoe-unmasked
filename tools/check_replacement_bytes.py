@@ -38,11 +38,14 @@ def selected_replacements(
     return selected
 
 
-def check_replacement(replacement: FunctionReplacement) -> bool:
+def check_replacement(replacement: FunctionReplacement, context: dict | None = None) -> bool:
+    context = {} if context is None else context
     build_dir = Path("build") / VERSION
     asm_path = build_dir / "asm" / f"{replacement.unit}.s"
     obj_path = build_dir / "obj" / f"{replacement.unit}.o"
-    metadata = read_function_metadata(asm_path)
+    if asm_path not in context:
+        context[asm_path] = (read_function_metadata(asm_path), read_asm_text_base(asm_path))
+    metadata, text_base = context[asm_path]
     if replacement.name not in metadata:
         raise ValueError(f"{replacement.unit}.{replacement.name}: missing from {asm_path}")
 
@@ -65,13 +68,14 @@ def check_replacement(replacement: FunctionReplacement) -> bool:
     )
 
     text = bytearray(read_elf_section_data(compiled, ".text"))
-    text_base = read_asm_text_base(asm_path)
     start = metadata[replacement.name]["offset"]
     expected_size = metadata[replacement.name]["size"]
+    if "symbols" not in context:
+        context["symbols"] = read_symbol_addresses(Path("config") / VERSION / "symbols.txt")
     apply_compiled_relocations(
         compiled,
         text,
-        read_symbol_addresses(Path("config") / VERSION / "symbols.txt"),
+        context["symbols"],
         base_address=text_base + start,
         original_object=obj_path,
         original_offset=start,
@@ -116,9 +120,10 @@ def main() -> int:
         return 1
 
     ok = True
+    context = {}
     for replacement in replacements:
         try:
-            ok = check_replacement(replacement) and ok
+            ok = check_replacement(replacement, context) and ok
         except subprocess.CalledProcessError:
             print(f"ERROR {replacement.unit}/{replacement.name}: compiler failed; see diagnostics above.", file=sys.stderr)
             return 1

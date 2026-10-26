@@ -30,11 +30,11 @@ def load_split_units(path: Path) -> set[str]:
     return units
 
 
-def c_function_names(path: Path) -> set[str]:
+def c_function_names(path: Path, text: str | None = None) -> set[str]:
     names: set[str] = set()
     pending_signature = ""
     brace_depth = 0
-    for raw_line in path.read_text().splitlines():
+    for raw_line in (path.read_text() if text is None else text).splitlines():
         if brace_depth > 0:
             brace_depth += raw_line.count("{")
             brace_depth -= raw_line.count("}")
@@ -69,13 +69,31 @@ def c_function_names(path: Path) -> set[str]:
     return names
 
 
-def include_asm_names(path: Path) -> set[str]:
+def include_asm_names(path: Path, text: str | None = None) -> set[str]:
     names: set[str] = set()
-    for line in path.read_text().splitlines():
+    for line in (path.read_text() if text is None else text).splitlines():
         match = INCLUDE_ASM_RE.match(line)
         if match:
             names.add(match.group("name"))
     return names
+
+
+class Inspection:
+    """Cache parsed files for one validation transaction, never across edits."""
+    def __init__(self):
+        self.sources = {}
+        self.assembly = {}
+
+    def source(self, path):
+        if path not in self.sources:
+            text = path.read_text()
+            self.sources[path] = c_function_names(path, text), include_asm_names(path, text)
+        return self.sources[path]
+
+    def asm(self, path):
+        if path not in self.assembly:
+            self.assembly[path] = set(re.findall(r"(?m)^\.fn\s+(\w+),", path.read_text()))
+        return self.assembly[path]
 
 
 def validate_replacement(
@@ -83,6 +101,7 @@ def validate_replacement(
     *,
     root: Path,
     units: set[str],
+    inspection: Inspection | None = None,
 ) -> list[str]:
     errors: list[str] = []
     source = root / replacement.source
@@ -100,8 +119,8 @@ def validate_replacement(
         errors.append(f"{replacement.unit}.{replacement.name}: source missing: {replacement.source}")
         return errors
 
-    c_names = c_function_names(source)
-    asm_names = include_asm_names(source)
+    inspection = inspection or Inspection()
+    c_names, asm_names = inspection.source(source)
     if replacement.name not in c_names:
         errors.append(f"{replacement.unit}.{replacement.name}: C definition missing in {replacement.source}")
     if replacement.name in asm_names:
@@ -109,7 +128,7 @@ def validate_replacement(
 
     if not asm_unit.exists():
         errors.append(f"{replacement.unit}.{replacement.name}: split asm missing, run `ninja -v split`")
-    elif f".fn {replacement.name}," not in asm_unit.read_text():
+    elif replacement.name not in inspection.asm(asm_unit):
         errors.append(f"{replacement.unit}.{replacement.name}: function missing in {asm_unit}")
 
     if not snippet.exists():
@@ -130,6 +149,8 @@ def validate_sources(
     *,
     root: Path,
     replacements: list[FunctionReplacement],
+    inspection: Inspection | None = None,
+    unit_filter: str | None = None,
 ) -> list[str]:
     errors: list[str] = []
     manifest_names = {
@@ -137,12 +158,14 @@ def validate_sources(
         for replacement in replacements
     }
 
-    for source in sorted((root / "src").glob("**/*.c")):
+    inspection = inspection or Inspection()
+    sources = [root / "src" / f"{unit_filter}.c"] if unit_filter else sorted((root / "src").glob("**/*.c"))
+    for source in sources:
         unit = source_unit(source.relative_to(root))
         if unit is None:
             continue
-        asm_names = include_asm_names(source)
-        for name in sorted(c_function_names(source)):
+        c_names, asm_names = inspection.source(source)
+        for name in sorted(c_names):
             if name in asm_names:
                 errors.append(f"{unit}.{name}: both C definition and INCLUDE_ASM exist in {source}")
             if (unit, name) not in manifest_names:
@@ -155,16 +178,22 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Validate configured C function replacements.")
     parser.add_argument("--manifest", default=Path("config/GVJE08/functions.json"), type=Path)
     parser.add_argument("--splits", default=Path("config/GVJE08/splits.txt"), type=Path)
+    parser.add_argument("--unit", help="validate only a changed source unit; full builds validate all units")
     args = parser.parse_args()
 
     root = Path.cwd()
     replacements = load_function_replacements(args.manifest)
     units = load_split_units(args.splits)
+    if args.unit:
+        if args.unit not in units:
+            parser.error("unit is not in splits.txt")
+        replacements = [r for r in replacements if r.unit == args.unit]
+    inspection = Inspection()
 
     errors: list[str] = []
     for replacement in replacements:
-        errors.extend(validate_replacement(replacement, root=root, units=units))
-    errors.extend(validate_sources(root=root, replacements=replacements))
+        errors.extend(validate_replacement(replacement, root=root, units=units, inspection=inspection))
+    errors.extend(validate_sources(root=root, replacements=replacements, inspection=inspection, unit_filter=args.unit))
 
     if errors:
         for error in errors:

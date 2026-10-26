@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -10,8 +11,19 @@ SUPPORTED_PRODG = {"3.5", "3.7", "3.9.3"}
 SUPPORTED_COMPILERS = {"prodg": SUPPORTED_PRODG, "mwcc": {"1.2.5n"}}
 
 
-def game_c_compiler() -> dict:
-    config = json.loads((ROOT / CONFIG_PATH).read_text())
+@lru_cache(maxsize=16)
+def _read_config(path: Path, mtime: int, ctime: int, size: int) -> dict:
+    return json.loads(path.read_text())
+
+
+def configuration() -> dict:
+    path = ROOT / CONFIG_PATH
+    stat = path.stat()
+    return _read_config(path, stat.st_mtime_ns, stat.st_ctime_ns, stat.st_size)
+
+
+def game_c_compiler(config: dict | None = None) -> dict:
+    config = configuration() if config is None else config
     config = {key: value for key, value in config.items() if key not in {"profiles", "units"}}
     if config.get("compiler") != "prodg" or config.get("version") not in SUPPORTED_PRODG:
         raise ValueError(f"{CONFIG_PATH}: unsupported game C compiler")
@@ -20,6 +32,7 @@ def game_c_compiler() -> dict:
             or any(not isinstance(flag, str) or not flag.startswith("-") for flag in flags)
             or "-o" in flags):
         raise ValueError(f"{CONFIG_PATH}: expected compile-only flags; output paths are managed by the tools")
+    config["flags"] = list(flags)
     return config
 
 
@@ -30,20 +43,20 @@ def prodg_flags() -> list[str]:
     return list(game_c_compiler()["flags"])
 
 
-def compiler_profiles() -> list[dict]:
-    config = json.loads((ROOT / CONFIG_PATH).read_text())
-    return [dict(game_c_compiler(), profile="game-c")] + [
+def compiler_profiles(config: dict | None = None) -> list[dict]:
+    config = configuration() if config is None else config
+    return [dict(game_c_compiler(config), profile="game-c")] + [
         dict(value, profile=name) for name, value in config.get("profiles", {}).items()
     ]
 
 
 def compiler_settings(unit: str, *, compiler: str | None = None,
                       version: str | None = None) -> dict:
-    config = json.loads((ROOT / CONFIG_PATH).read_text())
+    config = configuration()
     if unit.startswith(("dolphin/", "runtime/")) and unit not in config.get("units", {}):
         raise ValueError(f"{unit}: no compiler profile assigned; classify this library unit first")
     profile = config.get("units", {}).get(unit, "game-c")
-    profiles = {entry["profile"]: entry for entry in compiler_profiles()}
+    profiles = {entry["profile"]: entry for entry in compiler_profiles(config)}
     if profile not in profiles:
         raise ValueError(f"{unit}: unknown compiler profile {profile!r}")
     selected = dict(profiles[profile])

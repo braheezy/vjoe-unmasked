@@ -100,6 +100,8 @@ def history_snapshot(root: Path) -> dict:
                            status=result.get("status", "unknown"),
                            matched=result.get("status") == "matched" and result.get("byte_check") == "MATCH",
                            failure_kind=result.get("failure_kind", "unrecorded"),
+                           work_method=result.get("work_method", "agent"),
+                           timings_seconds=result.get("timings_seconds") or {},
                            current_status="integrated" if (unit, function) in registered else row.get("status", "unknown"),
                            elapsed_seconds=elapsed, shared_session=session,
                            usage=token_usage(result.get("usage")),
@@ -129,6 +131,7 @@ def history_snapshot(root: Path) -> dict:
                    integrated=number(summary.get("integrated_this_run")),
                    dispatched=number(summary.get("dispatched")),
                    pipeline=summary.get("pipeline") or {}, usage=token_usage(summary.get("usage")))
+        run["timings_seconds"] = summary.get("timings_seconds") or run["pipeline"].get("timings_seconds") or {}
         if run["kind"] == "region":
             run.update(scope_bytes=region_size(read_json(path.parent / "proposal.json")),
                        new_functions=number(summary.get("new_functions")),

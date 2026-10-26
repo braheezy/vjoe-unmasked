@@ -213,9 +213,9 @@ with `--require-review`. The `redhot/snd_seq2` lane is currently unclassified
 and must wait for a C++ compiler/worker adapter.
 
 The factory pipelines matching, read-only review, and serial integration.
-Different functions in one source unit may be claimed concurrently. Worktree
-creation and canonical integration share a source lock; reviews inspect each
-worker's saved checkout. Preserve the per-function baseline blobs used for
+Different functions in one source unit may be claimed concurrently. Batch baseline capture and canonical integration share a source lock; workers
+copy the VM-local baseline into isolated worktrees. Git worktree metadata and
+review cleanup use a separate lock. Reviews inspect each worker's saved checkout. Preserve the per-function baseline blobs used for
 three-way merges. `--workers` counts matching slots; a separate reviewer pool
 uses `max(1, workers // 2)` slots.
 

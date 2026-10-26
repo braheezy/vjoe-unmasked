@@ -137,7 +137,8 @@ def batch_admission(root: Path, record: dict):
             and not (r["status"] == "queued" and r["stop_requested"])
             for r in dashboard.runs()
         )
-        if not earlier:
+        from harness.region_handoff import ready_regions
+        if not earlier and not ready_regions(root):
             with ExitStack() as stack:
                 try:
                     descriptor = stack.enter_context(coordinator_lock(root))
