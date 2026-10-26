@@ -100,9 +100,21 @@ INCLUDE_ASM(fn_800D8D60)
 #include "asm/nonmatchings/game/stage_lifecycle_support/fn_800D8D60.s"
 }
 
-INCLUDE_ASM(fn_800D9044)
+extern void fn_80189D1C(int mode);
+
+extern void fn_80005DB0(int mode);
+
+extern void fn_800C46C4(void);
+
+extern void fn_80003FEC(void);
+
+void fn_800D9044(int mode)
 {
-#include "asm/nonmatchings/game/stage_lifecycle_support/fn_800D9044.s"
+    fn_80189D1C(mode);
+    fn_80005DB0(0);
+    fn_800C46C4();
+    fn_80005DB0(1);
+    fn_80003FEC();
 }
 
 INCLUDE_ASM(fn_800D907C)

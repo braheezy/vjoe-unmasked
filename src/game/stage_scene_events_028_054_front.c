@@ -1,8 +1,9 @@
 #include "include_asm.h"
 
-INCLUDE_ASM(fn_8013F268)
-{
-#include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_8013F268.s"
+extern void (*lbl_8023E6D8[])(unsigned char *);
+
+void fn_8013F268(unsigned char *event) {
+    lbl_8023E6D8[event[0x90]](event);
 }
 
 void fn_8013F2A0(unsigned char *event) {
@@ -74,9 +75,10 @@ INCLUDE_ASM(fn_80141728)
 #include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_80141728.s"
 }
 
-INCLUDE_ASM(fn_80141D80)
-{
-#include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_80141D80.s"
+extern void (*lbl_8023E6F4[3])(void *event);
+
+void fn_80141D80(void *event) {
+    lbl_8023E6F4[((unsigned char *)event)[0x90]](event);
 }
 
 INCLUDE_ASM(fn_80141DB8)
@@ -129,9 +131,10 @@ INCLUDE_ASM(fn_80142A3C)
 #include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_80142A3C.s"
 }
 
-INCLUDE_ASM(fn_80142BDC)
-{
-#include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_80142BDC.s"
+extern void (*lbl_8023E708[])(void *event);
+
+void fn_80142BDC(void *event) {
+    lbl_8023E708[((unsigned char *)event)[0x90]](event);
 }
 
 INCLUDE_ASM(fn_80142C14)
@@ -149,9 +152,9 @@ INCLUDE_ASM(fn_80142DE0)
 #include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_80142DE0.s"
 }
 
-INCLUDE_ASM(fn_801430B4)
-{
-#include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_801430B4.s"
+void fn_801430B4(void *event) {
+    extern void (*lbl_8023E714[3])(void *);
+    lbl_8023E714[((unsigned char *)event)[0x90]](event);
 }
 
 INCLUDE_ASM(fn_801430EC)
@@ -179,9 +182,10 @@ INCLUDE_ASM(fn_801440A0)
 #include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_801440A0.s"
 }
 
-INCLUDE_ASM(fn_80144158)
-{
-#include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_80144158.s"
+extern void (*lbl_8023E768[])(void *);
+
+void fn_80144158(void *event) {
+    lbl_8023E768[((unsigned char *)event)[0x90]](event);
 }
 
 void fn_80144190(void *event) {
@@ -206,9 +210,10 @@ INCLUDE_ASM(fn_8014431C)
 #include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_8014431C.s"
 }
 
-INCLUDE_ASM(fn_80144494)
-{
-#include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_80144494.s"
+extern void (*lbl_8023E770[3])(void *event);
+
+void fn_80144494(void *event) {
+    lbl_8023E770[((unsigned char *)event)[0x90]](event);
 }
 
 INCLUDE_ASM(fn_801444CC)
@@ -226,9 +231,10 @@ INCLUDE_ASM(fn_80144680)
 #include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_80144680.s"
 }
 
-INCLUDE_ASM(fn_80144828)
-{
-#include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_80144828.s"
+extern void (*lbl_8023E77C[4])(void *event);
+
+void fn_80144828(void *event) {
+    lbl_8023E77C[((unsigned char *)event)[0x90]](event);
 }
 
 INCLUDE_ASM(fn_80144860)
@@ -286,9 +292,9 @@ INCLUDE_ASM(fn_80147040)
 #include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_80147040.s"
 }
 
-INCLUDE_ASM(fn_80147270)
-{
-#include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_80147270.s"
+void fn_80147270(void *event) {
+    extern void (*lbl_8023E79C[])(void *);
+    lbl_8023E79C[((unsigned char *)event)[0x90]](event);
 }
 
 INCLUDE_ASM(fn_801472A8)
@@ -301,9 +307,9 @@ INCLUDE_ASM(fn_801474B4)
 #include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_801474B4.s"
 }
 
-INCLUDE_ASM(fn_801476A8)
-{
-#include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_801476A8.s"
+void fn_801476A8(void *event) {
+    extern void (*lbl_8023E7A4[])(void *);
+    lbl_8023E7A4[((unsigned char *)event)[0x90]](event);
 }
 
 INCLUDE_ASM(fn_801476E0)
@@ -316,9 +322,9 @@ INCLUDE_ASM(fn_801477C8)
 #include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_801477C8.s"
 }
 
-INCLUDE_ASM(fn_8014798C)
-{
-#include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_8014798C.s"
+void fn_8014798C(void *event) {
+    extern void (*lbl_8023E7AC[3])(void *);
+    lbl_8023E7AC[((unsigned char *)event)[0x90]](event);
 }
 
 INCLUDE_ASM(fn_801479C4)
@@ -336,9 +342,10 @@ INCLUDE_ASM(fn_80147CC8)
 #include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_80147CC8.s"
 }
 
-INCLUDE_ASM(fn_80147EBC)
-{
-#include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_80147EBC.s"
+extern void (*lbl_8023E8A8[4])(void *event);
+
+void fn_80147EBC(void *event) {
+    lbl_8023E8A8[((unsigned char *)event)[0x90]](event);
 }
 
 INCLUDE_ASM(fn_80147EF4)
@@ -376,9 +383,9 @@ INCLUDE_ASM(fn_80148A48)
 #include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_80148A48.s"
 }
 
-INCLUDE_ASM(fn_80148C94)
-{
-#include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_80148C94.s"
+void fn_80148C94(void *event) {
+    extern void (*lbl_8023E8B8[3])(void *);
+    lbl_8023E8B8[((unsigned char *)event)[0x90]](event);
 }
 
 INCLUDE_ASM(fn_80148CCC)
@@ -401,37 +408,43 @@ INCLUDE_ASM(fn_801499F8)
 #include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_801499F8.s"
 }
 
-INCLUDE_ASM(fn_80149A94)
-{
-#include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_80149A94.s"
+void fn_80149A94(void *event) {
+    extern void (*lbl_8023FA48[])(void *);
+    lbl_8023FA48[((unsigned char *)event)[0x90]](event);
 }
 
 void fn_80149ACC(void *event) {
     ((unsigned char *)event)[0x90] = 1;
 }
 
-INCLUDE_ASM(fn_80149AD8)
-{
-#include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_80149AD8.s"
+void fn_80149AD8(void *event) {
+    extern void fn_8018D1FC(void *actor, int count, void *conditions, void *events, int flag);
+    extern unsigned char lbl_8023F928[];
+    extern unsigned char lbl_8023F868[];
+
+    fn_8018D1FC(event, 24, lbl_8023F928, lbl_8023F868, 0);
 }
 
-INCLUDE_ASM(fn_80149B10)
-{
-#include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_80149B10.s"
+extern void (*lbl_8023FAE8[])(unsigned char *);
+
+void fn_80149B10(unsigned char *event) {
+    lbl_8023FAE8[event[0x90]](event);
 }
 
 void fn_80149B48(unsigned char *event) {
     event[0x90] = 1;
 }
 
-INCLUDE_ASM(fn_80149B54)
-{
-#include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_80149B54.s"
+void fn_80149B54(void *event) {
+    extern unsigned char lbl_8023FADC[];
+    extern unsigned char lbl_8023FAD4[];
+    extern void fn_8018D1FC(void *actor, int count, void *conditions, void *events, int flag);
+    fn_8018D1FC(event, 1, lbl_8023FADC, lbl_8023FAD4, 1);
 }
 
-INCLUDE_ASM(fn_80149B8C)
-{
-#include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_80149B8C.s"
+void fn_80149B8C(void *event) {
+    extern void (*lbl_8023FAF0[])(void *);
+    lbl_8023FAF0[((unsigned char *)event)[0x90]](event);
 }
 
 INCLUDE_ASM(fn_80149BC4)
@@ -444,9 +457,9 @@ INCLUDE_ASM(fn_80149DF0)
 #include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_80149DF0.s"
 }
 
-INCLUDE_ASM(fn_80149EA4)
-{
-#include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_80149EA4.s"
+void fn_80149EA4(unsigned char *event) {
+    extern void (*lbl_8023FAF8[])(unsigned char *);
+    lbl_8023FAF8[event[0x90]](event);
 }
 
 void fn_80149EDC(unsigned char *event) {
@@ -506,9 +519,9 @@ INCLUDE_ASM(fn_8014A4E4)
 #include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_8014A4E4.s"
 }
 
-INCLUDE_ASM(fn_8014A620)
-{
-#include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_8014A620.s"
+void fn_8014A620(void *event) {
+    extern void (*lbl_8023FCE0[3])(void *);
+    lbl_8023FCE0[((unsigned char *)event)[0x90]](event);
 }
 
 INCLUDE_ASM(fn_8014A658)
@@ -526,9 +539,9 @@ INCLUDE_ASM(fn_8014A784)
 #include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_8014A784.s"
 }
 
-INCLUDE_ASM(fn_8014AE24)
-{
-#include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_8014AE24.s"
+void fn_8014AE24(void *event) {
+    extern void (*lbl_8023FCEC[3])(void *);
+    lbl_8023FCEC[((unsigned char *)event)[0x90]](event);
 }
 
 INCLUDE_ASM(fn_8014AE5C)
@@ -581,9 +594,12 @@ INCLUDE_ASM(fn_8014B990)
 #include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_8014B990.s"
 }
 
-INCLUDE_ASM(fn_8014BACC)
-{
-#include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_8014BACC.s"
+extern void fn_8018A744(void *event, int flag);
+extern void fn_8019CF9C(void *event);
+
+void fn_8014BACC(void *event) {
+    fn_8018A744(event, 0);
+    fn_8019CF9C(event);
 }
 
 INCLUDE_ASM(fn_8014BB04)
@@ -651,18 +667,21 @@ INCLUDE_ASM(fn_8014E644)
 #include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_8014E644.s"
 }
 
-INCLUDE_ASM(fn_8014E73C)
-{
-#include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_8014E73C.s"
+void fn_8014E73C(void *event) {
+    extern void (*lbl_80240AB4[])(void *);
+    lbl_80240AB4[((unsigned char *)event)[0x90]](event);
 }
 
 void fn_8014E774(void *event) {
     ((unsigned char *)event)[0x90] = 1;
 }
 
-INCLUDE_ASM(fn_8014E780)
-{
-#include "asm/nonmatchings/game/stage_scene_events_028_054_front/fn_8014E780.s"
+void fn_8014E780(void *event) {
+    extern void fn_8018D1FC(void *actor, int count, void *conditions, void *events, int flag);
+    extern unsigned char lbl_80240988[];
+    extern unsigned char lbl_802408C0[];
+
+    fn_8018D1FC(event, 25, lbl_80240988, lbl_802408C0, 0);
 }
 
 INCLUDE_ASM(fn_8014E7B8)

@@ -55,9 +55,12 @@ INCLUDE_ASM(fn_800D1760)
 #include "asm/nonmatchings/game/esp_effects_tail/fn_800D1760.s"
 }
 
-INCLUDE_ASM(fn_800D1824)
+extern void fn_800C49D4(void *effect);
+
+void fn_800D1824(void *effect)
 {
-#include "asm/nonmatchings/game/esp_effects_tail/fn_800D1824.s"
+    fn_800C49D4(effect);
+    ((unsigned char *)effect)[0xA4] = 1;
 }
 
 INCLUDE_ASM(fn_800D1858)
@@ -65,9 +68,11 @@ INCLUDE_ASM(fn_800D1858)
 #include "asm/nonmatchings/game/esp_effects_tail/fn_800D1858.s"
 }
 
-INCLUDE_ASM(fn_800D1B28)
+extern void fn_800C5758(void* effect);
+
+void fn_800D1B28(void* effect)
 {
-#include "asm/nonmatchings/game/esp_effects_tail/fn_800D1B28.s"
+    fn_800C5758(effect);
 }
 
 INCLUDE_ASM(fn_800D1B48)
@@ -75,9 +80,12 @@ INCLUDE_ASM(fn_800D1B48)
 #include "asm/nonmatchings/game/esp_effects_tail/fn_800D1B48.s"
 }
 
-INCLUDE_ASM(fn_800D1BE4)
+extern void fn_800C49D4(void *effect);
+
+void fn_800D1BE4(void *effect)
 {
-#include "asm/nonmatchings/game/esp_effects_tail/fn_800D1BE4.s"
+    fn_800C49D4(effect);
+    ((unsigned char *)effect)[0xA4] = 3;
 }
 
 INCLUDE_ASM(fn_800D1C18)
@@ -105,9 +113,12 @@ INCLUDE_ASM(fn_800D2410)
 #include "asm/nonmatchings/game/esp_effects_tail/fn_800D2410.s"
 }
 
-INCLUDE_ASM(fn_800D24C4)
+extern void fn_800C49D4(void *effect);
+
+void fn_800D24C4(void *effect)
 {
-#include "asm/nonmatchings/game/esp_effects_tail/fn_800D24C4.s"
+    fn_800C49D4(effect);
+    ((unsigned char *)effect)[0xA4] = 1;
 }
 
 INCLUDE_ASM(fn_800D24F8)

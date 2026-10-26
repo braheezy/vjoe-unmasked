@@ -70,9 +70,11 @@ INCLUDE_ASM(fn_800D53EC)
 #include "asm/nonmatchings/game/etask_stage_control/fn_800D53EC.s"
 }
 
-INCLUDE_ASM(fn_800D5664)
+extern void (*lbl_80221244[])(void*);
+
+void fn_800D5664(void* task)
 {
-#include "asm/nonmatchings/game/etask_stage_control/fn_800D5664.s"
+    lbl_80221244[*((unsigned char*)task + 0x90)](task);
 }
 
 INCLUDE_ASM(fn_800D569C)
@@ -175,9 +177,14 @@ INCLUDE_ASM(fn_800D74AC)
 #include "asm/nonmatchings/game/etask_stage_control/fn_800D74AC.s"
 }
 
-INCLUDE_ASM(fn_800D74F0)
+extern unsigned char* lbl_803381B0;
+extern void fn_800D5FC4(void);
+
+void fn_800D74F0(void)
 {
-#include "asm/nonmatchings/game/etask_stage_control/fn_800D74F0.s"
+    if ((*(unsigned int*)(lbl_803381B0 + 0xA80) & 0x10) == 0) {
+        fn_800D5FC4();
+    }
 }
 
 INCLUDE_ASM(fn_800D7520)

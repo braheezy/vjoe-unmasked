@@ -5889,6 +5889,168 @@
         "source": "src/game/stage_scene_events_028_054_front.c",
         "compiler": "prodg",
         "version": "3.9.3"
+      },
+      "fn_8013F268": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80141D80": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80142BDC": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801430B4": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80144158": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80144494": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80144828": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80147270": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801476A8": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8014798C": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80147EBC": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80148C94": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80149A94": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80149AD8": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80149B10": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80149B54": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80149B8C": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80149EA4": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8014A620": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8014AE24": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8014BACC": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8014E73C": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8014E780": {
+        "source": "src/game/stage_scene_events_028_054_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
+  "game/esp_effects_tail": {
+    "functions": {
+      "fn_800D1B28": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D1824": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D1BE4": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D24C4": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
+  "game/etask_stage_control": {
+    "functions": {
+      "fn_800D74F0": {
+        "source": "src/game/etask_stage_control.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D5664": {
+        "source": "src/game/etask_stage_control.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
+  "game/contact_collision_service": {
+    "functions": {
+      "fn_800DD4C4": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
       }
     }
   },
@@ -5896,6 +6058,15 @@
     "functions": {
       "fn_8009A500": {
         "source": "src/game/actor_controller_91_96_b9_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
+  "game/stage_lifecycle_support": {
+    "functions": {
+      "fn_800D9044": {
+        "source": "src/game/stage_lifecycle_support.c",
         "compiler": "prodg",
         "version": "3.9.3"
       }

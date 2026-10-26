@@ -100,9 +100,10 @@ INCLUDE_ASM(fn_800DD43C)
 #include "asm/nonmatchings/game/contact_collision_service/fn_800DD43C.s"
 }
 
-INCLUDE_ASM(fn_800DD4C4)
+void fn_800DD4C4(void *actor)
 {
-#include "asm/nonmatchings/game/contact_collision_service/fn_800DD4C4.s"
+    extern void memset_like(void *, int, int, ...);
+    memset_like((unsigned char *)actor + 0x5e8, 0, 0x104);
 }
 
 INCLUDE_ASM(fn_800DD4F4)
