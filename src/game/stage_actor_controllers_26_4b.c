@@ -493,9 +493,10 @@ INCLUDE_ASM(fn_80075760)
 #include "asm/nonmatchings/game/stage_actor_controllers_26_4b/fn_80075760.s"
 }
 
-INCLUDE_ASM(fn_8007595C)
+void fn_8007595C(void* actor)
 {
-#include "asm/nonmatchings/game/stage_actor_controllers_26_4b/fn_8007595C.s"
+    extern void (*lbl_8021A114[])(void*);
+    lbl_8021A114[((unsigned char*)actor)[0x91]](actor);
 }
 
 INCLUDE_ASM(fn_80075994)
@@ -698,9 +699,10 @@ INCLUDE_ASM(fn_80079474)
 #include "asm/nonmatchings/game/stage_actor_controllers_26_4b/fn_80079474.s"
 }
 
-INCLUDE_ASM(fn_80079520)
+void fn_80079520(void* actor)
 {
-#include "asm/nonmatchings/game/stage_actor_controllers_26_4b/fn_80079520.s"
+    extern void (*lbl_8021A57C[3])(void*);
+    lbl_8021A57C[((unsigned char*)actor)[0x95]](actor);
 }
 
 INCLUDE_ASM(fn_80079558)
@@ -752,9 +754,11 @@ INCLUDE_ASM(fn_80079E90)
 #include "asm/nonmatchings/game/stage_actor_controllers_26_4b/fn_80079E90.s"
 }
 
-INCLUDE_ASM(fn_80079F3C)
+extern void (*lbl_8021A5A4[])(void*);
+
+void fn_80079F3C(void* actor)
 {
-#include "asm/nonmatchings/game/stage_actor_controllers_26_4b/fn_80079F3C.s"
+    lbl_8021A5A4[((unsigned char*)actor)[0x91]](actor);
 }
 
 INCLUDE_ASM(fn_80079F74)

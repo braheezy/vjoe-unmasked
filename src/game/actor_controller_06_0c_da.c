@@ -96,9 +96,10 @@ INCLUDE_ASM(fn_80035744)
 #include "asm/nonmatchings/game/actor_controller_06_0c_da/fn_80035744.s"
 }
 
-INCLUDE_ASM(fn_80035864)
+void fn_80035864(unsigned char *actor)
 {
-#include "asm/nonmatchings/game/actor_controller_06_0c_da/fn_80035864.s"
+    extern void (*lbl_80216948[])(unsigned char *);
+    lbl_80216948[actor[0x91]](actor);
 }
 
 INCLUDE_ASM(fn_8003589C)

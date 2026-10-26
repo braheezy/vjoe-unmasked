@@ -167,9 +167,11 @@ INCLUDE_ASM(fn_80065124)
 void fn_800657A0(void *actor) {
 }
 
-INCLUDE_ASM(fn_800657A4)
+extern void (*lbl_80218580[])(void *);
+
+void fn_800657A4(void *actor)
 {
-#include "asm/nonmatchings/game/actor_controller_17_d1/fn_800657A4.s"
+    lbl_80218580[((unsigned char *)actor)[0x91]](actor);
 }
 
 void fn_800657DC(void *actor) {

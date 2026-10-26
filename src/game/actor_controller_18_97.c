@@ -170,9 +170,11 @@ INCLUDE_ASM(fn_800692CC)
 void fn_800696E4(void* actor) {
 }
 
-INCLUDE_ASM(fn_800696E8)
+extern void (*lbl_80218958[])(void *);
+
+void fn_800696E8(void *actor)
 {
-#include "asm/nonmatchings/game/actor_controller_18_97/fn_800696E8.s"
+    lbl_80218958[*((unsigned char *)actor + 0x91)](actor);
 }
 
 void fn_80069720(void *actor)

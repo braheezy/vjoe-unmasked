@@ -25,7 +25,9 @@ INCLUDE_ASM(fn_8009A450)
 #include "asm/nonmatchings/game/actor_controller_91_96_b9_front/fn_8009A450.s"
 }
 
-INCLUDE_ASM(fn_8009A500)
+extern void (*lbl_8021C960[])(void *);
+
+void fn_8009A500(void *actor)
 {
-#include "asm/nonmatchings/game/actor_controller_91_96_b9_front/fn_8009A500.s"
+    lbl_8021C960[((unsigned char *)actor)[0x91]](actor);
 }

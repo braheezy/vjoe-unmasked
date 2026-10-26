@@ -74,7 +74,9 @@ void fn_8003FC54(unsigned char *entity)
     fn_800E36CC(entity);
 }
 
-INCLUDE_ASM(fn_8003FC74)
-{
-#include "asm/nonmatchings/game/actor_controller_07_e9/fn_8003FC74.s"
+extern void fn_800E9668(void *object, float *input);
+
+void fn_8003FC74(unsigned char *entity) {
+    fn_800E36CC(entity);
+    fn_800E9668(entity, (float *)(entity + 0x268));
 }

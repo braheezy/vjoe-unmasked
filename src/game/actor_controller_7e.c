@@ -15,9 +15,10 @@ INCLUDE_ASM(fn_80090E94)
 #include "asm/nonmatchings/game/actor_controller_7e/fn_80090E94.s"
 }
 
-INCLUDE_ASM(fn_80091060)
-{
-#include "asm/nonmatchings/game/actor_controller_7e/fn_80091060.s"
+extern void (*lbl_8021C11C[4])(void *actor);
+
+void fn_80091060(void *actor) {
+    lbl_8021C11C[((unsigned char *)actor)[0x91]](actor);
 }
 
 INCLUDE_ASM(fn_80091098)

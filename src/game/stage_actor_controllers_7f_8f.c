@@ -30,9 +30,10 @@ INCLUDE_ASM(fn_80093A64)
 #include "asm/nonmatchings/game/stage_actor_controllers_7f_8f/fn_80093A64.s"
 }
 
-INCLUDE_ASM(fn_80093CB0)
+void fn_80093CB0(void *actor)
 {
-#include "asm/nonmatchings/game/stage_actor_controllers_7f_8f/fn_80093CB0.s"
+    extern void (*lbl_8021C2EC[])(void *);
+    lbl_8021C2EC[((unsigned char *)actor)[0x91]](actor);
 }
 
 INCLUDE_ASM(fn_80093CE8)
@@ -262,9 +263,11 @@ INCLUDE_ASM(fn_80095BE4)
 #include "asm/nonmatchings/game/stage_actor_controllers_7f_8f/fn_80095BE4.s"
 }
 
-INCLUDE_ASM(fn_80095CC4)
+void fn_80095CC4(void *actor)
 {
-#include "asm/nonmatchings/game/stage_actor_controllers_7f_8f/fn_80095CC4.s"
+    extern void fn_800FE8C0(void *, int, int);
+    *(unsigned int *)((unsigned char *)actor + 0x8C) |= 0x1000;
+    fn_800FE8C0(actor, 1, 0);
 }
 
 INCLUDE_ASM(fn_80095CFC)
@@ -430,9 +433,10 @@ INCLUDE_ASM(fn_80098720)
 #include "asm/nonmatchings/game/stage_actor_controllers_7f_8f/fn_80098720.s"
 }
 
-INCLUDE_ASM(fn_80098768)
+void fn_80098768(void *actor)
 {
-#include "asm/nonmatchings/game/stage_actor_controllers_7f_8f/fn_80098768.s"
+    extern void (*lbl_8021C7F0[])(void *);
+    lbl_8021C7F0[((unsigned char *)actor)[0x91]](actor);
 }
 
 INCLUDE_ASM(fn_800987A0)
@@ -484,9 +488,10 @@ INCLUDE_ASM(fn_80098E14)
 #include "asm/nonmatchings/game/stage_actor_controllers_7f_8f/fn_80098E14.s"
 }
 
-INCLUDE_ASM(fn_80098EBC)
+void fn_80098EBC(void *actor)
 {
-#include "asm/nonmatchings/game/stage_actor_controllers_7f_8f/fn_80098EBC.s"
+    extern void (*lbl_8021C814[])(void *);
+    lbl_8021C814[((unsigned char *)actor)[0x91]](actor);
 }
 
 void fn_80098EF4(void *actor) {
@@ -586,9 +591,10 @@ INCLUDE_ASM(fn_80099D34)
 #include "asm/nonmatchings/game/stage_actor_controllers_7f_8f/fn_80099D34.s"
 }
 
-INCLUDE_ASM(fn_80099ECC)
+void fn_80099ECC(void *actor)
 {
-#include "asm/nonmatchings/game/stage_actor_controllers_7f_8f/fn_80099ECC.s"
+    extern void (*lbl_8021C934[])(void *);
+    lbl_8021C934[((unsigned char *)actor)[0x91]](actor);
 }
 
 INCLUDE_ASM(fn_80099F04)

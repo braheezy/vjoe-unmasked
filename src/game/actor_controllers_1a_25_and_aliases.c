@@ -82,9 +82,10 @@ INCLUDE_ASM(fn_8006AA38)
 #include "asm/nonmatchings/game/actor_controllers_1a_25_and_aliases/fn_8006AA38.s"
 }
 
-INCLUDE_ASM(fn_8006AAE8)
+void fn_8006AAE8(void* actor)
 {
-#include "asm/nonmatchings/game/actor_controllers_1a_25_and_aliases/fn_8006AAE8.s"
+    extern void (*lbl_80218B10[3])(void*);
+    lbl_80218B10[*((unsigned char*)actor + 0x91)](actor);
 }
 
 INCLUDE_ASM(fn_8006AB20)
@@ -102,14 +103,17 @@ INCLUDE_ASM(fn_8006AC44)
 #include "asm/nonmatchings/game/actor_controllers_1a_25_and_aliases/fn_8006AC44.s"
 }
 
-INCLUDE_ASM(fn_8006ACC8)
+void fn_8006ACC8(void *actor)
 {
-#include "asm/nonmatchings/game/actor_controllers_1a_25_and_aliases/fn_8006ACC8.s"
+    extern void (*lbl_80218B1C[7])(void *);
+    lbl_80218B1C[*((unsigned char *)actor + 0x91)](actor);
 }
 
-INCLUDE_ASM(fn_8006AD00)
+void fn_8006AD00(void *actor)
 {
-#include "asm/nonmatchings/game/actor_controllers_1a_25_and_aliases/fn_8006AD00.s"
+    extern void fn_800FE8D8(void *, int, int, int, int);
+    *((unsigned char *)actor + 0x830) = 0;
+    fn_800FE8D8(actor, 1, 2, 1, 0);
 }
 
 INCLUDE_ASM(fn_8006AD38)
@@ -246,9 +250,11 @@ INCLUDE_ASM(fn_8006CA28)
 #include "asm/nonmatchings/game/actor_controllers_1a_25_and_aliases/fn_8006CA28.s"
 }
 
-INCLUDE_ASM(fn_8006CC6C)
+void fn_8006CC6C(void *actor)
 {
-#include "asm/nonmatchings/game/actor_controllers_1a_25_and_aliases/fn_8006CC6C.s"
+    extern void fn_800FE8C0(void *, int, int);
+    *(unsigned short *)((char *)actor + 0xFAC) -= 100;
+    fn_800FE8C0(actor, 3, 0);
 }
 
 INCLUDE_ASM(fn_8006CCA4)
