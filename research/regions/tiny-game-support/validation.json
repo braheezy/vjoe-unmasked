@@ -1,0 +1,48 @@
+{
+  "status": "applied",
+  "functions": [
+    {
+      "unit": "game/quantized_vertex_transform",
+      "function": "fn_801A5588",
+      "address": "0x801a5588",
+      "bytes": 8,
+      "sha256": "01a63cfb18bc80efa8d88a321bb8f1b7b0d856674fee6bec208961b3fdcf12ce"
+    },
+    {
+      "unit": "game/quantized_vertex_transform",
+      "function": "fn_801A5590",
+      "address": "0x801a5590",
+      "bytes": 76,
+      "sha256": "10c5097e1cf2fda898d7fef525e0575fb05c8767128033448c29819d0cd3c03e"
+    },
+    {
+      "unit": "game/screen_ripple_fastcast",
+      "function": "fn_801AA158",
+      "address": "0x801aa158",
+      "bytes": 1208,
+      "sha256": "1ab30cbd5e3bef9d75a40d7f2d7eb78decbeac878d3ce71417e2072a82c949a5"
+    },
+    {
+      "unit": "game/scripted_entity_layout",
+      "function": "fn_801AF590",
+      "address": "0x801af590",
+      "bytes": 4,
+      "sha256": "f332ea5b5437103cbb6f1508679da89eec9288ad775c96c439a17fccabe3de8e"
+    },
+    {
+      "unit": "game/scripted_entity_layout",
+      "function": "fn_801AF594",
+      "address": "0x801af594",
+      "bytes": 3352,
+      "sha256": "31577f1e0c9714608009b30f66ff341a2f18977562ac01545c088aa05b078575"
+    }
+  ],
+  "total_bytes": 4648,
+  "new_factory_functions": 0,
+  "dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "protected_sha256": {
+    "config/GVJE08/symbols.txt": "96cca8293153118d2873b90223f65eede80cc008542df683462e064cc8e55c9e",
+    "config/GVJE08/functions.json": "c9761fd55eb00edb94c95b1d635c940436725239d5a77fb611f9669eb81d91db",
+    "config/GVJE08/compiler.json": "b6789eb8b0b7067c001df99c1b1aa69c885fa0bf3ac45118c9edbe524d936a77"
+  }
+}

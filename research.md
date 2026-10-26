@@ -575,3 +575,5 @@ both callers, with exact checks covering the registered audio functions.
 - Region preparation session: [unknown_game_or_lib_1_0-ed17be86](research/regions/unknown_game_or_lib_1_0-ed17be86/report.md).
 
 - Region preparation session: [unknown_game_or_lib_0_1_1-98af5546](research/regions/unknown_game_or_lib_0_1_1-98af5546/report.md).
+
+- Identified tiny game support: [quantized vertex transforms, screen ripple fast casts, and scripted entity layout](research/regions/tiny-game-support/report.md). Naming is separate from factory admission and C completion.

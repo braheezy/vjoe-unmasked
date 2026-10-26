@@ -1,0 +1,86 @@
+[
+  {
+    "unit": "game/stage_scene_events_116_11c",
+    "caller": "fn_80193110",
+    "address": "0x801934C8",
+    "instruction": "bl fn_801AF594"
+  },
+  {
+    "unit": "game/stage_scene_events_116_11c",
+    "caller": "fn_8019494C",
+    "address": "0x801949A0",
+    "instruction": "bl fn_801AF594"
+  },
+  {
+    "unit": "game/stage_scene_events_116_11c",
+    "caller": "fn_80195060",
+    "address": "0x801951E0",
+    "instruction": "bl fn_801AF594"
+  },
+  {
+    "unit": "game/stage_scene_events_116_11c",
+    "caller": "fn_80195404",
+    "address": "0x801954EC",
+    "instruction": "bl fn_801AF594"
+  },
+  {
+    "unit": "game/stage_scene_events_116_11c",
+    "caller": "fn_80195404",
+    "address": "0x801954F0",
+    "instruction": "bl fn_801AF590"
+  },
+  {
+    "unit": "game/stage_scene_events_116_11c",
+    "caller": "fn_8019610C",
+    "address": "0x801963D0",
+    "instruction": "bl fn_801AF594"
+  },
+  {
+    "unit": "game/stage_scene_events_116_11c",
+    "caller": "fn_8019837C",
+    "address": "0x80198560",
+    "instruction": "bl fn_801AF594"
+  },
+  {
+    "unit": "game/stage_scene_events_116_11c",
+    "caller": "fn_8019916C",
+    "address": "0x80199398",
+    "instruction": "bl fn_801AF594"
+  },
+  {
+    "unit": "game/stage_scene_events_116_11c",
+    "caller": "fn_8019A054",
+    "address": "0x8019A1A4",
+    "instruction": "bl fn_801AF594"
+  },
+  {
+    "unit": "game/stage_scene_events_116_11c",
+    "caller": "fn_8019A36C",
+    "address": "0x8019A3AC",
+    "instruction": "bl fn_801AF594"
+  },
+  {
+    "unit": "game/actor_model_render",
+    "caller": "fn_801A6B70",
+    "address": "0x801A6C80",
+    "instruction": "bl fn_801A5588"
+  },
+  {
+    "unit": "game/actor_model_render",
+    "caller": "fn_801A6B70",
+    "address": "0x801A6CC0",
+    "instruction": "bl fn_801A5590"
+  },
+  {
+    "unit": "game/actor_model_render",
+    "caller": "fn_801A6B70",
+    "address": "0x801A6CEC",
+    "instruction": "bl fn_801A5588"
+  },
+  {
+    "unit": "game/actor_model_render",
+    "caller": "fn_801A6B70",
+    "address": "0x801A6D2C",
+    "instruction": "bl fn_801A5590"
+  }
+]
