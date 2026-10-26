@@ -1,0 +1,68 @@
+{
+  "unit": "unknown/pre_main_05_0",
+  "summary": "Saved report.md, proposal.json and proposal.splits.txt under research/regions/unknown_pre_main_05_0-ab53ffd0/. Validated exact coverage of 237 functions and 69,016 bytes. Thirteen ProDG 3.9.3 -O3 C probes match 2,704 bytes exactly. Factory admission recommendations await independent review; no canonical changes applied.",
+  "segments": [
+    {
+      "unit": "game/actor_controllers_91_tail_9f",
+      "start": "0x8009A538",
+      "end": "0x8009F0F8",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8009D34C",
+      "evidence": [
+        "0x8009D34C: exact 180-byte contact/damage/state-routing probe; corroborating exact probes at 0x8009D08C (244), 0x8009E59C (228) and 0x8009CDC4 (72).",
+        "Arrays 0x8021C944/0x8021C960 establish continuation from the existing 91/96/B9 front; subsequent registry entries establish four smaller aliased controller families.",
+        "Large handlers at 0x8009B300, 0x8009AE8C, 0x8009DA7C and 0x8009EAC4 implement procedural motion, attachment, contact and effects."
+      ],
+      "reason": "Recommend 59 functions for C admission review. This reconstructed aggregate preserves the continuing controller tail. Original filenames and actor identities remain unresolved; next trace resources and complete attachment/contact types."
+    },
+    {
+      "unit": "game/actor_lifecycle_combat_support",
+      "start": "0x8009F0F8",
+      "end": "0x800A4344",
+      "category": "game_c",
+      "confidence": "high",
+      "factory_ready": true,
+      "probe_function": "fn_800A270C",
+      "evidence": [
+        "0x800A270C: exact 428-byte damage calculation, including contact traversal, modifiers, health/counters and target notification.",
+        "Independent exact probes reproduce pool lookup at 0x8009F844 (96 bytes) and nearest-actor search at 0x800A1D10 (156 bytes).",
+        "0x8009F984/0x8009FB28 schedule global registry callbacks over 0x1270-stride records. Spawn helper 0x8009F3C4 has 507 direct call sites; cleanup helper 0x800A402C has 90.",
+        "Large shared handlers at 0x800A29A8, 0x800A3350 and 0x800A0DB0 implement contact reactions, target-health display and effect emission."
+      ],
+      "reason": "Recommend 78 shared actor-service functions for C admission review. Responsibility is strongly supported; historical file boundaries remain unknown. Next reconcile spawn GPR/FPR signatures, pool layouts and contact/filter types."
+    },
+    {
+      "unit": "game/actor_controllers_a0_a4",
+      "start": "0x800A4344",
+      "end": "0x800AA66C",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_800A4344",
+      "evidence": [
+        "0x800A4344: exact 276-byte gated update, height clamp, static dispatch, cleanup and contact-submission probe.",
+        "Independent exact probes span A1 at 0x800A5BC0 (244 bytes), A3 at 0x800A7BA0 (100) and A4 at 0x800A7E48 (176).",
+        "Registry pairs 0x8021D4C8..0x8021D4E8 and distinct major/action arrays establish five controller families.",
+        "Large handlers at 0x800A4824, 0x800A63E4, 0x800A8F74 and 0x800A9904 show explicit procedural states and linked actor/effect operations."
+      ],
+      "reason": "Recommend 94 functions as one coarse C-compatible controller aggregate. Names are reconstructed responsibilities. Next establish resource identities, linked-object lifetimes and A2/A9 helper ABI before finer divisions."
+    },
+    {
+      "unit": "game/actor_controller_a5_front",
+      "start": "0x800AA66C",
+      "end": "0x800AB2D0",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_800AA73C",
+      "evidence": [
+        "0x800AA73C: exact 296-byte contact/damage/health-threshold/state-restoration probe; 0x800AA66C independently matches 208 update bytes.",
+        "Registry 0x8021D4F0 and arrays 0x8021E0E8/0x8021E164 join all six functions to the existing A5 tail.",
+        "0x800AB000 calls tail child helper 0x800AC39C at 0x800AB110; table word 0x8021E168 targets immediate neighbor 0x800AB2D0."
+      ],
+      "reason": "Recommend six functions as an A5 controller front. Preserve existing A5 tail source and history. The supplied end cuts the continuing family; next reconcile front-tail types and recover resource/placement identity."
+    }
+  ]
+}

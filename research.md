@@ -563,3 +563,5 @@ both callers, with exact checks covering the registered audio functions.
 - Region preparation session: [unknown_pre_main_07-cd8a8618](research/regions/unknown_pre_main_07-cd8a8618/report.md).
 
 - Region preparation session: [unknown_pre_main_02_1-27575192](research/regions/unknown_pre_main_02_1-27575192/report.md).
+
+- Region preparation session: [unknown_pre_main_05_0-ab53ffd0](research/regions/unknown_pre_main_05_0-ab53ffd0/report.md).

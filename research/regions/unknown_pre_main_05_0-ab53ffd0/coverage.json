@@ -1,0 +1,104 @@
+{
+  "status": "pass",
+  "method": "read-only harness.regions.validate_plan plus complete symbol/DOL/input/receipt checks",
+  "scope": {
+    "unit": "unknown/pre_main_05_0",
+    "section": ".text",
+    "start": "0x8009A538",
+    "end": "0x800AB2D0"
+  },
+  "functions": 237,
+  "bytes": 69016,
+  "exact_ascending_coverage": true,
+  "all_original_bodies_equal_dol": true,
+  "symbol_extents_agree": true,
+  "unique_unused_unit_names": true,
+  "text_only_fragment_agrees": true,
+  "complete_function_map": true,
+  "families": 12,
+  "static_indirect_sites": 33,
+  "indirect_disposition": {
+    "fixed_state_arrays": 26,
+    "global_registry": 4,
+    "explicit_callback_argument": 3,
+    "unexplained": 0
+  },
+  "function_start_data_words": 207,
+  "unproven_interior_data_words": 2,
+  "exact_probes": 13,
+  "exact_probe_bytes": 2704,
+  "primary_probe_bytes": 1180,
+  "primary_probes": [
+    {
+      "unit": "game/actor_controllers_91_tail_9f",
+      "function": "fn_8009D34C",
+      "bytes": 180,
+      "receipt": "scratch/unknown/pre_main_05_0/fn_8009D34C/experiments/83b7340992bc47c28aeab26a44c03a09/result.json",
+      "zero_differences": true
+    },
+    {
+      "unit": "game/actor_lifecycle_combat_support",
+      "function": "fn_800A270C",
+      "bytes": 428,
+      "receipt": "scratch/unknown/pre_main_05_0/fn_800A270C/experiments/e776ce7bbe25413d8c81d906badb15af/result.json",
+      "zero_differences": true
+    },
+    {
+      "unit": "game/actor_controllers_a0_a4",
+      "function": "fn_800A4344",
+      "bytes": 276,
+      "receipt": "scratch/unknown/pre_main_05_0/fn_800A4344/experiments/d157b27999b74ccebfafbf4240593fbc/result.json",
+      "zero_differences": true
+    },
+    {
+      "unit": "game/actor_controller_a5_front",
+      "function": "fn_800AA73C",
+      "bytes": 296,
+      "receipt": "scratch/unknown/pre_main_05_0/fn_800AA73C/experiments/c20562b94e9f475ea142e2da63891bc7/result.json",
+      "zero_differences": true
+    }
+  ],
+  "current_scratch_equals_archives": true,
+  "current_oracle_compiler_object_hashes_agree": true,
+  "protected_input_hashes_unchanged": true,
+  "all_json_strict": true,
+  "all_local_report_links_resolve": true,
+  "proposal_applied": false,
+  "full_build_run": false,
+  "journal_entry_added": false,
+  "dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "segments": [
+    {
+      "unit": "game/actor_controllers_91_tail_9f",
+      "start": "0x8009A538",
+      "end": "0x8009F0F8",
+      "functions": 59,
+      "bytes": 19392,
+      "factory_ready": true
+    },
+    {
+      "unit": "game/actor_lifecycle_combat_support",
+      "start": "0x8009F0F8",
+      "end": "0x800A4344",
+      "functions": 78,
+      "bytes": 21068,
+      "factory_ready": true
+    },
+    {
+      "unit": "game/actor_controllers_a0_a4",
+      "start": "0x800A4344",
+      "end": "0x800AA66C",
+      "functions": 94,
+      "bytes": 25384,
+      "factory_ready": true
+    },
+    {
+      "unit": "game/actor_controller_a5_front",
+      "start": "0x800AA66C",
+      "end": "0x800AB2D0",
+      "functions": 6,
+      "bytes": 3172,
+      "factory_ready": true
+    }
+  ]
+}

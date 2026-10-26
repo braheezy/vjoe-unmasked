@@ -189,11 +189,24 @@ game/actor_controller_91_96_b9_front:
 unknown/pre_main_04_1:
 	.rodata     start:0x801FDD44 end:0x801FE780
 
+# Researched text ownership; see research/regions/unknown_pre_main_05_0-ab53ffd0/report.md. Data ownership retained.
+game/actor_controllers_91_tail_9f:
+	.text       start:0x8009A538 end:0x8009F0F8
+
+game/actor_lifecycle_combat_support:
+	.text       start:0x8009F0F8 end:0x800A4344
+
+game/actor_controllers_a0_a4:
+	.text       start:0x800A4344 end:0x800AA66C
+
+game/actor_controller_a5_front:
+	.text       start:0x800AA66C end:0x800AB2D0
+
 unknown/pre_main_05_0:
-	.text       start:0x8009A538 end:0x800AB2D0
 	.rodata     start:0x801FE780 end:0x801FF368
 
 # Researched text ownership; see research/regions/unknown_pre_main_05_1-45ff391b/report.md. Data ownership retained.
+
 game/actor_controller_a5_tail:
 	.text       start:0x800AB2D0 end:0x800AC5D4
 

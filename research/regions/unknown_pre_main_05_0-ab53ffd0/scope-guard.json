@@ -1,0 +1,15 @@
+{
+  "files": {
+    "config/GVJE08/compiler.json": "b6789eb8b0b7067c001df99c1b1aa69c885fa0bf3ac45118c9edbe524d936a77",
+    "config/GVJE08/config.yml": "992594a44f0b7aa9f61ca9ccda7094542f47b6daad3b3ccc395abf483dd941fd",
+    "config/GVJE08/symbols.txt": "96cca8293153118d2873b90223f65eede80cc008542df683462e064cc8e55c9e",
+    "config/GVJE08/splits.txt": "d7cc18216d69c6cf70345f2a58ecda387f28d172f56d78f9f8fdb74602bd6c26",
+    "config/GVJE08/functions.json": "96cd737fd6c48e5240ad85577b546737e9b7d9b1bcf1df9058c88503a3141ee3",
+    "research.md": "6f5f7f5d9df994df9cb123f1c51b70b89dc11d36bead3d6e3e8acfff40d897ac",
+    "tools/decomp_function.py": "9002835fb0d2c48bbe6ec05559a37340dac0e4d97f4c6cd7ad4cc792c58bb565",
+    "tools/relink.py": "336ff857dcf6c381c466f0475b778c2a28ecd8dd22a0b6f7047077d4827d5683",
+    "tools/decomp_progress.py": "4ef31aeff1cc56834fbe072c8722e203689854a9499c1dd3abc569159b11a438",
+    "out/P-GVJE/sys/main.dol": "8d890faa8c3576ae628ff042fbbdf4c6c6afe468c3ba67e8432b304e72eb8fff"
+  },
+  "git_status_at_guard_capture": " M config/GVJE08/functions.json\n M config/GVJE08/splits.txt\n M research.md\n M src/game/actor_controller_06_0c_da.c\n M src/game/actor_controller_07_e9.c\n M src/game/actor_controller_17_d1.c\n M src/game/actor_controller_18_97.c\n M src/game/actor_controller_7e.c\n M src/game/actor_controller_91_96_b9_front.c\n M src/game/actor_controllers_15_tail_16.c\n M src/game/actor_controllers_1a_25_and_aliases.c\n M src/game/actor_controllers_ad_be.c\n M src/game/actor_controllers_c1_db_front.c\n M src/game/contact_collision_service.c\n M src/game/esp_effects_tail.c\n M src/game/etask_stage_control.c\n M src/game/stage_actor_controllers_26_4b.c\n M src/game/stage_actor_controllers_7f_8f.c\n M src/game/stage_lifecycle_support.c\n M src/game/stage_scene_events_028_054_front.c\n?? asm/nonmatchings/game/actor_common_actions_17_19_38/\n?? asm/nonmatchings/game/actor_common_actions_31_37_support/\n?? asm/nonmatchings/game/actor_controller_0d_tail/\n?? asm/nonmatchings/game/actor_controller_0e_52/\n?? asm/nonmatchings/game/actor_controller_15_front/\n?? asm/nonmatchings/game/actor_controllers_10_13_and_1f/\n?? out\n?? research/regions/unknown_pre_main_02_1-27575192/\n?? research/regions/unknown_pre_main_05_0-ab53ffd0/\n?? src/game/actor_common_actions_17_19_38.c\n?? src/game/actor_common_actions_31_37_support.c\n?? src/game/actor_controller_0d_tail.c\n?? src/game/actor_controller_0e_52.c\n?? src/game/actor_controller_15_front.c\n?? src/game/actor_controllers_10_13_and_1f.c\n"
+}
