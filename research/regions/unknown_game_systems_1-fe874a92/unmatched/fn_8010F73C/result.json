@@ -1,0 +1,269 @@
+{
+  "unit": "unknown/game_systems_1",
+  "function": "fn_8010F73C",
+  "compiler": "prodg",
+  "compiler_version": "3.9.3",
+  "flags": [
+    "-c",
+    "-O3"
+  ],
+  "created_at": "2026-10-25T23:32:41.189288+00:00",
+  "status": "diff",
+  "files": {
+    "fn_8010F73C.c": "4c6d070fe48ff8afeb6f2ff3c606ec670a86df7d830dbfdb0a1098535c324bb6",
+    "fn_8010F73C.h": "86898d43070370364d6b35f2fb18de43e3774dbd3acbc8e281e0416eae869635",
+    "fn_8010F73C.notes.md": "c0531e39e7bc178cd8645093b6970f48cc245a89531963e8cb40ecd4e4645a31"
+  },
+  "inputs": {
+    "tools/decomp_function.py": "9002835fb0d2c48bbe6ec05559a37340dac0e4d97f4c6cd7ad4cc792c58bb565",
+    "tools/relink.py": "336ff857dcf6c381c466f0475b778c2a28ecd8dd22a0b6f7047077d4827d5683",
+    "tools/decomp_progress.py": "4ef31aeff1cc56834fbe072c8722e203689854a9499c1dd3abc569159b11a438",
+    "tools/compiler_config.py": "16da608dd25d4d6909f6744a6ad310c2624fb123ffe56fd6fe1a67d9f449c342",
+    "config/GVJE08/compiler.json": "b6789eb8b0b7067c001df99c1b1aa69c885fa0bf3ac45118c9edbe524d936a77",
+    "config/GVJE08/symbols.txt": "96cca8293153118d2873b90223f65eede80cc008542df683462e064cc8e55c9e",
+    "config/GVJE08/symbol_aliases.json": "650c79528524ac8e8ad00f5e4df84382fbdb2226386c2a70deb40c4850e6c658",
+    "build/GVJE08/obj/unknown/game_systems_1.o": "20b4410d0867350b27693b92481398b6d28c6fb4a1b9d0ade4005fef63f8b3ac"
+  },
+  "target_sha256": "1829a2f2584e7ab12c26abf0d276009e1e5214f9ee328dd6e167893bb6d500ab",
+  "expected_size": 316,
+  "actual_size": 316,
+  "mismatched_bytes": 47,
+  "actual_sha256": "6385284ae2dd9a33af9acf7c1a928e408f902d87a5e89fab4af22a44c0eb7387",
+  "differences": [
+    {
+      "offset": 181,
+      "expected": 3,
+      "actual": 67
+    },
+    {
+      "offset": 185,
+      "expected": 166,
+      "actual": 169
+    },
+    {
+      "offset": 189,
+      "expected": 64,
+      "actual": 0
+    },
+    {
+      "offset": 192,
+      "expected": 125,
+      "actual": 84
+    },
+    {
+      "offset": 193,
+      "expected": 104,
+      "actual": 160
+    },
+    {
+      "offset": 194,
+      "expected": 48,
+      "actual": 6
+    },
+    {
+      "offset": 195,
+      "expected": 46,
+      "actual": 254
+    },
+    {
+      "offset": 196,
+      "expected": 84,
+      "actual": 125
+    },
+    {
+      "offset": 197,
+      "expected": 160,
+      "actual": 106
+    },
+    {
+      "offset": 198,
+      "expected": 6,
+      "actual": 72
+    },
+    {
+      "offset": 199,
+      "expected": 254,
+      "actual": 46
+    },
+    {
+      "offset": 201,
+      "expected": 64,
+      "actual": 0
+    },
+    {
+      "offset": 217,
+      "expected": 3,
+      "actual": 67
+    },
+    {
+      "offset": 221,
+      "expected": 166,
+      "actual": 169
+    },
+    {
+      "offset": 225,
+      "expected": 64,
+      "actual": 0
+    },
+    {
+      "offset": 228,
+      "expected": 125,
+      "actual": 84
+    },
+    {
+      "offset": 229,
+      "expected": 104,
+      "actual": 160
+    },
+    {
+      "offset": 230,
+      "expected": 48,
+      "actual": 6
+    },
+    {
+      "offset": 231,
+      "expected": 46,
+      "actual": 254
+    },
+    {
+      "offset": 232,
+      "expected": 84,
+      "actual": 125
+    },
+    {
+      "offset": 233,
+      "expected": 160,
+      "actual": 106
+    },
+    {
+      "offset": 234,
+      "expected": 6,
+      "actual": 72
+    },
+    {
+      "offset": 235,
+      "expected": 254,
+      "actual": 46
+    },
+    {
+      "offset": 237,
+      "expected": 64,
+      "actual": 0
+    },
+    {
+      "offset": 245,
+      "expected": 107,
+      "actual": 96
+    },
+    {
+      "offset": 248,
+      "expected": 84,
+      "actual": 124
+    },
+    {
+      "offset": 249,
+      "expected": 135,
+      "actual": 10
+    },
+    {
+      "offset": 250,
+      "expected": 232,
+      "actual": 73
+    },
+    {
+      "offset": 251,
+      "expected": 250,
+      "actual": 46
+    },
+    {
+      "offset": 252,
+      "expected": 125,
+      "actual": 84
+    },
+    {
+      "offset": 253,
+      "expected": 104,
+      "actual": 139
+    },
+    {
+      "offset": 254,
+      "expected": 49,
+      "actual": 232
+    },
+    {
+      "offset": 255,
+      "expected": 46,
+      "actual": 250
+    },
+    {
+      "offset": 260,
+      "expected": 125,
+      "actual": 124
+    },
+    {
+      "offset": 261,
+      "expected": 74,
+      "actual": 11
+    },
+    {
+      "offset": 262,
+      "expected": 76,
+      "actual": 80
+    },
+    {
+      "offset": 263,
+      "expected": 48,
+      "actual": 46
+    },
+    {
+      "offset": 264,
+      "expected": 124,
+      "actual": 125
+    },
+    {
+      "offset": 265,
+      "expected": 8,
+      "actual": 9
+    },
+    {
+      "offset": 266,
+      "expected": 56,
+      "actual": 76
+    },
+    {
+      "offset": 267,
+      "expected": 46,
+      "actual": 48
+    },
+    {
+      "offset": 270,
+      "expected": 83,
+      "actual": 75
+    },
+    {
+      "offset": 273,
+      "expected": 8,
+      "actual": 11
+    },
+    {
+      "offset": 274,
+      "expected": 57,
+      "actual": 81
+    },
+    {
+      "offset": 276,
+      "expected": 136,
+      "actual": 137
+    },
+    {
+      "offset": 277,
+      "expected": 3,
+      "actual": 35
+    },
+    {
+      "offset": 281,
+      "expected": 0,
+      "actual": 9
+    }
+  ]
+}

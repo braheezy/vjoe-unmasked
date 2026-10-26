@@ -1,0 +1,81 @@
+{
+  "unit": "unknown/game_systems_1",
+  "summary": "Mapped all 177 functions and 80,964 bytes into five proposed game C groups. Seven exact ProDG 3.9.3 -O3 probes total 1,004 bytes. Report, proposal, split fragment and validation receipts are saved under research/regions/unknown_game_systems_1-fe874a92/. Coverage and harness validation passed. Independent review and application remain pending; no splits or compiler settings changed.",
+  "segments": [
+    {
+      "unit": "game/player_actions_tail",
+      "start": "0x80108C50",
+      "end": "0x801100B8",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_8010AF28",
+      "evidence": [
+        "0x8010DF30..0x8010DF68 dispatches paired selector/runner arrays at 0x80226908/0x80226998. Scoped callbacks continue player actions 0x18..0x22.",
+        "fn_8010AF28 exactly matches 216 linked bytes: input/unlock/state gates, float timing, threshold and action transition.",
+        "Large handlers 0x80108C50, 0x8010A748, 0x8010D424 and 0x8010DFD4 share procedural player layouts. HUD and linked-effect support continue through 0x801100B8."
+      ],
+      "reason": "Player action-bank continuation with lifecycle, HUD and linked-effect support. Proposed pinned C admission; reconstructed responsibility name. The supplied left edge lies inside the wider player bank."
+    },
+    {
+      "unit": "game/stage_progression_support",
+      "start": "0x801100B8",
+      "end": "0x8011828C",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_80117E48",
+      "evidence": [
+        "0x801100B8 introduces recovery lifecycle dispatch. 0x80113124 copies RESULT/KIDS/ADULTS labels; 0x80114120 handles stage results and currency tallies.",
+        "0x801181CC..0x801181F8 selects setup callbacks from 0x8023AC74. Resource descriptors at 0x8023AEA4 lead to 40 stage archive paths consumed by 0x80117F20.",
+        "fn_80117E48 exactly matches 108 bytes of descriptor lookup and ID scanning; fn_801123EC independently matches 68 bytes. Large setup handlers and all four indirect sites show procedural global-table dispatch."
+      ],
+      "reason": "Coarse recovery/progression presentation, actor-state policy, stage setup and resource services. Proposed pinned C admission. Detailed transition enums, resource types and finer original-file boundaries remain unresolved."
+    },
+    {
+      "unit": "game/save_load_menu",
+      "start": "0x8011828C",
+      "end": "0x8011B2FC",
+      "category": "game_c",
+      "confidence": "high",
+      "factory_ready": true,
+      "probe_function": "fn_8011930C",
+      "evidence": [
+        "0x801189B8/C0 and 0x80118CEC/F4 reference data/cardtex.dat. 0x801196C4/C8 references VIEWTIFULJOEUSA.",
+        "Large handlers 0x8011828C, 0x80118BC0 and 0x8011A884 share card/menu state, ten 0x400-byte slots and application UI. 0x8011A15C..0x8011A628 handles progress snapshots.",
+        "fn_8011930C exactly matches 148 linked bytes, including dialog branches, context writes, cancellation input and sound/menu calls. No indirect instance dispatch occurs."
+      ],
+      "reason": "Application save/load interface and serialized/checkpoint progress support around separate SDK and existing save-card services. Proposed pinned C admission; original filename and detailed save declarations remain unrecovered."
+    },
+    {
+      "unit": "game/menu_widgets",
+      "start": "0x8011B2FC",
+      "end": "0x8011B954",
+      "category": "game_c",
+      "confidence": "high",
+      "factory_ready": true,
+      "probe_function": "fn_8011B2FC",
+      "evidence": [
+        "fn_8011B2FC exactly matches 88 bytes of conditional cleanup across 15 pointers. fn_8011B354 independently matches 64 bytes, including resource-specific float scaling.",
+        "0x8011B688 creates glyph objects using metrics found by 0x8011B87C in the 45-record table at 0x8023AFCC. All eight bodies were inspected.",
+        "Broad title/progression/card callers use these helpers. Final cleanup 0x8011B8BC scans ESP/UI records; 0x8011B954 switches to SCR scene initialization."
+      ],
+      "reason": "Shared game widget/glyph construction, animation, color and cleanup services. Two exact probes and the other inspected procedural bodies support pinned C admission. Complete types and text-helper ABI still need recovery."
+    },
+    {
+      "unit": "game/scr_scene",
+      "start": "0x8011B954",
+      "end": "0x8011C894",
+      "category": "game_c",
+      "confidence": "high",
+      "factory_ready": true,
+      "probe_function": "fn_8011C75C",
+      "evidence": [
+        "0x8011BA94..0x8011BAAC clears context +0x0C/count +0x40 at stride 0x7C8, agreeing with the recovered SCR_WORK allocation tag. 0x8011C1E0 stores record ID +0x7B8.",
+        "fn_8011C75C exactly matches 312 linked bytes of branches, flags, integer/float conversions and packed color-byte scaling.",
+        "Large routines 0x8011BCA8 and 0x8011C268 initialize/update the same scene pool. Neighbor 0x8011C894 looks up that pool, establishing continuation beyond the supplied end."
+      ],
+      "reason": "Game-side SCR scene initialization, model-resource setup and visibility/color policy. Proposed pinned C admission. SCR is a recovered allocation tag; the unit name is reconstructed. Existing neighboring lookup ownership remains outside this plan."
+    }
+  ]
+}

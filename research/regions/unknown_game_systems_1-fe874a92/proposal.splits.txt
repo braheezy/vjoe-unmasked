@@ -1,0 +1,18 @@
+# Proposed .text ownership only; see report.md. Existing data ownership is retained.
+# Reconstructed responsibilities, not recovered original source filenames.
+
+game/player_actions_tail:
+	.text       start:0x80108C50 end:0x801100B8
+
+game/stage_progression_support:
+	.text       start:0x801100B8 end:0x8011828C
+
+game/save_load_menu:
+	.text       start:0x8011828C end:0x8011B2FC
+
+game/menu_widgets:
+	.text       start:0x8011B2FC end:0x8011B954
+
+game/scr_scene:
+	.text       start:0x8011B954 end:0x8011C894
+
