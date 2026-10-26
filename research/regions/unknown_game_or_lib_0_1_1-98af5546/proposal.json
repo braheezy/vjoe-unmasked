@@ -1,0 +1,23 @@
+{
+  "unit": "unknown/game_or_lib_0_1_1",
+  "summary": "Prepared report.md, proposal.json, proposal.splits.txt and complete function map under research/regions/unknown_game_or_lib_0_1_1-98af5546/. All 31 functions and 15,740 bytes are covered. Five exact ProDG probes total 1,220 bytes. Validation passed; canonical inputs remain unchanged. Admission awaits independent review and harness application.",
+  "segments": [
+    {
+      "unit": "game/stage_scene_events_054_05e",
+      "start": "0x8014EDB4",
+      "end": "0x80152B30",
+      "category": "game_c",
+      "confidence": "medium",
+      "factory_ready": true,
+      "probe_function": "fn_801500D0",
+      "evidence": [
+        "Registry 0x802495CC contains nine scoped roots for events 0x55..0x5c and 0x5e. Their closure plus outside event 0x54 explains all 31 functions.",
+        "Outside controller 0x8014E988 references table 0x80240B5C; slot 0x80240B60 selects scoped handler 0x8014EDB4, which calls helper 0x8014FF04 at 0x8014F720.",
+        "fn_801500D0 exactly matches 236 linked bytes with ProDG 3.9.3 -O3. Corroborating exact probes: fn_8014FF04 (460 bytes), fn_801513AC (160), fn_801517DC (112), fn_80151974 (252).",
+        "Large handlers 0x8014EDB4, 0x80150A70, 0x8015158C, 0x80151A70 and 0x801523A4 coordinate actors, effects, camera, audio and game pools. All six scoped indirect calls use fixed global state tables.",
+        "Controller 0x80152800 references table 0x80240C84, linking scoped phases to outside handlers 0x80152B30 and 0x80153A54. Both supplied boundaries truncate event families."
+      ],
+      "reason": "One coherent procedural gameplay-event bank supports proposed admission to the pinned C lane. The name describes reconstructed responsibilities and a selector envelope; original filenames, scenes, assets and complete shared types remain unresolved. No finer source boundary or unsupported remainder is established. Data ownership is retained; splits remain unapplied."
+    }
+  ]
+}

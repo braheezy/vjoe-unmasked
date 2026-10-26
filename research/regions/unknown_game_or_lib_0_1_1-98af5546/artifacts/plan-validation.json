@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "functions": 31,
+  "bytes": 15740,
+  "segments": 1,
+  "factory_ready_functions": 31,
+  "exact_probes": 5,
+  "exact_probe_bytes": 1220,
+  "related_byte_checks": 80,
+  "all_event_memberships_explained": true,
+  "canonical_tracked_hashes_unchanged": 4640,
+  "compiler_pin_unchanged": true,
+  "harness_validate_plan": "passed",
+  "text_only_fragment": "passed",
+  "full_native_dol_build": "not run; proposal unapplied"
+}

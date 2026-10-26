@@ -1,0 +1,4 @@
+# Proposed .text ownership only; not applied. Data ownership retained.
+# See report.md: partial events 0x54 / 0x5e; selector 0x5d is outside this range.
+game/stage_scene_events_054_05e:
+	.text       start:0x8014EDB4 end:0x80152B30

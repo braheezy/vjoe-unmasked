@@ -370,10 +370,10 @@ game/stage_event_027_sequence:
 game/stage_scene_events_028_054_front:
 	.text       start:0x8013F268 end:0x8014EDB4
 
-unknown/game_or_lib_0_1_1:
+# Researched text ownership; see research/regions/unknown_game_or_lib_0_1_1-98af5546/report.md. Data ownership retained.
+game/stage_scene_events_054_05e:
 	.text       start:0x8014EDB4 end:0x80152B30
 
-# Researched text ownership; see research/regions/unknown_game_or_lib_0_1_2-99179c79/report.md. Data ownership retained.
 game/stage_event_05e_tail:
 	.text       start:0x80152B30 end:0x80153E44
 

@@ -7167,6 +7167,30 @@
       }
     }
   },
+  "game/stage_scene_events_054_05e": {
+    "functions": {
+      "fn_80150A6C": {
+        "source": "src/game/stage_scene_events_054_05e.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80151538": {
+        "source": "src/game/stage_scene_events_054_05e.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80151574": {
+        "source": "src/game/stage_scene_events_054_05e.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80150360": {
+        "source": "src/game/stage_scene_events_054_05e.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
   "game/actor_controller_a5_front": {
     "functions": {
       "fn_800AAB48": {
