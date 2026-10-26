@@ -57,7 +57,24 @@
           <div id="view-blockers" role="tabpanel" aria-labelledby="tab-blockers" hidden><div id="blockers-list" class="blockers-list"></div></div>
           <div id="view-regions" role="tabpanel" aria-labelledby="tab-regions" hidden><div class="regions-intro"><h3>More functions for the factory</h3><p class="muted">Research anonymous code regions and unprepared modules. The agent identifies coarse units and compiler/language evidence. Supported game C sections become named source units with function scaffolds and enter the queue after a verified build.</p><p id="regions-summary" class="mono muted"></p><div id="region-active" class="notice" hidden></div></div><div class="filters"><label class="search"><span class="sr-only">Search regions</span><input id="region-search" type="search" placeholder="Search region…"></label><label><span class="sr-only">Region type</span><select id="region-filter"><option value="unknown">Anonymous regions</option><option value="all">All unprepared modules</option></select></label></div><div id="regions-list" class="regions-list"></div></div>
           <div id="view-insights" role="tabpanel" aria-labelledby="tab-insights" hidden></div>
-          <div id="view-runs" role="tabpanel" aria-labelledby="tab-runs" hidden><div class="run-toolbar"><label for="run-select">Run</label><select id="run-select"><option value="">No dashboard runs yet</option></select><button class="button quiet small" id="stop-selected-run" hidden>Stop after attempt</button><button class="button quiet small" id="copy-run-log" disabled>Copy log</button></div><div id="run-summary" class="run-summary"></div><p id="run-error" class="notice error run-error" role="alert" hidden></p><details id="region-report" class="region-report" hidden><summary>Region research report</summary><pre id="region-report-text" tabindex="0"></pre></details><details id="donor-report" class="region-report" hidden><summary>SDK scan and import results</summary><pre id="donor-report-text" tabindex="0"></pre></details><pre id="run-log" class="log" tabindex="0">Start a bounded run to see its output here.</pre><p class="panel-footnote">Live output · latest 60 KB · closing this page does not stop a run</p></div>
+          <div id="view-runs" role="tabpanel" aria-labelledby="tab-runs" hidden><div class="run-toolbar"><label for="run-select">Run</label><select id="run-select"><option value="">No dashboard runs yet</option></select><button class="button quiet small" id="stop-selected-run" hidden>Stop after attempt</button><button class="button quiet small" id="copy-run-log" disabled>Copy log</button></div><div id="run-summary" class="run-summary"></div>
+            <section id="batch-progress" class="batch-progress" aria-label="Batch progress" hidden>
+              <div class="batch-progress-heading"><span class="eyebrow">THIS BATCH</span><span id="batch-phase" class="batch-phase" role="status"></span></div>
+              <div class="batch-metrics">
+                <div class="batch-result"><strong id="batch-integrated">—</strong><span>functions integrated</span></div>
+                <div><strong><span id="batch-attempts">—</span><small id="batch-limit"></small></strong><span>attempts completed</span></div>
+                <div><strong id="batch-elapsed">—</strong><span>elapsed</span></div>
+              </div>
+              <div id="batch-track" class="batch-track" role="progressbar" aria-label="Attempt budget completed" aria-valuemin="0"><span id="batch-track-done" class="batch-track-done"></span><span id="batch-track-active" class="batch-track-active"></span></div>
+              <div class="batch-track-caption"><span><i class="batch-key done"></i>Completed <i class="batch-key active"></i>In flight</span><span id="batch-remaining"></span></div>
+              <div class="batch-stages" aria-label="Current work">
+                <span id="batch-matching-stage"><i></i><b id="batch-matching">0</b> matching</span><span class="batch-arrow" aria-hidden="true">→</span>
+                <span id="batch-reviewing-stage"><i></i><b id="batch-reviewing">0</b> reviewing</span><span class="batch-arrow" aria-hidden="true">→</span>
+                <span id="batch-integrating-stage"><i></i><b id="batch-integrating">0</b> integrating</span>
+                <span id="batch-specialist" hidden>Specialist investigating</span>
+              </div>
+              <p id="batch-end-rule" class="batch-end-rule"></p><p id="batch-weekly" class="batch-weekly" hidden></p>
+            </section><p id="run-error" class="notice error run-error" role="alert" hidden></p><details id="region-report" class="region-report" hidden><summary>Region research report</summary><pre id="region-report-text" tabindex="0"></pre></details><details id="donor-report" class="region-report" hidden><summary>SDK scan and import results</summary><pre id="donor-report-text" tabindex="0"></pre></details><pre id="run-log" class="log" tabindex="0">Start a bounded run to see its output here.</pre><p class="panel-footnote">Live output · latest 60 KB · closing this page does not stop a run</p></div>
         </section>
       </div>
       <aside class="side-column">

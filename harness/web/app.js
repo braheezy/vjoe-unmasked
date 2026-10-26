@@ -14,6 +14,7 @@ const badge = status => `<span class="badge ${escape(status)}">${escape(statusNa
 let state = null, selectedUnit = '', page = 0, descending = true, currentTab = 'functions';
 let selectedRun = '', pending = false, connected = false, polling = false, mapSignature = '', toastTimer;
 let runLog = '', runLogId = '';
+let progressRun = null, progressCheckedAt = 0;
 let batchHistorySignature = '';
 let detailTask = null, detailRequest = 0, mapItems = [];
 let blockerRequest = 0;
@@ -120,7 +121,7 @@ $('floor-launch').addEventListener('click', () => {
   $('control-heading').scrollIntoView({block:'center'});
   $('choose-run-unit').focus({preventScroll:true});
 });
-setInterval(() => {if (!document.hidden) updateFloorClock();}, 1000);
+setInterval(() => {if (!document.hidden) {updateFloorClock(); updateBatchProgress();}}, 1000);
 
 function refreshInsights() {
   insights ||= createInsights($('view-insights'), {request: api, openFunction});
@@ -631,20 +632,100 @@ function setTab(tab) {
   if (tab === 'insights') refreshInsights();
 }
 
+function updateBatchProgress() {
+  const card = $('batch-progress'), run = progressRun;
+  card.hidden = !run || run.id !== selectedRun || run.kind !== 'factory';
+  if (card.hidden || currentTab !== 'runs') return;
+  const live = ['starting', 'running'].includes(run.status), queued = run.status === 'queued';
+  const p = run.pipeline || {}, summary = run.summary || {};
+  const numeric = value => Number.isFinite(Number(value)) ? Math.max(0, Number(value)) : 0;
+  const total = numeric(run.options?.max_tasks);
+  const completed = numeric(live ? p.dispatched : summary.dispatched ?? p.dispatched);
+  const integrated = live ? p.integrated : summary.integrated_this_run ?? p.integrated;
+  const matching = live ? numeric(p.matching) : 0;
+  const reviewing = live ? numeric(p.reviewing) : 0;
+  const integrating = live ? numeric(p.integrating) : 0;
+  const investigating = live ? numeric(p.investigating) : 0;
+  const remaining = Math.max(0, total - completed - matching);
+  const stale = live && (!connected || state?.factory_available === false || Date.now() - progressCheckedAt > 15000);
+  const paused = live && p.rate_limit?.paused;
+  const stopping = live && (run.stop_requested || weeklyBudget(run)?.stop_reason);
+  const hasCounts = p.dispatched !== undefined || summary.dispatched !== undefined;
+  const working = matching + reviewing + integrating + investigating;
+  const finishing = live && hasCounts && !working && total > 0 && completed >= total;
+  let phase = queued ? 'Waiting to start' : !live ? runOutcome(run).label
+    : stopping ? 'Saving active work' : paused ? 'Cooling down'
+    : p.stage || (!hasCounts ? 'Preparing the batch' : finishing ? 'Finishing batch' : working ? 'Work in motion' : 'Coordinating next steps');
+  if (stale) phase = 'Reconnecting · last known progress';
+  card.classList.toggle('is-flowing', live && !stale && !paused && !stopping && !p.stage && Boolean(working));
+  card.classList.toggle('is-paused', Boolean(paused || stopping || stale));
+  $('batch-phase').textContent = phase;
+  $('batch-integrated').textContent = integrated === undefined ? '—' : count(integrated);
+  $('batch-attempts').textContent = hasCounts ? count(completed) : '—';
+  $('batch-limit').textContent = total ? ` / ${count(total)}` : '';
+  const end = live ? Date.now() : Date.parse(run.ended_at);
+  const seconds = Math.max(0, Math.floor((end - Date.parse(run.started_at)) / 1000));
+  $('batch-elapsed').textContent = queued || !Number.isFinite(seconds) ? '—'
+    : seconds < 60 ? `${seconds}s` : seconds < 3600 ? `${Math.floor(seconds / 60)}m ${seconds % 60}s`
+    : `${Math.floor(seconds / 3600)}h ${Math.floor(seconds % 3600 / 60)}m`;
+  const doneWidth = total ? Math.min(100, completed / total * 100) : 0;
+  const activeWidth = total ? Math.min(100 - doneWidth, matching / total * 100) : 0;
+  $('batch-track-done').style.width = `${doneWidth}%`;
+  $('batch-track-active').style.width = `${activeWidth}%`;
+  $('batch-track').setAttribute('aria-valuemax', total || 1);
+  $('batch-track').setAttribute('aria-valuenow', Math.min(total, completed));
+  $('batch-track').setAttribute('aria-valuetext', hasCounts
+    ? `${completed} of ${total} attempts completed, ${matching} in flight; ${numeric(integrated)} functions integrated`
+    : 'Waiting for attempt progress');
+  $('batch-remaining').textContent = total
+    ? `${count(remaining)} ${live || queued ? 'unassigned' : 'unused'}${matching ? ` · ${count(matching)} in flight` : ''}` : 'Budget unavailable';
+  for (const [name, value] of Object.entries({matching, reviewing, integrating})) {
+    $(`batch-${name}`).textContent = count(value);
+    $(`batch-${name}-stage`).classList.toggle('is-active', value > 0);
+  }
+  $('batch-specialist').hidden = !investigating;
+  let rule = 'Ends at the attempt limit or when eligible work runs out; reviews and final verification follow. Retries count toward the limit.';
+  if (queued) rule = 'Starts when the coordinator is free. The attempt budget includes retries.';
+  else if (!live) rule = summary.halted_reason || summary.stop_reason || (summary.final_check === 'passed'
+    ? 'Batch finished · final game verification passed.' : 'Batch ended · see the log for verification and saved work.');
+  else if (stopping) rule = 'No new attempts. Active work is being saved before the batch stops.';
+  else if (paused) {
+    const retry = Date.parse(p.rate_limit.retry_at);
+    rule = Number.isFinite(retry) ? `Codex rate limit · automatic retry ${retry > Date.now() ? `at ${new Date(retry).toLocaleTimeString()}` : 'pending'}. Saved progress is retained.`
+      : 'Codex rate limit · waiting to retry automatically. Saved progress is retained.';
+  } else if (p.stage) rule = 'Batch progress is preserved while the coordinator completes this phase.';
+  else if (hasCounts && completed >= total && total) rule = 'Attempt budget reached · finishing remaining reviews, integration and verification.';
+  $('batch-end-rule').textContent = rule;
+  const weekly = weeklyBudgetDetails(run);
+  $('batch-weekly').hidden = !weekly;
+  $('batch-weekly').textContent = weekly ? `${weekly}${live || queued ? ' · may end the batch before the attempt limit.' : ''}` : '';
+}
+
 async function renderRuns() {
   if (!state) return;
   if (!selectedRun || !state.runs.some(r => r.id === selectedRun)) selectedRun = state.runs[0]?.id || '';
   const options = state.runs.map(r => `<option value="${r.id}">${escape(date(r.created_at))} · ${r.kind === 'preflight' ? 'Setup check' : escape(runScope(r) + (r.kind === 'focused' && !r.options?.functions ? ' · Dedicated' : ''))} · ${escape(r.status)}${r.execution === 'host' ? ' · host history' : ' · VM'}</option>`).join('');
   $('run-select').innerHTML = options || '<option value="">No dashboard runs yet</option>';
   $('run-select').value = selectedRun;
+  if (progressRun?.id !== selectedRun) {
+    progressRun = state.runs.find(run => run.id === selectedRun) || null;
+    progressCheckedAt = 0;
+  }
+  updateBatchProgress();
   $('copy-run-log').disabled = !selectedRun || runLogId !== selectedRun || !runLog;
   if (!selectedRun || currentTab !== 'runs') return;
   const requested = selectedRun;
   try {
     const run = await api(`/api/run?id=${encodeURIComponent(requested)}`);
     if (requested !== selectedRun) return;
+    progressRun = run;
+    progressCheckedAt = Date.now();
+    updateBatchProgress();
     const outcome = runOutcome(run);
-    $('run-summary').innerHTML = `<span class="badge ${outcome.className}">${escape(outcome.label)}</span><span>${run.execution === 'host' ? 'Host history' : 'Build VM'}</span><span>${escape(runDetails(run))}</span>`;
+    const details = run.kind === 'factory' && ['queued', 'starting', 'running'].includes(run.status)
+      ? `${run.options?.unit || 'All supported units'} · ${count(run.pipeline?.worker_limit ?? (Number(run.options?.workers || 0) + Number(run.options?.remote_workers || 0)))} workers`
+      : runDetails(run);
+    $('run-summary').innerHTML = `<span class="badge ${outcome.className}">${escape(outcome.label)}</span><span>${run.execution === 'host' ? 'Host history' : 'Build VM'}</span><span>${escape(details)}</span>`;
     if (run.kind === 'submission' && run.byte_check?.status) {
       const check = run.byte_check, measurement = document.createElement('div');
       measurement.className = `notice ${check.status === 'error' ? 'error' : ''}`;
