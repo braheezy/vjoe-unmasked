@@ -37,9 +37,21 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
                                    stop_file=stop_file, budget=budget)
     status_path = (Path(stop_file).parent if stop_file else
                    root / "build/GVJE08/harness") / "pipeline.json"
+    remote_limit = getattr(args, 'remote_workers', 0)
+    # The coordinator lock is already held. Fence unfinished transport jobs from
+    # a previous coordinator before its recovered tasks can be dispatched again.
+    from harness.runner_broker import home, Store
+    if (home(root)/'runners.sqlite3').exists():
+        remote_store = Store(root)
+        try:
+            with remote_store.db:
+                remote_store.db.execute("UPDATE jobs SET state='cancelled',message='Coordinator restarted; prior reservation revoked' WHERE kind='match' AND state IN ('queued','leased')")
+        finally:
+            remote_store.close()
+    worker_limit = args.workers + remote_limit
     reviewer_limit = max(1, args.workers // 2)
-    pending_limit = max(2, args.workers * 2)
-    worker_pool = ThreadPoolExecutor(max_workers=args.workers)
+    pending_limit = max(2, worker_limit * 2)
+    worker_pool = ThreadPoolExecutor(max_workers=worker_limit)
     reviewer_pool = ThreadPoolExecutor(max_workers=reviewer_limit)
     integration_pool = ThreadPoolExecutor(max_workers=1)
     specialist_pool = ThreadPoolExecutor(max_workers=1)
@@ -62,7 +74,8 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
                     rounds=0, interrupted=False, stopped=False, stop_reason=None,
                     halted_reason=None)
     progress.update(blocker_investigations=0, blockers_resolved=0, blocker_fixes_rejected=0)
-    metrics = dict(worker_limit=args.workers, reviewer_limit=reviewer_limit,
+    metrics = dict(worker_limit=worker_limit, local_worker_limit=args.workers,
+                   remote_worker_limit=remote_limit, reviewer_limit=reviewer_limit,
                    pending_limit=pending_limit, peak_matching=0,
                    worker_seconds=0.0, review_seconds=0.0, integration_seconds=0.0)
     last_status = None
@@ -93,7 +106,11 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
         worker_queue = Queue(db_path)
         code = 2
         try:
-            code = run_worker(worker_args, root, worker_queue)
+            if getattr(worker_args, '_remote', False):
+                from harness.remote_match import run_remote_worker
+                code = run_remote_worker(worker_args, root, worker_queue)
+            else:
+                code = run_worker(worker_args, root, worker_queue)
         except ValueError as error:
             if str(error) == "no ready task matches the requested filters":
                 code = 0
@@ -305,13 +322,22 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
                 # In-flight workers reserve attempts before they claim. The
                 # actual counter advances only for successfully claimed tasks.
                 allowance = (args.max_tasks - progress["dispatched"] - len(workers)
-                             if args.max_tasks else args.workers)
-                capacity = min(args.workers - len(workers), ready, allowance)
+                             if args.max_tasks else worker_limit)
+                local_active = sum(not getattr(w, '_remote', False) for w in workers.values())
+                remote_active = len(workers) - local_active
+                remote_free = 0
+                if remote_limit:
+                    from harness.runner_broker import describe
+                    available = sum(max(0, r['capacity']-r['active']) for r in describe(root)['runners']
+                                    if r['online'] and r['kind']=='match')
+                    remote_free = min(remote_limit-remote_active, available)
+                slots = [False] * (args.workers-local_active) + [True] * max(0, remote_free)
+                capacity = min(len(slots), ready, allowance)
                 if len(rows) >= pending_limit:
                     capacity = 0
                 if capacity > 0:
                     progress["rounds"] += 1
-                for _ in range(max(0, capacity)):
+                for remote in slots[:max(0, capacity)]:
                     sequence += 1
                     worker_args = argparse.Namespace(
                         unit=args.unit, function=None, owner=f"{owner}-{sequence}", compiler="auto",
@@ -321,6 +347,7 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
                         _retain_workspace=True,
                         _abort_event=abort_event,
                         _rate_limit=rate_limit,
+                        _remote=remote,
                         _inventory_ready=True,
                         _workspace_cache=baseline,
                         _templates=not getattr(args, "no_templates", False),

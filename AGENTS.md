@@ -203,6 +203,25 @@ passing full native DOL comparison.
 
 ## Codex Worker Harness
 
+### Optional LAN runners
+
+See [runner/README.md](runner/README.md). `factory --remote-workers N` adds
+container matching slots to the existing coordinator's local workers; zero is
+the default. The broker leases coordinator-reserved functions, delivers source
+and attempt history, and fences expired results. Remote agent launches and
+provider failures use the same batch admission gate as local agents. Returned
+matches still require normal canonical byte checks and integration. Do not run
+an independent factory queue on a secondary machine.
+
+The opt-in `committer` container may create verified function-export commits with
+the user's explicitly configured author/committer identity, **only inside its
+independent `/state/jobs/` clone** after approved patches, all replacement bytes,
+and the original full DOL checksum pass. This permission does not extend to the
+host checkout, shared `/work/.git`, staging unrelated changes, pushes, or changing
+Git identity globally. The user previews and executes
+`tools/apply-factory-results.sh` locally; agents must not execute it. The existing
+commit-plan skill remains the path for mixed tooling/research changes.
+
 `harness/decompctl.py` is the coordinator for parallel function work. Use
 `task decomp-factory UNIT=<unit> WORKERS=<n>` from the host, or
 `factory --unit <unit> --workers <n>` inside `/work`, for the automated loop.

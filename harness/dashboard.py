@@ -159,7 +159,9 @@ class Dashboard:
                 self.cached = snapshot
                 self.cached_at = time.monotonic()
             from harness.donor_sources import describe
+            from harness.runner_broker import describe as describe_runners
             return {**self.cached, "donor": describe(self.root, local_checkout=False), "coordinator_busy": coordinator_busy(self.root),
+                    "runner_pool": describe_runners(self.root),
                     "runs": self.runs(), "csrf_token": self.token, "updated_at": utc_now()}
 
     def remote_snapshot(self, *, fresh: bool = False) -> dict:
@@ -218,6 +220,7 @@ class Dashboard:
             if kind not in {"factory", "preflight", "focused", "submission", "region", "donor"}:
                 raise ValueError("Unknown run type")
             options = {"workers": integer(body.get("workers", 2), "Workers", 1, 4),
+                       "remote_workers": integer(body.get("remote_workers", 0), "Remote workers", 0, 32),
                        "max_tasks": integer(body.get("max_tasks", 8), "Attempt budget", 1, 1000),
                        "max_attempts": integer(body.get("max_attempts", 3), "Attempts per function", 1, 20),
                        "agent_timeout_seconds": integer(body.get("agent_timeout_seconds", 900), "Worker time limit", 30, 14400 if kind == "region" else 7200),

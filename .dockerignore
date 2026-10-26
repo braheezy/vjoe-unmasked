@@ -1,0 +1,14 @@
+# Whitelist the runner's code; never send the working project or inputs to Docker.
+**
+!harness/
+!harness/**
+!tools/
+!tools/**
+!config/
+!config/GVJE08/
+!config/GVJE08/compiler.json
+!runner/
+!runner/Dockerfile
+!runner/entrypoint.sh
+**/__pycache__/
+**/*.pyc

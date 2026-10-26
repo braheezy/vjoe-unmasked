@@ -7,6 +7,10 @@ assembly objects with `dtk`, and runs a function-matching factory in the local
 build VM. Region identification is a separate research skill; functions can be
 matched before their original source-file identities are recovered.
 
+Optional [LAN runners](runner/README.md) add Docker/Compose matching workers on
+other machines while the existing Lima coordinator continues managing the queue.
+The setup also provides opt-in verified commit exports with a user-run import script.
+
 ## Layout
 
 - `config/GVJE08/config.yml`: target metadata for the extracted DOL.

@@ -410,6 +410,10 @@ function renderControls() {
   $('weekly-budget-status').hidden = !usageText;
   $('weekly-budget-status').textContent = usageText + (budget?.checked_at ? ` · checked ${date(budget.checked_at)}` : '') + (budget?.error ? ` · ${budget.error}` : '');
   if (!state) return;
+  const runners = state.runner_pool?.runners || [];
+  $('runner-pool').textContent = runners.length ? runners.map(r =>
+    `${r.id}: ${r.online ? `${r.active}/${r.capacity} busy` : 'offline'}${r.kind === 'commit' ? ' · commit exports' : ''}`
+  ).join(' · ') : 'No remote runners connected.';
   if ($('run-unit').value && !supportedUnits().some(u => u.name === $('run-unit').value)) setBatchUnit('');
   if ($('unit-dialog').open) renderUnitPicker();
 }
@@ -909,7 +913,7 @@ $('unblock-form').addEventListener('submit', async event => {
 $('function-dialog').addEventListener('close', () => {detailRequest++; detailTask = null;});
 $('run-form').addEventListener('submit', async event => {
   event.preventDefault();
-  const options = {kind:'factory', unit:$('run-unit').value, workers:Number($('workers').value), max_tasks:Number($('max-tasks').value), max_attempts:Number($('max-attempts').value), agent_timeout_seconds:Number($('timeout').value) * 60};
+  const options = {kind:'factory', unit:$('run-unit').value, workers:Number($('workers').value), remote_workers:Number($('remote-workers').value), max_tasks:Number($('max-tasks').value), max_attempts:Number($('max-attempts').value), agent_timeout_seconds:Number($('timeout').value) * 60};
   options.max_blocker_investigations = Number($('max-blocker-investigations').value);
   options.blocker_timeout_seconds = Number($('blocker-timeout').value) * 60;
   if ($('weekly-remaining-min').value !== '') options.weekly_remaining_min = Number($('weekly-remaining-min').value);

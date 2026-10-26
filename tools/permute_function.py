@@ -36,7 +36,7 @@ def run(command, **kwargs):
 
 def tools_home():
     # Canonical build lives on the guest disk, even when used in a worker worktree.
-    return ROOT / 'build/tools/decomp-permuter'
+    return Path(os.environ['DECOMP_PERMUTER_HOME']) if os.environ.get('DECOMP_PERMUTER_HOME') else ROOT / 'build/tools/decomp-permuter'
 
 def install():
     home = tools_home()

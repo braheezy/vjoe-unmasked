@@ -1894,6 +1894,8 @@ def _run_factory(args: argparse.Namespace, root: Path, db_path: Path) -> int:
     factory_timings = Timings()
     if getattr(args, "region_boundary_size", 16) < 0:
         raise ValueError("--region-boundary-size cannot be negative")
+    if not 0 <= getattr(args, 'remote_workers', 0) <= 32:
+        raise ValueError('--remote-workers must be between 0 and 32')
     if args.workers < 1:
         raise ValueError("--workers must be at least 1")
     if args.max_tasks < 0:
@@ -2363,6 +2365,8 @@ def build_parser() -> argparse.ArgumentParser:
     factory.add_argument("--no-templates", action="store_true", help="disable bounded leaf candidates")
     factory.add_argument("--region-boundary-size", type=int, default=16,
                          help="drain and yield to reviewed regions after this many attempts; 0 disables handoff")
+    factory.add_argument("--remote-workers", type=int, default=0,
+                         help="additional matching slots offered to enrolled LAN runners")
     factory.add_argument("--max-tasks", type=int, default=0, help="stop after this many attempts; 0 means drain the lane")
     factory.add_argument("--max-attempts", type=int, default=3, help="lifetime attempt ceiling for automatic retries")
     factory.add_argument("--max-stagnant-attempts", type=int, default=2,

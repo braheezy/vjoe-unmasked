@@ -77,6 +77,12 @@ def main():
         else:
             entry = json.loads(args.entry_json.read_text())
             added = add_entry(path,entry)
+            if added and os.environ.get('FACTORY_JOURNAL_OUTBOX'):
+                with Path(os.environ['FACTORY_JOURNAL_OUTBOX']).open('a') as outbox:
+                    fcntl.flock(outbox, fcntl.LOCK_EX)
+                    outbox.write(json.dumps(entry)+'\n')
+                    outbox.flush()
+                    os.fsync(outbox.fileno())
             print(('Added finding to ' if added else 'Identical finding already recorded in ')+str(path))
     except (OSError, ValueError) as error:
         parser.exit(1,f'decomp-journal: {error}\n')

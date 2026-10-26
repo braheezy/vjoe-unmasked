@@ -1,0 +1,45 @@
+name: vjoe-runner
+x-runner: &runner
+  image: vjoe-factory-runner:local
+  build:
+    context: ..
+    dockerfile: runner/Dockerfile
+  platform: linux/amd64
+  init: true
+  restart: unless-stopped
+  stop_grace_period: 40s
+  secrets:
+    - runner_token
+  environment: &environment
+    FACTORY_COORDINATOR: ${FACTORY_COORDINATOR:?Set the coordinator URL in runner/.env}
+    RUNNER_NAME: ${RUNNER_NAME:-lan-runner}
+    RUNNER_SLOTS: ${RUNNER_SLOTS:-2}
+    RUNNER_KIND: match
+  volumes:
+    - runner_state:/state
+    - codex_login:/codex
+    - ${RUNNER_INPUTS:-../runner-local/inputs}:/inputs:ro
+
+services:
+  runner:
+    <<: *runner
+  committer:
+    <<: *runner
+    profiles: [commits]
+    environment:
+      <<: *environment
+      RUNNER_KIND: commit
+      RUNNER_NAME: ${RUNNER_NAME:-lan-runner}-commits
+      RUNNER_SLOTS: 1
+    volumes:
+      - committer_state:/state
+      - codex_login:/codex
+      - ${RUNNER_INPUTS:-../runner-local/inputs}:/inputs:ro
+
+secrets:
+  runner_token:
+    file: ${RUNNER_TOKEN_FILE:-../runner-local/runner.token}
+volumes:
+  runner_state:
+  committer_state:
+  codex_login:
