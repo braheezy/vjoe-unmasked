@@ -3477,6 +3477,11 @@
         "source": "src/game/screen_capture_effects_tail.c",
         "compiler": "prodg",
         "version": "3.9.3"
+      },
+      "fn_801AA000": {
+        "source": "src/game/screen_capture_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
       }
     }
   },
@@ -7599,6 +7604,50 @@
     "functions": {
       "fn_800AAB48": {
         "source": "src/game/actor_controller_a5_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
+  "game/menu_widgets": {
+    "functions": {
+      "fn_8011B354": {
+        "source": "src/game/menu_widgets.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011B87C": {
+        "source": "src/game/menu_widgets.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011B2FC": {
+        "source": "src/game/menu_widgets.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011B8BC": {
+        "source": "src/game/menu_widgets.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011B53C": {
+        "source": "src/game/menu_widgets.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011B5E0": {
+        "source": "src/game/menu_widgets.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011B394": {
+        "source": "src/game/menu_widgets.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011B688": {
+        "source": "src/game/menu_widgets.c",
         "compiler": "prodg",
         "version": "3.9.3"
       }
