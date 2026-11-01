@@ -7652,5 +7652,88 @@
         "version": "3.9.3"
       }
     }
+  },
+  "game/transform_helpers": {
+    "functions": {
+      "fn_800F8AB4": {
+        "source": "src/game/transform_helpers.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F89C4": {
+        "source": "src/game/transform_helpers.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F8A3C": {
+        "source": "src/game/transform_helpers.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F8B00": {
+        "source": "src/game/transform_helpers.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
+  "game/primitive_and_overlay_render": {
+    "functions": {
+      "fn_80009AB4": {
+        "source": "src/game/primitive_and_overlay_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000A76C": {
+        "source": "src/game/primitive_and_overlay_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000A7F0": {
+        "source": "src/game/primitive_and_overlay_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80009B30": {
+        "source": "src/game/primitive_and_overlay_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80009BF4": {
+        "source": "src/game/primitive_and_overlay_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80009F60": {
+        "source": "src/game/primitive_and_overlay_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000A090": {
+        "source": "src/game/primitive_and_overlay_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000A3F0": {
+        "source": "src/game/primitive_and_overlay_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000A1E0": {
+        "source": "src/game/primitive_and_overlay_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000A54C": {
+        "source": "src/game/primitive_and_overlay_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80009CB8": {
+        "source": "src/game/primitive_and_overlay_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
   }
 }
