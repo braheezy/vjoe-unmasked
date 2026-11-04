@@ -1065,7 +1065,7 @@ extern void fn_801CFD0C(unsigned int);
 
 extern int fn_80120964(void);
 
-extern void fn_801EAE6C(unsigned int *, unsigned int);
+extern void GXSetCopyClear(unsigned int *, unsigned int);
 
 extern void fn_801D03F4(int, int);
 
@@ -1090,7 +1090,7 @@ void fn_800E1C04(void) {
     fn_8000B6C4();
     fn_8000A8D8();
     saved = *(unsigned int *)(lbl_803381B0 + 0xca0);
-    fn_801EAE6C(&saved, 0xffffff);
+    GXSetCopyClear(&saved, 0xffffff);
     fn_801D03F4(0, 2);
     fn_801D03F4(1, 2);
     fn_801D03F4(2, 2);

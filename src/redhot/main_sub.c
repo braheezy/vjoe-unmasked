@@ -21,7 +21,7 @@ extern int fn_801CF0C4(void);
 
 extern void debug_panic(char *, int, char *, ...);
 
-extern void fn_801CE4D4(void *);
+extern void VIConfigure(void *);
 
 extern void *GXInit(void *, unsigned int);
 
@@ -51,7 +51,7 @@ extern void fn_801CE00C(void);
 
 extern void fn_801CEE98(int);
 
-extern void fn_801EAE6C(unsigned int *, unsigned int);
+extern void GXSetCopyClear(unsigned int *, unsigned int);
 
 void main_sub_video_init(void)
 {
@@ -78,7 +78,7 @@ void main_sub_video_init(void)
         *(void **)(state + 0xc4) = (void *)0x80400000;
         *(void **)(state + 0xcc) = *(void **)(state + 0xc8) = (void *)(0x80400000 + size);
     }
-    fn_801CE4D4(mode);
+    VIConfigure(mode);
     lbl_803381C4 = (void *)0x80508000;
     lbl_803381C8 = GXInit((void *)0x80508000, 0x40000);
     fn_801EE2D4(0.0f, 0.0f, (float)mode->fbWidth, (float)mode->xfbHeight, 0.0f, 100000.0f);
@@ -108,7 +108,7 @@ void main_sub_video_init(void)
     lbl_803381B0[0xca2] = 0;
     lbl_803381B0[0xca3] = 0;
     color = *(unsigned int *)(lbl_803381B0 + 0xca0);
-    fn_801EAE6C(&color, 0xffffff);
+    GXSetCopyClear(&color, 0xffffff);
     fn_801EB118(*(void **)(lbl_803381B0 + 0xcc), 1);
 }
 
@@ -126,7 +126,7 @@ extern void fn_801EE330(unsigned int, unsigned int, unsigned int, unsigned int);
 
 extern void GXInvalidateVtxCache(void);
 
-extern void fn_801EC498(void);
+extern void GXInvalidateTexAll(void);
 
 extern void fn_801ED9C4(int);
 
@@ -152,7 +152,7 @@ void fn_800E2074(void)
                 *(unsigned int *)(lbl_803381B0 + 0xac),
                 *(unsigned int *)(lbl_803381B0 + 0xb0));
     GXInvalidateVtxCache();
-    fn_801EC498();
+    GXInvalidateTexAll();
     fn_801ED9C4(1);
     fn_801ED9F0(1);
 }
@@ -188,7 +188,7 @@ second:
 
 void fn_800E2288(void)
 {
-    fn_801EC498();
+    GXInvalidateTexAll();
 }
 
 extern unsigned char* lbl_803381B0;
@@ -349,7 +349,7 @@ extern void fn_801EA9B8(int);
 
 extern void fn_801EDA50(int);
 
-extern void fn_801ED374(int, unsigned char, int, unsigned char, int);
+extern void fn_801ED374(int, unsigned char, int, int, unsigned char);
 
 extern void fn_801E9EB0(int);
 

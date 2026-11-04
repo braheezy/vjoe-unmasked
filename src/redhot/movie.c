@@ -50,7 +50,7 @@ extern void* fn_800E842C(void*, u32*);
 
 extern void func_801BEECC(void*, unsigned int);
 
-extern void fn_801D0EE0(void*, unsigned int);
+extern void AIInitDMA(void*, unsigned int);
 
 void fn_800E5DC4(void) {
     u32* base = lbl_80337674 + 3;
@@ -61,7 +61,7 @@ void fn_800E5DC4(void) {
         object = fn_800E842C((void*)base[2], &value);
         if (object != 0) {
             func_801BEECC(object, value);
-            fn_801D0EE0(object, value);
+            AIInitDMA(object, value);
         }
     }
 }
@@ -1147,7 +1147,7 @@ void fn_800E8584(void* movie, void* value) {
 }
 
 void* fn_800E858C(void* name, u32 size, u32 count) {
-    extern int fn_801C91F8(void*);
+    extern int fn_801C91F8(const char *);
     extern void* (*lbl_803381DC)(u32);
     extern void memset_like(void*, int, u32, ...);
     int handle = fn_801C91F8(name);
@@ -1207,12 +1207,12 @@ int fn_800E8700(void* movie) {
 }
 
 int fn_800E875C(void* movie) {
-    extern int fn_801CB9A8(void*);
+    extern int DVDGetCommandBlockStatus(void*);
     extern int fn_800E87B4(void*);
     if (!(*(u32*)((char*)movie + 0x4C) & 1)) {
         return 0;
     }
-    if (fn_801CB9A8(movie)) {
+    if (DVDGetCommandBlockStatus(movie)) {
         return 1;
     }
     fn_800E87B4(movie);

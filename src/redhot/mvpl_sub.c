@@ -1025,7 +1025,7 @@ void fn_800EB188(unsigned char* mvpl) {
     extern float fn_800E93E8(float, float, float);
     extern void fn_800EBA14(void*, void*);
     extern void fn_800FE8C0(void*, int, int);
-    extern void* fn_800FE970(void*, void*, int, float*, int, int, float);
+    extern void* fn_800FE970(void*, void*, int, float*, float, int, int);
     Vector movement;
     Vector angle;
     Vector from;
@@ -1159,15 +1159,55 @@ chase:
     if (*(float*)(mvpl + 0xa8) > 240.0f) {
         fn_800FE8C0(mvpl, 2, 0);
     } else if (mvpl[0x94] == 0xf8) {
-        fn_800FE970(global, mvpl, 0, 0, 0x20a800, 10, 35.0f);
+        fn_800FE970(global, mvpl, 0, 0, 35.0f, 0x20a800, 10);
     } else {
-        fn_800FE970(global, mvpl, 0, 0, 0x20a800, 20, 35.0f);
+        fn_800FE970(global, mvpl, 0, 0, 35.0f, 0x20a800, 20);
     }
 }
 
-INCLUDE_ASM(fn_800EB7D8)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EB7D8.s"
+void fn_800EB7D8(void* mvpl) {
+    extern void* fn_800FE970(void*, void*, int, float*, float, int, int);
+    extern const float lbl_80202334[], lbl_80202338[], lbl_8020233C[];
+    extern const float lbl_80202340[], lbl_80202344[];
+    float rate;
+    float vector[3];
+    float step = *(float*)((char*)lbl_803381B0 + 0x52484);
+    u8* player = lbl_802C6280;
+    switch (*(u8*)((char*)mvpl + 0x92)) {
+    case 0:
+        *(float*)((char*)mvpl + 0xa4) = lbl_80202334[0];
+        ++*(u8*)((char*)mvpl + 0x92);
+    case 1:
+        *(float*)((char*)mvpl + 0xa4) += step;
+        if ((*(u32*)(player + 0x90) & 0xffff0000) == 0x01030000) {
+            rate = lbl_80202338[0];
+            if (*(float*)((char*)mvpl + 0xa4) >= rate) {
+                ++*(u8*)((char*)mvpl + 0x92);
+            } else if (*(float*)((char*)mvpl + 0xa4) >= lbl_8020233C[0]) {
+                vector[0] = lbl_80202334[0];
+                vector[1] = lbl_80202334[0];
+                vector[2] = lbl_80202340[0];
+                fn_800FE970(player, mvpl, 0, vector, rate, 0x20a800, 30);
+                vector[2] = lbl_80202344[0];
+                fn_800FE970(player, mvpl, 0, vector, rate, 0x20a800, 30);
+                vector[2] = lbl_80202334[0];
+                fn_800FE970(player, mvpl, 0, vector, rate, 0x20a800, 30);
+            }
+        } else {
+            fn_8019C7CC(mvpl);
+        }
+        break;
+    case 2:
+        *(u32*)((char*)mvpl + 0x8c) = (*(u32*)((char*)mvpl + 0x8c) & ~0x700) | 0x10;
+        *(u8*)((char*)mvpl + 0x277) = 250;
+        ++*(u8*)((char*)mvpl + 0x92);
+    case 3:
+        *(u8*)((char*)mvpl + 0x277) -= 20;
+        if (*(u8*)((char*)mvpl + 0x277) < 20) {
+            fn_8019C7CC(mvpl);
+        }
+        break;
+    }
 }
 
 void fn_800EB9AC(void* mvpl) {
@@ -1387,7 +1427,7 @@ void fn_800EC008(void* mvpl) {
     extern const float lbl_80202364[], lbl_80202368[], lbl_8020236C[], lbl_80202370[];
     extern const float lbl_80202374[];
     extern void fn_800FE8C0(void*, int, int);
-    extern void* fn_800FE970(void*, void*, int, float*, int, int, float);
+    extern void* fn_800FE970(void*, void*, int, float*, float, int, int);
     u8* global = lbl_802C6280;
     float step = *(float*)((char*)lbl_803381B0 + 0x52484);
     float vector[3];
@@ -1403,11 +1443,11 @@ void fn_800EC008(void* mvpl) {
         vector[0] = 0.0f;
         vector[1] = 20.0f;
         vector[2] = 50.0f;
-        fn_800FE970(global, mvpl, 0, vector, 0x800, 3, 30.0f);
+        fn_800FE970(global, mvpl, 0, vector, 30.0f, 0x800, 3);
         vector[0] = 0.0f;
         vector[1] = 20.0f;
         vector[2] = -50.0f;
-        fn_800FE970(global, mvpl, 0, vector, 0x800, 3, 30.0f);
+        fn_800FE970(global, mvpl, 0, vector, 30.0f, 0x800, 3);
     }
 }
 
@@ -1485,7 +1525,7 @@ void fn_800EC3D8(void* mvpl) {
     extern const float lbl_802023B0[], lbl_802023B4[], lbl_802023B8[], lbl_802023BC[];
     extern const float lbl_802023C0[], lbl_802023C4[], lbl_802023C8[], lbl_802023CC[], lbl_802023D0[];
     extern void fn_800FE8C0(void*, int, int);
-    extern void* fn_800FE970(void*, void*, int, float*, int, int, float);
+    extern void* fn_800FE970(void*, void*, int, float*, float, int, int);
     u8* global = lbl_802C6280;
     float step = *(float*)((char*)lbl_803381B0 + 0x52484);
     float vector[3];
@@ -1511,7 +1551,7 @@ void fn_800EC3D8(void* mvpl) {
         vector[0] = lbl_802023C4[0];
         vector[1] = lbl_802023C8[0];
         vector[2] = lbl_802023CC[0];
-        fn_800FE970(global, mvpl, 0, vector, 0x10004000, 10, lbl_802023D0[0]);
+        fn_800FE970(global, mvpl, 0, vector, lbl_802023D0[0], 0x10004000, 10);
     }
 }
 
@@ -1969,7 +2009,7 @@ void fn_800ED9EC(void* mvpl) {
     extern void fn_800EDDDC(void*);
     extern void* fn_8009F8A4(int, int);
     extern int fn_80129D10(int, int);
-    extern void fn_8018B180(void*, int);
+    extern void fn_8018B180(unsigned int, int);
     extern void* fn_800F47C8(int, int, int, int, float, int, float, float, float, int, int);
     extern void fn_800EA618(void*, void*, int);
     extern void fn_800E9730(void*, float*, int, int);
@@ -2002,7 +2042,7 @@ void fn_800ED9EC(void* mvpl) {
             ++*(u8*)((char*)mvpl + 0x91);
             *(short*)((char*)mvpl + 0x9c) = state;
             *(u8*)((char*)mvpl + 0x92) = 0;
-            fn_8018B180(*(void**)((char*)mvpl + 0x2d0), 1);
+            fn_8018B180(*(unsigned int*)((char*)mvpl + 0x2d0), 1);
             {
             char* effect;
             effect = fn_800F47C8(-1, 3, 0x74, 0, 0.0f, 255,
@@ -2323,9 +2363,54 @@ void fn_800EE398(void* mvpl) {
     }
 }
 
-INCLUDE_ASM(fn_800EE58C)
-{
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800EE58C.s"
+void fn_800EE58C(void* mvpl) {
+    typedef struct Vector { float x, y, z; } Vector;
+    extern void* memset_like();
+    extern void* fn_8019D610(void*, int);
+    extern int fn_80129D10(int, int);
+    extern void fn_801C8C60(float*, float*, float*);
+    extern void fn_800EE754(void*, float*);
+    extern void fn_800EE918(void*);
+    extern const float lbl_80202570[], lbl_80202580[], lbl_80202584[];
+    extern const double lbl_80202578[];
+    char* child = *(char**)((char*)mvpl + 0x808);
+    Vector displacement;
+    Vector* delta = &displacement;
+    float step;
+    memset_like(&displacement, 0, sizeof(displacement));
+    step = *(float*)((char*)lbl_803381B0 + 0x52484);
+    *(Vector*)(child + 0x60) = *(Vector*)((char*)fn_8019D610(*(void**)((char*)mvpl + 0x84), 1) + 0xa0);
+    switch (*(u8*)((char*)mvpl + 0x91)) {
+    case 0:
+        *(u32*)(child + 0x8c) &= ~0x8000;
+        break;
+    case 1:
+        if (*(short*)((char*)mvpl + 0x7c4) == 0) {
+            fn_80129D10(1, 5);
+            *(short*)((char*)mvpl + 0x7c4) = 1;
+        }
+        if (lbl_803381B0[0xaa4 / 4] & 0x08000000)
+            step = lbl_80202570[0];
+        *(float*)((char*)mvpl + 0xa4) += step * lbl_80202578[0];
+        if (*(float*)((char*)mvpl + 0xa4) > step + step)
+            *(float*)((char*)mvpl + 0xa4) = step + step;
+        displacement.z = *(float*)((char*)mvpl + 0xa4);
+        displacement.y = *(float*)(child + 0x64) - *(float*)(child + 0x260);
+        *(u32*)(child + 0x8c) |= 0x8000;
+        fn_801C8C60((float*)((char*)mvpl + 0x7ac), (float*)delta, (float*)((char*)mvpl + 0x7ac));
+        *(Vector*)((char*)mvpl + 0x60) = *(Vector*)((char*)mvpl + 0x7ac);
+        break;
+    }
+    {
+        Vector outgoing = displacement;
+        fn_800EE754(mvpl, (float*)&outgoing);
+    }
+    *(float*)((char*)mvpl + 0xa8) -= lbl_80202580[0];
+    if (*(float*)((char*)mvpl + 0xa8) < lbl_80202584[0])
+        *(float*)((char*)mvpl + 0xa8) = lbl_80202584[0];
+    fn_800EE918(mvpl);
+    *(float*)((char*)mvpl + 0x64) = *(float*)(child + 0x2d4);
+    fn_800E36CC(mvpl);
 }
 
 void fn_800EE754(void* mvpl, float* delta) {
