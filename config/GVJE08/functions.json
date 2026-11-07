@@ -2076,6 +2076,81 @@
         "source": "src/game/stage_flow_effect_helpers.c",
         "compiler": "prodg",
         "version": "3.9.3"
+      },
+      "fn_80191A18": {
+        "source": "src/game/stage_flow_effect_helpers.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80192AA0": {
+        "source": "src/game/stage_flow_effect_helpers.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80192DA8": {
+        "source": "src/game/stage_flow_effect_helpers.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80192930": {
+        "source": "src/game/stage_flow_effect_helpers.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80192EDC": {
+        "source": "src/game/stage_flow_effect_helpers.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80190A04": {
+        "source": "src/game/stage_flow_effect_helpers.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80192640": {
+        "source": "src/game/stage_flow_effect_helpers.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801921F0": {
+        "source": "src/game/stage_flow_effect_helpers.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80190FA4": {
+        "source": "src/game/stage_flow_effect_helpers.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80192408": {
+        "source": "src/game/stage_flow_effect_helpers.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80191B7C": {
+        "source": "src/game/stage_flow_effect_helpers.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80191DDC": {
+        "source": "src/game/stage_flow_effect_helpers.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801915AC": {
+        "source": "src/game/stage_flow_effect_helpers.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801911D0": {
+        "source": "src/game/stage_flow_effect_helpers.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80190B90": {
+        "source": "src/game/stage_flow_effect_helpers.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
       }
     }
   },
@@ -2619,6 +2694,26 @@
         "version": "3.9.3"
       },
       "fn_80129C20": {
+        "source": "src/game/stage_audio_controls_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80129B94": {
+        "source": "src/game/stage_audio_controls_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801298D8": {
+        "source": "src/game/stage_audio_controls_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80129D10": {
+        "source": "src/game/stage_audio_controls_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80129984": {
         "source": "src/game/stage_audio_controls_front.c",
         "compiler": "prodg",
         "version": "3.9.3"
@@ -6736,6 +6831,101 @@
         "version": "3.9.3"
       },
       "fn_8012A620": {
+        "source": "src/game/stage_audio_controls_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012A478": {
+        "source": "src/game/stage_audio_controls_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012A32C": {
+        "source": "src/game/stage_audio_controls_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012A548": {
+        "source": "src/game/stage_audio_controls_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012A1C0": {
+        "source": "src/game/stage_audio_controls_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012A78C": {
+        "source": "src/game/stage_audio_controls_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012A2E8": {
+        "source": "src/game/stage_audio_controls_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012A4B0": {
+        "source": "src/game/stage_audio_controls_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012A4FC": {
+        "source": "src/game/stage_audio_controls_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012A584": {
+        "source": "src/game/stage_audio_controls_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012A5D0": {
+        "source": "src/game/stage_audio_controls_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012A200": {
+        "source": "src/game/stage_audio_controls_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012A710": {
+        "source": "src/game/stage_audio_controls_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012A260": {
+        "source": "src/game/stage_audio_controls_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012A688": {
+        "source": "src/game/stage_audio_controls_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012A0E4": {
+        "source": "src/game/stage_audio_controls_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012A898": {
+        "source": "src/game/stage_audio_controls_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012A368": {
+        "source": "src/game/stage_audio_controls_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80129E1C": {
+        "source": "src/game/stage_audio_controls_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012A7CC": {
         "source": "src/game/stage_audio_controls_tail.c",
         "compiler": "prodg",
         "version": "3.9.3"
