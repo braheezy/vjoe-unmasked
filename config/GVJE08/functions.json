@@ -2344,6 +2344,41 @@
         "source": "src/game/screen_effects_front.c",
         "compiler": "prodg",
         "version": "3.9.3"
+      },
+      "fn_801A9400": {
+        "source": "src/game/screen_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A9AE4": {
+        "source": "src/game/screen_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A94E0": {
+        "source": "src/game/screen_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A9D14": {
+        "source": "src/game/screen_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A8EF0": {
+        "source": "src/game/screen_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A9614": {
+        "source": "src/game/screen_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A936C": {
+        "source": "src/game/screen_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
       }
     }
   },
@@ -3651,6 +3686,121 @@
         "source": "src/game/screen_effects_tail.c",
         "compiler": "prodg",
         "version": "3.9.3"
+      },
+      "fn_801AA610": {
+        "source": "src/game/screen_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801ADA18": {
+        "source": "src/game/screen_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801AF4E4": {
+        "source": "src/game/screen_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801AC350": {
+        "source": "src/game/screen_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801AD060": {
+        "source": "src/game/screen_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801AC8E0": {
+        "source": "src/game/screen_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801AE3D8": {
+        "source": "src/game/screen_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801AF0F8": {
+        "source": "src/game/screen_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801AE510": {
+        "source": "src/game/screen_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801AF274": {
+        "source": "src/game/screen_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801AD494": {
+        "source": "src/game/screen_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801AD708": {
+        "source": "src/game/screen_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801AD170": {
+        "source": "src/game/screen_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801ADFEC": {
+        "source": "src/game/screen_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801ABBA4": {
+        "source": "src/game/screen_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801ABF58": {
+        "source": "src/game/screen_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801AB704": {
+        "source": "src/game/screen_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801AA6A4": {
+        "source": "src/game/screen_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801ADAB4": {
+        "source": "src/game/screen_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801AB364": {
+        "source": "src/game/screen_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801AC43C": {
+        "source": "src/game/screen_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801ACA14": {
+        "source": "src/game/screen_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801AABAC": {
+        "source": "src/game/screen_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
       }
     }
   },
@@ -4015,12 +4165,762 @@
         "source": "src/game/esp_effects_front.c",
         "compiler": "prodg",
         "version": "3.9.3"
+      },
+      "fn_800C6424": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CD79C": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C49D4": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CA244": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CB344": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C9568": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C6938": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CEB24": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CCF10": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C8054": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C4898": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CB530": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CF254": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C9294": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CA670": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C6CE8": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C934C": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C6804": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C821C": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CCE00": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CCE88": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CD2B0": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C42C4": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C562C": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C6528": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C56C0": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C74B0": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CDB50": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CD89C": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C7098": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C8E90": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C6FF8": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CB3A8": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C5430": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C5588": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CD3E8": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CA2A4": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C688C": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C7FA8": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C8B24": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C9488": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CBEF0": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CD33C": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CD7F0": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C4A34": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CB854": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C54D4": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C6328": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C6474": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C6B4C": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CB5A8": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CB290": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CB448": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CEE88": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CEF3C": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C45D4": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C82A4": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C93D0": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CE760": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CE558": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C490C": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CF624": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CF2E4": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C9A68": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C5228": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CEA50": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CE0DC": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C7134": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C5F84": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C6C00": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C7C40": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C513C": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CDBE8": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CDE1C": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C503C": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CD934": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C418C": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C7210": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C7954": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CDA40": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C66E8": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C65BC": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CA34C": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C6EC8": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CE620": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CD48C": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CDCD4": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CE824": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C7A60": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C80C0": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C9B38": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CA6F0": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C7320": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CDF0C": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CB690": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CD5D0": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CB904": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C46C4": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C9CAC": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C35F4": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CA478": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CBCF4": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C76F4": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C5D6C": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CBAD4": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C85FC": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CF3E4": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CBF9C": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CEFF4": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CCB94": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C8C18": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C4358": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C3370": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C835C": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C7908": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C8F2C": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C69A0": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C7D60": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C5758": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CF72C": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C90CC": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C8834": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CC8A4": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C5940": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CEB8C": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CCF7C": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CC1F0": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CC518": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C9EB8": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CE1B4": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C4C4C": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C37E0": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C95D0": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CF8E0": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CA86C": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C6068": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CE970": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C5C84": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C4AE4": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C6D6C": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C609C": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C52FC": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C7548": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C3C08": {
+        "source": "src/game/esp_effects_front.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
       }
     }
   },
   "game/debug_text_format_queue": {
     "functions": {
       "fn_800C2770": {
+        "source": "src/game/debug_text_format_queue.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C2610": {
+        "source": "src/game/debug_text_format_queue.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C26B8": {
+        "source": "src/game/debug_text_format_queue.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C3194": {
+        "source": "src/game/debug_text_format_queue.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C2ED4": {
+        "source": "src/game/debug_text_format_queue.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C2790": {
+        "source": "src/game/debug_text_format_queue.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800C3294": {
         "source": "src/game/debug_text_format_queue.c",
         "compiler": "prodg",
         "version": "3.9.3"
@@ -6470,6 +7370,141 @@
         "version": "3.9.3"
       },
       "fn_800D24C4": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D2D2C": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D3120": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D1B48": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D06FC": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D2C80": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D2F38": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D2410": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D1E58": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D1760": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D1690": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D1C18": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D2B98": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D05D4": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D2FE4": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D1CF8": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D0A44": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D0BEC": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D0E18": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D1044": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D079C": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D1858": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D24F8": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D27F0": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D12A8": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D1F14": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800CFE14": {
+        "source": "src/game/esp_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D2D94": {
         "source": "src/game/esp_effects_tail.c",
         "compiler": "prodg",
         "version": "3.9.3"
@@ -8958,6 +9993,35 @@
       }
     }
   },
+  "game/draw_order_queue": {
+    "functions": {
+      "fn_800D3268": {
+        "source": "src/game/draw_order_queue.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D3580": {
+        "source": "src/game/draw_order_queue.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D31B8": {
+        "source": "src/game/draw_order_queue.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D3440": {
+        "source": "src/game/draw_order_queue.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800D32AC": {
+        "source": "src/game/draw_order_queue.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
   "game/transform_helpers": {
     "functions": {
       "fn_800F8AB4": {
@@ -9135,6 +10199,30 @@
       },
       "fn_8007F4C8": {
         "source": "src/game/common_actions27_30_effect_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
+  "game/scr_scene": {
+    "functions": {
+      "fn_8011C75C": {
+        "source": "src/game/scr_scene.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011B954": {
+        "source": "src/game/scr_scene.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011C268": {
+        "source": "src/game/scr_scene.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011BCA8": {
+        "source": "src/game/scr_scene.c",
         "compiler": "prodg",
         "version": "3.9.3"
       }
