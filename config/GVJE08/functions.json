@@ -2448,6 +2448,111 @@
         "source": "src/game/actor_model_render.c",
         "compiler": "prodg",
         "version": "3.9.3"
+      },
+      "fn_801A8614": {
+        "source": "src/game/actor_model_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A8E04": {
+        "source": "src/game/actor_model_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A5B34": {
+        "source": "src/game/actor_model_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A5C4C": {
+        "source": "src/game/actor_model_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A8990": {
+        "source": "src/game/actor_model_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A7C94": {
+        "source": "src/game/actor_model_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A8B38": {
+        "source": "src/game/actor_model_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A6B70": {
+        "source": "src/game/actor_model_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A55DC": {
+        "source": "src/game/actor_model_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A7E7C": {
+        "source": "src/game/actor_model_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A723C": {
+        "source": "src/game/actor_model_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A82D0": {
+        "source": "src/game/actor_model_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A6E94": {
+        "source": "src/game/actor_model_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A7560": {
+        "source": "src/game/actor_model_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A5F10": {
+        "source": "src/game/actor_model_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A5810": {
+        "source": "src/game/actor_model_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A6D74": {
+        "source": "src/game/actor_model_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A829C": {
+        "source": "src/game/actor_model_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A5D70": {
+        "source": "src/game/actor_model_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A80F8": {
+        "source": "src/game/actor_model_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A86EC": {
+        "source": "src/game/actor_model_render.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
       }
     }
   },
@@ -2479,6 +2584,61 @@
         "version": "3.9.3"
       },
       "fn_801A49F4": {
+        "source": "src/game/actor_model_setup.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A4EF8": {
+        "source": "src/game/actor_model_setup.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A4C60": {
+        "source": "src/game/actor_model_setup.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A4E04": {
+        "source": "src/game/actor_model_setup.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A5484": {
+        "source": "src/game/actor_model_setup.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A4A6C": {
+        "source": "src/game/actor_model_setup.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A47E4": {
+        "source": "src/game/actor_model_setup.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A44C0": {
+        "source": "src/game/actor_model_setup.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A4FD4": {
+        "source": "src/game/actor_model_setup.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A45EC": {
+        "source": "src/game/actor_model_setup.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A51B4": {
+        "source": "src/game/actor_model_setup.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A430C": {
         "source": "src/game/actor_model_setup.c",
         "compiler": "prodg",
         "version": "3.9.3"
@@ -3591,6 +3751,81 @@
         "version": "3.9.3"
       },
       "fn_8008AF00": {
+        "source": "src/game/linked_actor_motion_75_90_9e.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8008BE04": {
+        "source": "src/game/linked_actor_motion_75_90_9e.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8008BD1C": {
+        "source": "src/game/linked_actor_motion_75_90_9e.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8008BE94": {
+        "source": "src/game/linked_actor_motion_75_90_9e.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8008B368": {
+        "source": "src/game/linked_actor_motion_75_90_9e.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8008BF4C": {
+        "source": "src/game/linked_actor_motion_75_90_9e.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8008AF80": {
+        "source": "src/game/linked_actor_motion_75_90_9e.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8008B6A8": {
+        "source": "src/game/linked_actor_motion_75_90_9e.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8008ADC4": {
+        "source": "src/game/linked_actor_motion_75_90_9e.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8008C204": {
+        "source": "src/game/linked_actor_motion_75_90_9e.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8008B444": {
+        "source": "src/game/linked_actor_motion_75_90_9e.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8008B7C8": {
+        "source": "src/game/linked_actor_motion_75_90_9e.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8008BC4C": {
+        "source": "src/game/linked_actor_motion_75_90_9e.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8008C05C": {
+        "source": "src/game/linked_actor_motion_75_90_9e.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8008BAA4": {
+        "source": "src/game/linked_actor_motion_75_90_9e.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8008B094": {
         "source": "src/game/linked_actor_motion_75_90_9e.c",
         "compiler": "prodg",
         "version": "3.9.3"
@@ -6626,6 +6861,181 @@
         "source": "src/game/entity_pool_and_core_utilities.c",
         "compiler": "prodg",
         "version": "3.9.3"
+      },
+      "fn_8019D66C": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019D3E8": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019C1A8": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019C1E8": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019CF9C": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019C570": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019D424": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019D6A4": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019D47C": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019D704": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019D378": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019CAC0": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019D8A4": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019CD00": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019C228": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019CDCC": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019CC28": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019BFA8": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019C2C4": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019C8AC": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019D208": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019CB30": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019C378": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019C7CC": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019C090": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019C478": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019CEA4": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019D4E0": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019D768": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019CFE4": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019D2C8": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019D630": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019C6E8": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019C5C0": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019C998": {
+        "source": "src/game/entity_pool_and_core_utilities.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
       }
     }
   },
@@ -6743,6 +7153,56 @@
         "version": "3.9.3"
       },
       "fn_80032EF8": {
+        "source": "src/game/wrapped_actor_geometry.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80032E28": {
+        "source": "src/game/wrapped_actor_geometry.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80032DE0": {
+        "source": "src/game/wrapped_actor_geometry.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800332C4": {
+        "source": "src/game/wrapped_actor_geometry.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80033188": {
+        "source": "src/game/wrapped_actor_geometry.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80032E68": {
+        "source": "src/game/wrapped_actor_geometry.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80032F30": {
+        "source": "src/game/wrapped_actor_geometry.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8003320C": {
+        "source": "src/game/wrapped_actor_geometry.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80032D24": {
+        "source": "src/game/wrapped_actor_geometry.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80032FC0": {
+        "source": "src/game/wrapped_actor_geometry.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8003307C": {
         "source": "src/game/wrapped_actor_geometry.c",
         "compiler": "prodg",
         "version": "3.9.3"
@@ -7531,6 +7991,281 @@
         "source": "src/game/contact_collision_service.c",
         "compiler": "prodg",
         "version": "3.9.3"
+      },
+      "fn_800DAB60": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DDCC4": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DDA94": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DDAF0": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DF310": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DF370": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DEA40": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DEAA8": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DF13C": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DF594": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DD4F4": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DD574": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DFDBC": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DEC64": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DAD44": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DE9A4": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DD43C": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DE5C4": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DF83C": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DE4D4": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DD9A0": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DC4DC": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DDD14": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DDBAC": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DE3A8": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DADDC": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DBCE8": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DCE58": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DEB10": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DEFE4": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DF1AC": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DD838": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DFE40": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DDB4C": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DFFE0": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DABA4": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DCFA8": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DF3D0": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DB468": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DAF24": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DD228": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DF608": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DD5F8": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DECF8": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DE66C": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DB128": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DF928": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DC5D8": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DB794": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DDE20": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DBE2C": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DA3EC": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DD14C": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DB65C": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800DCA78": {
+        "source": "src/game/contact_collision_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
       }
     }
   },
@@ -8029,6 +8764,356 @@
         "version": "3.9.3"
       },
       "fn_800A1BEC": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A00E0": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A26D0": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A4308": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A0740": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A42C4": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A11F8": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A241C": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A1CC4": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A0094": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A1DAC": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8009FC30": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A011C": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A1C24": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A3E60": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A1C74": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A402C": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8009F76C": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8009FEC0": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A1198": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8009F844": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8009F8A4": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A3B84": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A3EB0": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A2260": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8009FBC0": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8009F350": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8009F910": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A3F44": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A3FB8": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8009F5E4": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8009FF1C": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8009F7C4": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8009FB28": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A1D10": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A1FE0": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A0D00": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A28EC": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A0C40": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A2080": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A031C": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8009F25C": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8009FF98": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8009F65C": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A214C": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8009F3C4": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A22D0": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A3898": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8009F0F8": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A39E0": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A1DF8": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8009F984": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A1780": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A270C": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A016C": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A0A24": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8009FCA0": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A3118": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A1924": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A3BF0": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A407C": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A1520": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A2464": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A0780": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A1240": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A0430": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A0DB0": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A3350": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A29A8": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800A1B68": {
+        "source": "src/game/actor_lifecycle_combat_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8009F4E8": {
         "source": "src/game/actor_lifecycle_combat_support.c",
         "compiler": "prodg",
         "version": "3.9.3"
@@ -8920,6 +10005,676 @@
         "version": "3.9.3"
       },
       "fn_800F0404": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F0560": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F0C3C": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F0984": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F0AE8": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F0D48": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F0F6C": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F1140": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F1224": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F1380": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F1BA8": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F1D38": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F1C38": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F1DDC": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F2F68": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F2604": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F26B8": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F3000": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F3F44": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F3BAC": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F2FC8": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F4D18": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F4E04": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F6C50": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F6618": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F8230": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F8390": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F8634": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F8834": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F8938": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F4974": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F4448": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F6B10": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F0478": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F0FA4": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F3570": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F3B20": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F43FC": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F236C": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F72D0": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F62B4": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F6668": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F6F70": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F7684": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F7CAC": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F125C": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F13B8": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F66B4": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F3A2C": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F761C": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F1E14": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F0CD8": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F6C88": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F7C38": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F87D4": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F49B4": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F1178": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F0C74": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F7CF8": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F2568": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F3EDC": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F75B4": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F731C": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F4A14": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F4758": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F4A80": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F04D4": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F6E58": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F4D74": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F263C": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F4380": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F35BC": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F724C": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F8000": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F76D0": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F888C": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F206C": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F5604": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F1C80": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F3A7C": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F3D74": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F6ECC": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F46B0": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F3E30": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F7500": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F6964": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F12AC": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F5528": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F0D80": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F83C8": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F8298": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F0B3C": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F4488": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F4C28": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F6A1C": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F0250": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F09CC": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F0E4C": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F0FF0": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F7ED0": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F4578": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F4AF0": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F2C58": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F7384": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F866C": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F64A4": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F84A0": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F6CE0": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F23D4": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F6324": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F3BE4": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F1E68": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F3F7C": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F4174": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F6704": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F2104": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F29F0": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F6FBC": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F1408": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F4E3C": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F26F0": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F05B8": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F50FC": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F775C": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F3038": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F56A0": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F5C88": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F47C8": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F6B54": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F48A4": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F8088": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F2DC4": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F7D5C": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F3640": {
+        "source": "src/game/om_objects.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F16B8": {
         "source": "src/game/om_objects.c",
         "compiler": "prodg",
         "version": "3.9.3"
