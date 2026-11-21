@@ -1,0 +1,85 @@
+{
+  "unit": "runtime/msl",
+  "summary": "Saved report, proposal and split fragment under research/regions/runtime_msl-2b04b425/. Validated exact coverage of 55,092 bytes and mapped all 211 sized functions. Five groups proposed; no factory admission. Two game helpers have an exact 116-byte supplemental ProDG diagnostic, but the mandatory ordinary probe rejects the unassigned original runtime/msl profile. No canonical changes or builds.",
+  "segments": [
+    {
+      "unit": "game/actor_presentation_parameters",
+      "start": "0x801B02AC",
+      "end": "0x801B0340",
+      "category": "game_c",
+      "confidence": "high",
+      "factory_ready": false,
+      "probe_function": "",
+      "evidence": [
+        "0x801B02AC: null-guarded actor float writes at +0xA8/+0xAC/+0xB0.",
+        "0x801B02C4: actor initialization, center-relative offsets and flag 0x40000; 23 calls from game layout routine 0x801AF594.",
+        "0x801B02C4: supplemental ProDG 3.9.3 -O3 diagnostic matches all 116 relocated bytes; candidate and receipt preserved in probes/func_801B02C4/."
+      ],
+      "reason": "Identified game C helpers. Admission remains deferred because the required original-unit try command and harness recheck reject runtime/msl before compilation. A separately reviewed probe-profile adapter or ownership migration is needed."
+    },
+    {
+      "unit": "runtime/debug_monitor_support",
+      "start": "0x801B0340",
+      "end": "0x801B40E4",
+      "category": "runtime",
+      "confidence": "high",
+      "factory_ready": false,
+      "probe_function": "",
+      "evidence": [
+        "0x801B0340/0x801B03B8: protected-copy fault protocol using monitor context +0x6EC.",
+        "0x801B0780: host command dispatcher through table 0x8024ADA0.",
+        "0x801B197C/0x801B1980 reference snPause text at 0x8024AE45.",
+        "0x801B25B0 patches file-service veneers into command-number traps; 0x801B3D18 intercepts DVD MMIO commands.",
+        "0x801B3124..0x801B3284 contains an interleaved numeric/variadic ABI support island."
+      ],
+      "reason": "Debug monitor, host transport and ABI support include handwritten exception handlers, privileged operations and runtime text patching. Recover source provenance, executable label extents and C/assembly adapters before admission."
+    },
+    {
+      "unit": "runtime/scalar_math",
+      "start": "0x801B40E4",
+      "end": "0x801B7E38",
+      "category": "runtime",
+      "confidence": "high",
+      "factory_ready": false,
+      "probe_function": "",
+      "evidence": [
+        "0x801B40E4/0x801B4340/0x801B45C0: inverse-trigonometric and power-like IEEE arithmetic.",
+        "0x801B698C/0x801B7384: 2,188-byte argument-reduction kernels.",
+        "0x801B40E4/0x801B5F4C/0x801B6040/0x801B60EC: 32 referenced constants match existing fdlibm donor sources; source-comparison.json preserves evidence and limits."
+      ],
+      "reason": "Scalar mathematical runtime with strong fdlibm-family correspondence. Matching source variants and a justified runtime compiler profile remain unresolved; library semantics do not establish game C admission."
+    },
+    {
+      "unit": "runtime/c_library_support",
+      "start": "0x801B7E38",
+      "end": "0x801BD618",
+      "category": "runtime",
+      "confidence": "high",
+      "factory_ready": false,
+      "probe_function": "",
+      "evidence": [
+        "0x801B7E38/0x801B7EE4: variadic stdio wrappers using reentrancy root 0x80337D64.",
+        "0x801B803C: recursive comparison sort; 0x801B89C8/0x801B8A6C: copy/fill primitives.",
+        "0x801B9444/0x801BA95C: large formatter engines with direct diagnostic and digit-table references.",
+        "0x801BBC80: locale-dependent multibyte decoding; 0x801BC124..0x801BD618: multiword arithmetic support.",
+        "0x801BC720: size-unspecified terminal trap/return label preserved explicitly."
+      ],
+      "reason": "Reentrant C-library, locale, startup and arithmetic runtime. Recover donor revision, data/variadic ABI, exit contract and compiler profile separately. The original MSL container name does not establish provenance."
+    },
+    {
+      "unit": "dolphin/processor_os_startup",
+      "start": "0x801BD618",
+      "end": "0x801BD9E0",
+      "category": "sdk",
+      "confidence": "high",
+      "factory_ready": false,
+      "probe_function": "",
+      "evidence": [
+        "0x801BD618..0x801BD72C: PPCArch sequence; 22 previously exact target hashes rechecked against original bytes.",
+        "0x801BD72C: scalar/paired floating-register initialization, called at 0x80003470.",
+        "0x801BD854/0x801BD87C/0x801BD9A4: console lookup, arena initialization and DVD inquiry callback consumed by neighboring OSInit."
+      ],
+      "reason": "Dolphin SDK processor/OS startup includes privileged and paired-single assembly. Individual C imports require fresh SDK compiler evidence; assembly portions require appropriate adapter support."
+    }
+  ]
+}

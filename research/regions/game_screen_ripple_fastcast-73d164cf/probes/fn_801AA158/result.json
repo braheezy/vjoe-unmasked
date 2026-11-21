@@ -1,0 +1,33 @@
+{
+  "unit": "game/screen_ripple_fastcast",
+  "function": "fn_801AA158",
+  "compiler": "prodg",
+  "compiler_version": "3.9.3",
+  "flags": [
+    "-c",
+    "-O3"
+  ],
+  "created_at": "2026-11-08T20:06:57.802317+00:00",
+  "status": "match",
+  "files": {
+    "fn_801AA158.c": "f0e6514931c3b612c0e4cec404fc92198154abdb87c889869c9dadddeefc94ee",
+    "fn_801AA158.h": "f29d9fc065ca3264942365e40d239a60cd0ce81b09cd01e661a3fbaf2427416c",
+    "fn_801AA158.notes.md": "3c7199f271f79cb8036cd22df0b03df7e184d1207e018f0410e6176cd272f1c0"
+  },
+  "inputs": {
+    "tools/decomp_function.py": "04d70d1867a2503c8e6df90943b2131fa230a87cc8ec6ab8e4a0884099df7158",
+    "tools/relink.py": "1e271e5827e8298e06258a1f8153a8961c6cdba8249902e5c3bd245129ef7d2f",
+    "tools/decomp_progress.py": "4ef31aeff1cc56834fbe072c8722e203689854a9499c1dd3abc569159b11a438",
+    "tools/compiler_config.py": "310934db7c375726e7227baf34057b2be665e590db389eec16872a741a7e25e6",
+    "config/GVJE08/compiler.json": "bd40a190d5736280ec112c446284f11f8d5472fb6c016c8ef5b65a50868415b1",
+    "config/GVJE08/symbols.txt": "b64d23797d6dc8a3b06598ea5e8528badf1e0681226e13e35785ec6b978df150",
+    "config/GVJE08/symbol_aliases.json": "5b50c7d4aecd82fb4b81f9e1c26f41b80e23a2e84b39b566bb44b55647bca1ac",
+    "build/GVJE08/obj/game/screen_ripple_fastcast.o": "dbba182804b6f898603f42a405c48f8e78b200633c15cf97652f3396f1dfc389"
+  },
+  "target_sha256": "1ab30cbd5e3bef9d75a40d7f2d7eb78decbeac878d3ce71417e2072a82c949a5",
+  "expected_size": 1208,
+  "actual_size": 1208,
+  "mismatched_bytes": 0,
+  "actual_sha256": "1ab30cbd5e3bef9d75a40d7f2d7eb78decbeac878d3ce71417e2072a82c949a5",
+  "differences": []
+}

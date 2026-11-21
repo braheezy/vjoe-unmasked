@@ -1,0 +1,23 @@
+{
+  "unit": "game/scripted_entity_layout",
+  "summary": "Prepared report, proposal, split fragment and durable probes under research/regions/game_scripted_entity_layout-e90d3e14/. Retain one unit and recommend both functions for factory admission. Proposal validation passes; application remains pending independent review.",
+  "segments": [
+    {
+      "unit": "game/scripted_entity_layout",
+      "start": "0x801AF590",
+      "end": "0x801B02AC",
+      "category": "game_c",
+      "confidence": "high",
+      "factory_ready": true,
+      "probe_function": "fn_801AF594",
+      "evidence": [
+        "0x801AF594..0x801B02AC: complete 3352-byte scratch MATCH with ProDG 3.9.3 -c -O3; zero differing bytes. Experiment: 50ef25b675ee455196ad401f0ad5c689. Durable sources and receipts: probes/ and proof.json.",
+        "0x801AF590: empty companion hook, called at 0x801954F0 immediately after the layout call at 0x801954EC.",
+        "0x8020DFD8..0x8020E0CC: three resource tables and six parameter tables drive selector-dependent placement. Nine stage-event callers establish selectors 0..6.",
+        "0x801AF994..0x801B027C: 23 game entity allocation sites; scalar parameter setters, guarded actor writes and conditional audio request at 0x801AF934.",
+        "0x801AF4E4: neighboring screen-effect wrapper. 0x801B02AC/0x801B02C4: out-of-scope actor helpers; the retained right edge is an authorized scope limit, not a proven runtime boundary."
+      ],
+      "reason": "One coherent scripted entity layout unit. All substantive code has an exact pinned-ProDG C probe; the remaining hook is directly paired by a game caller. The retained name describes observed responsibility, not a recovered filename. Preserve data ownership, symbols and compiler settings. Asset meanings remain unresolved; scaffolding and full DOL verification belong to the reviewed harness application."
+    }
+  ]
+}

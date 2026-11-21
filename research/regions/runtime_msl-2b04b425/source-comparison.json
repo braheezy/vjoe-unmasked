@@ -1,0 +1,735 @@
+{
+  "upstream": "https://github.com/doldecomp/mkdd/tree/1d2918ca577817ba431baddb78dda24831e0e0bb",
+  "local_root": "/work/scratch/mkdd-sdk-comparison/upstream",
+  "provenance": "Existing pinned donor snapshot; no source/tool downloads or fresh library compilation. See research/sdk/mkdd-comparison/provenance.json.",
+  "math_comparisons": [
+    {
+      "donor": "libs/PowerPC_EABI_Support/src/MSL_C/MSL_Common_Embedded/Math/Double_precision/e_asin.c",
+      "donor_sha256": "6297a7be0a399c1a21604ea20d860448c69f94eaba00bba16662f40cb123ab13",
+      "target": "func_801B40E4",
+      "all_selected_coefficients_present": true,
+      "coefficients": [
+        {
+          "source_name": "pS0",
+          "source_literal": "1.66666666666666657415e-01",
+          "bits": "3fc5555555555555",
+          "target_refs": [
+            {
+              "symbol": "lbl_803378C8",
+              "address": "0x803378c8",
+              "references": [
+                "0x801b41d4",
+                "0x801b4244"
+              ]
+            }
+          ]
+        },
+        {
+          "source_name": "pS1",
+          "source_literal": "-3.25565818622400915405e-01",
+          "bits": "bfd4d61203eb6f7d",
+          "target_refs": [
+            {
+              "symbol": "lbl_803378C0",
+              "address": "0x803378c0",
+              "references": [
+                "0x801b41c8",
+                "0x801b4238"
+              ]
+            }
+          ]
+        },
+        {
+          "source_name": "pS2",
+          "source_literal": "2.01212532134862925881e-01",
+          "bits": "3fc9c1550e884455",
+          "target_refs": [
+            {
+              "symbol": "lbl_803378B8",
+              "address": "0x803378b8",
+              "references": [
+                "0x801b41bc",
+                "0x801b422c"
+              ]
+            }
+          ]
+        },
+        {
+          "source_name": "pS3",
+          "source_literal": "-4.00555345006794114027e-02",
+          "bits": "bfa48228b5688f3b",
+          "target_refs": [
+            {
+              "symbol": "lbl_803378B0",
+              "address": "0x803378b0",
+              "references": [
+                "0x801b41b4",
+                "0x801b4224"
+              ]
+            }
+          ]
+        },
+        {
+          "source_name": "pS4",
+          "source_literal": "7.91534994289814532176e-04",
+          "bits": "3f49efe07501b288",
+          "target_refs": [
+            {
+              "symbol": "lbl_803378A8",
+              "address": "0x803378a8",
+              "references": [
+                "0x801b41ac",
+                "0x801b421c"
+              ]
+            }
+          ]
+        },
+        {
+          "source_name": "pS5",
+          "source_literal": "3.47933107596021167570e-05",
+          "bits": "3f023de10dfdf709",
+          "target_refs": [
+            {
+              "symbol": "lbl_803378A0",
+              "address": "0x803378a0",
+              "references": [
+                "0x801b41b0",
+                "0x801b4220"
+              ]
+            }
+          ]
+        },
+        {
+          "source_name": "qS1",
+          "source_literal": "-2.40339491173441421878e+00",
+          "bits": "c0033a271c8a2d4b",
+          "target_refs": [
+            {
+              "symbol": "lbl_803378E8",
+              "address": "0x803378e8",
+              "references": [
+                "0x801b41dc",
+                "0x801b424c"
+              ]
+            }
+          ]
+        },
+        {
+          "source_name": "qS2",
+          "source_literal": "2.02094576023350569471e+00",
+          "bits": "40002ae59c598ac8",
+          "target_refs": [
+            {
+              "symbol": "lbl_803378E0",
+              "address": "0x803378e0",
+              "references": [
+                "0x801b41d0",
+                "0x801b4240"
+              ]
+            }
+          ]
+        },
+        {
+          "source_name": "qS3",
+          "source_literal": "-6.88283971605453293030e-01",
+          "bits": "bfe6066c1b8d0159",
+          "target_refs": [
+            {
+              "symbol": "lbl_803378D8",
+              "address": "0x803378d8",
+              "references": [
+                "0x801b41c4",
+                "0x801b4234"
+              ]
+            }
+          ]
+        },
+        {
+          "source_name": "qS4",
+          "source_literal": "7.70381505559019352791e-02",
+          "bits": "3fb3b8c5b12e9282",
+          "target_refs": [
+            {
+              "symbol": "lbl_803378D0",
+              "address": "0x803378d0",
+              "references": [
+                "0x801b41c0",
+                "0x801b4230"
+              ]
+            }
+          ]
+        },
+        {
+          "source_name": "pio2_hi",
+          "source_literal": "1.57079632679489655800e+00",
+          "bits": "3ff921fb54442d18",
+          "target_refs": [
+            {
+              "symbol": "lbl_80337880",
+              "address": "0x80337880",
+              "references": [
+                "0x801b4148",
+                "0x801b4290"
+              ]
+            }
+          ]
+        },
+        {
+          "source_name": "pio2_lo",
+          "source_literal": "6.12323399573676603587e-17",
+          "bits": "3c91a62633145c07",
+          "target_refs": [
+            {
+              "symbol": "lbl_80337888",
+              "address": "0x80337888",
+              "references": [
+                "0x801b4144",
+                "0x801b428c",
+                "0x801b42d4"
+              ]
+            }
+          ]
+        },
+        {
+          "source_name": "pio4_hi",
+          "source_literal": "7.85398163397448278999e-01",
+          "bits": "3fe921fb54442d18",
+          "target_refs": [
+            {
+              "symbol": "lbl_803378F8",
+              "address": "0x803378f8",
+              "references": [
+                "0x801b42d8"
+              ]
+            }
+          ]
+        }
+      ],
+      "limits": "Constant and algorithm correspondence only; no donor compiler equality. Shared fdlibm ancestry does not identify MSL, newlib release, or original filename."
+    },
+    {
+      "donor": "libs/PowerPC_EABI_Support/src/MSL_C/MSL_Common_Embedded/Math/Double_precision/k_cos.c",
+      "donor_sha256": "3a4c651b7c1bf84fd4678d6be10606b3b61c308af5edb099f6c254fdc427ecd1",
+      "target": "func_801B5F4C",
+      "all_selected_coefficients_present": true,
+      "coefficients": [
+        {
+          "source_name": "C1",
+          "source_literal": "4.16666666666666019037e-02",
+          "bits": "3fa555555555554c",
+          "target_refs": [
+            {
+              "symbol": "lbl_80337B88",
+              "address": "0x80337b88",
+              "references": [
+                "0x801b5fb8"
+              ]
+            }
+          ]
+        },
+        {
+          "source_name": "C2",
+          "source_literal": "-1.38888888888741095749e-03",
+          "bits": "bf56c16c16c15177",
+          "target_refs": [
+            {
+              "symbol": "lbl_80337B80",
+              "address": "0x80337b80",
+              "references": [
+                "0x801b5fb4"
+              ]
+            }
+          ]
+        },
+        {
+          "source_name": "C3",
+          "source_literal": "2.48015872894767294178e-05",
+          "bits": "3efa01a019cb1590",
+          "target_refs": [
+            {
+              "symbol": "lbl_80337B78",
+              "address": "0x80337b78",
+              "references": [
+                "0x801b5fa8"
+              ]
+            }
+          ]
+        },
+        {
+          "source_name": "C4",
+          "source_literal": "-2.75573143513906633035e-07",
+          "bits": "be927e4f809c52ad",
+          "target_refs": [
+            {
+              "symbol": "lbl_80337B70",
+              "address": "0x80337b70",
+              "references": [
+                "0x801b5fa0"
+              ]
+            }
+          ]
+        },
+        {
+          "source_name": "C5",
+          "source_literal": "2.08757232129817482790e-09",
+          "bits": "3e21ee9ebdb4b1c4",
+          "target_refs": [
+            {
+              "symbol": "lbl_80337B68",
+              "address": "0x80337b68",
+              "references": [
+                "0x801b5f94"
+              ]
+            }
+          ]
+        },
+        {
+          "source_name": "C6",
+          "source_literal": "-1.13596475577881948265e-11",
+          "bits": "bda8fae9be8838d4",
+          "target_refs": [
+            {
+              "symbol": "lbl_80337B60",
+              "address": "0x80337b60",
+              "references": [
+                "0x801b5f98"
+              ]
+            }
+          ]
+        }
+      ],
+      "limits": "Constant and algorithm correspondence only; no donor compiler equality. Shared fdlibm ancestry does not identify MSL, newlib release, or original filename."
+    },
+    {
+      "donor": "libs/PowerPC_EABI_Support/src/MSL_C/MSL_Common_Embedded/Math/Double_precision/k_sin.c",
+      "donor_sha256": "ef59c12d864101a07f8f56d3955fe873a2c7083857578d79248dfc307bd62a54",
+      "target": "func_801B6040",
+      "all_selected_coefficients_present": true,
+      "coefficients": [
+        {
+          "source_name": "S1",
+          "source_literal": "-1.66666666666666324348e-01",
+          "bits": "bfc5555555555549",
+          "target_refs": [
+            {
+              "symbol": "lbl_80337BC8",
+              "address": "0x80337bc8",
+              "references": [
+                "0x801b60bc",
+                "0x801b60d8"
+              ]
+            }
+          ]
+        },
+        {
+          "source_name": "S2",
+          "source_literal": "8.33333333332248946124e-03",
+          "bits": "3f8111111110f8a6",
+          "target_refs": [
+            {
+              "symbol": "lbl_80337BC0",
+              "address": "0x80337bc0",
+              "references": [
+                "0x801b609c"
+              ]
+            }
+          ]
+        },
+        {
+          "source_name": "S3",
+          "source_literal": "-1.98412698298579493134e-04",
+          "bits": "bf2a01a019c161d5",
+          "target_refs": [
+            {
+              "symbol": "lbl_80337BB8",
+              "address": "0x80337bb8",
+              "references": [
+                "0x801b6094"
+              ]
+            }
+          ]
+        },
+        {
+          "source_name": "S4",
+          "source_literal": "2.75573137070700676789e-06",
+          "bits": "3ec71de357b1fe7d",
+          "target_refs": [
+            {
+              "symbol": "lbl_80337BB0",
+              "address": "0x80337bb0",
+              "references": [
+                "0x801b6090"
+              ]
+            }
+          ]
+        },
+        {
+          "source_name": "S5",
+          "source_literal": "-2.50507602534068634195e-08",
+          "bits": "be5ae5e68a2b9ceb",
+          "target_refs": [
+            {
+              "symbol": "lbl_80337BA8",
+              "address": "0x80337ba8",
+              "references": [
+                "0x801b6088"
+              ]
+            }
+          ]
+        },
+        {
+          "source_name": "S6",
+          "source_literal": "1.58969099521155010221e-10",
+          "bits": "3de5d93a5acfd57c",
+          "target_refs": [
+            {
+              "symbol": "lbl_80337BA0",
+              "address": "0x80337ba0",
+              "references": [
+                "0x801b6084"
+              ]
+            }
+          ]
+        }
+      ],
+      "limits": "Constant and algorithm correspondence only; no donor compiler equality. Shared fdlibm ancestry does not identify MSL, newlib release, or original filename."
+    },
+    {
+      "donor": "libs/PowerPC_EABI_Support/src/MSL_C/MSL_Common_Embedded/Math/Double_precision/e_rem_pio2.c",
+      "donor_sha256": "29da47e1981957c55c66ff330e8cd907fc57279f10de271db0e296fa9c32b02c",
+      "target": "func_801B60EC",
+      "all_selected_coefficients_present": true,
+      "coefficients": [
+        {
+          "source_name": "invpio2",
+          "source_literal": "6.36619772367581382433e-01",
+          "bits": "3fe45f306dc9c883",
+          "target_refs": [
+            {
+              "symbol": "lbl_80337C00",
+              "address": "0x80337c00",
+              "references": [
+                "0x801b61fc"
+              ]
+            }
+          ]
+        },
+        {
+          "source_name": "pio2_1",
+          "source_literal": "1.57079632673412561417e+00",
+          "bits": "3ff921fb54400000",
+          "target_refs": [
+            {
+              "symbol": "lbl_80337BE0",
+              "address": "0x80337be0",
+              "references": [
+                "0x801b6154",
+                "0x801b619c",
+                "0x801b6210"
+              ]
+            }
+          ]
+        },
+        {
+          "source_name": "pio2_1t",
+          "source_literal": "6.07710050650619224932e-11",
+          "bits": "3dd0b4611a626331",
+          "target_refs": [
+            {
+              "symbol": "lbl_80337BE8",
+              "address": "0x80337be8",
+              "references": [
+                "0x801b6168",
+                "0x801b61b0",
+                "0x801b6214"
+              ]
+            }
+          ]
+        },
+        {
+          "source_name": "pio2_2",
+          "source_literal": "6.07710050630396597660e-11",
+          "bits": "3dd0b4611a600000",
+          "target_refs": [
+            {
+              "symbol": "lbl_80337BF0",
+              "address": "0x80337bf0",
+              "references": [
+                "0x801b6170",
+                "0x801b61b8",
+                "0x801b6298"
+              ]
+            }
+          ]
+        },
+        {
+          "source_name": "pio2_2t",
+          "source_literal": "2.02226624879595063154e-21",
+          "bits": "3ba3198a2e037073",
+          "target_refs": [
+            {
+              "symbol": "lbl_80337BF8",
+              "address": "0x80337bf8",
+              "references": [
+                "0x801b6174",
+                "0x801b61bc",
+                "0x801b62a0"
+              ]
+            }
+          ]
+        },
+        {
+          "source_name": "pio2_3",
+          "source_literal": "2.02226624871116645580e-21",
+          "bits": "3ba3198a2e000000",
+          "target_refs": [
+            {
+              "symbol": "lbl_80337C18",
+              "address": "0x80337c18",
+              "references": [
+                "0x801b62dc"
+              ]
+            }
+          ]
+        },
+        {
+          "source_name": "pio2_3t",
+          "source_literal": "8.47842766036889956997e-32",
+          "bits": "397b839a252049c1",
+          "target_refs": [
+            {
+              "symbol": "lbl_80337C20",
+              "address": "0x80337c20",
+              "references": [
+                "0x801b62e4"
+              ]
+            }
+          ]
+        }
+      ],
+      "limits": "Constant and algorithm correspondence only; no donor compiler equality. Shared fdlibm ancestry does not identify MSL, newlib release, or original filename."
+    }
+  ],
+  "ppc_prior_exact_rechecked_against_original": [
+    {
+      "identity": "PPCMfmsr",
+      "address": "0x801bd618",
+      "size": 8,
+      "original_sha256": "9525674a8026401744bba68614e1dea4655093ed62cdb568a98574f057908fa4",
+      "raw_exact": true,
+      "check": "raw bytes, no relocations",
+      "source": "dolphin/base/PPCArch.c"
+    },
+    {
+      "identity": "PPCMtmsr",
+      "address": "0x801bd620",
+      "size": 8,
+      "original_sha256": "d159b9c1f958da638d09cf0a3030cc82707d6bdf5f4f0b2738d4463ddf892d07",
+      "raw_exact": true,
+      "check": "raw bytes, no relocations",
+      "source": "dolphin/base/PPCArch.c"
+    },
+    {
+      "identity": "PPCMfhid0",
+      "address": "0x801bd628",
+      "size": 8,
+      "original_sha256": "019ef0a25f76e3dc388ef40339f8d5032c52a9175fdf10b47e3f74e1f882f4e1",
+      "raw_exact": true,
+      "check": "raw bytes, no relocations",
+      "source": "dolphin/base/PPCArch.c"
+    },
+    {
+      "identity": "PPCMthid0",
+      "address": "0x801bd630",
+      "size": 8,
+      "original_sha256": "0716be168dabcdcbeb9e3c9075e08eab49608ca56e933ad47bef7e0c225db14d",
+      "raw_exact": true,
+      "check": "raw bytes, no relocations",
+      "source": "dolphin/base/PPCArch.c"
+    },
+    {
+      "identity": "PPCMfl2cr",
+      "address": "0x801bd638",
+      "size": 8,
+      "original_sha256": "3349d0bfe36355c04a26c64815f1a74b84e496fd4569897dafb16a4f4a447cec",
+      "raw_exact": true,
+      "check": "raw bytes, no relocations",
+      "source": "dolphin/base/PPCArch.c"
+    },
+    {
+      "identity": "PPCMtl2cr",
+      "address": "0x801bd640",
+      "size": 8,
+      "original_sha256": "ab1fd97c7f94fab60ba1005fda514cac689552ea5dcaf6e271a180adb0f32eac",
+      "raw_exact": true,
+      "check": "raw bytes, no relocations",
+      "source": "dolphin/base/PPCArch.c"
+    },
+    {
+      "identity": "PPCMtdec",
+      "address": "0x801bd648",
+      "size": 8,
+      "original_sha256": "7577c8f662ee24b9b8894da65ee531acf41c4da458f7674e1e89e9be0f767a52",
+      "raw_exact": true,
+      "check": "raw bytes, no relocations",
+      "source": "dolphin/base/PPCArch.c"
+    },
+    {
+      "identity": "PPCSync",
+      "address": "0x801bd650",
+      "size": 8,
+      "original_sha256": "1560a9543d41d35b61c288453bb0972cfd1359499e5fcc7ef1e2c52391fa12cb",
+      "raw_exact": true,
+      "check": "raw bytes, no relocations",
+      "source": "dolphin/base/PPCArch.c"
+    },
+    {
+      "identity": "PPCHalt",
+      "address": "0x801bd658",
+      "size": 20,
+      "original_sha256": "f4b43fa59915634078204eae0ddf139031b1cf65049a8590fd3b1b0318de0d58",
+      "raw_exact": true,
+      "check": "raw bytes, no relocations",
+      "source": "dolphin/base/PPCArch.c"
+    },
+    {
+      "identity": "PPCMtmmcr0",
+      "address": "0x801bd66c",
+      "size": 8,
+      "original_sha256": "cbaa9749f12ceb65805ce0006509634acade9f80ebc2ae008dce537d711d6314",
+      "raw_exact": true,
+      "check": "raw bytes, no relocations",
+      "source": "dolphin/base/PPCArch.c"
+    },
+    {
+      "identity": "PPCMtmmcr1",
+      "address": "0x801bd674",
+      "size": 8,
+      "original_sha256": "0237d18f9dc1e62b50679e83e7450439330e0dba4a58224e9ccb2506dd4e53c6",
+      "raw_exact": true,
+      "check": "raw bytes, no relocations",
+      "source": "dolphin/base/PPCArch.c"
+    },
+    {
+      "identity": "PPCMtpmc1",
+      "address": "0x801bd67c",
+      "size": 8,
+      "original_sha256": "5aa2c1c07e2e2a930356a13dda51093fa1a55f881f9660d75bbadf840d5101e2",
+      "raw_exact": true,
+      "check": "raw bytes, no relocations",
+      "source": "dolphin/base/PPCArch.c"
+    },
+    {
+      "identity": "PPCMtpmc2",
+      "address": "0x801bd684",
+      "size": 8,
+      "original_sha256": "5119a324df6ee894ab0c95a5311d56c00622efc52a12cc88ce5ed9cf8fe377c1",
+      "raw_exact": true,
+      "check": "raw bytes, no relocations",
+      "source": "dolphin/base/PPCArch.c"
+    },
+    {
+      "identity": "PPCMtpmc3",
+      "address": "0x801bd68c",
+      "size": 8,
+      "original_sha256": "71c9a3e24c82ee289579ce908e25dc3f9a8181a226d0c3369e8085c9072f3d91",
+      "raw_exact": true,
+      "check": "raw bytes, no relocations",
+      "source": "dolphin/base/PPCArch.c"
+    },
+    {
+      "identity": "PPCMtpmc4",
+      "address": "0x801bd694",
+      "size": 8,
+      "original_sha256": "fee989f48c823834f3bfc59321ce7e001bea5d55c499a5fada637858a3192adc",
+      "raw_exact": true,
+      "check": "raw bytes, no relocations",
+      "source": "dolphin/base/PPCArch.c"
+    },
+    {
+      "identity": "PPCMffpscr",
+      "address": "0x801bd69c",
+      "size": 32,
+      "original_sha256": "56f0744ab9ced9f2db697de1f7800f543da43a11e9740dc49f926241bbd0dc8b",
+      "raw_exact": true,
+      "check": "raw bytes, no relocations",
+      "source": "dolphin/base/PPCArch.c"
+    },
+    {
+      "identity": "PPCMtfpscr",
+      "address": "0x801bd6bc",
+      "size": 40,
+      "original_sha256": "b26f05edae9413a7258e96771ca7e1b262f2a0435e795bb907f594114d278721",
+      "raw_exact": true,
+      "check": "raw bytes, no relocations",
+      "source": "dolphin/base/PPCArch.c"
+    },
+    {
+      "identity": "PPCMfhid2",
+      "address": "0x801bd6e4",
+      "size": 8,
+      "original_sha256": "3aab7bf4121c214ff068df6a3326e2a637f2abb7a40064fc0516847d629ff51a",
+      "raw_exact": true,
+      "check": "raw bytes, no relocations",
+      "source": "dolphin/base/PPCArch.c"
+    },
+    {
+      "identity": "PPCMthid2",
+      "address": "0x801bd6ec",
+      "size": 8,
+      "original_sha256": "90e4eba9f31aa2885c8f5ada6b3c5d6f694b9e54f362b8af02e12abde054b599",
+      "raw_exact": true,
+      "check": "raw bytes, no relocations",
+      "source": "dolphin/base/PPCArch.c"
+    },
+    {
+      "identity": "PPCMtwpar",
+      "address": "0x801bd6f4",
+      "size": 8,
+      "original_sha256": "67fa43b7cdebc70d41db82010c290cea0385b707d272548f1545438cc79ea89e",
+      "raw_exact": true,
+      "check": "raw bytes, no relocations",
+      "source": "dolphin/base/PPCArch.c"
+    },
+    {
+      "identity": "PPCDisableSpeculation",
+      "address": "0x801bd6fc",
+      "size": 40,
+      "original_sha256": "1b255491237bc6aa3ba3b0ffacab9f3d28f4ef2fbcece87f7f393eff8791688d",
+      "raw_exact": false,
+      "check": "all bytes after REL24 calls to independently byte-verified functions",
+      "source": "dolphin/base/PPCArch.c"
+    },
+    {
+      "identity": "PPCSetFpNonIEEEMode",
+      "address": "0x801bd724",
+      "size": 8,
+      "original_sha256": "3a6126d0086eb435cc6fd88862e12f7ff23f4d494b89f9ba8177b2adcfce8dab",
+      "raw_exact": true,
+      "check": "raw bytes, no relocations",
+      "source": "dolphin/base/PPCArch.c"
+    }
+  ],
+  "other_inspected_sources": [
+    {
+      "path": "libs/dolphin/base/PPCArch.c",
+      "sha256": "f698192c7deb3a9ac314e1decc447bcec9879d9fcc63451ab85cd0428c24cc19"
+    },
+    {
+      "path": "libs/dolphin/os/OS.c",
+      "sha256": "8538c1c7fc0f3f4f95fcc0fb02d8a5b8f8581d65df725c07dd15a2454f2b1961"
+    },
+    {
+      "path": "libs/PowerPC_EABI_Support/src/Runtime/__va_arg.c",
+      "sha256": "3512aab359987717c056a0021cc3b10e5fd8060eb5969faa940ba9136b66b38a"
+    }
+  ],
+  "abi_va_arg_difference": "Original 0x801B3188 adds a type==4 path aligning stack storage to 16 bytes; this local donor __va_arg.c has no such branch. No exact source identity claimed.",
+  "os_semantic_comparisons": {
+    "0x801BD72C": "__OSFPRInit (scalar/paired register initialization)",
+    "0x801BD854": "OSGetConsoleType (BootInfo->consoleType/default Arthur)",
+    "0x801BD87C": "ClearArena (preserve reboot-saved arena span)",
+    "0x801BD9A4": "InquiryCallback (deviceCode OR 0x8000 or 1 at low-memory device-code slot)"
+  },
+  "os_limits": "Structural source correspondence; no fresh compile or full-byte proof for these OS functions. Prior InquiryCallback is only a relocation-pattern candidate."
+}

@@ -1,0 +1,32 @@
+{
+  "function": "func_801B02C4",
+  "original_unit": "runtime/msl",
+  "status": "match",
+  "purpose": "diagnostic only; ordinary original-unit profile gate still blocks admission",
+  "compiler": "prodg",
+  "version": "3.9.3",
+  "flags": [
+    "-c",
+    "-O3"
+  ],
+  "command": [
+    "build/native-tools/wibo",
+    "build/tools/compilers/ProDG/3.9.3/ngccc.exe",
+    "-c",
+    "-O3",
+    "-o",
+    "scratch/runtime/msl/func_801B02C4/diagnostic/func_801B02C4.o",
+    "scratch/runtime/msl/func_801B02C4.c"
+  ],
+  "source_sha256": "7002bf2cc2bc4e1753f52548ddb8d3d9b474c0d9a986be78221da9fc800e6dca",
+  "header_sha256": "860e9c6f2c83511c70a5152e3d7bb0876c97cf627b3e1ac4de3ab0a444decf47",
+  "compiler_sha256": "78c8cba5bdc4512908425629539b8a3510a8fa464b4ad784cd7b6715e7057c13",
+  "returncode": 0,
+  "expected_size": 116,
+  "actual_size": 116,
+  "mismatched_bytes": 0,
+  "expected_sha256": "2a4f84985958d6824f1bee0dcb36ee31ee3ebdb207eb76217c5dc67ac16263ef",
+  "actual_sha256": "2a4f84985958d6824f1bee0dcb36ee31ee3ebdb207eb76217c5dc67ac16263ef",
+  "original_object_sha256": "499e5f907ec1ad3313eac8c3610cfa9710bd3c51d627b5598c3e13fe2c311c82",
+  "differences": []
+}

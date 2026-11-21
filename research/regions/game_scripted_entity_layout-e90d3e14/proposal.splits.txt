@@ -1,0 +1,4 @@
+# Proposed text ownership only; data ownership is retained.
+# See report.md. Existing descriptive name and boundaries are preserved.
+game/scripted_entity_layout:
+	.text       start:0x801AF590 end:0x801B02AC

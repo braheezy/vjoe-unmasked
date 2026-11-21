@@ -1,0 +1,104 @@
+{
+  "scope": {
+    "unit": "runtime/msl",
+    "section": ".text",
+    "start": 2149253804,
+    "end": 2149308896
+  },
+  "status": "validated research-only proposal",
+  "original_dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "scope_sha256": "2ae79a50b56a8d0de3318f535b614958db31dc5bb8a11b39ba4c78bd47d2a857",
+  "verified_original_bytes": 55092,
+  "sized_functions": 211,
+  "size_unspecified_function_labels": [
+    {
+      "name": "func_801BC720",
+      "address": "0x801bc720"
+    }
+  ],
+  "non_function_extent_bytes": 1192,
+  "coverage_contiguous": true,
+  "boundary_and_name_validation": "harness.regions.validate_plan passed; no Queue/scope/application/build invoked",
+  "split_fragment_matches_proposal": true,
+  "proposed_data_changes": false,
+  "segments": [
+    {
+      "unit": "game/actor_presentation_parameters",
+      "start": "0x801B02AC",
+      "end": "0x801B0340",
+      "bytes": 148,
+      "sized_functions": 2,
+      "factory_ready": false
+    },
+    {
+      "unit": "runtime/debug_monitor_support",
+      "start": "0x801B0340",
+      "end": "0x801B40E4",
+      "bytes": 15780,
+      "sized_functions": 123,
+      "factory_ready": false
+    },
+    {
+      "unit": "runtime/scalar_math",
+      "start": "0x801B40E4",
+      "end": "0x801B7E38",
+      "bytes": 15700,
+      "sized_functions": 29,
+      "factory_ready": false
+    },
+    {
+      "unit": "runtime/c_library_support",
+      "start": "0x801B7E38",
+      "end": "0x801BD618",
+      "bytes": 22496,
+      "sized_functions": 31,
+      "factory_ready": false
+    },
+    {
+      "unit": "dolphin/processor_os_startup",
+      "start": "0x801BD618",
+      "end": "0x801BD9E0",
+      "bytes": 968,
+      "sized_functions": 26,
+      "factory_ready": false
+    }
+  ],
+  "factory_ready_functions": 0,
+  "identified_game_functions_deferred_by_original_unit_profile_gate": 2,
+  "required_probe": {
+    "function": "func_801B02C4",
+    "status": "blocked before compilation",
+    "command": "python3 tools/decomp_function.py try runtime/msl func_801B02C4",
+    "reason": "runtime/msl: no compiler profile assigned; classify this library unit first",
+    "log": "probes/func_801B02C4/required-try.log"
+  },
+  "supplemental_diagnostic": {
+    "function": "func_801B02C4",
+    "status": "match",
+    "compiler": "prodg",
+    "version": "3.9.3",
+    "flags": [
+      "-c",
+      "-O3"
+    ],
+    "bytes": 116,
+    "sha256": "2a4f84985958d6824f1bee0dcb36ee31ee3ebdb207eb76217c5dc67ac16263ef",
+    "is_ordinary_required_scratch_proof": false,
+    "receipt": "probes/func_801B02C4/diagnostic-result.json"
+  },
+  "source_family_constants_compared": 32,
+  "prior_ppc_exact_target_hashes_rechecked": 22,
+  "full_dol_build": "not run (outside research scope)",
+  "canonical_edits": "none requested or performed; hashes below record current inputs, not a claim of comparison with Git HEAD",
+  "input_sha256": {
+    "config/GVJE08/splits.txt": "77bff8520685fd31cbc0b90e8bc5cc6c838dbba684f849e32dc3a0f135cbb76f",
+    "config/GVJE08/symbols.txt": "b64d23797d6dc8a3b06598ea5e8528badf1e0681226e13e35785ec6b978df150",
+    "config/GVJE08/compiler.json": "b6789eb8b0b7067c001df99c1b1aa69c885fa0bf3ac45118c9edbe524d936a77",
+    "config/GVJE08/functions.json": "fde6e29763462f7c6c95005aca022679207fe6b54c782388a0dbfeeea07b9805",
+    "tools/decomp_function.py": "04d70d1867a2503c8e6df90943b2131fa230a87cc8ec6ab8e4a0884099df7158",
+    "tools/compiler_config.py": "310934db7c375726e7227baf34057b2be665e590db389eec16872a741a7e25e6",
+    "tools/relink.py": "1740631af154007fed79cfb93c24ae4dbef6d2c5dad7dbe359018f2bd54585fe",
+    "harness/region_session.py": "1719c7fdf8a4d2ab2ec833489690423733c1f540993f1b030076c60749be4d5b",
+    "harness/regions.py": "467d20b276ecad8b28cc839458e008b929556c73e84594b9a95c92e59655c9c6"
+  }
+}

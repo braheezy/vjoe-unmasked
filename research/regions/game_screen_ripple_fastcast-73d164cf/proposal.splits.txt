@@ -1,0 +1,4 @@
+# Proposed unchanged text ownership; one complete function, no data changes.
+# Factory admission evidence: report.md and proof.json.
+game/screen_ripple_fastcast:
+	.text       start:0x801AA158 end:0x801AA610

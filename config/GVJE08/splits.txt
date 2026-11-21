@@ -458,6 +458,7 @@ game/screen_capture_effects_tail:
 	.text       start:0x801AA000 end:0x801AA158
 
 # Identified game support; see research/regions/tiny-game-support/report.md. Assembly retained.
+# Researched text ownership; see research/regions/game_screen_ripple_fastcast-73d164cf/report.md. Data ownership retained.
 game/screen_ripple_fastcast:
 	.text       start:0x801AA158 end:0x801AA610
 
@@ -465,14 +466,28 @@ game/screen_effects_tail:
 	.text       start:0x801AA610 end:0x801AF590
 
 # Identified game support; see research/regions/tiny-game-support/report.md. Assembly retained.
+# Researched text ownership; see research/regions/game_scripted_entity_layout-e90d3e14/report.md. Data ownership retained.
 game/scripted_entity_layout:
 	.text       start:0x801AF590 end:0x801B02AC
 
 unknown/game_or_lib_2_1:
 	.rodata     start:0x8020DD8C end:0x8020E4A0
 
-runtime/msl:
-	.text       start:0x801B02AC end:0x801BD9E0
+# Researched text ownership; see research/regions/runtime_msl-2b04b425/report.md. Data ownership retained.
+game/actor_presentation_parameters:
+	.text       start:0x801B02AC end:0x801B0340
+
+runtime/debug_monitor_support:
+	.text       start:0x801B0340 end:0x801B40E4
+
+runtime/scalar_math:
+	.text       start:0x801B40E4 end:0x801B7E38
+
+runtime/c_library_support:
+	.text       start:0x801B7E38 end:0x801BD618
+
+dolphin/processor_os_startup:
+	.text       start:0x801BD618 end:0x801BD9E0
 
 dolphin/os_exi:
 	.text       start:0x801BD9E0 end:0x801C6B10

@@ -1,0 +1,556 @@
+{
+  "original_unit": "runtime/msl",
+  "report": "research/regions/runtime_msl-2b04b425/report.md",
+  "modules": [
+    {
+      "unit": "game/actor_presentation_parameters",
+      "profile": "game-c",
+      "admitted": [
+        "func_801B02AC",
+        "func_801B02C4"
+      ],
+      "excluded": [
+        {
+          "function": "gap_01_801B0338_text",
+          "reason": "Executable/alignment gap retained as original assembly"
+        }
+      ]
+    },
+    {
+      "unit": "runtime/debug_monitor_support",
+      "profile": "sn-runtime-c",
+      "admitted": [
+        "func_801B03C8",
+        "func_801B04B8",
+        "func_801B051C",
+        "fn_801B076C",
+        "fn_801B0894",
+        "func_801B0D5C",
+        "func_801B0D74",
+        "fn_801B1D74",
+        "func_801B1FD8",
+        "func_801B25B0",
+        "func_801B2674",
+        "func_801B2700",
+        "func_801B2854",
+        "func_801B289C",
+        "func_801B2924",
+        "func_801B2AE0",
+        "fn_801B2C78",
+        "fn_801B2C7C",
+        "func_801B2C80",
+        "func_801B2CD4",
+        "func_801B2CEC",
+        "func_801B2D00",
+        "func_801B2D28",
+        "func_801B2D3C",
+        "func_801B2D7C",
+        "func_801B2DB0",
+        "func_801B2DEC",
+        "func_801B2E1C",
+        "func_801B2E6C",
+        "func_801B2EDC",
+        "func_801B2F44",
+        "func_801B2FA8",
+        "func_801B3018",
+        "func_801B3080",
+        "func_801B3284",
+        "func_801B3310",
+        "func_801B336C",
+        "func_801B33F8",
+        "func_801B349C",
+        "func_801B353C",
+        "func_801B36C0",
+        "func_801B3768",
+        "func_801B3840",
+        "func_801B3894",
+        "func_801B3908",
+        "func_801B3A44",
+        "func_801B3AF8",
+        "func_801B3B80",
+        "func_801B3BC4",
+        "func_801B3C44",
+        "fn_801B3D04",
+        "func_801B3F8C",
+        "func_801B3FAC",
+        "func_801B4028"
+      ],
+      "excluded": [
+        {
+          "function": "func_801B0340",
+          "reason": "Nonstandard callee register contract: r31 without preservation"
+        },
+        {
+          "function": "fn_801B03B8",
+          "reason": "Nonstandard callee register contract: r31 without preservation"
+        },
+        {
+          "function": "fn_801B0780",
+          "reason": "Nonstandard callee register contract: r31 without preservation"
+        },
+        {
+          "function": "fn_801B086C",
+          "reason": "Nonstandard callee register contract: r30 without preservation"
+        },
+        {
+          "function": "func_801B0898",
+          "reason": "Nonstandard callee register contract: r30 without preservation"
+        },
+        {
+          "function": "func_801B08D8",
+          "reason": "Nonstandard callee register contract: r30 without preservation"
+        },
+        {
+          "function": "func_801B0918",
+          "reason": "Nonstandard callee register contract: r29 without preservation"
+        },
+        {
+          "function": "func_801B0968",
+          "reason": "Nonstandard callee register contract: r28 without preservation"
+        },
+        {
+          "function": "func_801B0A04",
+          "reason": "Nonstandard callee register contract: r28 without preservation"
+        },
+        {
+          "function": "func_801B0AF4",
+          "reason": "Nonstandard callee register contract: r30 without preservation"
+        },
+        {
+          "function": "func_801B0B3C",
+          "reason": "Nonstandard callee register contract: r30 without preservation"
+        },
+        {
+          "function": "func_801B0BDC",
+          "reason": "Nonstandard callee register contract: r14 without preservation"
+        },
+        {
+          "function": "func_801B0D34",
+          "reason": "Nonstandard callee register contract: r30 without preservation"
+        },
+        {
+          "function": "func_801B0D88",
+          "reason": "Nonstandard callee register contract: r30 without preservation"
+        },
+        {
+          "function": "func_801B0E4C",
+          "reason": "Hardware/assembly adapter required: mfspr, mtspr"
+        },
+        {
+          "function": "gap_01_801B0EA4_text",
+          "reason": "Executable/alignment gap retained as original assembly"
+        },
+        {
+          "function": "fn_801B0ED4",
+          "reason": "Hardware/assembly adapter required: rfi"
+        },
+        {
+          "function": "fn_801B0FAC",
+          "reason": "Nonstandard callee register contract: r31 without preservation"
+        },
+        {
+          "function": "fn_801B105C",
+          "reason": "Nonstandard callee register contract: r31 without preservation"
+        },
+        {
+          "function": "func_801B1088",
+          "reason": "Nonstandard callee register contract: r28 without preservation"
+        },
+        {
+          "function": "func_801B10EC",
+          "reason": "Hardware/assembly adapter required: mtspr"
+        },
+        {
+          "function": "func_801B1130",
+          "reason": "Hardware/assembly adapter required: isync, mfmsr, mfspr, mtfsf, mtmsr, mtspr, psq_l"
+        },
+        {
+          "function": "fn_801B12F0",
+          "reason": "Hardware/assembly adapter required: isync, mffs, mfmsr, mfspr, mtmsr, mtspr, psq_st"
+        },
+        {
+          "function": "fn_801B14B0",
+          "reason": "Hardware/assembly adapter required: mfspr, mfsr"
+        },
+        {
+          "function": "gap_01_801B16C4_text",
+          "reason": "Executable/alignment gap retained as original assembly"
+        },
+        {
+          "function": "func_801B1A9C",
+          "reason": "Nonstandard callee register contract: r31 without preservation"
+        },
+        {
+          "function": "fn_801B1C30",
+          "reason": "Nonstandard callee register contract: r31 without preservation"
+        },
+        {
+          "function": "fn_801B1C48",
+          "reason": "Hardware/assembly adapter required: rfi"
+        },
+        {
+          "function": "gap_01_801B1C64_text",
+          "reason": "Executable/alignment gap retained as original assembly"
+        },
+        {
+          "function": "fn_801B1CBC",
+          "reason": "Hardware/assembly adapter required: mfmsr"
+        },
+        {
+          "function": "func_801B1D84",
+          "reason": "Hardware/assembly adapter required: mfspr, mtfsf, psq_l"
+        },
+        {
+          "function": "func_801B1EAC",
+          "reason": "Hardware/assembly adapter required: mffs, mfspr, psq_st"
+        },
+        {
+          "function": "func_801B2010",
+          "reason": "Nonstandard callee register contract: r30 without preservation"
+        },
+        {
+          "function": "gap_01_801B23A8_text",
+          "reason": "Executable/alignment gap retained as original assembly"
+        },
+        {
+          "function": "fn_801B23B0",
+          "reason": "Nonstandard callee register contract: r30 without preservation"
+        },
+        {
+          "function": "func_801B3AB4",
+          "reason": "Hardware/assembly adapter required: isync, mtspr"
+        },
+        {
+          "function": "func_801B3AD4",
+          "reason": "Hardware/assembly adapter required: isync, mtspr"
+        },
+        {
+          "function": "fn_801B3C64",
+          "reason": "Hardware/assembly adapter required: mfspr"
+        },
+        {
+          "function": "fn_801B3D18",
+          "reason": "Raw executable words require assembly/extent review"
+        },
+        {
+          "function": "fn_801B26A0",
+          "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report)."
+        },
+        {
+          "function": "fn_801B26A4",
+          "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report)."
+        },
+        {
+          "function": "fn_801B26A8",
+          "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report)."
+        },
+        {
+          "function": "fn_801B26AC",
+          "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report)."
+        },
+        {
+          "function": "fn_801B26B0",
+          "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report)."
+        },
+        {
+          "function": "fn_801B26B4",
+          "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report)."
+        },
+        {
+          "function": "fn_801B26B8",
+          "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report)."
+        },
+        {
+          "function": "fn_801B26BC",
+          "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report)."
+        },
+        {
+          "function": "fn_801B26C0",
+          "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report)."
+        },
+        {
+          "function": "fn_801B26C4",
+          "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report)."
+        },
+        {
+          "function": "fn_801B26C8",
+          "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report)."
+        },
+        {
+          "function": "fn_801B26CC",
+          "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report)."
+        },
+        {
+          "function": "fn_801B26D0",
+          "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report)."
+        },
+        {
+          "function": "fn_801B26D4",
+          "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report)."
+        },
+        {
+          "function": "fn_801B26D8",
+          "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report)."
+        },
+        {
+          "function": "fn_801B26DC",
+          "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report)."
+        },
+        {
+          "function": "fn_801B26E0",
+          "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report)."
+        },
+        {
+          "function": "fn_801B26E4",
+          "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report)."
+        },
+        {
+          "function": "fn_801B26E8",
+          "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report)."
+        },
+        {
+          "function": "fn_801B26EC",
+          "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report)."
+        },
+        {
+          "function": "fn_801B26F0",
+          "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report)."
+        },
+        {
+          "function": "fn_801B26F4",
+          "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report)."
+        },
+        {
+          "function": "fn_801B26F8",
+          "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report)."
+        },
+        {
+          "function": "fn_801B26FC",
+          "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report)."
+        },
+        {
+          "function": "fn_801B316C",
+          "reason": "Compiler ABI-support island with assembly entry conventions; requires a runtime adapter, not ordinary C matching."
+        },
+        {
+          "function": "fn_801B3170",
+          "reason": "Compiler ABI-support island with assembly entry conventions; requires a runtime adapter, not ordinary C matching."
+        },
+        {
+          "function": "fn_801B3174",
+          "reason": "Compiler ABI-support island with assembly entry conventions; requires a runtime adapter, not ordinary C matching."
+        },
+        {
+          "function": "fn_801B3178",
+          "reason": "Compiler ABI-support island with assembly entry conventions; requires a runtime adapter, not ordinary C matching."
+        },
+        {
+          "function": "fn_801B317C",
+          "reason": "Compiler ABI-support island with assembly entry conventions; requires a runtime adapter, not ordinary C matching."
+        },
+        {
+          "function": "fn_801B3180",
+          "reason": "Compiler ABI-support island with assembly entry conventions; requires a runtime adapter, not ordinary C matching."
+        },
+        {
+          "function": "fn_801B3184",
+          "reason": "Compiler ABI-support island with assembly entry conventions; requires a runtime adapter, not ordinary C matching."
+        },
+        {
+          "function": "fn_801B3188",
+          "reason": "Compiler ABI-support island with assembly entry conventions; requires a runtime adapter, not ordinary C matching."
+        },
+        {
+          "function": "fn_801B327C",
+          "reason": "Compiler ABI-support island with assembly entry conventions; requires a runtime adapter, not ordinary C matching."
+        },
+        {
+          "function": "func_801B3124",
+          "reason": "Compiler ABI-support island with assembly entry conventions; requires a runtime adapter, not ordinary C matching."
+        }
+      ]
+    },
+    {
+      "unit": "runtime/scalar_math",
+      "profile": "sn-runtime-c",
+      "admitted": [
+        "func_801B40E4",
+        "func_801B4340",
+        "func_801B45C0",
+        "func_801B4DD8",
+        "func_801B503C",
+        "func_801B527C",
+        "func_801B535C",
+        "func_801B5398",
+        "func_801B5478",
+        "func_801B56C8",
+        "func_801B5900",
+        "func_801B5A0C",
+        "func_801B5C1C",
+        "func_801B5CF8",
+        "func_801B5D1C",
+        "func_801B5DF8",
+        "func_801B5F4C",
+        "func_801B6040",
+        "func_801B60EC",
+        "func_801B6450",
+        "func_801B6538",
+        "func_801B65E4",
+        "func_801B6934",
+        "func_801B698C",
+        "func_801B7218",
+        "func_801B7384",
+        "func_801B7C10",
+        "func_801B7CE8",
+        "func_801B7E04"
+      ],
+      "excluded": []
+    },
+    {
+      "unit": "runtime/c_library_support",
+      "profile": "sn-runtime-c",
+      "admitted": [
+        "func_801B7E38",
+        "func_801B7EE4",
+        "func_801B7FBC",
+        "func_801B803C",
+        "func_801B89C8",
+        "memset_like",
+        "func_801B8B00",
+        "func_801B8BA8",
+        "func_801B8C2C",
+        "func_801B8C98",
+        "func_801B8CF4",
+        "func_801B8D40",
+        "func_801B8DBC",
+        "func_801B9294",
+        "func_801B936C",
+        "func_801B9444",
+        "func_801BA884",
+        "func_801BA95C",
+        "func_801BBC50",
+        "func_801BBC5C",
+        "func_801BBC80",
+        "func_801BBF9C",
+        "func_801BC05C",
+        "func_801BC0EC",
+        "func_801BC124",
+        "func_801BC164",
+        "func_801BC1A4",
+        "func_801BC728",
+        "func_801BC768",
+        "func_801BCC9C",
+        "func_801BD180"
+      ],
+      "excluded": [
+        {
+          "function": "gap_01_801BC720_text",
+          "reason": "Executable/alignment gap retained as original assembly"
+        }
+      ]
+    },
+    {
+      "unit": "dolphin/processor_os_startup",
+      "profile": "dolphin-sdk",
+      "admitted": [
+        "func_801BD6FC",
+        "func_801BD854",
+        "func_801BD87C",
+        "fn_801BD9A4"
+      ],
+      "excluded": [
+        {
+          "function": "func_801BD618",
+          "reason": "Hardware/assembly adapter required: mfmsr"
+        },
+        {
+          "function": "func_801BD620",
+          "reason": "Hardware/assembly adapter required: mtmsr"
+        },
+        {
+          "function": "func_801BD628",
+          "reason": "Hardware/assembly adapter required: mfspr"
+        },
+        {
+          "function": "func_801BD630",
+          "reason": "Hardware/assembly adapter required: mtspr"
+        },
+        {
+          "function": "func_801BD638",
+          "reason": "Hardware/assembly adapter required: mfspr"
+        },
+        {
+          "function": "func_801BD640",
+          "reason": "Hardware/assembly adapter required: mtspr"
+        },
+        {
+          "function": "func_801BD650",
+          "reason": "Hardware/assembly adapter required: sc"
+        },
+        {
+          "function": "func_801BD658",
+          "reason": "Hardware/assembly adapter required: sync"
+        },
+        {
+          "function": "func_801BD66C",
+          "reason": "Hardware/assembly adapter required: mtspr"
+        },
+        {
+          "function": "func_801BD674",
+          "reason": "Hardware/assembly adapter required: mtspr"
+        },
+        {
+          "function": "func_801BD67C",
+          "reason": "Hardware/assembly adapter required: mtspr"
+        },
+        {
+          "function": "func_801BD684",
+          "reason": "Hardware/assembly adapter required: mtspr"
+        },
+        {
+          "function": "func_801BD68C",
+          "reason": "Hardware/assembly adapter required: mtspr"
+        },
+        {
+          "function": "func_801BD694",
+          "reason": "Hardware/assembly adapter required: mtspr"
+        },
+        {
+          "function": "func_801BD69C",
+          "reason": "Hardware/assembly adapter required: mffs"
+        },
+        {
+          "function": "func_801BD6BC",
+          "reason": "Hardware/assembly adapter required: mtfsf"
+        },
+        {
+          "function": "func_801BD6E4",
+          "reason": "Hardware/assembly adapter required: mfspr"
+        },
+        {
+          "function": "func_801BD6EC",
+          "reason": "Hardware/assembly adapter required: mtspr"
+        },
+        {
+          "function": "func_801BD6F4",
+          "reason": "Hardware/assembly adapter required: mtspr"
+        },
+        {
+          "function": "func_801BD724",
+          "reason": "Hardware/assembly adapter required: mtfsb1"
+        },
+        {
+          "function": "func_801BD72C",
+          "reason": "Hardware/assembly adapter required: mfmsr, mfspr, mtfsf, mtmsr, ps_mr, psq_l"
+        },
+        {
+          "function": "func_801BD648",
+          "reason": "Hardware decrementer write (mtdec); assembly adapter required."
+        }
+      ]
+    }
+  ],
+  "admitted": 120,
+  "excluded": 97,
+  "dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d"
+}

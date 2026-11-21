@@ -14679,5 +14679,379 @@
         "version": "3.9.3"
       }
     }
+  },
+  "runtime/debug_monitor_support": {
+    "functions": {
+      "fn_801B0894": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801B2C78": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801B1D74": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801B076C": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801B3D04": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B2CD4": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B3C44": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B3F8C": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B2D00": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B3B80": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B3840": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B3310": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B3A44": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B3894": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B3FAC": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B3284": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B336C": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B33F8": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B4028": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B25B0": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B3768": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B3908": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801B2C7C": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B36C0": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B0D74": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B2CEC": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B353C": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B3AF8": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B3BC4": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B349C": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
+  "runtime/c_library_support": {
+    "functions": {
+      "func_801BBC50": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801BBC5C": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801BC0EC": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801BC124": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801BC164": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801BC728": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B8CF4": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B8C98": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B8C2C": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B8D40": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801BC05C": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B89C8": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B8B00": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B7E38": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801BBF9C": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B7EE4": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B9294": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B936C": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801BBC80": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801BD180": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B8DBC": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801BCC9C": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801BC768": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801BC1A4": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B803C": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801BA884": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B9444": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B8BA8": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B7FBC": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "memset_like": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801BA95C": {
+        "source": "src/runtime/c_library_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
+  "game/scripted_entity_layout": {
+    "functions": {
+      "fn_801AF590": {
+        "source": "src/game/scripted_entity_layout.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801AF594": {
+        "source": "src/game/scripted_entity_layout.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
+  "game/actor_presentation_parameters": {
+    "functions": {
+      "func_801B02AC": {
+        "source": "src/game/actor_presentation_parameters.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B02C4": {
+        "source": "src/game/actor_presentation_parameters.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
+  "dolphin/processor_os_startup": {
+    "functions": {
+      "func_801BD6FC": {
+        "source": "src/dolphin/processor_os_startup.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "func_801BD854": {
+        "source": "src/dolphin/processor_os_startup.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801BD9A4": {
+        "source": "src/dolphin/processor_os_startup.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "func_801BD87C": {
+        "source": "src/dolphin/processor_os_startup.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      }
+    }
+  },
+  "game/screen_ripple_fastcast": {
+    "functions": {
+      "fn_801AA158": {
+        "source": "src/game/screen_ripple_fastcast.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
   }
 }

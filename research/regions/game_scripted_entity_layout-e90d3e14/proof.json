@@ -1,0 +1,100 @@
+{
+  "unit": "game/scripted_entity_layout",
+  "start": "0x801AF590",
+  "end": "0x801B02AC",
+  "dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "proposal_validation": "PASS",
+  "functions": 2,
+  "bytes": 3356,
+  "exact_probe_bytes": 3356,
+  "qualifying_probe": "fn_801AF594",
+  "probes": [
+    {
+      "function": "fn_801AF594",
+      "unit": "game/scripted_entity_layout",
+      "compiler": "prodg",
+      "version": "3.9.3",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "status": "match",
+      "expected_size": 3352,
+      "actual_size": 3352,
+      "mismatched_bytes": 0,
+      "expected_sha256": "31577f1e0c9714608009b30f66ff341a2f18977562ac01545c088aa05b078575",
+      "actual_sha256": "31577f1e0c9714608009b30f66ff341a2f18977562ac01545c088aa05b078575",
+      "experiment": "scratch/game/scripted_entity_layout/fn_801AF594/experiments/50ef25b675ee455196ad401f0ad5c689",
+      "files": {
+        "probes/fn_801AF594.c": "542ef8b0eee250c3694c4e1464e8a5009da56ed3982a8db9e491b47edda9baf6",
+        "probes/fn_801AF594.h": "37428a3e20113e8f8a0eead8822de194cdb470652e5db4c3286664d181a096ce"
+      },
+      "memset_alias_relocations": [
+        {
+          "offset": 64,
+          "type": 10,
+          "symbol_index": 5,
+          "addend": 0,
+          "symbol_name": "memset_like",
+          "symbol_section": "",
+          "symbol_value": 0
+        },
+        {
+          "offset": 88,
+          "type": 10,
+          "symbol_index": 5,
+          "addend": 0,
+          "symbol_name": "memset_like",
+          "symbol_section": "",
+          "symbol_value": 0
+        }
+      ],
+      "protected_inputs": {
+        "tools/decomp_function.py": "04d70d1867a2503c8e6df90943b2131fa230a87cc8ec6ab8e4a0884099df7158",
+        "tools/relink.py": "1740631af154007fed79cfb93c24ae4dbef6d2c5dad7dbe359018f2bd54585fe",
+        "tools/decomp_progress.py": "4ef31aeff1cc56834fbe072c8722e203689854a9499c1dd3abc569159b11a438",
+        "tools/compiler_config.py": "9fead623da4a7448683ea57c454def20cb15cca114b92a1796e6f98ef3b04146",
+        "config/GVJE08/compiler.json": "b6789eb8b0b7067c001df99c1b1aa69c885fa0bf3ac45118c9edbe524d936a77",
+        "config/GVJE08/symbols.txt": "5a51b9c4c81d196e7b255cd8cbce5f36a0c4857110b70a2bd8d39ac328d2ee44",
+        "config/GVJE08/symbol_aliases.json": "e5a43f9a104ddb474d112d6aafc2f58acb84106a1f111f8de8cb057b1d4b6e60",
+        "build/GVJE08/obj/game/scripted_entity_layout.o": "0db82f3ad14bc1943e083908e60067ca770ef14045d7e9bf54b428a46a4fa444"
+      }
+    },
+    {
+      "function": "fn_801AF590",
+      "unit": "game/scripted_entity_layout",
+      "compiler": "prodg",
+      "version": "3.9.3",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "status": "match",
+      "expected_size": 4,
+      "actual_size": 4,
+      "mismatched_bytes": 0,
+      "expected_sha256": "f332ea5b5437103cbb6f1508679da89eec9288ad775c96c439a17fccabe3de8e",
+      "actual_sha256": "f332ea5b5437103cbb6f1508679da89eec9288ad775c96c439a17fccabe3de8e",
+      "experiment": "scratch/game/scripted_entity_layout/fn_801AF590/experiments/fc0a74f87b2c4f628c29f9e40f5386ca",
+      "files": {
+        "probes/fn_801AF590.c": "fffd852b0129076e420c449454edd102d03c61b1489b06db89836535fc2d8e2c",
+        "probes/fn_801AF590.h": "a9e94f931f842ac04dd89f5b5e678b6eebc8c9aadf86657b3783ada616756355"
+      },
+      "memset_alias_relocations": [],
+      "protected_inputs": {
+        "tools/decomp_function.py": "04d70d1867a2503c8e6df90943b2131fa230a87cc8ec6ab8e4a0884099df7158",
+        "tools/relink.py": "1740631af154007fed79cfb93c24ae4dbef6d2c5dad7dbe359018f2bd54585fe",
+        "tools/decomp_progress.py": "4ef31aeff1cc56834fbe072c8722e203689854a9499c1dd3abc569159b11a438",
+        "tools/compiler_config.py": "9fead623da4a7448683ea57c454def20cb15cca114b92a1796e6f98ef3b04146",
+        "config/GVJE08/compiler.json": "b6789eb8b0b7067c001df99c1b1aa69c885fa0bf3ac45118c9edbe524d936a77",
+        "config/GVJE08/symbols.txt": "5a51b9c4c81d196e7b255cd8cbce5f36a0c4857110b70a2bd8d39ac328d2ee44",
+        "config/GVJE08/symbol_aliases.json": "e5a43f9a104ddb474d112d6aafc2f58acb84106a1f111f8de8cb057b1d4b6e60",
+        "build/GVJE08/obj/game/scripted_entity_layout.o": "0db82f3ad14bc1943e083908e60067ca770ef14045d7e9bf54b428a46a4fa444"
+      }
+    }
+  ],
+  "applied": false,
+  "source_promoted": false,
+  "full_dol_build_run": false,
+  "limits": "Research proofs only. Independent reviewer and harness recompilation, idle ownership/history checks, scaffolding and full DOL verification are still required."
+}

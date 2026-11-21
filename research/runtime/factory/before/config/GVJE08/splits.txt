@@ -1,0 +1,504 @@
+Sections:
+	.init       type:code align:4
+	.text       type:code align:32
+	.rodata     type:rodata align:32
+	.data       type:data align:32
+	.bss        type:bss align:32
+	.sdata      type:data align:32
+	.sbss       type:bss align:32
+	.sdata2     type:rodata align:32
+
+main_data:
+	.rodata     start:0x801F6B60 end:0x801F6BD0
+	.data       start:0x8020E4A0 end:0x8024B010
+	.bss        start:0x80257CA0 end:0x80337648
+	.sdata      start:0x80337660 end:0x80337D64
+	.sbss       start:0x80338100 end:0x80338600
+	.sdata2     start:0x80338720 end:0x80339DA0
+
+# Researched text ownership; see research/regions/unknown_pre_main_00_0-e80021a7/report.md. Data ownership retained.
+game/camera_and_stage_coordinates:
+	.text       start:0x80003480 end:0x80007A40
+
+game/save_card_service:
+	.text       start:0x80007A40 end:0x80009AB4
+
+game/primitive_and_overlay_render:
+	.text       start:0x80009AB4 end:0x8000A898
+
+game/disc_loader_and_loading_display:
+	.text       start:0x8000A898 end:0x8000C4E0
+
+game/actor_common_actions_front:
+	.text       start:0x8000C4E0 end:0x80012E44
+
+unknown/pre_main_00_0:
+	.rodata     start:0x801F6BD0 end:0x801F7560
+
+# Researched text ownership; see research/regions/unknown_pre_main_00_1-475c6856/report.md. Data ownership retained.
+
+game/actor_common_actions_tail:
+	.text       start:0x80012E44 end:0x80018E80
+
+game/actor_controller_01_b3:
+	.text       start:0x80018E80 end:0x8001EC2C
+
+game/actor_controller_02_b2_front:
+	.text       start:0x8001EC2C end:0x800200EC
+
+unknown/pre_main_00_1:
+	.rodata     start:0x801F7560 end:0x801F7EAC
+
+# Researched text ownership; see research/regions/unknown_pre_main_01_0-60293fb0/report.md. Data ownership retained.
+game/actor_controller_02_b2_tail:
+	.text       start:0x800200EC end:0x800237F8
+
+game/actor_controller_03_b4:
+	.text       start:0x800237F8 end:0x80028150
+
+game/actor_controller_04_b5:
+	.text       start:0x80028150 end:0x8002DDA0
+
+game/actor_controller_05_front:
+	.text       start:0x8002DDA0 end:0x800300D4
+
+unknown/pre_main_01_0:
+	.rodata     start:0x801F7EAC end:0x801F88C4
+
+# Researched text ownership; see research/regions/unknown_pre_main_01_1-5423c215/report.md. Data ownership retained.
+game/actor_controller_05_tail:
+	.text       start:0x800300D4 end:0x80032CF8
+
+game/wrapped_actor_geometry:
+	.text       start:0x80032CF8 end:0x8003330C
+
+game/actor_controller_06_0c_da:
+	.text       start:0x8003330C end:0x8003D3CC
+
+game/actor_controller_07_e9:
+	.text       start:0x8003D3CC end:0x8003FCAC
+
+game/actor_common_actions_12_13:
+	.text       start:0x8003FCAC end:0x80040494
+
+unknown/pre_main_01_1:
+	.rodata     start:0x801F88C4 end:0x801F96DC
+
+# Researched text ownership; see research/regions/unknown_pre_main_02_0-b859135c/report.md. Data ownership retained.
+
+game/actor_common_actions_14_16:
+	.text       start:0x80040494 end:0x8004147C
+
+game/actor_controller_09:
+	.text       start:0x8004147C end:0x800457B0
+
+game/actor_controller_0b:
+	.text       start:0x800457B0 end:0x8004C8B8
+
+game/actor_variant_actions:
+	.text       start:0x8004C8B8 end:0x8004D6F4
+
+game/actor_controller_0d_front:
+	.text       start:0x8004D6F4 end:0x8004F998
+
+unknown/pre_main_02_0:
+	.rodata     start:0x801F96DC end:0x801FA40C
+
+# Researched text ownership; see research/regions/unknown_pre_main_02_1-27575192/report.md. Data ownership retained.
+game/actor_controller_0d_tail:
+	.text       start:0x8004F998 end:0x80051930
+
+game/actor_controller_0e_52:
+	.text       start:0x80051930 end:0x80051CE4
+
+game/actor_common_actions_17_19_38:
+	.text       start:0x80051CE4 end:0x80053160
+
+game/actor_controllers_10_13_and_1f:
+	.text       start:0x80053160 end:0x80059ED8
+
+game/actor_common_actions_31_37_support:
+	.text       start:0x80059ED8 end:0x8005D778
+
+game/actor_controller_15_front:
+	.text       start:0x8005D778 end:0x80060094
+
+unknown/pre_main_02_1:
+	.rodata     start:0x801FA40C end:0x801FB1C4
+
+# Researched text ownership; see research/regions/unknown_pre_main_03_0-36b6fabb/report.md. Data ownership retained.
+
+game/actor_controllers_15_tail_16:
+	.text       start:0x80060094 end:0x800619F0
+
+game/actor_controller_17_d1:
+	.text       start:0x800619F0 end:0x80065A98
+
+game/actor_controller_18_97:
+	.text       start:0x80065A98 end:0x80069AC8
+
+game/actor_controllers_1a_25_and_aliases:
+	.text       start:0x80069AC8 end:0x80070094
+
+unknown/pre_main_03_0:
+	.rodata     start:0x801FB1C4 end:0x801FC36C
+
+# Researched text ownership; see research/regions/unknown_pre_main_03_1-0c101f22/report.md. Data ownership retained.
+game/stage_actor_controllers_26_4b:
+	.text       start:0x80070094 end:0x8007C9D8
+
+game/common_actions27_30_effect_support:
+	.text       start:0x8007C9D8 end:0x800800A8
+
+unknown/pre_main_03_1:
+	.rodata     start:0x801FC36C end:0x801FD1F4
+
+# Researched text ownership; see research/regions/unknown_pre_main_04_0-8a32c174/report.md. Data ownership retained.
+
+game/common_action35_effect_support_tail:
+	.text       start:0x800800A8 end:0x8008131C
+
+game/stage_actor_controllers_4d_74:
+	.text       start:0x8008131C end:0x8008ADC4
+
+game/linked_actor_motion_75_90_9e:
+	.text       start:0x8008ADC4 end:0x8008C3EC
+
+game/actor_controller_76_front:
+	.text       start:0x8008C3EC end:0x8008CB18
+
+unknown/pre_main_04_0:
+	.rodata     start:0x801FD1F4 end:0x801FDD44
+
+# Researched text ownership; see research/regions/unknown_pre_main_04_1-c8901159/report.md. Data ownership retained.
+game/actor_controller_76_tail:
+	.text       start:0x8008CB18 end:0x8008DEA0
+
+game/stage_actor_controllers_77_7d:
+	.text       start:0x8008DEA0 end:0x80090938
+
+game/actor_controller_7e:
+	.text       start:0x80090938 end:0x80093534
+
+game/stage_actor_controllers_7f_8f:
+	.text       start:0x80093534 end:0x80099F94
+
+game/actor_controller_91_96_b9_front:
+	.text       start:0x80099F94 end:0x8009A538
+
+unknown/pre_main_04_1:
+	.rodata     start:0x801FDD44 end:0x801FE780
+
+# Researched text ownership; see research/regions/unknown_pre_main_05_0-ab53ffd0/report.md. Data ownership retained.
+game/actor_controllers_91_tail_9f:
+	.text       start:0x8009A538 end:0x8009F0F8
+
+game/actor_lifecycle_combat_support:
+	.text       start:0x8009F0F8 end:0x800A4344
+
+game/actor_controllers_a0_a4:
+	.text       start:0x800A4344 end:0x800AA66C
+
+game/actor_controller_a5_front:
+	.text       start:0x800AA66C end:0x800AB2D0
+
+unknown/pre_main_05_0:
+	.rodata     start:0x801FE780 end:0x801FF368
+
+# Researched text ownership; see research/regions/unknown_pre_main_05_1-45ff391b/report.md. Data ownership retained.
+
+game/actor_controller_a5_tail:
+	.text       start:0x800AB2D0 end:0x800AC5D4
+
+game/actor_controllers_a7_a8:
+	.text       start:0x800AC5D4 end:0x800AD3DC
+
+game/actor_controller_a9_front:
+	.text       start:0x800AD3DC end:0x800B1524
+
+unknown/pre_main_05_1:
+	.rodata     start:0x801FF368 end:0x801FF85C
+
+# Researched text ownership; see research/regions/unknown_pre_main_05_2-3e54a2f9/report.md. Data ownership retained.
+game/actor_controller_a9_tail:
+	.text       start:0x800B1524 end:0x800B5BF0
+
+game/actor_controllers_ad_be:
+	.text       start:0x800B5BF0 end:0x800BAE20
+
+game/actor_controllers_c1_db_front:
+	.text       start:0x800BAE20 end:0x800C0264
+
+unknown/pre_main_05_2:
+	.rodata     start:0x801FF85C end:0x80200544
+
+# Researched text ownership; see research/regions/unknown_pre_main_06-92a803b8/report.md. Data ownership retained.
+
+game/actor_controllers_db_fa_tail:
+	.text       start:0x800C0264 end:0x800C2610
+
+game/debug_text_format_queue:
+	.text       start:0x800C2610 end:0x800C3358
+
+game/esp_effects_front:
+	.text       start:0x800C3358 end:0x800CFE14
+
+unknown/pre_main_06:
+	.rodata     start:0x80200544 end:0x80201014
+
+# Researched text ownership; see research/regions/unknown_pre_main_07-cd8a8618/report.md. Data ownership retained.
+game/esp_effects_tail:
+	.text       start:0x800CFE14 end:0x800D31B8
+
+game/draw_order_queue:
+	.text       start:0x800D31B8 end:0x800D35EC
+
+game/etask_stage_control:
+	.text       start:0x800D35EC end:0x800D7E1C
+
+game/stage_lifecycle_support:
+	.text       start:0x800D7E1C end:0x800DA3EC
+
+game/contact_collision_service:
+	.text       start:0x800DA3EC end:0x800E0178
+
+unknown/pre_main_07:
+	.rodata     start:0x80201014 end:0x80201A60
+
+redhot/main_or_core:
+	.text       start:0x800E0178 end:0x800E1DF4
+	.rodata     start:0x80201A60 end:0x80201D30
+
+redhot/main_sub:
+	.text       start:0x800E1DF4 end:0x800E5CC8
+	.rodata     start:0x80201D30 end:0x80201F5C
+
+redhot/movie:
+	.text       start:0x800E5CC8 end:0x800E8D88
+	.rodata     start:0x80201F5C end:0x80202104
+
+redhot/mvpl_sub:
+	.text       start:0x800E8D88 end:0x800F01F4
+	.rodata     start:0x80202104 end:0x802026B8
+
+# Researched text ownership; see research/regions/unknown_game_systems_0-34d66079/report.md. Data ownership retained.
+game/om_objects:
+	.text       start:0x800F01F4 end:0x800F89C4
+
+game/transform_helpers:
+	.text       start:0x800F89C4 end:0x800F8D34
+
+game/pad_input:
+	.text       start:0x800F8D34 end:0x800F93A4
+
+game/player_actions_front:
+	.text       start:0x800F93A4 end:0x80108C50
+
+unknown/game_systems_0:
+	.rodata     start:0x802026B8 end:0x8020354C
+
+# Researched text ownership; see research/regions/unknown_game_systems_1-fe874a92/report.md. Data ownership retained.
+game/player_actions_tail:
+	.text       start:0x80108C50 end:0x801100B8
+
+game/stage_progression_support:
+	.text       start:0x801100B8 end:0x8011828C
+
+game/save_load_menu:
+	.text       start:0x8011828C end:0x8011B2FC
+
+game/menu_widgets:
+	.text       start:0x8011B2FC end:0x8011B954
+
+game/scr_scene:
+	.text       start:0x8011B954 end:0x8011C894
+
+unknown/game_systems_1:
+	.rodata     start:0x8020354C end:0x80204EC8
+
+# Reconstructed responsibilities; see research/regions/game_systems_2.md.
+
+game/entity_lookup:
+	.text       start:0x8011C894 end:0x8011C8E8
+
+game/upgrade_shop:
+	.text       start:0x8011C8E8 end:0x8011FD08
+	.rodata     start:0x80204EC8 end:0x802051A8
+
+# Audio remainder awaits complete boundaries and compiler classification.
+# Researched text ownership; see research/regions/unknown_game_systems_2-d821ca77/report.md. Data ownership retained.
+audio/aux_effects_front:
+	.text       start:0x8011FD08 end:0x8012005C
+
+unknown/game_systems_2:
+	.rodata     start:0x802051A8 end:0x8020525C
+
+redhot/snd_seq2:
+	.text       start:0x8012005C end:0x8012426C
+	.rodata     start:0x8020525C end:0x802054C0
+
+# Researched text ownership; see research/regions/unknown_game_or_lib_0_0_0-0c784749/report.md. Data ownership retained.
+audio/stream_and_sound_support:
+	.text       start:0x8012426C end:0x80126BCC
+
+audio/sound_debugger_body:
+	.text       start:0x80126BCC end:0x801298D8
+
+game/stage_audio_controls_front:
+	.text       start:0x801298D8 end:0x80129E1C
+
+unknown/game_or_lib_0_0_0:
+	.rodata     start:0x802054C0 end:0x802064F0
+
+# Researched text ownership; see research/regions/unknown_game_or_lib_0_0_1-72e94f2f/report.md. Data ownership retained.
+game/stage_audio_controls_tail:
+	.text       start:0x80129E1C end:0x8012A98C
+
+game/stage_scene_events_001_026:
+	.text       start:0x8012A98C end:0x8013C228
+
+unknown/game_or_lib_0_0_1:
+	.rodata     start:0x802064F0 end:0x80207E00
+
+unknown/game_or_lib_0_1_rodata:
+	.rodata     start:0x80207E00 end:0x8020A250
+
+# Researched text ownership; see research/regions/unknown_game_or_lib_0_1_0-cec1742f/report.md. Data ownership retained.
+game/stage_event_027_sequence:
+	.text       start:0x8013C228 end:0x8013F268
+
+game/stage_scene_events_028_054_front:
+	.text       start:0x8013F268 end:0x8014EDB4
+
+# Researched text ownership; see research/regions/unknown_game_or_lib_0_1_1-98af5546/report.md. Data ownership retained.
+game/stage_scene_events_054_05e:
+	.text       start:0x8014EDB4 end:0x80152B30
+
+game/stage_event_05e_tail:
+	.text       start:0x80152B30 end:0x80153E44
+
+game/stage_actor_environment_events:
+	.text       start:0x80153E44 end:0x80161128
+
+# Researched text ownership; see research/regions/unknown_game_or_lib_1_0-ed17be86/report.md. Data ownership retained.
+game/stage_scene_events_91_f7:
+	.text       start:0x80161128 end:0x8017B1BC
+
+unknown/game_or_lib_1_0:
+	.rodata     start:0x8020A250 end:0x8020C1B8
+
+# Researched text ownership; see research/regions/unknown_game_or_lib_1_1-154e2f83/report.md. Data ownership retained.
+
+game/stage_scene_events_f8_103:
+	.text       start:0x8017B1BC end:0x80180030
+
+unknown/game_or_lib_1_1:
+	.rodata     start:0x8020C1B8 end:0x8020C56C
+
+# Researched text ownership; see research/regions/unknown_game_or_lib_1_2_0-49a11a06/report.md. Data ownership retained.
+game/stage_scene_menu_events:
+	.text       start:0x80180030 end:0x80188D68
+
+game/stage_event_services:
+	.text       start:0x80188D68 end:0x8018F740
+
+unknown/game_or_lib_1_2_0:
+	.rodata     start:0x8020C56C end:0x8020D06C
+
+# Researched text ownership; see research/regions/unknown_game_or_lib_1_2_1-62dccd43/report.md. Data ownership retained.
+
+game/scripted_actor_sequence_tail:
+	.text       start:0x8018F740 end:0x80190A04
+
+game/stage_flow_effect_helpers:
+	.text       start:0x80190A04 end:0x8019309C
+
+game/stage_event_116_front:
+	.text       start:0x8019309C end:0x80193110
+
+unknown/game_or_lib_1_2_1:
+	.rodata     start:0x8020D06C end:0x8020D278
+
+# Researched text ownership; see research/regions/unknown_game_or_lib_1_2_2-32940c5c/report.md. Data ownership retained.
+game/stage_scene_events_116_11c:
+	.text       start:0x80193110 end:0x8019BF80
+
+game/entity_pool_and_core_utilities:
+	.text       start:0x8019BF80 end:0x8019D9AC
+
+game/title_menu_control:
+	.text       start:0x8019D9AC end:0x801A3D84
+
+unknown/game_or_lib_1_2_2:
+	.rodata     start:0x8020D278 end:0x8020DC20
+
+# Researched text ownership; see research/regions/unknown_game_or_lib_2_0-2e78ecab/report.md. Data ownership retained.
+
+game/progressive_scan_prompt:
+	.text       start:0x801A3D84 end:0x801A430C
+
+game/actor_model_setup:
+	.text       start:0x801A430C end:0x801A5588
+
+# Identified game support; see research/regions/tiny-game-support/report.md. Assembly retained.
+game/quantized_vertex_transform:
+	.text       start:0x801A5588 end:0x801A55DC
+
+game/actor_model_render:
+	.text       start:0x801A55DC end:0x801A8EF0
+
+game/screen_effects_front:
+	.text       start:0x801A8EF0 end:0x801AA000
+
+unknown/game_or_lib_2_0:
+	.rodata     start:0x8020DC20 end:0x8020DD8C
+
+# Researched text ownership; see research/regions/unknown_game_or_lib_2_1-d3b90561/report.md. Data ownership retained.
+game/screen_capture_effects_tail:
+	.text       start:0x801AA000 end:0x801AA158
+
+# Identified game support; see research/regions/tiny-game-support/report.md. Assembly retained.
+game/screen_ripple_fastcast:
+	.text       start:0x801AA158 end:0x801AA610
+
+game/screen_effects_tail:
+	.text       start:0x801AA610 end:0x801AF590
+
+# Identified game support; see research/regions/tiny-game-support/report.md. Assembly retained.
+# Researched text ownership; see research/regions/game_scripted_entity_layout-e90d3e14/report.md. Data ownership retained.
+game/scripted_entity_layout:
+	.text       start:0x801AF590 end:0x801B02AC
+
+unknown/game_or_lib_2_1:
+	.rodata     start:0x8020DD8C end:0x8020E4A0
+
+runtime/msl:
+	.text       start:0x801B02AC end:0x801BD9E0
+
+dolphin/os_exi:
+	.text       start:0x801BD9E0 end:0x801C6B10
+	.data       start:0x8024B010 end:0x8024DAC0
+	.sdata      start:0x80337D64 end:0x80337DD8
+
+dolphin/si_dvd:
+	.text       start:0x801C6B10 end:0x801CD8BC
+	.data       start:0x8024DAC0 end:0x8024E858
+	.sdata      start:0x80337DD8 end:0x80337E80
+
+dolphin/vi_pad_ai_ar_ax_dsp_card:
+	.text       start:0x801CD8BC end:0x801E6CFC
+	.data       start:0x8024E858 end:0x80255DE0
+	.sdata      start:0x80337E80 end:0x80337F00
+	.sbss       start:0x80338600 end:0x80338688
+
+dolphin/gx:
+	.text       start:0x801E6CFC end:0x801F6AB4
+	.data       start:0x80255DE0 end:0x80257CA0
+	.sdata      start:0x80337F00 end:0x80338100
+	.sbss       start:0x80338688 end:0x80338710
+
+runtime/gpr:
+	.text       start:0x801F6AB4 end:0x801F6B60
+
+runtime/init:
+	.init       start:0x80003100 end:0x80003480

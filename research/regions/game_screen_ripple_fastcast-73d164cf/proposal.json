@@ -1,0 +1,24 @@
+{
+  "unit": "game/screen_ripple_fastcast",
+  "summary": "Prepared report.md, proposal.json and proposal.splits.txt under research/regions/game_screen_ripple_fastcast-73d164cf/. Retain the existing single-function unit. The full 1,208-byte probe matches pinned ProDG 3.9.3 -O3 exactly; coverage validation passes. Admission is proposed, not applied.",
+  "segments": [
+    {
+      "unit": "game/screen_ripple_fastcast",
+      "start": "0x801AA158",
+      "end": "0x801AA610",
+      "category": "game_c",
+      "confidence": "high",
+      "factory_ready": true,
+      "probe_function": "fn_801AA158",
+      "evidence": [
+        "0x8024AB30 points to 0x801AA158: slot-5 update callback dispatched at 0x801A9160.",
+        "0x801AA1C4..0x801AA2FC: game actor projection, coordinate clamping and grid disturbance injection.",
+        "0x801AA2FC..0x801AA490: alternating 64x64 grids and damped cardinal-neighbor wave simulation.",
+        "0x801AA490..0x801AA4BC initializes GQR2..5; 0x801AA590 performs the quantized byte conversion for tiled two-channel output.",
+        "0x8024AC68 points to drawing partner 0x801AA610, which consumes the same field.",
+        "Cleaned experiment 488b65db0abf4f3794db00dae1cb7c49: MATCH, 1208 bytes, zero mismatches; preserved source, header and receipt under probes/fn_801AA158/."
+      ],
+      "reason": "The complete game callback matches using 289 compiler-generated C instructions plus 13 essential hardware inline-assembly instructions. This resolves its earlier source-support deferral without compiler or tooling changes. Preserve the reconstructed responsibility name and complete function boundaries; original source identity remains unrecovered. Independent recompilation, ABI/source review, harness scaffolding and full-DOL verification remain required."
+    }
+  ]
+}

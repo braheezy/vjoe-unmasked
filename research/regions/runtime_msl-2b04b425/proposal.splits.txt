@@ -1,0 +1,17 @@
+# Proposed .text ownership only; not applied. Keep all data ownership and canonical symbols.
+# All factory_ready values are false; automatic application currently remains research-only.
+
+game/actor_presentation_parameters:
+	.text       start:0x801B02AC end:0x801B0340
+
+runtime/debug_monitor_support:
+	.text       start:0x801B0340 end:0x801B40E4
+
+runtime/scalar_math:
+	.text       start:0x801B40E4 end:0x801B7E38
+
+runtime/c_library_support:
+	.text       start:0x801B7E38 end:0x801BD618
+
+dolphin/processor_os_startup:
+	.text       start:0x801BD618 end:0x801BD9E0

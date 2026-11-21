@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "coverage": {
+    "start": "0x801AA158",
+    "end": "0x801AA610",
+    "functions": 1,
+    "bytes": 1208,
+    "gaps": 0,
+    "overlaps": 0,
+    "bisected_functions": 0
+  },
+  "plan_valid": true,
+  "split_fragment_agrees": true,
+  "unrelated_name_collisions": false,
+  "data_changes_proposed": false,
+  "original_dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "saved_original_bodies": 13,
+  "compiler_probe": {
+    "status": "MATCH",
+    "bytes": 1208,
+    "byte_mismatches": 0,
+    "sha256": "1ab30cbd5e3bef9d75a40d7f2d7eb78decbeac878d3ce71417e2072a82c949a5",
+    "preserved_source_and_header_match_receipt": true,
+    "input_hashes_unchanged": true
+  },
+  "existing_scaffold_absent": true,
+  "canonical_edits_applied": false,
+  "full_dol_build": "NOT_RUN: prohibited in standalone research; required during harness application"
+}
