@@ -16352,5 +16352,619 @@
         "version": "3.9.3"
       }
     }
+  },
+  "redhot/snd_seq2": {
+    "functions": {
+      "fn_80122650": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80122800": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80120484": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801236EC": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80120F74": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80121150": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80122EA4": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801209AC": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801209EC": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80120A2C": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801220D0": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80122C0C": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012110C": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801238A0": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80123078": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80123F8C": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801208B0": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80120E34": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80121F00": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801226DC": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80122F68": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801238E8": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80120B00": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80123764": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801202D4": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801205AC": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80121238": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80121FBC": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80124064": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801204B4": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80122468": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012267C": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80122E44": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80123C44": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80120748": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80123254": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80121404": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80121F50": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80120FA8": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80121DE0": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801237B8": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801240C0": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012083C": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80121750": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012278C": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80120DBC": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80123828": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012024C": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80122574": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80122D54": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80122EE0": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80122A2C": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80123FD8": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80120A6C": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80120514": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80120CBC": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80121470": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801217C4": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012185C": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801201AC": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80120ED4": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801231AC": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801224C8": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012419C": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80121188": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80121E50": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80122168": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80122018": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80122FB8": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80123938": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80120604": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80122AB8": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80121018": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801234CC": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80120B54": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80123B60": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801230C4": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80122374": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801239F8": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80122C4C": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012034C": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80121508": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012005C": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801218F8": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012272C": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801225FC": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80122DDC": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80123F70": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012032C": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80122A08": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80124130": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80124154": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80124248": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801210E0": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80122610": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801232BC": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80120964": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80121CA4": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012371C": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80122DF8": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80120E84": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80122738": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80123598": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80122110": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80121CEC": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80120900": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80123AFC": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80120D54": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801206C8": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801207B0": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80120C30": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80122B7C": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80121D4C": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80121C04": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801235EC": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80121648": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012221C": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80121294": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80123300": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8012282C": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80123CA8": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80124178": {
+        "source": "src/redhot/snd_seq2.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
   }
 }
