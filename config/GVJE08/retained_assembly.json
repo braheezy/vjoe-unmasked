@@ -1,0 +1,1220 @@
+{
+  "runtime/debug_monitor_support": {
+    "fn_801B26A0": {
+      "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report). Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:52+00:00",
+      "assembly_sha256": "6ce540695e1c1e235faa1d77e70e93d699f8473d6edcb39759244e86b5fe0ddd"
+    },
+    "fn_801B26A4": {
+      "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report). Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:52+00:00",
+      "assembly_sha256": "07c202fcdd0cf3e2b7da1efc65acc8b2d19f37e4289abe2ee2b89577e8b12143"
+    },
+    "fn_801B26A8": {
+      "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report). Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:52+00:00",
+      "assembly_sha256": "6ce540695e1c1e235faa1d77e70e93d699f8473d6edcb39759244e86b5fe0ddd"
+    },
+    "fn_801B26AC": {
+      "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report). Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:53+00:00",
+      "assembly_sha256": "07c202fcdd0cf3e2b7da1efc65acc8b2d19f37e4289abe2ee2b89577e8b12143"
+    },
+    "fn_801B26B0": {
+      "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report). Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:53+00:00",
+      "assembly_sha256": "6ce540695e1c1e235faa1d77e70e93d699f8473d6edcb39759244e86b5fe0ddd"
+    },
+    "fn_801B26B4": {
+      "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report). Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:53+00:00",
+      "assembly_sha256": "07c202fcdd0cf3e2b7da1efc65acc8b2d19f37e4289abe2ee2b89577e8b12143"
+    },
+    "fn_801B26B8": {
+      "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report). Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:53+00:00",
+      "assembly_sha256": "6ce540695e1c1e235faa1d77e70e93d699f8473d6edcb39759244e86b5fe0ddd"
+    },
+    "fn_801B26BC": {
+      "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report). Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:54+00:00",
+      "assembly_sha256": "07c202fcdd0cf3e2b7da1efc65acc8b2d19f37e4289abe2ee2b89577e8b12143"
+    },
+    "fn_801B26C0": {
+      "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report). Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:54+00:00",
+      "assembly_sha256": "6ce540695e1c1e235faa1d77e70e93d699f8473d6edcb39759244e86b5fe0ddd"
+    },
+    "fn_801B26C4": {
+      "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report). Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:54+00:00",
+      "assembly_sha256": "07c202fcdd0cf3e2b7da1efc65acc8b2d19f37e4289abe2ee2b89577e8b12143"
+    },
+    "fn_801B26C8": {
+      "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report). Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:54+00:00",
+      "assembly_sha256": "6ce540695e1c1e235faa1d77e70e93d699f8473d6edcb39759244e86b5fe0ddd"
+    },
+    "fn_801B26CC": {
+      "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report). Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:54+00:00",
+      "assembly_sha256": "07c202fcdd0cf3e2b7da1efc65acc8b2d19f37e4289abe2ee2b89577e8b12143"
+    },
+    "fn_801B26D0": {
+      "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report). Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:55+00:00",
+      "assembly_sha256": "6ce540695e1c1e235faa1d77e70e93d699f8473d6edcb39759244e86b5fe0ddd"
+    },
+    "fn_801B26D4": {
+      "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report). Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:55+00:00",
+      "assembly_sha256": "07c202fcdd0cf3e2b7da1efc65acc8b2d19f37e4289abe2ee2b89577e8b12143"
+    },
+    "fn_801B26D8": {
+      "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report). Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:55+00:00",
+      "assembly_sha256": "6ce540695e1c1e235faa1d77e70e93d699f8473d6edcb39759244e86b5fe0ddd"
+    },
+    "fn_801B26DC": {
+      "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report). Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:55+00:00",
+      "assembly_sha256": "07c202fcdd0cf3e2b7da1efc65acc8b2d19f37e4289abe2ee2b89577e8b12143"
+    },
+    "fn_801B26E0": {
+      "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report). Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:56+00:00",
+      "assembly_sha256": "6ce540695e1c1e235faa1d77e70e93d699f8473d6edcb39759244e86b5fe0ddd"
+    },
+    "fn_801B26E4": {
+      "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report). Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:56+00:00",
+      "assembly_sha256": "07c202fcdd0cf3e2b7da1efc65acc8b2d19f37e4289abe2ee2b89577e8b12143"
+    },
+    "fn_801B26E8": {
+      "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report). Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:56+00:00",
+      "assembly_sha256": "6ce540695e1c1e235faa1d77e70e93d699f8473d6edcb39759244e86b5fe0ddd"
+    },
+    "fn_801B26EC": {
+      "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report). Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:56+00:00",
+      "assembly_sha256": "07c202fcdd0cf3e2b7da1efc65acc8b2d19f37e4289abe2ee2b89577e8b12143"
+    },
+    "fn_801B26F0": {
+      "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report). Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:57+00:00",
+      "assembly_sha256": "6ce540695e1c1e235faa1d77e70e93d699f8473d6edcb39759244e86b5fe0ddd"
+    },
+    "fn_801B26F4": {
+      "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report). Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:57+00:00",
+      "assembly_sha256": "07c202fcdd0cf3e2b7da1efc65acc8b2d19f37e4289abe2ee2b89577e8b12143"
+    },
+    "fn_801B26F8": {
+      "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report). Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:57+00:00",
+      "assembly_sha256": "6ce540695e1c1e235faa1d77e70e93d699f8473d6edcb39759244e86b5fe0ddd"
+    },
+    "fn_801B26FC": {
+      "reason": "Runtime-patched monitor trap/return slot; preserve its exact assembly layout. Ordinary C ABI is not established (runtime region report). Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:57+00:00",
+      "assembly_sha256": "07c202fcdd0cf3e2b7da1efc65acc8b2d19f37e4289abe2ee2b89577e8b12143"
+    },
+    "fn_801B316C": {
+      "reason": "Compiler ABI-support island with assembly entry conventions; requires a runtime adapter, not ordinary C matching. Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:57+00:00",
+      "assembly_sha256": "cce955129a60ec5cf7f8f9cb8a2b0f912536b64bcafb2d1f3375b2abf5267803"
+    },
+    "fn_801B3170": {
+      "reason": "Compiler ABI-support island with assembly entry conventions; requires a runtime adapter, not ordinary C matching. Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:58+00:00",
+      "assembly_sha256": "f7af5fef8ed88be7a05ced065d873034cf8c9d2e3779fcf42e8111a047d76c10"
+    },
+    "fn_801B3174": {
+      "reason": "Compiler ABI-support island with assembly entry conventions; requires a runtime adapter, not ordinary C matching. Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:58+00:00",
+      "assembly_sha256": "9fb338662f6db5f67edf2e43c9ea775141fe122883fd4d04a3716f6e5090c155"
+    },
+    "fn_801B3178": {
+      "reason": "Compiler ABI-support island with assembly entry conventions; requires a runtime adapter, not ordinary C matching. Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:58+00:00",
+      "assembly_sha256": "60db996a7d8d9a7aa90c1486a2244bbe94ddfdf68e3240ba5ed5c9f7a52a497c"
+    },
+    "fn_801B317C": {
+      "reason": "Compiler ABI-support island with assembly entry conventions; requires a runtime adapter, not ordinary C matching. Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:58+00:00",
+      "assembly_sha256": "c05a481b4533906de41cba5f8451b243b6a8e138cc5570213d12333d64bac6b4"
+    },
+    "fn_801B3180": {
+      "reason": "Compiler ABI-support island with assembly entry conventions; requires a runtime adapter, not ordinary C matching. Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:59+00:00",
+      "assembly_sha256": "af98682b38fc56cbe5c11c0bc7faf06ea022f823b200150dbba52ecdc36e0f03"
+    },
+    "fn_801B3184": {
+      "reason": "Compiler ABI-support island with assembly entry conventions; requires a runtime adapter, not ordinary C matching. Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:59+00:00",
+      "assembly_sha256": "c9329086637ec93e2fd47be3bb96fc885aed604ff0ad4cd7e25296050db0f131"
+    },
+    "fn_801B3188": {
+      "reason": "Compiler ABI-support island with assembly entry conventions; requires a runtime adapter, not ordinary C matching. Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:59+00:00",
+      "assembly_sha256": "e95b73111ff6791fa5a7111a40160f89d4da37562cd9ff07b6c788d75c204306"
+    },
+    "fn_801B327C": {
+      "reason": "Compiler ABI-support island with assembly entry conventions; requires a runtime adapter, not ordinary C matching. Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:29:59+00:00",
+      "assembly_sha256": "22098345dd1acd74748f47039bdf2287828b4af8314e60b588188538b28628be"
+    },
+    "func_801B3124": {
+      "reason": "Compiler ABI-support island with assembly entry conventions; requires a runtime adapter, not ordinary C matching. Explicitly accepted as original assembly rather than an ordinary C target.",
+      "evidence": "research/runtime/factory/README.md#assembly-only-admission-correction; research/regions/runtime_msl-2b04b425/report.md (monitor trap slots and compiler ABI island).",
+      "accepted_at": "2026-11-18T06:30:00+00:00",
+      "assembly_sha256": "b2be41cb31f8b8c38af7cd86f31a9009d2776c070c8d80fd53eda1e428e3bb03"
+    },
+    "func_801B0340": {
+      "reason": "Nonstandard callee register contract: r31 without preservation; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:27+00:00",
+      "assembly_sha256": "5f30e6eb70935523bb082b9d98b2aec9cba4f1316f15b16168b51647f3f791b6"
+    },
+    "fn_801B03B8": {
+      "reason": "Nonstandard callee register contract: r31 without preservation; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:27+00:00",
+      "assembly_sha256": "58ca0e97157dd54e2fe7494b407ae52a15fb99286e4ed6d19f4a20fbfd10a62e"
+    },
+    "fn_801B0780": {
+      "reason": "Nonstandard callee register contract: r31 without preservation; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:28+00:00",
+      "assembly_sha256": "fbde25db265e7c74cd04f576dae7f442c06ed054197fa2e3fcf4441ff38ae739"
+    },
+    "fn_801B086C": {
+      "reason": "Nonstandard callee register contract: r30 without preservation; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:28+00:00",
+      "assembly_sha256": "df6160b78eea26171cc3b8abc9faea2f965e144e303267a5480deb0100dea106"
+    },
+    "func_801B0898": {
+      "reason": "Nonstandard callee register contract: r30 without preservation; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:28+00:00",
+      "assembly_sha256": "76946249c4aad379c88c8c2e4c6bfc91b572e77bb2f423084180a60de112d978"
+    },
+    "func_801B08D8": {
+      "reason": "Nonstandard callee register contract: r30 without preservation; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:28+00:00",
+      "assembly_sha256": "d8c451eca8e5c835990464a93c5c8a1db75a76e6dece283fa9a767d6e67de208"
+    },
+    "func_801B0918": {
+      "reason": "Nonstandard callee register contract: r29 without preservation; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:29+00:00",
+      "assembly_sha256": "15f4e84a625744045a8cd27a49963ddcce012e36c681c937987da5b687f62aaf"
+    },
+    "func_801B0968": {
+      "reason": "Nonstandard callee register contract: r28 without preservation; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:29+00:00",
+      "assembly_sha256": "bffe91bf236394f370a05dfaa75fb3e71cc6e6b72118e4ac25b7882abd0eb87a"
+    },
+    "func_801B0A04": {
+      "reason": "Nonstandard callee register contract: r28 without preservation; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:29+00:00",
+      "assembly_sha256": "249f32c631f411dbfd1c07f6d8e9e676526c8199d3eb74496a20c0e8976678ff"
+    },
+    "func_801B0AF4": {
+      "reason": "Nonstandard callee register contract: r30 without preservation; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:29+00:00",
+      "assembly_sha256": "d9e35aab5a21371cb539cbde9b9beec9c00b5f550ac5bc7aef8b78be43c5579a"
+    },
+    "func_801B0B3C": {
+      "reason": "Nonstandard callee register contract: r30 without preservation; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:30+00:00",
+      "assembly_sha256": "36330053e76465b85ec6b333dc2520bb3f05ceaf55f0246da2203cb0449e4166"
+    },
+    "func_801B0BDC": {
+      "reason": "Nonstandard callee register contract: r14 without preservation; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:30+00:00",
+      "assembly_sha256": "58442b096d55890329d3b040563db9b6e27a342d316450bfdbe5759fab688445"
+    },
+    "func_801B0D34": {
+      "reason": "Nonstandard callee register contract: r30 without preservation; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:30+00:00",
+      "assembly_sha256": "4ef8770d3797bf9d3c56a599add686b214352f691b690e76ead453a9c47943dd"
+    },
+    "func_801B0D88": {
+      "reason": "Nonstandard callee register contract: r30 without preservation; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:31+00:00",
+      "assembly_sha256": "a5ce3d72cf8e49daa1c0f642624f83044d6e7207de8b1615ae4fbe8c3f309236"
+    },
+    "func_801B0E4C": {
+      "reason": "Hardware/assembly adapter required: mfspr, mtspr; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:31+00:00",
+      "assembly_sha256": "602b356599a4005a3cdf86394a1813abc1ae7212702eb71ba40ee11999c80114"
+    },
+    "fn_801B0ED4": {
+      "reason": "Hardware/assembly adapter required: rfi; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:31+00:00",
+      "assembly_sha256": "1de2f53442a84023c648e52b37681a42a2510b18ddcad80eebdebf39120b896f"
+    },
+    "fn_801B0FAC": {
+      "reason": "Nonstandard callee register contract: r31 without preservation; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:32+00:00",
+      "assembly_sha256": "f1ee9c5cf26b314f1f451f995bcac6f22a1cf7638e00f5f55ae9d8ea822e2dd1"
+    },
+    "fn_801B105C": {
+      "reason": "Nonstandard callee register contract: r31 without preservation; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:32+00:00",
+      "assembly_sha256": "1fe0a2876e9fdbc9a2451337c0c649d194c6e8b86a93f99eb23004287193c4f2"
+    },
+    "func_801B1088": {
+      "reason": "Nonstandard callee register contract: r28 without preservation; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:32+00:00",
+      "assembly_sha256": "692d47005e17d4705ebc272da0b6f87553f372ae14802a9f2f639e291ee38e54"
+    },
+    "func_801B10EC": {
+      "reason": "Hardware/assembly adapter required: mtspr; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:32+00:00",
+      "assembly_sha256": "fb75c0e0118174bd91050c22f9d64191f575dd964fffff0e73832821273d9c67"
+    },
+    "func_801B1130": {
+      "reason": "Hardware/assembly adapter required: isync, mfmsr, mfspr, mtfsf, mtmsr, mtspr, psq_l; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:33+00:00",
+      "assembly_sha256": "91a60e01af089cef8f71d568928c611f0a7a618e21aaff84ec06bec84851e0de"
+    },
+    "fn_801B12F0": {
+      "reason": "Hardware/assembly adapter required: isync, mffs, mfmsr, mfspr, mtmsr, mtspr, psq_st; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:33+00:00",
+      "assembly_sha256": "bac7787690ef76d4f3eeceedf550f0d0ac1feba8a3f8a10c9ae31214bef610bc"
+    },
+    "fn_801B14B0": {
+      "reason": "Hardware/assembly adapter required: mfspr, mfsr; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:33+00:00",
+      "assembly_sha256": "b5f3c7a8847bdcae6de8a4ff76c613a2323e948758f086fab91e410ec9ed0c52"
+    },
+    "func_801B1A9C": {
+      "reason": "Nonstandard callee register contract: r31 without preservation; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:34+00:00",
+      "assembly_sha256": "59e6297cf37f48ad623c33d858e6d2c87212285a9f560ab0f7d9d3e6ae9e829c"
+    },
+    "fn_801B1C30": {
+      "reason": "Nonstandard callee register contract: r31 without preservation; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:34+00:00",
+      "assembly_sha256": "fe3714f4d6dd25d0cd9e2bf84ee25b3657c0d23417d1ba6375d64a7466302df4"
+    },
+    "fn_801B1C48": {
+      "reason": "Hardware/assembly adapter required: rfi; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:34+00:00",
+      "assembly_sha256": "23dcbc4da31a4875c4a7103597cf14f9215934fa3fe261c948164db1398546b0"
+    },
+    "fn_801B1CBC": {
+      "reason": "Hardware/assembly adapter required: mfmsr; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:34+00:00",
+      "assembly_sha256": "a1688bf99b6d2a75f3fdff30ea424120218cfb992d36a77d7236c6fc14857522"
+    },
+    "func_801B1D84": {
+      "reason": "Hardware/assembly adapter required: mfspr, mtfsf, psq_l; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:35+00:00",
+      "assembly_sha256": "d496cd718dc40a671197a1ab903504c064e4ef2798138b702ef0b7428c789002"
+    },
+    "func_801B1EAC": {
+      "reason": "Hardware/assembly adapter required: mffs, mfspr, psq_st; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:35+00:00",
+      "assembly_sha256": "7f858353959c3c6f8e0c80b28d90320abdb327a1ac5a258de8e52e33bcf3a894"
+    },
+    "func_801B2010": {
+      "reason": "Nonstandard callee register contract: r30 without preservation; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:35+00:00",
+      "assembly_sha256": "f3436ffc42c89d95e626dbecb98605fca22e7173d21df79f64a133e053b94e01"
+    },
+    "fn_801B23B0": {
+      "reason": "Nonstandard callee register contract: r30 without preservation; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:35+00:00",
+      "assembly_sha256": "07a4c35ebcbfb879d9f43310d96d21503a964232fc6b242a06d50d758b27b3e1"
+    },
+    "func_801B3AB4": {
+      "reason": "Hardware/assembly adapter required: isync, mtspr; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:36+00:00",
+      "assembly_sha256": "0c3741aaa13dbcf5dd76d27c7f73777329d31783c67ee10b066691b135a96c6f"
+    },
+    "func_801B3AD4": {
+      "reason": "Hardware/assembly adapter required: isync, mtspr; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:36+00:00",
+      "assembly_sha256": "836a78a0fccc2da693214fc667cbd6b2b77a6b3ec7cb025e0d6df3c2e9fc9571"
+    },
+    "fn_801B3C64": {
+      "reason": "Hardware/assembly adapter required: mfspr; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:36+00:00",
+      "assembly_sha256": "94dcc92b2185196bc812a05a68b7357e5697edf4e0263f3724794e5e2d5cdc73"
+    },
+    "fn_801B3D18": {
+      "reason": "DVD exception handler with an embedded illegal instruction on the unknown-command path. Preserve the deliberate fault word in executable control flow.",
+      "evidence": "All 628 bytes in research/regions/runtime_msl-2b04b425/artifacts/fn_801B3D18.s verified against the original DOL. Branch from 0x801B3DE0 reaches debug_printf at 0x801B3F30 followed by 0x00000001 at 0x801B3F34. The handler advances the saved PC and calls the context restore routine.",
+      "accepted_at": "2026-11-22T00:07:23+00:00",
+      "assembly_sha256": "c5977a43b5761ecc54bbfac73b8430bc71656c0c88aeac55767ac1daa90ef949"
+    },
+    "func_801B2E1C": {
+      "reason": "SNDVDRead_init belongs to the byte-identified SN proview.o DVD transport. All seven consecutive commands share the same 24-byte frame and r28\u2013r31 save/restore template despite different live registers. Preserve the vendor implementation.",
+      "evidence": "research/recovery/proview-dvd-assembly.md; func_801B2D28 attempt 6 archive link and symbol table",
+      "accepted_at": "2026-11-22T19:26:24+00:00",
+      "assembly_sha256": "60948c4d07681dddff23b04181ced431e21893f2442be9d7c9d5e92462af5000"
+    },
+    "func_801B2E6C": {
+      "reason": "SNDVDReadAsync_next belongs to the byte-identified SN proview.o DVD transport. All seven consecutive commands share the same 24-byte frame and r28\u2013r31 save/restore template despite different live registers. Preserve the vendor implementation.",
+      "evidence": "research/recovery/proview-dvd-assembly.md; func_801B2D28 attempt 6 archive link and symbol table",
+      "accepted_at": "2026-11-22T19:26:24+00:00",
+      "assembly_sha256": "ff18cb5553177d69a3d9a1336804fdf64de53402ed01af7dc706cea2567645a4"
+    },
+    "func_801B2EDC": {
+      "reason": "SNDVDReadSync_next belongs to the byte-identified SN proview.o DVD transport. All seven consecutive commands share the same 24-byte frame and r28\u2013r31 save/restore template despite different live registers. Preserve the vendor implementation.",
+      "evidence": "research/recovery/proview-dvd-assembly.md; func_801B2D28 attempt 6 archive link and symbol table",
+      "accepted_at": "2026-11-22T19:26:25+00:00",
+      "assembly_sha256": "4c7905f8af71d378410d37f234d353162dd7442b6350c4198fbed71cdeab8fb7"
+    },
+    "func_801B2F44": {
+      "reason": "SNDVDWrite_init belongs to the byte-identified SN proview.o DVD transport. All seven consecutive commands share the same 24-byte frame and r28\u2013r31 save/restore template despite different live registers. Preserve the vendor implementation.",
+      "evidence": "research/recovery/proview-dvd-assembly.md; func_801B2D28 attempt 6 archive link and symbol table",
+      "accepted_at": "2026-11-22T19:26:25+00:00",
+      "assembly_sha256": "5599afba96433c7e505ce056fdf509e86b1cdcebabe54e4a0a8232e4d24fc94c"
+    },
+    "func_801B2FA8": {
+      "reason": "SNDVDWriteAsync_next belongs to the byte-identified SN proview.o DVD transport. All seven consecutive commands share the same 24-byte frame and r28\u2013r31 save/restore template despite different live registers. Preserve the vendor implementation.",
+      "evidence": "research/recovery/proview-dvd-assembly.md; func_801B2D28 attempt 6 archive link and symbol table",
+      "accepted_at": "2026-11-22T19:26:25+00:00",
+      "assembly_sha256": "133b8c6615d5164eaf05294d32114627b78dec458105b8337e6affbe5b2e61a6"
+    },
+    "func_801B3018": {
+      "reason": "SNDVDWriteSync_next belongs to the byte-identified SN proview.o DVD transport. All seven consecutive commands share the same 24-byte frame and r28\u2013r31 save/restore template despite different live registers. Preserve the vendor implementation.",
+      "evidence": "research/recovery/proview-dvd-assembly.md; func_801B2D28 attempt 6 archive link and symbol table",
+      "accepted_at": "2026-11-22T19:26:26+00:00",
+      "assembly_sha256": "8131208bf25eaf417afa32781b48ef4829625a2c717ad6976100d468ec7071ca"
+    },
+    "func_801B3080": {
+      "reason": "SNDVDWriteNoDMA_next belongs to the byte-identified SN proview.o DVD transport. All seven consecutive commands share the same 24-byte frame and r28\u2013r31 save/restore template despite different live registers. Preserve the vendor implementation.",
+      "evidence": "research/recovery/proview-dvd-assembly.md; func_801B2D28 attempt 6 archive link and symbol table",
+      "accepted_at": "2026-11-22T19:26:26+00:00",
+      "assembly_sha256": "2f7cc07cbe7180131e644721edacaa0bff5472cd8bd95cb0d1694478e4da483c"
+    },
+    "func_801B0D5C": {
+      "reason": "ppcdown.o + 0xA1C: Tests MMIO bits into CR0, clears r4 without changing CR0, and returns. The caller at 801B0D88 branches on CR0 immediately after the call.",
+      "evidence": "research/recovery/sn-monitor-register-contracts.md; func_801B2D28 attempt 6 linked libsn.a receipt",
+      "accepted_at": "2026-11-22T19:28:07+00:00",
+      "assembly_sha256": "81c7b35104d47ef5bb0d4960e2ece5f37feb800673d5a0f5190ef2d1ad8943d7"
+    },
+    "func_801B1FD8": {
+      "reason": "ppcdown.o + 0x1C98: Reads incoming r10 and r4 and computes a mask in r12. The instruction decoder at 801B2010 calls this entry four times.",
+      "evidence": "research/recovery/sn-monitor-register-contracts.md; func_801B2D28 attempt 6 linked libsn.a receipt",
+      "accepted_at": "2026-11-22T19:28:07+00:00",
+      "assembly_sha256": "9f32165a0e71eadd38fd848840e01e67563d0f82d93883a990661c7f3d7c3a7e"
+    },
+    "func_801B289C": {
+      "reason": "SNQueryData: Moves the word read into r5 and carries it across the call to the deselect helper at 801B2CEC, then returns it in r3.",
+      "evidence": "research/recovery/sn-monitor-register-contracts.md; func_801B2D28 attempt 6 linked libsn.a receipt",
+      "accepted_at": "2026-11-22T19:28:07+00:00",
+      "assembly_sha256": "24025e110ada6d9c025bfd80afff83551bfb392177d162588cf35606b05c1948"
+    },
+    "func_801B2D28": {
+      "reason": "SNSync: The leaf polls EXI control with r4 as its base and r3 as scratch. Its restricted clobber set lets SNRead32 preserve r5 across the nested poll.",
+      "evidence": "research/recovery/sn-monitor-register-contracts.md; func_801B2D28 attempt 6 linked libsn.a receipt",
+      "accepted_at": "2026-11-22T19:28:07+00:00",
+      "assembly_sha256": "0b1fa326981f7b6ea61178c88bad553d9b7cf16aecd411800dde6cac7f3cfa4c"
+    },
+    "func_801B2D3C": {
+      "reason": "SNRead8: Saves and restores LR through r4, issues the one-byte read, calls SNSync and extracts the high byte of the data register.",
+      "evidence": "research/recovery/sn-monitor-register-contracts.md; func_801B2D28 attempt 6 linked libsn.a receipt",
+      "accepted_at": "2026-11-22T19:28:08+00:00",
+      "assembly_sha256": "37cb1890b08c41499e0c1b2644a1f22bbcc883767c8728642c5d60ac05fd3dba"
+    },
+    "func_801B2D7C": {
+      "reason": "SNWrite8: Uses the same r4 link-register convention, shifts the byte into the high lane, issues command 5 and calls SNSync.",
+      "evidence": "research/recovery/sn-monitor-register-contracts.md; func_801B2D28 attempt 6 linked libsn.a receipt",
+      "accepted_at": "2026-11-22T19:28:08+00:00",
+      "assembly_sha256": "cd4a8b520dbd00702c168842376e4636cdeb815abe7870bf0386f905b0e5413c"
+    },
+    "func_801B2DB0": {
+      "reason": "SNRead32: Uses the same r4 convention. SNInitComm keeps the previous word in volatile r5 across its next SNRead32 call.",
+      "evidence": "research/recovery/sn-monitor-register-contracts.md; func_801B2D28 attempt 6 linked libsn.a receipt",
+      "accepted_at": "2026-11-22T19:28:08+00:00",
+      "assembly_sha256": "48fd2842589eb8458324c6a8190864cc29bbb34b8daedc77e98b69dd9df1a5e5"
+    },
+    "func_801B2DEC": {
+      "reason": "SNWrite32: Uses the same r4 convention, writes the word, issues command 0x35 and calls SNSync.",
+      "evidence": "research/recovery/sn-monitor-register-contracts.md; func_801B2D28 attempt 6 linked libsn.a receipt",
+      "accepted_at": "2026-11-22T19:28:09+00:00",
+      "assembly_sha256": "09a0cc4768cb11c7473e1b39f06619874d37edb649de2b96eaaa0f90087c3d65"
+    },
+    "func_801B03C8": {
+      "reason": "DBcallback: Saves the incoming exception context pointer from r4 on its stack, retrieves it after a callback, changes the saved machine state at +0x19c, inspects the instruction at the interrupted PC, and conditionally rewrites that PC at +0x198.",
+      "evidence": "research/recovery/sn-monitor-context-and-dma.md; func_801B2D28 attempt 6 linked libsn.a receipt",
+      "accepted_at": "2026-11-22T19:29:28+00:00",
+      "assembly_sha256": "1753dd9a36b99f9aacccc1c07e3a6b0f2f2bbdf126c4ce6c27fb12a7b39f699d"
+    },
+    "func_801B051C": {
+      "reason": "SNDebugInit: Supplies the implicit monitor context in r31 to the copy routine at 801B0340, which reads r31 before setting it. The early exit at 801B05CC leaves the context in r31; the normal exit restores the incoming r31.",
+      "evidence": "research/recovery/sn-monitor-context-and-dma.md; func_801B2D28 attempt 6 linked libsn.a receipt",
+      "accepted_at": "2026-11-22T19:29:29+00:00",
+      "assembly_sha256": "0d4ab7e8380d2b7f3a36792579f3c3cdcf168df01d19e6e83e46a9ac4ad64718"
+    },
+    "func_801B2700": {
+      "reason": "SNInitComm: Carries the first protocol word in volatile r5 across the second SNRead32, then keeps r5 and r6 across deselect before checking the SNDL signature and storing the negotiated transfer parameters.",
+      "evidence": "research/recovery/sn-monitor-context-and-dma.md; func_801B2D28 attempt 6 linked libsn.a receipt",
+      "accepted_at": "2026-11-22T19:29:29+00:00",
+      "assembly_sha256": "eda608c5472cf156062d6dde7ac865d170398c4e9a2f52339dc3c01146073263"
+    },
+    "func_801B2924": {
+      "reason": "SNRead: Loads the negotiated DMA length into r5, writes it to EXI, calls SNSync, then adds that same r5 to the buffer pointer without saving or reloading it.",
+      "evidence": "research/recovery/sn-monitor-context-and-dma.md; func_801B2D28 attempt 6 linked libsn.a receipt",
+      "accepted_at": "2026-11-22T19:29:29+00:00",
+      "assembly_sha256": "d889f45ed6c6824dcb8edbffd29abf38f7a704650090803f87dc9c6fd1baad51"
+    },
+    "func_801B2AE0": {
+      "reason": "SNWrite: Writes the 0x200-byte DMA length from r5, calls SNSync, and advances the source pointer with the surviving r5. Both transfer loops depend on the vendor poll routine clobbering only r3, r4 and condition state.",
+      "evidence": "research/recovery/sn-monitor-context-and-dma.md; func_801B2D28 attempt 6 linked libsn.a receipt",
+      "accepted_at": "2026-11-22T19:29:29+00:00",
+      "assembly_sha256": "4b253a694eea2670967401393340a46611b30b3f40d8d051ad122d1768a9152f"
+    },
+    "func_801B2674": {
+      "reason": "Shared local assembly fallback in SN fileserver.o. Twelve patchable PC command veneers tail-branch here with the caller's LR intact. The fallback reports the unavailable service and returns -1 to that caller.",
+      "evidence": "research/recovery/sn-fileserver-and-interrupt-entries.md",
+      "accepted_at": "2026-11-25T05:10:58+00:00",
+      "assembly_sha256": "8aebd74def6efeacf430d08004dd0f21606be6ef02444213a702eb58361c4d27"
+    },
+    "func_801B2C80": {
+      "reason": "SNHandler acknowledges a processor interrupt, holds the registered callback in LR across the pending-flag store and forwards the incoming r3/r4 interrupt arguments intact.",
+      "evidence": "research/recovery/sn-fileserver-and-interrupt-entries.md",
+      "accepted_at": "2026-11-25T05:10:59+00:00",
+      "assembly_sha256": "6d56bd7051008d0d3c86eb6de4e94212caba522fdfa3b73515efe276ac190382"
+    },
+    "func_801B04B8": {
+      "reason": "Vendor EnableMetroTRKInterrupts assembly entry forwards raw r3 from a transport callback that can return void into OSReport r4, without normal variadic CR setup. Preserve the original register-level implementation; do not invent a value-returning callback ABI.",
+      "evidence": "research/recovery/sn-interrupt-closeout-2026-11-25.md; fresh exact linked ppcdown.o comparison and preserved attempt-5 C checks",
+      "accepted_at": "2026-11-26T04:31:47+00:00",
+      "assembly_sha256": "80122c4480e577e3d4567714e37056b55e7ecc8d506178da4864e8afa7bb2594"
+    }
+  },
+  "dolphin/processor_os_startup": {
+    "func_801BD618": {
+      "reason": "Hardware/assembly adapter required: mfmsr; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:36+00:00",
+      "assembly_sha256": "0a466efbea440a67505d1a3c9870d14af3d4ba1175f07a1a5e3c21047e585b47"
+    },
+    "func_801BD620": {
+      "reason": "Hardware/assembly adapter required: mtmsr; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:37+00:00",
+      "assembly_sha256": "8f52a49ac8737cb3dd1f6d42effc3338224c3c28000c7058b085d118115c1207"
+    },
+    "func_801BD628": {
+      "reason": "Hardware/assembly adapter required: mfspr; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:37+00:00",
+      "assembly_sha256": "b9117a0a5180024df71a91af9deb46540cf80356683863c5329820fc5b015fef"
+    },
+    "func_801BD630": {
+      "reason": "Hardware/assembly adapter required: mtspr; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:37+00:00",
+      "assembly_sha256": "3021c036dd13e151633177780303bc2c04682f51f8961b6fc1cba655c9f9137d"
+    },
+    "func_801BD638": {
+      "reason": "Hardware/assembly adapter required: mfspr; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:38+00:00",
+      "assembly_sha256": "2ae99c132fc6f975b67a18e11229704c5fc401e5b5eff8808f4056bd2b0487bc"
+    },
+    "func_801BD640": {
+      "reason": "Hardware/assembly adapter required: mtspr; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:38+00:00",
+      "assembly_sha256": "4a586ffebd94f8387b7b65157512a64f86b231ba69b87f58467b9a9b1ddd43ee"
+    },
+    "func_801BD650": {
+      "reason": "Hardware/assembly adapter required: sc; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:38+00:00",
+      "assembly_sha256": "6e38ccfb2f5fc5993a794f2cd10c247fc7eb3edbca00a5d9525adc8f7ffd5f2f"
+    },
+    "func_801BD658": {
+      "reason": "Hardware/assembly adapter required: sync; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:38+00:00",
+      "assembly_sha256": "843ac984214ffb46da413e761471d843c4ef305dcbbfa0cdffa1a22b252bed0e"
+    },
+    "func_801BD66C": {
+      "reason": "Hardware/assembly adapter required: mtspr; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:39+00:00",
+      "assembly_sha256": "674a7f85ad18a5b909ea9e8e9f7000055678491efac95178abd82e453dfca844"
+    },
+    "func_801BD674": {
+      "reason": "Hardware/assembly adapter required: mtspr; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:39+00:00",
+      "assembly_sha256": "337f1452985dc224dfb3429b911007e7416d0f230befc516a8e05cb90d053e29"
+    },
+    "func_801BD67C": {
+      "reason": "Hardware/assembly adapter required: mtspr; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:39+00:00",
+      "assembly_sha256": "4502bb824ca0f4105c536a46ea4c554bf4578f3a4da7d0ca8d341ccc68bf0f60"
+    },
+    "func_801BD684": {
+      "reason": "Hardware/assembly adapter required: mtspr; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:40+00:00",
+      "assembly_sha256": "6458896e8cf414e4837f8af7844b9103147219bb58b7f29444c7c4e1d6680d71"
+    },
+    "func_801BD68C": {
+      "reason": "Hardware/assembly adapter required: mtspr; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:40+00:00",
+      "assembly_sha256": "c8fec660bea5a1e35a6c01a8e4d4a4823a8ed0d5fec304f5a5bb3955b1d141db"
+    },
+    "func_801BD694": {
+      "reason": "Hardware/assembly adapter required: mtspr; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:40+00:00",
+      "assembly_sha256": "60db2fa882579c6b5fa1c30679bfbe6634196b6e7798c2bebe3e5f0905e7b95c"
+    },
+    "func_801BD69C": {
+      "reason": "Hardware/assembly adapter required: mffs; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:40+00:00",
+      "assembly_sha256": "6a98bb18a244879e083cd32886b31e33e20561deecccd82203fb172931d8cb7c"
+    },
+    "func_801BD6BC": {
+      "reason": "Hardware/assembly adapter required: mtfsf; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:41+00:00",
+      "assembly_sha256": "e732a4cb798a913699be108fcdee0913aeb9dd416c5dd51a99a579bfa9cdb1c9"
+    },
+    "func_801BD6E4": {
+      "reason": "Hardware/assembly adapter required: mfspr; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:41+00:00",
+      "assembly_sha256": "fe2b4c00c989257dcea886b5e48a0caeff75156f9b742585ed889f78397997b4"
+    },
+    "func_801BD6EC": {
+      "reason": "Hardware/assembly adapter required: mtspr; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:41+00:00",
+      "assembly_sha256": "50441e10e8b0267d3b53cf42e474fab0a28173238db6c921c8e6eaeaaa010937"
+    },
+    "func_801BD6F4": {
+      "reason": "Hardware/assembly adapter required: mtspr; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:42+00:00",
+      "assembly_sha256": "2c6e4d1499996c7126071fd7dc9f8fd3254b44f6d73eba6a40c96c5ab2780a5d"
+    },
+    "func_801BD724": {
+      "reason": "Hardware/assembly adapter required: mtfsb1; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:42+00:00",
+      "assembly_sha256": "49ec12e407fdbc6dde42777d27c6d8af256383a0d5883ecdff7344f70d59525f"
+    },
+    "func_801BD72C": {
+      "reason": "Hardware/assembly adapter required: mfmsr, mfspr, mtfsf, mtmsr, ps_mr, psq_l; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:42+00:00",
+      "assembly_sha256": "594add49d30c1f45f444e1dc195fc27146f683a6da5ece40e05529cb0cbe804e"
+    },
+    "func_801BD648": {
+      "reason": "Hardware decrementer write (mtdec); assembly adapter required.; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/runtime/factory/admission.json; research/regions/runtime_msl-2b04b425/report.md",
+      "accepted_at": "2026-11-19T02:24:43+00:00",
+      "assembly_sha256": "aba972f9f064986decd077a4add561e6742136db819ae3461c304af0a2a36e1f"
+    }
+  },
+  "dolphin/gx": {
+    "fn_801EB60C": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:43+00:00",
+      "assembly_sha256": "9c9fdf89d7a9748e41203b22a855e3c07df055ad38568204a2950a5e8642714a"
+    },
+    "fn_801EE044": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:43+00:00",
+      "assembly_sha256": "d92767e47ac102aa00a6e27fb1f9670d6f25b40183507a9a01e10dde7b038576"
+    },
+    "fn_801EE094": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:43+00:00",
+      "assembly_sha256": "543ff5613259018eba93e2a54082349cb5174a816efa9dc01466625faae42010"
+    },
+    "fn_801EE11C": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:44+00:00",
+      "assembly_sha256": "35d49cc393fd1e9aa4571709e79e57a683a611fe8f25466e4795eba1a4ba846a"
+    },
+    "fn_801F1908": {
+      "reason": "Hudson HVQM4 _MotionComp_10 is a register-written motion compensation kernel. All 73 instructions match the release and debug library bodies, with a distinct vendor source line for every instruction including blr.",
+      "evidence": "research/compiler-probes/release-identification/README.md#motion-compensation-assembly and research/compiler-probes/release-identification/hudson-matches.json (_MotionComp_10 linked SHA-256 b0753acab639d45b299a95c52ec73edef7f63f0301fc0470277941d9de529887).",
+      "accepted_at": "2026-11-25T04:13:32+00:00",
+      "assembly_sha256": "846279c01e8d523ee6526979a9ea23adf73babb162d5d1281d4ceb1ba823ba0d"
+    },
+    "fn_801F1A2C": {
+      "reason": "Hudson HVQM4 _MotionComp_01 is a register-written motion compensation kernel. All 69 instructions match the release and debug library bodies, with a distinct vendor source line for every instruction including blr.",
+      "evidence": "research/compiler-probes/release-identification/README.md#motion-compensation-assembly and research/compiler-probes/release-identification/hudson-matches.json (_MotionComp_01 linked SHA-256 bf195bf4a276c5a1b5b8417bf1c4720599725c8b719fd5e2ca1367a12d1f47f0).",
+      "accepted_at": "2026-11-25T04:13:32+00:00",
+      "assembly_sha256": "7711c38b2b97402fc8fdb87300e5085722b2c152e085a7644b412497c7f49246"
+    },
+    "fn_801F1B40": {
+      "reason": "Hudson HVQM4 _MotionComp_11 is a register-written motion compensation kernel. All 93 instructions match the release and debug library bodies, with a distinct vendor source line for every instruction including blr.",
+      "evidence": "research/compiler-probes/release-identification/README.md#motion-compensation-assembly and research/compiler-probes/release-identification/hudson-matches.json (_MotionComp_11 linked SHA-256 335e5fac57d7fe2ba3094d95215f732aeb65448e9e5e287d06fbe4c539aef55b).",
+      "accepted_at": "2026-11-25T04:13:33+00:00",
+      "assembly_sha256": "25b4f404bf58e49232b873b0b56c2d07344e22415ffb03915d25bd8a6c80ecad"
+    }
+  },
+  "dolphin/os_exi": {
+    "func_801BDDB8": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:44+00:00",
+      "assembly_sha256": "7a82779af5fec1c07acbdb35d6e9c67ceb0e5d8985c5561d04b9302c3807b49b"
+    },
+    "fn_801BE038": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:44+00:00",
+      "assembly_sha256": "2dea6ef501b4efc2df0e149b422e59a3ef684979a778207276172e40c3972834"
+    },
+    "fn_801BE090": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:45+00:00",
+      "assembly_sha256": "1b599db6a56cc251642943b164991084d635057291ebf5e44bbda8159861dc4a"
+    },
+    "fn_801BE12C": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:45+00:00",
+      "assembly_sha256": "e05949c7da4486323b3ebc0f399e00a1e1164e0c3850ff091f6000a7329f2d9a"
+    },
+    "func_801BE184": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:45+00:00",
+      "assembly_sha256": "04229a99a488941daa187854e100353a7464435ec79117ea52942723b64324d5"
+    },
+    "fn_801BE878": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:45+00:00",
+      "assembly_sha256": "dda352438c98a8599d4756d150a8626645013ddb33bb988d419d4017f6cbf80d"
+    },
+    "func_801BEE8C": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:46+00:00",
+      "assembly_sha256": "254a016996129522749b9c890aed55327fb5f2cbb08fd4c712c8b214a383729e"
+    },
+    "func_801BEEA0": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:46+00:00",
+      "assembly_sha256": "0058e80ddb4b7d151fa5b802bd9c215a7bc82d490896fb0fa2eb35e4347defe9"
+    },
+    "func_801BEECC": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:46+00:00",
+      "assembly_sha256": "0fb86771e5934d94de7e398ff9cab97c5d9dac21f1a2a395200a672fff21fa62"
+    },
+    "func_801BEEFC": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:47+00:00",
+      "assembly_sha256": "e08e1bfa6ad1edeef10c3fb1993489de564a1365264e856be573319f6d695adf"
+    },
+    "func_801BEF2C": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:47+00:00",
+      "assembly_sha256": "3c69f828a68216733c7a3926a9559e9727074037b164ba339a1de6b1ed75a8de"
+    },
+    "func_801BEF58": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:47+00:00",
+      "assembly_sha256": "1874a2c600d68241163ba1315a10d44dc220a2733921c517d95f06711c5e138d"
+    },
+    "func_801BEF84": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:48+00:00",
+      "assembly_sha256": "e989934dcb81409799b0a1dead3b98e83a60a359ee4ea6531722f7c3ac4f2bdd"
+    },
+    "func_801BEFB8": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:48+00:00",
+      "assembly_sha256": "f1f08db24eab3269fd2665997d3bc66303e9879d2aed652be256105fcd6cc8bb"
+    },
+    "func_801BEFC8": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:48+00:00",
+      "assembly_sha256": "f1dbd888c4927093c3285d6777e516a7fc4ce91ad2114e0878a0f3d4de8a2aa7"
+    },
+    "func_801BEFDC": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:48+00:00",
+      "assembly_sha256": "4c279f5ddb7dcaa42f04e5d79493a167e0db4a28e762da70ab088b71bb7f19ab"
+    },
+    "func_801BF0E0": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:49+00:00",
+      "assembly_sha256": "01d2936ecef90775fb2b5700f7f86fa60ff1aac2cb3e1e1e9295d943d1371709"
+    },
+    "func_801BF108": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:49+00:00",
+      "assembly_sha256": "d2eacd2c05997cd08bbf8d74c2f7d66f9ffed88c96dc357c5d3692a289e186dc"
+    },
+    "func_801BF300": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:49+00:00",
+      "assembly_sha256": "ae89861ffc833b4f3314beb9e5dcbedd8142824644190fd23b3a62389b81d2fb"
+    },
+    "func_801BF3F4": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:50+00:00",
+      "assembly_sha256": "b421452b1424455088e3b7f0b7d573d91549cf698e5c13efe90e69921b041fd2"
+    },
+    "func_801BF518": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:50+00:00",
+      "assembly_sha256": "cc1bad9f99f24d93675dcc06b891eace2398ccebf4b0c6b577f1c3380edb696a"
+    },
+    "func_801BF648": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:50+00:00",
+      "assembly_sha256": "ac36c8f9da4b5a77adc9565174d27ba7b4654037da38d57be1414b8586393278"
+    },
+    "func_801BF6B0": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:51+00:00",
+      "assembly_sha256": "476c330bd2f155178967d1d951043927e1e52fb70b2b62d509ec3d115a4fd802"
+    },
+    "func_801BF730": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:51+00:00",
+      "assembly_sha256": "d99cc8ca8cfe2f547d8116ceca5db10bb2132cba15778c9c85168e272765598e"
+    },
+    "fn_801BFB98": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:51+00:00",
+      "assembly_sha256": "244905b85bce57f14ad896cb9a368dc5d0395a909ec503b7d933a99b4d50c024"
+    },
+    "fn_801C0D3C": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:51+00:00",
+      "assembly_sha256": "f4b2ea830c2b329dc88d3947f4334f5b33cad7661982b5fa8fe05faad6caed6e"
+    },
+    "fn_801C0D50": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:52+00:00",
+      "assembly_sha256": "33d1242e41d2b6311990baadc587f78044c0e2521061924bef9a5bdb34b96f49"
+    },
+    "fn_801C0D64": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:52+00:00",
+      "assembly_sha256": "c55d7c2185a28b2a8d8bf0ec2708e82b5ab0048441118dc8c43911aea7e8b82e"
+    },
+    "fn_801C1558": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:52+00:00",
+      "assembly_sha256": "19ddbdf41fb7aaacdf0f02a8990b6fa04d87d7fd1d7c7050682647ece6660fed"
+    },
+    "fn_801C186C": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:53+00:00",
+      "assembly_sha256": "fb3adfaf0412aeef2f0ef23440aa49a77f2451d5da76afe0806207c97ea13f71"
+    },
+    "fn_801C18EC": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:53+00:00",
+      "assembly_sha256": "144e6e786622eee5bf0a4126c349ab3a0ec47b3652d784c0944cadb1dd00ea6b"
+    },
+    "fn_801C196C": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:53+00:00",
+      "assembly_sha256": "72eb3892a53482d700e236f5367c870ad2b3a4c00896c14e424c853cdb88d83f"
+    },
+    "fn_801C1B20": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:54+00:00",
+      "assembly_sha256": "5b5fe9eec5d376fe083894482a82f62df3758cfb0cf4c85ffdcea45d7bd7efd9"
+    },
+    "fn_801C2D6C": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:54+00:00",
+      "assembly_sha256": "9684f7d6c46da816998b8152a75805a39b460cb5cf0108e1c5d55f3041ed3914"
+    },
+    "fn_801C2D8C": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:54+00:00",
+      "assembly_sha256": "51d3ac210def68875c8c77f87f64f143aa2680ad5a87b7f45021f6c3e209e9f2"
+    },
+    "fn_801C3FC0": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:54+00:00",
+      "assembly_sha256": "a6a779f5420055f24e7a4b7e8624332f28de252cbe3cc0390b7799f40146938c"
+    },
+    "fn_801C3FD8": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:55+00:00",
+      "assembly_sha256": "752a3e68773984c0f55bbe480e3b36144ef94b23c464aab069be9ed0ddbeb4f1"
+    },
+    "fn_801C47A8": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:55+00:00",
+      "assembly_sha256": "6a67d1b04aad9593cbe1022b142a46b9bd650c06e557886910767adb1dae0169"
+    },
+    "fn_801BE05C": {
+      "reason": "Absolute exception-vector branch (bla 0x60), not an ordinary C call/return entry.",
+      "evidence": "research/recovery/retained-assembly-audit-2026-11-18.md#supplemental-assembly-adapters",
+      "accepted_at": "2026-11-19T02:26:01+00:00",
+      "assembly_sha256": "5df66396aea57f956545cc0d505ca225b66eed3d6a8a5b386143b8ada7bd2f8e"
+    },
+    "func_801BF640": {
+      "reason": "Register-shuffling tail entry into the FPU context-save assembly routine; retain its r3-to-r5 adapter and branch contract.",
+      "evidence": "research/recovery/retained-assembly-audit-2026-11-18.md#supplemental-assembly-adapters",
+      "accepted_at": "2026-11-19T02:26:01+00:00",
+      "assembly_sha256": "f0e6d571e815fc5909534aaaf3c0a480a9f3466febef28a384c6fe8c82031e06"
+    },
+    "func_801BF808": {
+      "reason": "Returns the caller stack pointer directly from r1; retain the frameless register observation.",
+      "evidence": "research/recovery/retained-assembly-audit-2026-11-18.md#supplemental-assembly-adapters",
+      "accepted_at": "2026-11-19T02:26:01+00:00",
+      "assembly_sha256": "976cc64c19c6ef2b78ca8dc4c2e96200a9890574f9cf12cc2766193efb3ac5f5"
+    },
+    "func_801BF834": {
+      "reason": "Initializes CPU context using live r2/r13 and processor register state, then tail-branches to context support.",
+      "evidence": "research/recovery/retained-assembly-audit-2026-11-18.md#supplemental-assembly-adapters",
+      "accepted_at": "2026-11-19T02:26:02+00:00",
+      "assembly_sha256": "09f1a25418f3514e97e1567b38cd820db234a0d2ff54e8d143ba097faa877002"
+    }
+  },
+  "dolphin/vi_pad_ai_ar_ax_dsp_card": {
+    "fn_801D6B30": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:55+00:00",
+      "assembly_sha256": "7866e2bb49057bb6d85e26e7e0d452cce9e2710a36621cc81114171be2200e86"
+    },
+    "fn_801D152C": {
+      "reason": "Handwritten callback stack switch saves and replaces r1, calls through LR and restores the original stack.",
+      "evidence": "research/recovery/retained-assembly-audit-2026-11-18.md#supplemental-assembly-adapters",
+      "accepted_at": "2026-11-19T02:26:02+00:00",
+      "assembly_sha256": "5b287df6da1633b9d644124b62d1e08e8c41d70ba74d2cd4f7f79fc29c33f132"
+    },
+    "fn_801D80F8": {
+      "reason": "Hardware-specific resampler with explicit addc/mcrxr carry transfer and stfiwx stores; preserve its arithmetic assembly.",
+      "evidence": "research/recovery/retained-assembly-audit-2026-11-18.md#supplemental-assembly-adapters",
+      "accepted_at": "2026-11-19T02:26:02+00:00",
+      "assembly_sha256": "69b36ef20e58049ad1525de49f88355414cdf95cada8431c13926fecbdd6a12e"
+    },
+    "fn_801D8290": {
+      "reason": "Hardware-specific resampler with explicit addc/mcrxr carry transfer and six stfiwx stores; preserve its arithmetic assembly.",
+      "evidence": "research/recovery/retained-assembly-audit-2026-11-18.md#supplemental-assembly-adapters",
+      "accepted_at": "2026-11-19T02:26:02+00:00",
+      "assembly_sha256": "c7a5a41bcc5907363813d681fb39dacae3087c4954eaba97e4e185b23b4665b2"
+    },
+    "fn_801D7AF0": {
+      "reason": "AXFX floating-point kernel with direct stfiwx stores and fused arithmetic; explicitly retain the hardware-specific original implementation.",
+      "evidence": "research/recovery/retained-assembly-audit-2026-11-18.md#supplemental-assembly-adapters",
+      "accepted_at": "2026-11-19T02:26:03+00:00",
+      "assembly_sha256": "093a7a7503f17b980bb17363cf962451a01613c1fbbb9e4b09091260dbf740fa"
+    },
+    "fn_801D96A4": {
+      "reason": "AXFX floating-point kernel with direct stfiwx stores and fused arithmetic; explicitly retain the hardware-specific original implementation, without claiming a proven historical source/compiler.",
+      "evidence": "research/recovery/retained-assembly-audit-2026-11-18.md#supplemental-assembly-adapters",
+      "accepted_at": "2026-11-19T02:26:03+00:00",
+      "assembly_sha256": "32fbe3c278d8f6d282a8d211f3baa1235a9a452600d4a4210d75d5175e30ee16"
+    },
+    "fn_801D6CC0": {
+      "reason": "Preserve the AXFX kernel with fused arithmetic and direct indexed integer stores from floating-point registers, consistent with fn_801D7AF0 and fn_801D96A4.",
+      "evidence": "Both loops use fmadds, fctiwz and stfiwx. Original DOL bytes verified at 0x801D6CC0, size 0x50C, SHA-256 99820f9f5ba8e1150639889df06fb158df70be78929586c1be00a6c8de732b1e",
+      "accepted_at": "2026-11-21T20:29:05+00:00",
+      "assembly_sha256": "b66fc1652e46614539071b328133038d1b022193218ed0844f13f1ec9c30bc3c"
+    }
+  },
+  "dolphin/si_dvd": {
+    "fn_801C831C": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:56+00:00",
+      "assembly_sha256": "234622ba5747806713cf7e5d6812b86cfde50d818e35918f1a7a2ac7a6881827"
+    },
+    "fn_801C8398": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:56+00:00",
+      "assembly_sha256": "7c06055fa61a255073a14d48443da74860d6acccfdba7e142cc1def3bde8e770"
+    },
+    "fn_801C83C4": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:56+00:00",
+      "assembly_sha256": "14610bb1efc8b80bcc1ee9626118c8d4cbd0a3bc1243b31042a471271bbd925f"
+    },
+    "fn_801C8490": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:56+00:00",
+      "assembly_sha256": "fcefdeb76a8c3fac77122ada60f719377f78101359934736862e4b4c17cb5131"
+    },
+    "fn_801C84E0": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:57+00:00",
+      "assembly_sha256": "5f242b49f20802b5cfed074644e6cf963757ae230d7eb972ee198a2937779808"
+    },
+    "fn_801C8648": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:57+00:00",
+      "assembly_sha256": "72ea9c109b522189f6ecad84422f767c5eab3919b4f1fb544c8fa3a4d9a0bfc5"
+    },
+    "fn_801C86F8": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:57+00:00",
+      "assembly_sha256": "a7bf6bc729c038bc865f71367d79113442b1205abaaeff197bcad0f20fcb8fe9"
+    },
+    "fn_801C872C": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:58+00:00",
+      "assembly_sha256": "54001f7c55c0c3f0655442cd218f4bb9601cdf5274bd6e6387342c251e4ef84b"
+    },
+    "fn_801C8754": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:58+00:00",
+      "assembly_sha256": "522f338ab3c68c57dcf74dd41db4531515bbc5ad3e219244d8ed78ff96bcccbf"
+    },
+    "fn_801C8A50": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:58+00:00",
+      "assembly_sha256": "9223bbff04a9a87f6a3f7b56f3794cc45e3ac6cdceb68a3986b788305dd114b3"
+    },
+    "fn_801C8AA4": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:58+00:00",
+      "assembly_sha256": "ef01eb0762fc76f4bcec9797bf7aaa3940b8c62d18cc4e3d10b4319e8a5772ab"
+    },
+    "fn_801C8C60": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:59+00:00",
+      "assembly_sha256": "9914f0f043272affc0f3f3133a5cdabf14970456a02fd15d825cd12f6ca99d9f"
+    },
+    "fn_801C8C84": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:59+00:00",
+      "assembly_sha256": "16a008703d6b57d534233a356a5af3e230eaf54bb07bc19b885451c237968f0a"
+    },
+    "fn_801C8CA8": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:59+00:00",
+      "assembly_sha256": "a56dd06aed4b3cb328c2a5716744f3b929e35231af6dff6d9e840b03afea642c"
+    },
+    "fn_801C8CC4": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:24:59+00:00",
+      "assembly_sha256": "5d2c89fa8208aa15a9953ec79ac182f19fe938fb9d0eafd529d92e18c9619bb3"
+    },
+    "fn_801C8D08": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:25:00+00:00",
+      "assembly_sha256": "a29b78e42346b9e8a934d090aed5b8286a7f021c8a1fa1885a376b9a3cc412fc"
+    },
+    "fn_801C8D4C": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:25:00+00:00",
+      "assembly_sha256": "1644d2732fb26f2933eb8b509a043595d5ee0bbf7dcac56db2b4bd69d4ca67dc"
+    },
+    "fn_801C8D6C": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:25:00+00:00",
+      "assembly_sha256": "598b69fdcd02ea7f28b9259afcbf49760e002a3e7582f42f9bbd4c62eb5d4f39"
+    },
+    "fn_801C9174": {
+      "reason": "Hardware/assembly adapter required; intentionally preserve the documented original assembly contract.",
+      "evidence": "research/sdk/factory/admission.json",
+      "accepted_at": "2026-11-19T02:25:01+00:00",
+      "assembly_sha256": "93c9c9ac1a22b0f9f8aa347c540414d0be4a4ff7fc98ac6080cf0072ed0db3ac"
+    }
+  },
+  "runtime/init": {
+    "__start": {
+      "reason": "Retain the coherent pre-runtime startup assembly unit: stack/SDA initialization, processor and FP/GQR setup, boot argument and startup helpers. This is a preservation decision, not a claim that every helper is impossible in C.",
+      "evidence": "research/recovery/retained-assembly-audit-2026-11-18.md",
+      "accepted_at": "2026-11-19T02:25:01+00:00",
+      "assembly_sha256": "4f1ff242622acc983993f686c4f5ef6361612dc55113562c3525fad3b01716e9"
+    },
+    "fn_80003248": {
+      "reason": "Retain the coherent pre-runtime startup assembly unit: stack/SDA initialization, processor and FP/GQR setup, boot argument and startup helpers. This is a preservation decision, not a claim that every helper is impossible in C.",
+      "evidence": "research/recovery/retained-assembly-audit-2026-11-18.md",
+      "accepted_at": "2026-11-19T02:25:01+00:00",
+      "assembly_sha256": "31c12d99eed888134cca92d06e35570f8a600114455436aef83d672aa5b7f13b"
+    },
+    "fn_800032B4": {
+      "reason": "Retain the coherent pre-runtime startup assembly unit: stack/SDA initialization, processor and FP/GQR setup, boot argument and startup helpers. This is a preservation decision, not a claim that every helper is impossible in C.",
+      "evidence": "research/recovery/retained-assembly-audit-2026-11-18.md",
+      "accepted_at": "2026-11-19T02:25:02+00:00",
+      "assembly_sha256": "36438866874e00e8f60a74499235319c8fd4a506ede31a20f8f976e86f1e0923"
+    },
+    "fn_800032F4": {
+      "reason": "Retain the coherent pre-runtime startup assembly unit: stack/SDA initialization, processor and FP/GQR setup, boot argument and startup helpers. This is a preservation decision, not a claim that every helper is impossible in C.",
+      "evidence": "research/recovery/retained-assembly-audit-2026-11-18.md",
+      "accepted_at": "2026-11-19T02:25:02+00:00",
+      "assembly_sha256": "32a64fd1c0eae8d6a47add65a2ab448fa435c4eef10d7e59510f64abb6f9680d"
+    },
+    "fn_80003328": {
+      "reason": "Retain the coherent pre-runtime startup assembly unit: stack/SDA initialization, processor and FP/GQR setup, boot argument and startup helpers. This is a preservation decision, not a claim that every helper is impossible in C.",
+      "evidence": "research/recovery/retained-assembly-audit-2026-11-18.md",
+      "accepted_at": "2026-11-19T02:25:02+00:00",
+      "assembly_sha256": "4acbf5401de7a639fba106eb9f47ff32f8dc3c6c8c15ec1eaf609cefbf6b1c47"
+    },
+    "fn_80003458": {
+      "reason": "Retain the coherent pre-runtime startup assembly unit: stack/SDA initialization, processor and FP/GQR setup, boot argument and startup helpers. This is a preservation decision, not a claim that every helper is impossible in C.",
+      "evidence": "research/recovery/retained-assembly-audit-2026-11-18.md",
+      "accepted_at": "2026-11-19T02:25:02+00:00",
+      "assembly_sha256": "07c202fcdd0cf3e2b7da1efc65acc8b2d19f37e4289abe2ee2b89577e8b12143"
+    },
+    "fn_8000345C": {
+      "reason": "Retain the coherent pre-runtime startup assembly unit: stack/SDA initialization, processor and FP/GQR setup, boot argument and startup helpers. This is a preservation decision, not a claim that every helper is impossible in C.",
+      "evidence": "research/recovery/retained-assembly-audit-2026-11-18.md",
+      "accepted_at": "2026-11-19T02:25:03+00:00",
+      "assembly_sha256": "71f765868801766f51e12d9f27322a64c0b620c4db6c69b3a8ab3bd366ee39d4"
+    }
+  },
+  "game/quantized_vertex_transform": {
+    "fn_801A5588": {
+      "reason": "GQR6 setup and quantized paired-single vector transformation; retain the original hardware-specific arithmetic and register contract.",
+      "evidence": "research/recovery/retained-assembly-audit-2026-11-18.md",
+      "accepted_at": "2026-11-19T02:25:03+00:00",
+      "assembly_sha256": "756cf828dde888e8f9ba119212e45aa84c04281f825f9b08b583d57a1b3f6cd1"
+    },
+    "fn_801A5590": {
+      "reason": "GQR6 setup and quantized paired-single vector transformation; retain the original hardware-specific arithmetic and register contract.",
+      "evidence": "research/recovery/retained-assembly-audit-2026-11-18.md",
+      "accepted_at": "2026-11-19T02:25:03+00:00",
+      "assembly_sha256": "a0d76bcfa3f1a9dc983929369d8afddc0484e7c0124bfc3b8c7f59378deed2f1"
+    }
+  },
+  "runtime/gpr": {
+    "__save_gpr": {
+      "reason": "Compiler register-save/restore ABI helpers with interior entry labels and r11-based frames; ordinary C calls cannot preserve these entry contracts.",
+      "evidence": "research/recovery/retained-assembly-audit-2026-11-18.md",
+      "accepted_at": "2026-11-19T02:25:04+00:00",
+      "assembly_sha256": "56c950febd877dc1d49221e613d378a0b67ae8ba003392471adc3dddf8a29702"
+    },
+    "__restore_gpr": {
+      "reason": "Compiler register-save/restore ABI helpers with interior entry labels and r11-based frames; ordinary C calls cannot preserve these entry contracts.",
+      "evidence": "research/recovery/retained-assembly-audit-2026-11-18.md",
+      "accepted_at": "2026-11-19T02:25:04+00:00",
+      "assembly_sha256": "e3e13892f1d84557cd92b5eefa9a3c62cd7bde90b92d02bd60959daa9d1769be"
+    }
+  }
+}
