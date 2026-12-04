@@ -2725,6 +2725,1621 @@
         "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
         "compiler": "mwcc",
         "version": "1.2.5n"
+      },
+      "UpdateIconOffsets": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "__DSP_exec_task": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "SPEC0_MakeStatus": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "SPEC1_MakeStatus": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "ARStartDMA": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "AIInitDMA": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "__CARDCompareFileName": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "__CARDPutControlBlock": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "VIGetDTVStatus": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "AISetStreamVolLeft": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "AISetStreamVolRight": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "AIStartDMA": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "DSPReadMailFromDSP": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "AIGetDSPSampleRate": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "DSPSendMailToDSP": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "AIGetStreamPlayState": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "AIGetStreamSampleRate": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "AIGetStreamVolLeft": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "AIGetStreamVolRight": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "DSPCheckMailToDSP": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "DSPCheckMailFromDSP": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "ARGetBaseAddress": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "__CARDGetDirBlock": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "__CARDGetFatBlock": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "VerifyDir": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "VerifyFAT": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "__CARDSeek": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "__VIInit": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "CARDFreeBlocks": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "CARDCreateAsync": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D32D4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DD104": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D3F24": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D4CF0": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D8FDC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DF7FC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D3744": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D3F18": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D484C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D5B2C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DD0F8": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D35E4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D3754": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D3BD8": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D3C88": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D3CA4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D3CC0": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DE8AC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D03D4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D3724": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D3BB8": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D3C14": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DAF30": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D3BF4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D3C34": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D4624": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D8F8C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D8FB4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DAF78": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DAF50": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DB0AC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D3570": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E1504": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D35A8": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D3F38": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D5B38": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DC184": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D0E9C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D1768": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D63F0": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D5E90": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D60AC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DFD08": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E1870": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CE00C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D0DCC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D60F8": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D614C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E2E3C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D4858": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DCCF0": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DD0A0": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D5E34": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D5F40": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DC858": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DE6C8": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DC8B4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DF140": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D0498": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D0D6C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DD10C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D5EDC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E6928": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E6A68": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D47E4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DDDF8": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DEC1C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CEF1C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CEE2C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DAFD4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D33A4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DFBD0": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E64B8": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D35FC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D1968": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CEE98": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D1404": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D3804": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DD014": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E2820": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D8EFC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DF3C8": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D5120": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D62DC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E17D8": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E1B7C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D61A0": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E0B8C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E4FA0": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CEF84": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D39F8": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E0804": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D1480": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DEB70": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E0AE0": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E1C18": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E4DDC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DF19C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D3670": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DC910": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E153C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CF614": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E0930": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CF550": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D5D70": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D189C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DFB04": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E1E64": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E589C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D9FDC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DFC40": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E199C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E1D9C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D32D8": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D48DC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E2E90": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E1CCC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D115C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E18C8": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CF6D4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D0F80": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E0614": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DE8F4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E684C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E698C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D1068": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E1370": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D3AA0": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E09F0": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DF458": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DC75C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CFC0C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D31D4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D5F9C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E0E5C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CFD0C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E5044": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CF298": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DCBDC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E4E8C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E06EC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E1A64": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E1254": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DE438": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E534C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CECFC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E44EC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E49F4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CFAD8": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E1120": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E34E8": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DEEF8": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DE9D0": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DF978": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E3908": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E5758": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E4B24": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DF27C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E421C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DD5F4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D8AE0": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DD414": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DD7BC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D8CB0": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DD9B4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DCD48": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CE060": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E6528": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D8790": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D0028": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D07E0": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E30D8": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DFD58": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E28AC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D3F74": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D51BC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E5960": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DA0B4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E05DC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D19E0": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CEF14": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D3F30": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D4CE8": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D51B4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D63E0": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D63E8": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DA0A4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DA0AC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DC9C4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DC9CC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DFBC8": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CF0C4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CD8BC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DEB00": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D7908": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D94BC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D6924": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E6B48": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D7338": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D800C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D867C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D7FA0": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D7384": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E6ACC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D86CC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D71CC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D1584": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D9C1C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DB0D4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E6B6C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D847C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E20D8": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E3A4C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DC484": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E031C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D9F20": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DC1C4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E385C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CE334": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CF3AC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D0BD8": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D1298": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D3414": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D3770": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D3B84": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D3C54": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D4648": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D465C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D48B0": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D50F4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D6374": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D80C8": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D8EB4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DB040": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DC150": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DC9D4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DE55C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DE84C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DE8C8": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DF01C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DF24C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E04A8": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E0548": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E0C30": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E0F6C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E1658": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E2F5C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E3620": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E37C0": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E40A4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E4C6C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E5478": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D03F4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DAFA0": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DF808": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E05E0": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E08AC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DCB58": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DE878": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E14FC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E44E4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D9BB0": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D6244": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CF02C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E4154": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D3884": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D3CDC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D72C8": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D8058": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D9E30": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D9EA0": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D7EA4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D73F8": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DE724": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DDC70": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DEC84": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DF54C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DDE60": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D74FC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DE144": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D4CFC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D5B74": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "CARDOpen": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "VIConfigure": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801E1450": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CF7AC": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "version": "1.2.5n",
+        "compiler": "mwcc"
+      },
+      "fn_801CFE10": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "version": "1.2.5n",
+        "compiler": "mwcc"
+      },
+      "fn_801D58C4": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "version": "1.2.5n",
+        "compiler": "mwcc"
+      },
+      "fn_801D49A8": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801DD16C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D6438": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801D8FE8": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CDB5C": {
+        "source": "src/dolphin/vi_pad_ai_ar_ax_dsp_card.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
       }
     }
   },
