@@ -2696,6 +2696,616 @@
         "source": "src/dolphin/os_exi.c",
         "compiler": "mwcc",
         "version": "1.2.5n"
+      },
+      "OSCreateAlarm": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "OSGetCurrentContext": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "OSGetCurrentThread": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C2DF0": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "func_801BEBF0": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C47B8": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C28D0": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "func_801BEAEC": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "func_801BEBE8": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C60F0": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C0D88": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C46C4": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C6AB4": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C2888": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C28AC": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C6108": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C6AD4": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C2F68": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C2FA8": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "func_801BE218": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C0620": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C24C8": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C221C": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C2FE8": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "func_801BEB6C": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C2B28": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C4738": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C6828": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "func_801BEAFC": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C5274": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "func_801BEA70": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "debug_printf": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C2A04": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C4E54": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C2CC0": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C54E4": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C56A4": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C1620": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C599C": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C5C7C": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C16E8": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C6014": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C368C": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C3D24": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C4EF4": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C1E90": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "func_801BE974": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C3E10": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C588C": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C227C": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "func_801BE52C": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C28E0": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C5760": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "func_801BE07C": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "func_801BE1D8": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "func_801BE060": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "func_801BF810": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "func_801BE1EC": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C1E60": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C1B90": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "func_801BFC1C": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C46E4": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C2524": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C3FE0": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C0DB8": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C1104": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C118C": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C1984": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "func_801BF1A0": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C4044": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C34A4": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C6898": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C1BD8": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C392C": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "func_801BF8F0": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C0E2C": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C1214": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C4B04": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C4BF8": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C5598": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C5A64": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C5D4C": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C5F20": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "func_801BFE10": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C6130": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C1F84": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C43E4": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C0310": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C0678": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C0DA4": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C2A84": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C2B98": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C2C3C": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C308C": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C324C": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C3BB4": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C64E0": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C666C": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "func_801BE274": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "func_801BE4C4": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "func_801BE648": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "func_801BEBF8": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C3474": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C4FE0": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C2DF4": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C52F0": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C5464": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "func_801BEBD8": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "func_801BEBE0": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C04AC": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C1800": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "OSRegisterResetFunction": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "debug_panic": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C0028": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C2580": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C3770": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "func_801BD9E0": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C2394": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C0A38": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C0704": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C41E0": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C47C4": {
+        "source": "src/dolphin/os_exi.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
       }
     }
   },
@@ -19674,6 +20284,620 @@
         "source": "src/runtime/c_library_support.c",
         "compiler": "prodg",
         "version": "3.9.3"
+      }
+    }
+  },
+  "dolphin/si_dvd": {
+    "functions": {
+      "__DVDDequeueWaitingQueue": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "DVDGetCommandBlockStatus": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "SISetCommand": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "SITransferCommands": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "DVDGetCurrentDiskID": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CBAA0": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CD61C": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CD630": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C832C": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CBE28": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C8288": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C9628": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C9C3C": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C82AC": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CA0AC": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CA8C4": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CC84C": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CA714": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CB964": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CD648": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C82D4": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C8348": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CBAB0": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CC294": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C9FAC": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CC18C": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CA854": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CCBF0": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C94EC": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CA374": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C7668": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CC468": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CD278": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CD438": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CD088": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C7150": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C8BC8": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C7774": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CC1F4": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C9B5C": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CBD7C": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C73A8": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C9C64": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CB7D8": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CD560": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C9870": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C7950": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C97AC": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C9560": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CA758": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C8AF8": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CB634": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CB894": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C787C": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CB704": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CC60C": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CB558": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CA22C": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C81A4": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CA534": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CA8EC": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CBE4C": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C72B4": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CC4E4": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CA618": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CCC60": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CA420": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CC038": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CC34C": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C8068": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C745C": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C9D18": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C7C0C": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C6E0C": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CAF20": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CBF40": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CAC00": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CB9F4": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C71E8": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C7AA0": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C7EA4": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C8DA8": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C9000": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C964C": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C9930": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C9960": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C9AD0": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C9C08": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CA0D4": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CA30C": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CA9D0": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CC5DC": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CCD70": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CD11C": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CD1EC": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C7708": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C7810": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C996C": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CA340": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CC154": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CA014": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CD3A0": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CD304": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CD4C4": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CA3E8": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CA824": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C7A14": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C91C0": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C9970": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CD148": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CD68C": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CCB6C": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CC6E4": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C85D8": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C87F8": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C8984": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C9A3C": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C91F8": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CBB00": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CC88C": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801C6B10": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "fn_801CCDF0": {
+        "source": "src/dolphin/si_dvd.c",
+        "compiler": "mwcc",
+        "version": "1.2.5n"
       }
     }
   },

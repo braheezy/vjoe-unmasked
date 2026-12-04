@@ -1,0 +1,61 @@
+{
+  "original_dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "original_dol_sha256": "8d890faa8c3576ae628ff042fbbdf4c6c6afe468c3ba67e8432b304e72eb8fff",
+  "unit": "dolphin/si_dvd",
+  "start": "0x801C6B10",
+  "end": "0x801CD8BC",
+  "functions": 141,
+  "bytes": 28076,
+  "all_instructions_equal_original": true,
+  "all_symbol_extents_agree": true,
+  "exact_contiguous_coverage": true,
+  "external_anchors": [
+    {
+      "address": "0x801C6AB4",
+      "function": "fn_801C6AB4",
+      "unit": "dolphin/os_exi",
+      "bytes": 32,
+      "sha256": "9268e358b21e5c502b1e6d1db40a1735341d2ae4ae42cee0eb4d37ca696de272",
+      "original_bytes_equal": true
+    },
+    {
+      "address": "0x801C6AD4",
+      "function": "fn_801C6AD4",
+      "unit": "dolphin/os_exi",
+      "bytes": 60,
+      "sha256": "0de135397b643a4218463c1d05d6f23baa2913ab15228419c05a43f8ee337ac3",
+      "original_bytes_equal": true
+    },
+    {
+      "address": "0x801CDB5C",
+      "function": "fn_801CDB5C",
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "bytes": 1200,
+      "sha256": "da8c97211b661a0ff6bf3731fbf09685f5857c3dc9547836b33be701b6c6ab41",
+      "original_bytes_equal": true
+    },
+    {
+      "address": "0x801CD8BC",
+      "function": "fn_801CD8BC",
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "bytes": 160,
+      "sha256": "8914824ce2f30b52fb9cb374a6590b15d91058e447e38893e799d7fd65120dd8",
+      "original_bytes_equal": true
+    },
+    {
+      "address": "0x80052C64",
+      "function": "fn_80052C64",
+      "unit": "game/actor_common_actions_17_19_38",
+      "bytes": 380,
+      "sha256": "b745dae484456a9933f56f69719bfd37165292e80016205d8adbe7afe39b3e59",
+      "original_bytes_equal": true
+    }
+  ],
+  "all_direct_edge_instructions_equal_original": true,
+  "compiler_config_sha256": "b6789eb8b0b7067c001df99c1b1aa69c885fa0bf3ac45118c9edbe524d936a77",
+  "original_asm_sha256": "855dc20a162f83265d7069be1b156bbff391415a9a8e4c631cdb3c1a88f2d81c",
+  "scope_code_sha256": "ec5b178de56312710a9f412742101b48ec07dbb076d2c895f53d74e8cdba4fbc",
+  "generated_artifact_directory": "/work/build/GVJE08/harness/dashboard/runs/3ce0b366ea9240f3861441f7ce6f7552/workspace/research/regions/dolphin_si_dvd-3ce0b366/artifacts",
+  "compilers_invoked": 0,
+  "builds_run": 0
+}

@@ -1,0 +1,11 @@
+{
+  "profile": "dolphin-sdk",
+  "compiler": "mwcc",
+  "version": "1.2.5n",
+  "evidence": "research/regions/dolphin_si_dvd-3ce0b366/compiler-evidence.json",
+  "nontrivial_cached_exact_bytes": [
+    76,
+    96
+  ],
+  "decision": "Supported SDK C matching recipe; individual exact checks required; no blanket assembly/C assignment."
+}

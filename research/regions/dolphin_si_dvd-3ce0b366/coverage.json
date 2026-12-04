@@ -1,0 +1,59 @@
+{
+  "valid": true,
+  "harness_api": "harness.regions.validate_plan (read-only)",
+  "scope": {
+    "unit": "dolphin/si_dvd",
+    "section": ".text",
+    "start": 2149346064,
+    "end": 2149374140
+  },
+  "functions": 141,
+  "bytes": 28076,
+  "segments": [
+    {
+      "unit": "dolphin/si_transfer_sampling",
+      "start": "0x801C6B10",
+      "end": "0x801C82AC",
+      "functions": 22,
+      "bytes": 6044,
+      "factory_ready": false
+    },
+    {
+      "unit": "dolphin/db",
+      "start": "0x801C82AC",
+      "end": "0x801C8398",
+      "functions": 5,
+      "bytes": 236,
+      "factory_ready": false
+    },
+    {
+      "unit": "dolphin/mtx",
+      "start": "0x801C8398",
+      "end": "0x801C91C0",
+      "functions": 25,
+      "bytes": 3624,
+      "factory_ready": false
+    },
+    {
+      "unit": "dolphin/dvd",
+      "start": "0x801C91C0",
+      "end": "0x801CD68C",
+      "functions": 88,
+      "bytes": 17612,
+      "factory_ready": false
+    },
+    {
+      "unit": "dolphin/vi_retrace_front",
+      "start": "0x801CD68C",
+      "end": "0x801CD8BC",
+      "functions": 1,
+      "bytes": 560,
+      "factory_ready": false
+    }
+  ],
+  "factory_functions": 0,
+  "unmapped_functions": 0,
+  "unknown_responsibility_remainders": 0,
+  "probes_required_for_ready_segments": 0,
+  "canonical_application": false
+}

@@ -1,0 +1,145 @@
+# address<TAB>donor correspondence or reconstructed responsibility<TAB>evidence class
+# D = donor semantics/call graph; P = cached relocation-pattern plus semantics;
+# E = fresh cached raw/resolved equality plus identity context; R = responsibility
+# reconstructed directly, historical symbol spelling unestablished. No renames.
+0x801C6B10	CompleteTransfer	P
+0x801C6E0C	SIInterruptHandler	D
+0x801C7150	SIEnablePollingInterrupt	P
+0x801C71E8	SIRegisterPollingHandler	P
+0x801C72B4	SIUnregisterPollingHandler	P
+0x801C73A8	SIInit	D
+0x801C745C	__SITransfer	P
+0x801C7668	SIGetStatus	P
+0x801C76E4	SISetCommand	E
+0x801C76F8	SITransferCommands	E
+0x801C7708	SISetXY	P
+0x801C7774	SIEnablePolling	P
+0x801C7810	SIDisablePolling	P
+0x801C787C	SIGetResponseRaw	P
+0x801C7950	SIGetResponse	P
+0x801C7A14	AlarmHandler (SI)	P
+0x801C7AA0	SITransfer	P
+0x801C7C0C	GetTypeCallback	D
+0x801C7EA4	SIGetType	D
+0x801C8068	SIGetTypeAsync	P
+0x801C81A4	SISetSamplingRate	D
+0x801C8288	SIRefreshSamplingRate	D
+0x801C82AC	DBInit	D
+0x801C82D4	__DBExceptionDestinationAux	P
+0x801C831C	__DBExceptionDestination	P
+0x801C832C	__DBIsExceptionMarked	D
+0x801C8348	DBPrintf (context disambiguates identical DSP stub)	E
+0x801C8398	PSMTXIdentity	D
+0x801C83C4	PSMTXConcat	P
+0x801C8490	PSMTXTranspose	D
+0x801C84E0	PSMTXInverse	E
+0x801C85D8	PSMTXRotRad / C_MTXRotRad wrapper (source spelling unresolved)	P
+0x801C8648	PSMTXRotTrig	D
+0x801C86F8	PSMTXTrans	D
+0x801C872C	PSMTXTransApply	D
+0x801C8754	PSMTXScale	D
+0x801C87F8	C_MTXLookAt	P
+0x801C8984	C_MTXLightPerspective	D
+0x801C8A50	PSMTXMultVec	E
+0x801C8AA4	PSMTXMultVecSR	E
+0x801C8AF8	C_MTXPerspective	D
+0x801C8BC8	C_MTXOrtho	D
+0x801C8C60	PSVECAdd	E
+0x801C8C84	PSVECSubtract	E
+0x801C8CA8	PSVECScale	E
+0x801C8CC4	PSVECNormalize	D
+0x801C8D08	PSVECMag	D
+0x801C8D4C	PSVECDotProduct	E
+0x801C8D6C	PSVECCrossProduct	E
+0x801C8DA8	rotation matrix to quaternion (C_QUATMtx hypothesis)	R
+0x801C9000	C_QUATSlerp	D
+0x801C9174	3x4 to 4x3 matrix reorder (PSMTXReorder hypothesis)	R
+0x801C91C0	__DVDFSInit	D
+0x801C91F8	DVDConvertPathToEntrynum	D
+0x801C94EC	DVDFastOpen	D
+0x801C9560	DVDOpen	D
+0x801C9628	DVDClose	P
+0x801C964C	entryToPath (recursive, myStrncpy inlined)	D
+0x801C97AC	DVDGetCurrentDir (entry-to-path wrapper inlined)	D
+0x801C9870	DVDReadAsyncPrio	D
+0x801C9930	cbForReadAsync (other donor callback bodies identical)	E
+0x801C9960	DVDGetFSTLocation	D
+0x801C996C	defaultOptionalCommandChecker (pointer-use identity)	D
+0x801C9970	DVDInit	D
+0x801C9A3C	stateReadingFST	D
+0x801C9AD0	cbForStateReadingFST	D
+0x801C9B5C	cbForStateError	D
+0x801C9C08	stateTimeout	P
+0x801C9C3C	stateGettingError	P
+0x801C9C64	CategorizeError	D
+0x801C9D18	cbForStateGettingError	D
+0x801C9FAC	cbForUnrecoveredError	D
+0x801CA014	cbForUnrecoveredErrorRetry	D
+0x801CA0AC	stateGoToRetry	P
+0x801CA0D4	cbForStateGoToRetry	D
+0x801CA22C	stateCheckID	D
+0x801CA30C	stateCheckID3	D
+0x801CA340	stateCheckID2a	D
+0x801CA374	cbForStateCheckID2a	D
+0x801CA3E8	stateCheckID2	P
+0x801CA420	cbForStateCheckID1	D
+0x801CA534	cbForStateCheckID2	D
+0x801CA618	cbForStateCheckID3	D
+0x801CA714	AlarmHandler (DVD reset/cover)	D
+0x801CA758	stateCoverClosed	D
+0x801CA824	stateCoverClosed_CMD	P
+0x801CA854	cbForStateCoverClosed	D
+0x801CA8C4	stateMotorStopped	P
+0x801CA8EC	cbForStateMotorStopped (cover-state logic inlined)	D
+0x801CA9D0	stateReady	D
+0x801CAC00	stateBusy	D
+0x801CAF20	cbForStateBusy	D
+0x801CB558	DVDReadAbsAsyncPrio	D
+0x801CB634	DVDReadAbsAsyncForBS	D
+0x801CB704	DVDReadDiskID	D
+0x801CB7D8	DVDCancelStreamAsync	D
+0x801CB894	DVDInquiryAsync	D
+0x801CB964	DVDReset	D
+0x801CB9A8	DVDGetCommandBlockStatus	E
+0x801CB9F4	DVDGetDriveStatus	D
+0x801CBAA0	DVDSetAutoInvalidation	D
+0x801CBAB0	DVDResume	D
+0x801CBB00	DVDCancelAsync	D
+0x801CBD7C	DVDCancel	D
+0x801CBE28	cbForCancelSync	D
+0x801CBE4C	DVDCancelAllAsync	D
+0x801CBF38	DVDGetCurrentDiskID	E
+0x801CBF40	DVDCheckDisk	D
+0x801CC038	__DVDPrepareResetAsync	D
+0x801CC154	__DVDClearWaitingQueue	P
+0x801CC18C	__DVDPushWaitingQueue	P
+0x801CC1F4	__DVDPopWaitingQueue	P
+0x801CC294	__DVDCheckWaitingQueue	P
+0x801CC2EC	__DVDDequeueWaitingQueue	E
+0x801CC34C	ErrorCode2Num	P
+0x801CC468	__DVDStoreErrorCode	P
+0x801CC4E4	DVDCompareDiskID	P
+0x801CC5DC	__DVDPrintFatalMessage	D
+0x801CC60C	cb (fstload)	D
+0x801CC6E4	__fstLoad	D
+0x801CC84C	__DVDInitWA	D
+0x801CC88C	__DVDInterruptHandler	D
+0x801CCB6C	AlarmHandler (DVD workaround; ProcessNextCommand inlined)	D
+0x801CCBF0	AlarmHandlerForTimeout	D
+0x801CCC60	Read (DVD low-level DMA)	D
+0x801CCD70	SeekTwiceBeforeRead	D
+0x801CCDF0	DVDLowRead	D
+0x801CD088	DVDLowSeek	D
+0x801CD11C	DVDLowWaitCoverClose	D
+0x801CD148	DVDLowReadDiskID	D
+0x801CD1EC	DVDLowStopMotor	D
+0x801CD278	DVDLowRequestError	D
+0x801CD304	DVDLowInquiry	D
+0x801CD3A0	DVDLowAudioStream	D
+0x801CD438	DVDLowRequestAudioStatus	D
+0x801CD4C4	DVDLowAudioBufferConfig	D
+0x801CD560	DVDLowReset	D
+0x801CD61C	DVDLowBreak	D
+0x801CD630	DVDLowClearCallback	D
+0x801CD648	__DVDLowSetWAType	D
+0x801CD68C	__VIRetraceHandler	D

@@ -1,0 +1,18 @@
+# Research-only text ownership proposal, not applied.
+# Keep every existing data range with its existing owner, including dolphin/si_dvd.
+# SI begins before scope; VI continues after scope. No compiler assignments implied.
+
+dolphin/si_transfer_sampling:
+	.text       start:0x801C6B10 end:0x801C82AC
+
+dolphin/db:
+	.text       start:0x801C82AC end:0x801C8398
+
+dolphin/mtx:
+	.text       start:0x801C8398 end:0x801C91C0
+
+dolphin/dvd:
+	.text       start:0x801C91C0 end:0x801CD68C
+
+dolphin/vi_retrace_front:
+	.text       start:0x801CD68C end:0x801CD8BC

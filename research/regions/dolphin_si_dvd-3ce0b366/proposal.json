@@ -1,0 +1,82 @@
+{
+  "unit": "dolphin/si_dvd",
+  "summary": "Saved report.md, proposal.json and proposal.splits.txt under research/regions/dolphin_si_dvd-3ce0b366/. Five SDK groups exactly cover 141 functions and 28,076 original-DOL-verified bytes. Coverage validation passed. No ProDG factory admissions or canonical changes.",
+  "segments": [
+    {
+      "unit": "dolphin/si_transfer_sampling",
+      "start": "0x801C6B10",
+      "end": "0x801C82AC",
+      "category": "sdk",
+      "confidence": "high",
+      "factory_ready": false,
+      "probe_function": "",
+      "evidence": [
+        "0x801C6B10/0x801C6E0C: transfer completion and SI interrupt handling share MMIO 0xCC006400, control state 0x8024DB04 and channel packets 0x80317920.",
+        "0x801C73C0..0x801C73C4 registers the SI banner; 0x801C741C installs the SI interrupt handler.",
+        "0x801C81A4/0x801C8288 configure and refresh sampling. SI busy queries at 0x801C6AB4/0x801C6AD4 precede scope."
+      ],
+      "reason": "22 SDK transfer, device-type and sampling functions form a partial SI extent. Defer game C admission; independently resolve SDK globals/callbacks, establish compiler assignment and obtain fresh standalone matches."
+    },
+    {
+      "unit": "dolphin/db",
+      "start": "0x801C82AC",
+      "end": "0x801C8398",
+      "category": "sdk",
+      "confidence": "high",
+      "factory_ready": false,
+      "probe_function": "",
+      "evidence": [
+        "0x801C82AC initializes debugger interface 0x80000040 and exception destination 0x801C831C.",
+        "0x801C82D4 references DBExceptionDestination at 0x8024DC70, dumps context and halts.",
+        "0x801C831C is an MSR assembly trampoline; 0x801C8348 is the variadic print stub, supported by OS exception callers."
+      ],
+      "reason": "Five debugger-support functions mix SDK C and assembly. Require separate SDK C verification while retaining the exception trampoline as assembly; the print stub does not identify a compiler."
+    },
+    {
+      "unit": "dolphin/mtx",
+      "start": "0x801C8398",
+      "end": "0x801C91C0",
+      "category": "sdk",
+      "confidence": "high",
+      "factory_ready": false,
+      "probe_function": "",
+      "evidence": [
+        "0x801C84E0: all 248 bytes equal donor PSMTXInverse, implemented with handwritten paired-single assembly.",
+        "0x801C87F8 connects LookAt construction to vector normalization 0x801C8CC4 and cross product 0x801C8D6C.",
+        "0x801C8DA8/0x801C9000 implement matrix-to-quaternion conversion and slerp; 0x801C9174 reorders 3x4 matrix storage."
+      ],
+      "reason": "25 SDK math functions include C builders and paired-single assembly. Defer game C admission. Preserve assembly, verify C dependencies separately, and retain explicit naming hypotheses for quaternion conversion and matrix reorder."
+    },
+    {
+      "unit": "dolphin/dvd",
+      "start": "0x801C91C0",
+      "end": "0x801CD68C",
+      "category": "sdk",
+      "confidence": "high",
+      "factory_ready": false,
+      "probe_function": "",
+      "evidence": [
+        "0x801C91C0 initializes the boot FST; 0x801C9364 references dvdfs.c at 0x80337E00.",
+        "0x801CAC00 dispatches through table 0x8024E110; 0x801CAF20 manages completion, errors, cancellation and DMA progress.",
+        "0x801CC88C handles DI interrupts; low-level commands continue through workaround setter 0x801CD648.",
+        "Fresh strict cached donor checks match DVDGetCommandBlockStatus at 0x801CB9A8 (76 bytes) and __DVDDequeueWaitingQueue at 0x801CC2EC (96 bytes), including independently resolved calls."
+      ],
+      "reason": "88 SDK functions cover filesystem, command states, queues, recovery and drive access. The two exact candidates support a future SDK import shortlist. Require explicit SDK assignment, fresh standalone checks, independent review and full-DOL verification; donor revisions differ."
+    },
+    {
+      "unit": "dolphin/vi_retrace_front",
+      "start": "0x801CD68C",
+      "end": "0x801CD8BC",
+      "category": "sdk",
+      "confidence": "high",
+      "factory_ready": false,
+      "probe_function": "",
+      "evidence": [
+        "0x801CD68C acknowledges VI registers 0xCC002030/34/38/3C and manages retrace callbacks and pending register updates.",
+        "0x801CD868 refreshes SI sampling; 0x801CD894 wakes the retrace queue.",
+        "Following VIInit installs this handler through 0x801CDFC0..0x801CDFE0 as interrupt 0x18."
+      ],
+      "reason": "One SDK VI retrace handler lies before the old container boundary. Require fresh SDK compiler evidence and a coordinated ownership/history migration with the following VI unit before consolidation or replacement."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "run_id": "6c0dd3f5c5cf4cba84b47979da61d1eb",
+  "scan_run": "110b1790b27141859ea84d84be027c94",
+  "stage": "factory ready",
+  "summary": {
+    "imported": 5,
+    "integrated_this_run": 5,
+    "final_check": "passed",
+    "adaptation_agents": 0,
+    "saved_scan": "110b1790b27141859ea84d84be027c94",
+    "matched": 5,
+    "deferred": 1,
+    "review_reused": true,
+    "usage": {
+      "input_tokens": 278367,
+      "cached_input_tokens": 223744,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2993,
+      "reasoning_output_tokens": 660
+    },
+    "renamed": 5
+  }
+}
