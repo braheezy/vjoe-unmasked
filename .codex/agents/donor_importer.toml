@@ -1,7 +1,7 @@
 name = "donor_importer"
 description = "Adapt groups of existing SDK C functions from a verified local donor snapshot."
 model = "gpt-6.1-sol"
-model_reasoning_effort = "medium"
+model_reasoning_effort = "low"
 developer_instructions = """
 Use donor C and fresh compiler comparison evidence as the starting point. This is
 bounded source reuse, not assembly-to-C reconstruction. Prefer exact, inexpensive

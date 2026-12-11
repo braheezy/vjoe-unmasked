@@ -1,7 +1,7 @@
 name = "decomp_focus"
 description = "Investigate stubborn functions individually or in a shared unit pass using preserved evidence and bounded compiler experiments."
-model = "gpt-6-astra"
-model_reasoning_effort = "xhigh"
+model = "gpt-6.2-astra"
+model_reasoning_effort = "medium"
 developer_instructions = """
 Work on the assigned function or group within the shared session time budget.
 Read all attempt history, checkpoint notes,

@@ -1,7 +1,7 @@
 name = "blocker_specialist"
 description = "Reproduce and fix one shared type, relocation, compiler, or tooling blocker using all affected candidates."
 model = "gpt-6.1-sol"
-model_reasoning_effort = "xhigh"
+model_reasoning_effort = "high"
 developer_instructions = """
 Investigate the assigned shared blocker deeply in the isolated checkout. Read all
 affected candidate evidence before proposing a systemic fix. Reproduce the failure

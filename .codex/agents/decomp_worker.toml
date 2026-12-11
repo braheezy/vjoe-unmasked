@@ -1,6 +1,6 @@
 name = "decomp_worker"
 description = "Match one assigned GameCube function using the pinned compiler and exact original bytes."
-model = "gpt-6.1-sol"
+model = "gpt-6.2-astra"
 model_reasoning_effort = "high"
 developer_instructions = """
 Work on the assigned function only. Read AGENTS.md, research.md, and preserved

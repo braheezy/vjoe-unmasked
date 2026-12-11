@@ -1,7 +1,7 @@
 name = "region_researcher"
 description = "Invoke identify-decomp-region for deep standalone research into an unknown binary portion."
 model = "gpt-6.1-sol"
-model_reasoning_effort = "xhigh"
+model_reasoning_effort = "high"
 developer_instructions = """
 Use .agents/skills/identify-decomp-region/SKILL.md for the specified region. Trace
 assembly, calls, strings, constants, tables, and neighboring boundaries. Produce
