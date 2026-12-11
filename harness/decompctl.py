@@ -41,7 +41,7 @@ from harness.experiments import (
     best_candidate, classify_result, event_usage, restore_checkpoint, save_checkpoint,
 )
 from tools.decomp_progress import atomic_json
-from tools.compiler_config import DEFAULT_PRODG_VERSION, compiler_settings, SUPPORTED_COMPILERS
+from tools.compiler_config import DEFAULT_PRODG_VERSION, configuration, compiler_settings, SUPPORTED_COMPILERS
 from harness.weekly_budget import WeeklyBudget
 from harness.agent_roles import role_arguments
 from harness.review_recovery import review_retry_available, prepare_review_workspace, review_diagnostic
@@ -50,20 +50,13 @@ from harness.timing import Timings, phase, timed_lock
 
 VERSION = "GVJE08"
 DEFAULT_AGENT_TIMEOUT_SECONDS = 15 * 60
-STATUSES = ("ready", "claimed", "submitted", "integrated", "blocked")
+STATUSES = ("ready", "claimed", "submitted", "integrated", "blocked", "retained_asm")
 RESULT_STATUSES = {"matched", "blocked"}
-UNIT_DEFAULTS = {
-    # research.md identifies this unit as C++, so do not dispatch it to the
-    # ProDG C worker until a dedicated adapter is added.
-    "redhot/snd_seq2": ("unclassified", ""),
-}
 
 
-def unit_compiler(unit: str) -> tuple[str, str]:
-    if unit in UNIT_DEFAULTS:
-        return UNIT_DEFAULTS[unit]
+def unit_compiler(unit: str, function: str | None = None) -> tuple[str, str]:
     try:
-        settings = compiler_settings(unit)
+        settings = compiler_settings(unit, function=function)
         return settings["compiler"], settings["version"]
     except ValueError:
         return "unclassified", ""
@@ -122,10 +115,21 @@ def _run_agent_process(command: list[str], *, input: str, timeout: float,
                        abort_event: threading.Event | None = None, **kwargs) -> subprocess.CompletedProcess:
     """Stop the agent's whole process group before archiving/removing its workspace."""
     kwargs.pop("check", None)
-    with subprocess.Popen(command, stdin=subprocess.PIPE, start_new_session=True, **kwargs) as process:
+    # A timed-out communicate(input=...) can leave prompt bytes unsent. Retrying
+    # with input=None stops polling stdin on POSIX, so a slow-starting CLI waits
+    # forever for EOF. Give it a complete regular-file stream instead; polling,
+    # cancellation and group deadlines remain independent of prompt delivery.
+    with tempfile.TemporaryFile() as prompt:
+        prompt.write(input.encode(kwargs.get('encoding') or 'utf-8', kwargs.get('errors') or 'strict')
+                     if isinstance(input, str) else input)
+        prompt.seek(0)
+        return _wait_agent_process(command, prompt, timeout, abort_event, kwargs)
+
+
+def _wait_agent_process(command, prompt, timeout, abort_event, kwargs):
+    with subprocess.Popen(command, stdin=prompt, start_new_session=True, **kwargs) as process:
         try:
             deadline = time.monotonic() + timeout
-            pending_input = input
             while True:
                 if abort_event is not None and abort_event.is_set():
                     raise RuntimeError("agent interrupted by factory shutdown")
@@ -133,10 +137,11 @@ def _run_agent_process(command: list[str], *, input: str, timeout: float,
                 if remaining <= 0:
                     raise subprocess.TimeoutExpired(command, timeout)
                 try:
-                    stdout, stderr = process.communicate(input=pending_input, timeout=min(1, remaining))
+                    stdout, stderr = process.communicate(timeout=min(1, remaining))
                     break
                 except subprocess.TimeoutExpired:
-                    pending_input = None
+                    if remaining <= 1:
+                        raise
         except BaseException:
             try:
                 os.killpg(process.pid, signal.SIGKILL)
@@ -204,7 +209,7 @@ class CoordinatorBusy(RuntimeError):
 
 
 @contextmanager
-def coordinator_lock(root: Path, *, inherited_fd: int | None = None):
+def coordinator_lock(root: Path, *, inherited_fd: int | None = None, wait: bool = False):
     """One factory or manual integrator may modify the canonical build at a time."""
     path = root / "build" / VERSION / "harness" / "coordinator.lock"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -212,7 +217,7 @@ def coordinator_lock(root: Path, *, inherited_fd: int | None = None):
         if not os.path.samestat(os.fstat(stream.fileno()), path.stat()):
             raise ValueError("Inherited coordinator lock belongs to another repository")
         try:
-            fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            fcntl.flock(stream, fcntl.LOCK_EX | (0 if wait else fcntl.LOCK_NB))
         except BlockingIOError as error:
             raise CoordinatorBusy("another coordinator owns this repository; wait for it to finish") from error
         try:
@@ -399,17 +404,28 @@ def load_discovered_tasks(root: Path, unit_filter: str | None = None) -> list[di
     }
 
     tasks: list[dict[str, Any]] = []
+    from harness.retained_assembly import load, valid_record
+    retained = load(root)
     profiles = {}
+    function_profiles = configuration().get("functions", {})
     asm_root = root / "asm" / "nonmatchings"
     paths = (asm_root / unit_filter).glob("*.s") if unit_filter else asm_root.glob("**/*.s")
     for asm_path in sorted(paths):
         relative = asm_path.relative_to(asm_root)
         unit = relative.parent.as_posix()
         function = asm_path.stem
+        from harness.runtime_policy import assembly_only_reason
+        accepted = valid_record(root, unit, function, retained)
+        if assembly_only_reason(unit,function) and not accepted:
+            continue
         replacement = replacement_by_name.get((unit, function))
         if unit not in profiles:
             profiles[unit] = unit_compiler(unit)
         default_compiler, default_version = profiles[unit]
+        if function in function_profiles.get(unit, {}):
+            default_compiler, default_version = unit_compiler(unit, function)
+        if assembly_only_reason(unit, function):
+            default_compiler, default_version = "unclassified", ""
         tasks.append(
             {
                 "unit": unit,
@@ -419,6 +435,7 @@ def load_discovered_tasks(root: Path, unit_filter: str | None = None) -> list[di
                 "compiler": replacement.compiler if replacement else default_compiler,
                 "version": replacement.version if replacement else default_version,
                 "promoted": replacement is not None,
+                "retained_asm": bool(accepted) and replacement is None,
             }
         )
     return tasks
@@ -444,7 +461,7 @@ class Queue:
                     kind TEXT NOT NULL,
                     compiler TEXT NOT NULL,
                     version TEXT NOT NULL,
-                    status TEXT NOT NULL CHECK (status IN ('ready', 'claimed', 'submitted', 'integrated', 'blocked')),
+                    status TEXT NOT NULL CHECK (status IN ('ready', 'claimed', 'submitted', 'integrated', 'blocked', 'retained_asm')),
                     owner TEXT,
                     claimed_at TEXT,
                     attempts INTEGER NOT NULL DEFAULT 0,
@@ -461,6 +478,23 @@ class Queue:
                 CREATE INDEX IF NOT EXISTS tasks_status_idx ON tasks(status, size, function);
                 """
             )
+            # SQLite cannot extend a CHECK constraint in place. Preserve every
+            # column, row and index while rebuilding the old ledger transactionally.
+            schema = self.connection.execute("SELECT sql FROM sqlite_master WHERE type='table' AND name='tasks'").fetchone()[0]
+            if "'retained_asm'" not in schema:
+                indexes = [r[0] for r in self.connection.execute("SELECT sql FROM sqlite_master WHERE type='index' AND tbl_name='tasks' AND sql IS NOT NULL")]
+                with self.connection:
+                    self.connection.execute("BEGIN IMMEDIATE")
+                    schema = self.connection.execute("SELECT sql FROM sqlite_master WHERE type='table' AND name='tasks'").fetchone()[0]
+                    if "'retained_asm'" not in schema:
+                        migrated = schema.replace('CREATE TABLE tasks', 'CREATE TABLE tasks_migrating', 1).replace("'integrated', 'blocked'", "'integrated', 'blocked', 'retained_asm'", 1)
+                        if migrated == schema or "'retained_asm'" not in migrated:
+                            raise ValueError('Unrecognized task schema; cannot add retained assembly safely')
+                        self.connection.execute(migrated)
+                        self.connection.execute('INSERT INTO tasks_migrating SELECT * FROM tasks')
+                        self.connection.execute('DROP TABLE tasks')
+                        self.connection.execute('ALTER TABLE tasks_migrating RENAME TO tasks')
+                        for index in indexes: self.connection.execute(index)
             columns = {
                 row["name"]
                 for row in self.connection.execute("PRAGMA table_info(tasks)").fetchall()
@@ -497,6 +531,15 @@ class Queue:
             ensure_schema(self.connection)
             self.connection.commit()
 
+        # The checked-in decision registry survives DB restoration/crashes.
+        # Reconcile only canonical queues, never isolated worker ledgers.
+        if len(self.path.parents) >= 4:
+            project = self.path.parents[3]
+            if self.path == default_db(project) and (project / 'config/GVJE08/symbols.txt').exists():
+                from harness.retained_assembly import reconcile, registry_path
+                if registry_path(project).exists() or self.connection.execute("SELECT 1 FROM tasks WHERE status='retained_asm' LIMIT 1").fetchone():
+                    reconcile(self, project)
+
     def close(self) -> None:
         self.connection.close()
 
@@ -511,7 +554,7 @@ class Queue:
                     (task["unit"], task["function"]),
                 ).fetchone()
                 if existing is None:
-                    status = "integrated" if task["promoted"] else "ready"
+                    status = "integrated" if task["promoted"] else "retained_asm" if task.get("retained_asm") else "ready"
                     self.connection.execute(
                         """
                         INSERT INTO tasks
@@ -532,6 +575,10 @@ class Queue:
                     continue
 
                 status = existing["status"]
+                if task.get("retained_asm") and status not in {"claimed", "submitted"}:
+                    status = "retained_asm"
+                elif status == "retained_asm" and not task.get("retained_asm"):
+                    status = "blocked"
                 if task["promoted"] and status not in {"claimed", "submitted"}:
                     status = "integrated"
                 self.connection.execute(
@@ -553,6 +600,12 @@ class Queue:
                         task["size"], task["kind"], task["compiler"], task["version"], status,
                     ),
                 )
+        from harness.retained_assembly import load, valid_record
+        registry = load(root)
+        with self.connection:
+            for row in self.connection.execute("SELECT unit,function FROM tasks WHERE status='retained_asm'").fetchall():
+                if not valid_record(root,row['unit'],row['function'],registry):
+                    self.connection.execute("UPDATE tasks SET status='blocked', last_failure=?, updated_at=? WHERE unit=? AND function=?",('Retained assembly decision needs review: listing changed or acceptance removed',now,row['unit'],row['function']))
         return len(discovered)
 
     def get(self, unit: str, function: str) -> sqlite3.Row:
@@ -773,6 +826,23 @@ class Queue:
                 ),
             )
 
+    def release_unstarted(self, row, *, reason: str) -> bool:
+        """Return a reservation when setup failed before any agent could run."""
+        with self.connection:
+            cursor = self.connection.execute(
+                """
+                UPDATE tasks
+                SET status = 'ready', owner = NULL, claimed_at = NULL,
+                    attempts = MAX(0, attempts - 1), worktree_path = NULL,
+                    review_status = 'unreviewed', review_path = NULL,
+                    last_failure = ?, updated_at = ?
+                WHERE unit = ? AND function = ? AND status = 'claimed'
+                    AND owner = ? AND attempts = ?
+                """,
+                (reason, utc_now(), row['unit'], row['function'], row['owner'], row['attempts']),
+            )
+            return cursor.rowcount == 1
+
     def update_review(
         self,
         *,
@@ -961,11 +1031,29 @@ class Queue:
         ).fetchall()
 
 
+def sdk_donor_hints(root, unit, function):
+    if not unit.startswith('dolphin/'):
+        return []
+    path = root/'research/sdk/factory/admission.json'
+    if not path.exists():
+        return []
+    report = json.loads(path.read_text())
+    hints = next((m.get('donor_hints',{}).get(function,[]) for m in report.get('modules',[]) if m['unit']==unit), [])
+    symbols=root/'config/GVJE08/symbols.txt'
+    if hints and symbols.exists():
+        names={int(m[2],16):m[1] for m in re.finditer(
+            r'^(\w+) = \.\w+:0x([0-9A-Fa-f]+);',symbols.read_text(),re.M)}
+        for hint in hints:
+            for call in hint.get('resolved_calls') or []:
+                call['canonical_name']=names.get(call['address'])
+    return hints
+
+
 def row_context(root: Path, row: sqlite3.Row) -> dict[str, Any]:
     commands = []
     settings = None
     if row["compiler"] in SUPPORTED_COMPILERS:
-        settings = compiler_settings(row["unit"], compiler=row["compiler"], version=row["version"])
+        settings = compiler_settings(row["unit"], function=row["function"], compiler=row["compiler"], version=row["version"])
         commands = [
             f"python3 tools/decomp_function.py init {row['unit']} {row['function']}",
             f"python3 tools/decomp_function.py try {row['unit']} {row['function']} --version {row['version']}",
@@ -981,6 +1069,7 @@ def row_context(root: Path, row: sqlite3.Row) -> dict[str, Any]:
         "compiler_version": row["version"],
         "compiler_flags": settings["flags"] if settings else [],
         "compiler_profile": settings["profile"] if settings else None,
+        "donor_hints": sdk_donor_hints(root, row["unit"], row["function"]),
         "status": row["status"],
         "owner": row["owner"],
         "attempts": row["attempts"],
@@ -1314,6 +1403,7 @@ def capture_worker_result(
     attempt = row["attempts"]
     checkpoint = save_checkpoint(root, row)
     result = classify_result(result)
+    result['recorded_at'] = utc_now()
     # Keep size/profile evidence with each receipt so history survives later
     # task renames or inventory changes without guessing historical settings.
     result.setdefault("function_size", row["size"])
@@ -1417,6 +1507,11 @@ def _run_worker_without_cleanup(args: argparse.Namespace, root: Path, queue: Que
     # the worktree and its baseline blob are independent of subsequent merges.
     baseline = getattr(args, "_workspace_cache", None)
     with timed_lock(getattr(args, "_source_lock", nullcontext()), timings, "source_lock"):
+        if getattr(args, '_check_storage', False):
+            from harness.storage_health import storage_health
+            storage=storage_health(root/'build')
+            if not storage['ok']:
+                raise RuntimeError('Cannot prepare dedicated workspace: '+storage['reason'])
         budget = getattr(args, "_weekly_budget", None)
         halt = getattr(args, "_halt_event", None)
         stop_file = getattr(args, "stop_file", None)
@@ -1445,8 +1540,9 @@ def _run_worker_without_cleanup(args: argparse.Namespace, root: Path, queue: Que
             with phase(timings, "checkout"):
                 workspace = baseline.create(row)
         except Exception as error:
-            queue.update_result(unit=row["unit"], function=row["function"], status="blocked",
-                                failure=f"could not create worker workspace: {error}")
+            queue.release_unstarted(row, reason=f"could not create worker workspace; no agent ran: {error}")
+            args._worker_workspace = None
+            del args._worker_row
             raise
     artifact_dir = default_artifact_root(root) / row["unit"] / row["function"]
     artifact_dir.mkdir(parents=True, exist_ok=True)
@@ -1467,6 +1563,19 @@ def _run_worker_without_cleanup(args: argparse.Namespace, root: Path, queue: Que
         raise
     schema = root / "harness" / "schemas" / "task-result.json"
     print(f"Running {row['unit']}/{row['function']} in {workspace}")
+
+    if getattr(args, "_templates", False):
+        from harness.trivial import try_saved_candidate
+        with phase(timings, "saved_candidate_recheck"):
+            saved_candidate=try_saved_candidate(root,workspace,row)
+        if saved_candidate:
+            saved_candidate.update(attempt_kind="factory",work_method="saved-candidate-recheck",
+                elapsed_seconds=timings.snapshot().get("saved_candidate_recheck",0),timings_seconds=timings.snapshot())
+            with phase(timings,"capture"):
+                capture_worker_result(root=root,queue=queue,row=row,result=saved_candidate,
+                    result_file=result_file,events_file=events_file)
+            args._worker_captured=True
+            return 0
 
     # First attempts on recognized leaves share the batch baseline and use a
     # bounded deterministic candidate. Review and canonical byte gates still run.
@@ -1823,8 +1932,7 @@ def integrate_submissions(
                     if baseline:
                         baseline.refresh([f"src/{row['unit']}.c", "config/GVJE08/functions.json"])
                 except Exception as error:
-                    failures += 1
-                    args._failure_detail = {
+                    detail = {
                         "task": f"{row['unit']}/{row['function']}",
                         "stage": getattr(error, "stage", "Integration"),
                         "message": str(error), "artifact": row["artifact_path"],
@@ -1840,13 +1948,24 @@ def integrate_submissions(
                         f"decompctl: integration failed for {row['unit']}/{row['function']}: {error}",
                         file=sys.stderr,
                     )
+                    if getattr(error, "candidate_rejected_after_restore", False):
+                        if not hasattr(args, "_integration_rejections"):
+                            args._integration_rejections = []
+                        args._integration_rejections.append(detail)
+                        print("decompctl: candidate blocked; source and manifest restored exactly; "
+                              "continuing other functions", flush=True)
+                        continue
+                    failures += 1
+                    args._failure_detail = detail
                     break
                 continue
 
             if row["review_status"] != "rejected":
                 continue
             if row["attempts"] >= args.max_attempts:
-                failures += 1
+                if not hasattr(args, "_review_exhaustions"):
+                    args._review_exhaustions = []
+                args._review_exhaustions.append(f"{row['unit']}/{row['function']}")
                 queue.quarantine_submitted(
                     row["unit"],
                     row["function"],
@@ -1894,8 +2013,8 @@ def _run_factory(args: argparse.Namespace, root: Path, db_path: Path) -> int:
     factory_timings = Timings()
     if getattr(args, "region_boundary_size", 16) < 0:
         raise ValueError("--region-boundary-size cannot be negative")
-    if not 0 <= getattr(args, 'remote_workers', 0) <= 32:
-        raise ValueError('--remote-workers must be between 0 and 32')
+    if not -1 <= getattr(args, 'remote_workers', -1) <= 32:
+        raise ValueError('--remote-workers must be auto (-1) or between 0 and 32')
     if args.workers < 1:
         raise ValueError("--workers must be at least 1")
     if args.max_tasks < 0:
@@ -2121,8 +2240,10 @@ def _run_review(args: argparse.Namespace, root: Path, queue: Queue) -> int:
         if diagnostic:
             review["summary"] = f"Review could not complete: {diagnostic}"
             review_file.write_text(json.dumps(review, indent=2) + "\n")
+    from harness.review_recovery import inaccessible_review
     review_infrastructure_failure = (
-        invalid_review
+        inaccessible_review(review)
+        or invalid_review
         or missing_review
         or timed_out
         or (completed is not None and completed.returncode != 0)
@@ -2169,6 +2290,11 @@ class IntegrationError(RuntimeError):
         self.stage = stage
 
 
+def replacement_check_timeout(function_count: int) -> int:
+    # A unit check invokes the compiler and compares the linked bytes for each replacement.
+    return max(300, 10 * function_count)
+
+
 def integration_byte_arguments(unit: str, function: str, before: bytes, after: bytes) -> list[str]:
     """Declarations are the shared inputs extracted into each compiled function."""
     from tools.relink import c_declarations
@@ -2178,19 +2304,58 @@ def integration_byte_arguments(unit: str, function: str, before: bytes, after: b
     return arguments
 
 
-def integration_command(command: list[str], *, stage: str, **kwargs) -> None:
-    """Keep compiler diagnostics in the log and expose the useful line to the UI."""
-    result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                            text=True, check=False, **kwargs)
-    if result.stdout:
-        print(result.stdout, end="" if result.stdout.endswith("\n") else "\n", flush=True)
-    if result.returncode:
-        lines = [line.strip() for line in result.stdout.splitlines() if line.strip()]
-        diagnostic = next((line for line in lines if any(word in line.lower() for word in (
-            "error:", "dereferencing", "undefined", "diff ", "conflict", "does not match index",
-            "unsupported", "unknown", "not found", "no such file",
-        ))), lines[-1] if lines else f"Command exited {result.returncode}")
-        raise IntegrationError(stage, diagnostic)
+def integration_diagnostic(output: str, returncode: int) -> str:
+    """Retain compiler context: CodeWarrior puts the reason after its caret."""
+    lines = output.splitlines()
+    markers = ("error:", "dereferencing", "undefined", "diff ", "conflict",
+               "does not match index", "unsupported", "unknown", "not found", "no such file")
+    for index, line in enumerate(lines):
+        if any(word in line.lower() for word in markers):
+            return "\n".join(lines[max(0,index-4):index+10]).strip()[:12000]
+    return "\n".join(lines[-12:]).strip() or f"Command exited {returncode}"
+
+
+def candidate_integration_diagnostic(message: str) -> bool:
+    # Never hide an infrastructure failure just because compiler output also
+    # mentions a declaration. Rollback is verified separately by the caller.
+    if re.search(r"no space left|disk quota|permission denied|input/output error|"
+                 r"cannot allocate memory|out of memory|timed out|no such file|"
+                 r"unable to open database", message, re.IGNORECASE):
+        return False
+    return re.search(
+        r"conflicting types|previous declaration|dereferencing pointer|"
+        r"incompatible type|undeclared|redeclared|redefined|redefinition of|too (?:few|many) arguments|"
+        r"patch failed|does not apply|does not match index|with conflicts|"
+        r"^DIFF\b", message, re.IGNORECASE | re.MULTILINE) is not None
+
+
+def integration_command(command: list[str], *, stage: str, timeout: int = 300, **kwargs) -> None:
+    """Keep diagnostics visible and bound time spent waiting on a stuck tool."""
+    kwargs.pop("check", None)
+    process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                               text=True, start_new_session=True, **kwargs)
+    try:
+        output, _ = process.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(process.pid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+        try:
+            output, _ = process.communicate(timeout=5)
+        except subprocess.TimeoutExpired:
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            output, _ = process.communicate()
+        if output:
+            print(output, end="" if output.endswith("\n") else "\n", flush=True)
+        raise IntegrationError(stage, f"{stage}: command timed out after {timeout} seconds; compiler process group was stopped")
+    if output:
+        print(output, end="" if output.endswith("\n") else "\n", flush=True)
+    if process.returncode:
+        raise IntegrationError(stage, integration_diagnostic(output, process.returncode))
 
 
 def integrate(args: argparse.Namespace, root: Path, queue: Queue) -> int:
@@ -2200,11 +2365,20 @@ def integrate(args: argparse.Namespace, root: Path, queue: Queue) -> int:
 
 
 def _integrate(args: argparse.Namespace, root: Path, queue: Queue) -> int:
+    from harness.runtime_policy import assembly_only_reason
+    from harness.retained_assembly import valid_record
+    reason = "Explicitly retained assembly; reopen its decision before integration" if valid_record(root,args.unit,args.function) else assembly_only_reason(args.unit,args.function)
+    if reason:
+        error=IntegrationError("Admission",reason)
+        error.candidate_rejected_after_restore=True
+        raise error
     timings = getattr(args, "_timings", Timings())
 
-    def checked(command, *, stage, **kwargs):
+    def checked(command, *, stage, default_timeout=300, **kwargs):
         with phase(timings, "integration_" + stage.lower().replace(" ", "_")):
-            integration_command(command, stage=stage, **kwargs)
+            print(f"Integration {args.unit}/{args.function}: {stage}", flush=True)
+            integration_command(command, stage=stage,
+                                timeout=getattr(args, "command_timeout_seconds", default_timeout), **kwargs)
 
     row = queue.get(args.unit, args.function)
     if row["status"] != "submitted":
@@ -2214,6 +2388,27 @@ def _integrate(args: argparse.Namespace, root: Path, queue: Queue) -> int:
             f"{args.unit}/{args.function} has review status {row['review_status']}; "
             "run review first or omit --require-review"
         )
+
+    # Interrupted publishers can leave an approved submission in the ledger
+    # after its source was already verified and registered. Recheck that source
+    # before reconciling the task; applying its old patch again can invalidate an
+    # otherwise healthy multi-function recovery transaction.
+    manifest_path = root / 'config' / VERSION / 'functions.json'
+    unit_replacements = [entry for entry in load_function_replacements(manifest_path) if entry.unit == args.unit]
+    registered = next((entry for entry in unit_replacements if entry.name == args.function), None)
+    if registered is not None:
+        if getattr(args, "_stage_only", False):
+            return 0  # The group verifier checks the whole registered unit.
+        if getattr(args, 'dry_run', False):
+            print_json({'task': f'{args.unit}/{args.function}', 'dry_run': True,
+                        'reconcile_existing': True})
+            return 0
+        checked([sys.executable, 'tools/check_replacement_bytes.py', '--unit', args.unit,
+                 '--function', args.function], stage='Recheck already registered source', cwd=root)
+        queue.update_result(unit=args.unit, function=args.function, status='integrated')
+        print_json({'task': f'{args.unit}/{args.function}', 'status': 'integrated',
+                    'reconciled_existing': True})
+        return 0
     artifact = path_from_root(root, args.artifact or row["artifact_path"])
     if not artifact.exists():
         raise ValueError(f"patch artifact does not exist: {artifact}")
@@ -2266,6 +2461,8 @@ def _integrate(args: argparse.Namespace, root: Path, queue: Queue) -> int:
             version=row["version"],
             force=False,
         )
+        if getattr(args, "_stage_only", False):
+            return 0
         checked(
             [
                 sys.executable,
@@ -2280,19 +2477,29 @@ def _integrate(args: argparse.Namespace, root: Path, queue: Queue) -> int:
             cwd=root,
         )
         if args.byte_check:
-            byte_command = [sys.executable, "tools/check_replacement_bytes.py"]
+            selection = integration_byte_arguments(args.unit, args.function, source_backup, (root / source).read_bytes())
             checked(
-                byte_command + integration_byte_arguments(args.unit, args.function,
-                                                          source_backup, (root / source).read_bytes()),
+                [sys.executable, "tools/check_replacement_bytes.py", *selection],
                 stage="Compile and check promoted source",
+                default_timeout=replacement_check_timeout(1 if "--function" in selection else len(unit_replacements) + 1),
                 cwd=root,
             )
-    except Exception:
+    except Exception as error:
         manifest.write_bytes(manifest_backup)
         if applied:
             # Restore the exact pre-integration contents, including existing
             # edits, even if three-way apply wrote a partial/conflicted file.
             (root / source).write_bytes(source_backup)
+        # Only known candidate/merge failures may be isolated. A compiler launch,
+        # filesystem, database or rollback failure must still halt the factory.
+        restored = (manifest.read_bytes() == manifest_backup
+                    and (root / source).read_bytes() == source_backup)
+        candidate_stages = {"Check source patch", "Apply source patch",
+                            "Compile and check promoted source"}
+        candidate_diagnostic = candidate_integration_diagnostic(getattr(error, "diagnostic", str(error)))
+        if (restored and isinstance(error, IntegrationError)
+                and error.stage in candidate_stages and candidate_diagnostic):
+            error.candidate_rejected_after_restore = True
         raise
 
     queue.update_result(unit=args.unit, function=args.function, status="integrated")
@@ -2365,8 +2572,10 @@ def build_parser() -> argparse.ArgumentParser:
     factory.add_argument("--no-templates", action="store_true", help="disable bounded leaf candidates")
     factory.add_argument("--region-boundary-size", type=int, default=16,
                          help="drain and yield to reviewed regions after this many attempts; 0 disables handoff")
-    factory.add_argument("--remote-workers", type=int, default=0,
-                         help="additional matching slots offered to enrolled LAN runners")
+    factory.add_argument("--remote-workers", type=int, default=-1,
+                         help="LAN matching cap; -1 uses online machine capacity automatically, 0 disables")
+    factory.add_argument("--shared-workers", action="store_true",
+                         help="use live dashboard machine limits for Lima and LAN runners")
     factory.add_argument("--max-tasks", type=int, default=0, help="stop after this many attempts; 0 means drain the lane")
     factory.add_argument("--max-attempts", type=int, default=3, help="lifetime attempt ceiling for automatic retries")
     factory.add_argument("--max-stagnant-attempts", type=int, default=2,

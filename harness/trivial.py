@@ -27,13 +27,18 @@ def candidate(name, instructions):
 
 
 def try_template(root, workspace, row):
-    if row["compiler"] != "prodg":
+    if row["compiler"] not in {"prodg", "mwcc"}:
         return None
     unit, name = row["unit"], row["function"]
     scratch = workspace / "scratch" / unit / f"{name}.c"
     if scratch.exists():
         return None  # Never overwrite a restored experiment.
-    body = candidate(name, asm_instructions(workspace / "asm/nonmatchings" / unit / f"{name}.s"))
+    instructions = asm_instructions(workspace / "asm/nonmatchings" / unit / f"{name}.s")
+    # SDK no-op APIs can still take unused float/integer parameters. The body
+    # alone cannot establish their signature; let the worker inspect callers.
+    if (row['compiler'] == 'mwcc' or unit.startswith('runtime/')) and instructions == ['blr']:
+        return None
+    body = candidate(name, instructions)
     if body is None:
         return None
     helper = [sys.executable, "tools/decomp_function.py"]
@@ -68,3 +73,46 @@ def try_template(root, workspace, row):
                 summary="Bounded leaf template passed the ordinary scratch byte check; independent ABI review required.",
                 experiments=[str(log_path.relative_to(workspace)),
                              f"scratch/{unit}/{name}/experiments/"], next_experiment="", dependencies=[])
+
+
+def try_saved_candidate(root, workspace, row):
+    """Recheck preserved source before spending another matching-agent session."""
+    from pathlib import Path
+    import json
+    if row['compiler'] not in {'prodg','mwcc'} or row['attempts'] < 2:
+        return None
+    unit,name=row['unit'],row['function']
+    scratch=workspace/'scratch'/unit/f'{name}.c'
+    if not scratch.exists():return None
+    # A byte-exact candidate can still have a rejected ABI or source scope.
+    # Those reviews need an agent correction, not an unchanged resubmission.
+    review=root/'build/GVJE08/harness/artifacts'/unit/name/f"attempt-{row['attempts']-1}.review.json"
+    if review.exists():
+        try:
+            if json.loads(review.read_text()).get('approved') is False:return None
+        except (OSError,ValueError):
+            return None
+    source=workspace/'src'/f'{unit}.c';manifest=workspace/'config/GVJE08/functions.json'
+    before_source,before_manifest=source.read_bytes(),manifest.read_bytes()
+    log=scratch.with_suffix('.recheck.log')
+    try:
+        with log.open('w') as stream:
+            for operation in ('try','promote'):
+                result=subprocess.run([sys.executable,'tools/decomp_function.py',operation,unit,name,
+                    '--version',row['version']],cwd=workspace,stdout=stream,stderr=subprocess.STDOUT,timeout=120)
+                if result.returncode:
+                    source.write_bytes(before_source);manifest.write_bytes(before_manifest)
+                    return None
+            result=subprocess.run([sys.executable,'tools/check_replacement_bytes.py','--unit',unit,'--function',name],
+                cwd=workspace,stdout=stream,stderr=subprocess.STDOUT,timeout=120)
+            if result.returncode:
+                source.write_bytes(before_source);manifest.write_bytes(before_manifest)
+                return None
+    except (OSError,subprocess.TimeoutExpired):
+        source.write_bytes(before_source);manifest.write_bytes(before_manifest)
+        return None
+    manifest.write_bytes(before_manifest)
+    return dict(unit=unit,function=name,status='matched',byte_check='MATCH',failure_kind='none',
+        summary='Preserved source passed fresh scratch and promoted-source checks; independent review required.',
+        experiments=[str(log.relative_to(workspace)),f'scratch/{unit}/{name}/experiments/'],
+        next_experiment='',dependencies=[])

@@ -6,6 +6,31 @@ level subcommands are for inspection and recovery.
 
 ## Local dashboard
 
+The **Factory pulse** below the live runner view summarizes all machines over
+rolling 1-, 6-, or 24-hour windows. Green bars show canonical integrations per
+wall-clock minute; idle time, provider pauses, and verification waits remain in
+the denominator. Red and amber strips show infrastructure failures and other
+unfinished worker attempts as shares of completed attempts, including retries.
+Review decisions are separate from these worker outcome percentages. Pending
+verification counts and median target size versus the previous window provide
+context for a rate change; larger functions alone do not establish difficulty.
+
+The compact `/api/health` request refreshes independently of the inventory poll,
+with a VM-local 30-second cache and incremental receipt index. Initial integrated
+inventory rows without attempts are excluded from integration timing. Legacy
+attempts use receipt-save times, explicitly disclosed in the view; new worker
+results record their completion timestamp. No-agent setup failures without a
+result receipt are not completed attempts. Requeueing does not erase prior
+worker failure receipts.
+
+Factory pulse also displays the signed-in VM account's **weekly Codex allowance
+remaining**, reset time, and the shorter window when reported by Codex. The
+`/api/usage` endpoint reuses the existing App Server quota reader without starting
+an agent turn, with an independent 60-second display cache. This account-wide
+display does not enable or change any batch's optional budget floor. Failed
+refreshes retain and label the last successful reading; expired readings are
+hidden until refreshed rather than assuming that the allowance reset to 100%.
+
 ```sh
 task decomp-dashboard
 # Or, without Task:
@@ -83,6 +108,54 @@ Existing guest queues are never overwritten, and the host history is preserved.
 Imported runs are labeled **Host history**; new runs are labeled **VM**.
 
 ### Import existing SDK C from MKDD
+
+Dedicated unblock sessions can run concurrently on different reserved functions.
+Open another module (or another blocked function) to start a separate session.
+Duplicate targets are rejected atomically. Sessions retain private ledgers,
+checkouts and reviews; integrations/full builds are serialized. Grouped attempts
+capture one cached baseline per pass and copy only the target unit's assembly.
+They currently run in Lima, independently of ordinary LAN matching slots.
+
+Select **runtime/msl** on the map and choose **Scan runtime matches** for the
+runtime donor path. It snapshots PowerPC_EABI_Support from MKDD and Wind Waker,
+reads their runtime flags and per-library/object overrides without executing
+configure.py, and tests installed CodeWarrior compiler hypotheses. It uses no AI
+agents and records real compilation failures alongside exact/relocation matches.
+Runtime units need an evidenced compiler profile before imports are enabled;
+discovery does not silently assign ProDG or the Dolphin SDK profile. Startup
+`.init` assembly and donor handwritten assembly/C++ are outside this C path.
+
+The code map's **Scan all SDK modules** action performs mechanical discovery
+across every `dolphin/` split, including unclassified modules such as `si_dvd`.
+It uses cached MKDD and Wind Waker compilations with installed GC/1.2.5n and
+GC/1.3.2 compilers, donor release flags, and bounded `-O3,p`/`-O4,p` alternatives.
+It creates no worktree and starts no AI agents. Run-log results summarize unique
+unintegrated functions and bytes by module and compiler recipe; alternatives
+are retained without counting the same target repeatedly. Exact donor bytes,
+unverified relocation candidates and ambiguous identities are distinct.
+
+Discovery does not assign a compiler or register source. Unclassified modules
+remain scan-only until compiler evidence is reviewed; the existing per-module
+import workflow retains its profile, review, byte-check and full-DOL gates.
+
+Open a finished SDK scan in **Run log → SDK scan and import results → Import
+verified matches** to reuse its results. This path performs no new scan and
+starts no adaptation agent. It recovers matching preserved source from prior
+sessions first; otherwise it preprocesses exact donor C with its pinned compiler
+and original headers. Fresh function checks isolate failures, followed by a
+combined-unit check, one independent review and grouped private/canonical DOL
+verification. Sources, baseline hashes, per-function diagnostics and deferred
+cases survive failed or stopped runs. Compiler assignments remain fixed; SDK
+modules without an assigned profile stay deferred. Imports wait for active
+function work before symbol renames regenerate shared assembly.
+
+Private verification can seed its compiler cache from the canonical build when
+source, flags and executable hashes are identical and only the checkout location
+changed. Directives, path/time macros and debug flags disable this reuse. Objects
+are copied and hash-checked; relocation, exact bytes and full-DOL checks still run.
+Agent prompts are supplied through a complete temporary input file, so a slow
+CLI startup cannot leave a large prompt half-written after a polling timeout.
+Cancellation and whole-process-group deadlines continue to apply.
 
 Keep the local donor checkout beside this repository: `vjoe/mkdd`. The dashboard's
 **Import MKDD matches** action appears inside supported `dolphin/` modules on
@@ -192,9 +265,26 @@ That one command runs this pipeline until the lane is exhausted:
 5. The coordinator runs the fast replacement check and, by default, the full
    native DOL diff after the factory run.
 
-An integration failure or Codex infrastructure failure is a hard stop. The
-failed task is marked `blocked`, its artifacts remain available for diagnosis,
-and the factory does not keep retrying the same submission. Different functions
+Temporary provider rate limits, model-capacity errors, server failures and
+recognized transport failures pause all batch agent launches together. Cooldowns
+are 5, 10, 20, then 30 minutes, plus up to 30 seconds of jitter; retries continue
+at the cap until recovery, a stop request or the weekly usage floor. Explicit
+quota exhaustion still stops the batch. Recovery uses the same function attempt,
+workspace and saved evidence, with launches spaced 30 seconds apart. Failed
+connections before any agent item activity do not consume its work allowance;
+invocations that emitted work still count against it. Authentication and unknown
+infrastructure failures remain hard stops. This applies to newly launched batches.
+
+Known candidate integration failures, such as conflicting declarations or a
+byte mismatch, block only that function after its source and manifest backups
+are restored and compared byte-for-byte. Its patch and diagnostic remain saved;
+the batch continues and still requires final full DOL verification. Unknown
+integration errors, infrastructure errors and failed rollbacks halt the batch.
+Exhausted review attempts also quarantine the function rather than stopping
+unrelated work. Summary fields `integration_rejections` and `review_exhaustions`
+record these outcomes separately from fatal `integration_failures`.
+
+Different functions
 in the same source unit can run concurrently. Claims remain atomic per function;
 worktree snapshots and canonical integration share a source lock. Source patches
 retain their exact baseline blobs for three-way merging.
@@ -361,7 +451,7 @@ factory sessions. The initial choices, available in the guest model catalog, are
 
 | Role | Model | Reasoning |
 | --- | --- | --- |
-| `decomp_worker` | `gpt-6.1-sol` | high |
+| `decomp_worker` | `gpt-6.2-astra` | high |
 | `reviewer` | `gpt-6-luna` | high |
 | `blocker_specialist` | `gpt-6.1-sol` | xhigh |
 | `blocker_reviewer` | `gpt-6.1-sol` | high |
@@ -435,9 +525,7 @@ review retry. Ordinary incomplete functions still return to the matching queue.
 
 `run-many` automatically selects ProDG or CodeWarrior from each task's unit profile.
 `--compiler prodg` or `--compiler mwcc` can restrict CLI worker dispatch;
-the default is `auto`. `redhot/snd_seq2` is
-classified as `unclassified` because the project research identifies it as C++;
-it remains visible in the queue but is not claimed by the default worker.
+the default is `auto`. `redhot/snd_seq2` uses the unit-specific ProDG C++ profile.
 
 The task ledger is deliberately coordinator-owned. Workers return patches and
 evidence; they do not edit the canonical checkout, `TODO.md`, or the manifest.
@@ -492,8 +580,11 @@ boundary after 16 completed matching attempts, the coordinator drains agents,
 reviews and integrations, verifies the full DOL and checksum, and releases its
 lock for region preparation. Queued batches give that promotion priority. The
 same factory reacquires the lock, recovers interrupted transactions, refreshes
-inventory and resumes within its original attempt/budget limits. Dedicated
-claims must also finish before the region changes splits. Set
+inventory and resumes within its original attempt/budget limits. Only claims or
+submitted work overlapping the original or proposed region owners must finish
+before region preparation; unrelated private workers may continue.
+Reviewed region preparation queues a blocking coordinator lock request so it
+does not repeatedly miss brief integration windows. Set
 `--region-boundary-size N` to change the interval or `0` to disable handoffs.
 
 New attempt receipts include `timings_seconds`; pipeline summaries distinguish

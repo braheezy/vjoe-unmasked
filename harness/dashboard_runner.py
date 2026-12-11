@@ -22,6 +22,8 @@ def run_directory(root: Path, run_id: str) -> Path:
 
 
 def build_command(root: Path, record: dict) -> list[str]:
+    if record['kind'] == 'factory' and record['options'].get('shared_workers'):
+        return [sys.executable, '-u', '-m', 'harness.batch_session', '--root', str(root), '--run-id', record['id']]
     if record['kind'] == 'donor':
         return [sys.executable, '-u', '-m', 'harness.donor_session', '--root', str(root), '--run-id', record['id']]
     if record['kind'] == 'submission':
@@ -40,6 +42,8 @@ def build_command(root: Path, record: dict) -> list[str]:
         for key in ("remote_workers", "max_blocker_investigations", "blocker_timeout_seconds"):
             if key in options:
                 command.extend(["--" + key.replace("_", "-"), str(options[key])])
+        if options.get("shared_workers"):
+            command.append("--shared-workers")
         if options.get("unit"):
             command.extend(["--unit", options["unit"]])
         if options.get("weekly_remaining_min") is not None:
@@ -153,11 +157,18 @@ def batch_admission(root: Path, record: dict):
 
 
 def execute(root: Path, run_id: str) -> int:
+    # Detached/direct SSH launches must find the same guest tools as vm_rpc.
+    os.environ["PATH"] = str(Path.home() / ".local/bin") + os.pathsep + os.environ.get("PATH", "")
     directory = run_directory(root, run_id)
     path = directory / "run.json"
     record = read_json(path)
-    record.update(pid=os.getpid(), status="queued" if record["kind"] == "factory" else "running")
-    if record["kind"] != "factory":
+    if in_build_vm():
+        record['boot_id'] = Path('/proc/sys/kernel/random/boot_id').read_text().strip()
+    concurrent = record['kind']=='factory' and record['options'].get('shared_workers', False)
+    if concurrent:
+        record['concurrent'] = True
+    record.update(pid=os.getpid(), status="queued" if record["kind"] == "factory" and not concurrent else "running")
+    if (record["kind"] != "factory" or concurrent) and not record.get("resume_summary"):
         record["started_at"] = utc_now()
     atomic_json(path, record)
     cancelled = False
@@ -166,7 +177,7 @@ def execute(root: Path, run_id: str) -> int:
             with ExitStack() as stack:
                 command = build_command(root, record)
                 inherited = ()
-                if record["kind"] == "factory":
+                if record["kind"] == "factory" and not concurrent:
                     log.write(b"Batch queued. Waiting for earlier batches and the active coordinator; no agents started.\n")
                     descriptor = stack.enter_context(batch_admission(root, record))
                     inherited = (descriptor,)
@@ -174,6 +185,8 @@ def execute(root: Path, run_id: str) -> int:
                     record.update(status="running", started_at=utc_now())
                     atomic_json(path, record)
                     log.write(b"Coordinator available. Starting batch.\n")
+                if concurrent:
+                    log.write(b"Batch admitted to shared machine pool. Matching does not wait for another batch; canonical integration remains serialized.\n")
                 result = subprocess.run(command, cwd=root, stdout=log, stderr=subprocess.STDOUT,
                                         pass_fds=inherited)
             code = result.returncode

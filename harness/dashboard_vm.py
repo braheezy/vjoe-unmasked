@@ -27,6 +27,7 @@ class BuildVM:
         self.cached_at = 0.0
         self.operation = None
         self.error = None
+        self.read_slots = threading.BoundedSemaphore(2)
         self.log = self.root / "build/GVJE08/harness/dashboard/vm.log"
 
     def state(self, *, fresh: bool = False) -> dict:
@@ -75,13 +76,28 @@ class BuildVM:
                 f"lima-{self.name}", "cd /work && " + shlex.join(["python3", "-m", module])]
 
     def request(self, action: str, body: dict | None = None) -> dict | list:
+        read_only = action not in {'start', 'stop', 'mutate', 'pool'}
+        # This tiny preflight belongs to explicit start requests. Background
+        # polls must not make a user launch fail before it reaches admission.
+        poll_slot = read_only and action != 'queue-present'
+        if poll_slot and not self.read_slots.acquire(blocking=False):
+            raise RuntimeError('VM status refresh is busy; retry shortly.')
         try:
-            result = subprocess.run(self.ssh_arguments("harness.vm_rpc"),
+            command = self.ssh_arguments("harness.vm_rpc")
+            if read_only:
+                # Killing the local SSH client does not terminate its guest Python
+                # process. Bound reads inside the guest so timed-out polls cannot
+                # accumulate and starve factory work.
+                command[-1] = 'cd /work && timeout --kill-after=5s 35s nice -n 10 python3 -m harness.vm_rpc'
+            result = subprocess.run(command,
                                     input=json.dumps({"action": action, "body": body or {}}),
-                                    capture_output=True, text=True, timeout=20, cwd=self.root)
+                                    capture_output=True, text=True, timeout=45, cwd=self.root)
             return self._response(result)
         except (OSError, subprocess.SubprocessError) as error:
             raise RuntimeError(f"Could not contact the VM: {error}") from error
+        finally:
+            if poll_slot:
+                self.read_slots.release()
 
     @staticmethod
     def _response(result: subprocess.CompletedProcess):

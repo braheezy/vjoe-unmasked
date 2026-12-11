@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const source = readFileSync(new URL('./layout.js', import.meta.url), 'utf8');
-const {treemap, filterFunctions, formatBytes} = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
+const {treemap, filterFunctions, filterUnits, formatBytes} = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
 
 const items = [{id:'a',value:60}, {id:'b',value:30}, {id:'c',value:10}, {id:'empty',value:0}];
 const rects = treemap(items, 0, 0, 100, 60);
@@ -24,3 +24,12 @@ assert.equal(filterFunctions(functions, {status:'blocked'}).length, 0);
 assert.equal(filterFunctions(functions, {inventory:false})[0].name, 'fn_b');
 assert.equal(formatBytes(512), '512 B');
 console.log('Treemap area, bounds, non-overlap, filtering, and byte formatting passed.');
+
+// Retained assembly is handled, not blocked or deeper work, and can be found
+// even with the default inventory-only checkbox enabled.
+{
+ const asm = {name:'asm_entry',unit:'runtime/test',address:0x80000000,size:4,status:'retained_asm',in_inventory:false,needs_deeper_work:false};
+ assert.equal(filterFunctions([asm], {status:'retained_asm',inventory:true}).length,1);
+ assert.equal(filterFunctions([asm], {status:'blocked',inventory:false}).length,0);
+ assert.equal(filterUnits([{name:'runtime/test',retained_asm_functions:1}], {status:'retained_asm'}).length,1);
+}

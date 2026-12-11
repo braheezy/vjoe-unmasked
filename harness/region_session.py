@@ -42,6 +42,14 @@ def archive_report(root,workspace,directory,slug):
     return None
 
 
+def overlapping_work(queue,bounds,plan):
+    """Private workers outside the edited owners do not block admission."""
+    owners=sorted({bounds['unit']} | {s['unit'] for s in plan['segments']})
+    return queue.connection.execute(
+        "SELECT 1 FROM tasks WHERE status IN ('claimed','submitted') AND unit IN ("+
+        ','.join('?' for _ in owners)+") LIMIT 1", owners).fetchone() is not None
+
+
 def execute(root,record):
     options,run_id=record['options'],record['id']
     directory=root/'build/GVJE08/harness/dashboard/runs'/run_id
@@ -165,17 +173,22 @@ def execute(root,record):
             return 0
         if stopped():
             return 0
+        if not any(segment['factory_ready'] for segment in plan['segments']):
+            summary.update(final_check='research only',
+                           reason='Research complete; no factory-ready segments proposed')
+            return 0
         stage('waiting to prepare factory units')
         atomic_json(directory/'region-ready.json', dict(pid=os.getpid(), ready_at=utc_now()))
         while not stop.exists():
             try:
-                with coordinator_lock(root),source_lock(root):
+                with coordinator_lock(root,wait=True),source_lock(root):
+                    if stop.exists():break
                     q=Queue(default_db(root))
                     try:
-                        # Dedicated agents can match without the batch coordinator.
-                        # Wait for their claims too before regenerating split objects.
+                        # Workers use private snapshots. Only overlapping owners
+                        # can conflict with this region/scaffold transaction.
                         q.recover_dead_owners(reason='Recovered interrupted worker before region preparation',root=root)
-                        claimed=q.connection.execute("SELECT 1 FROM tasks WHERE status='claimed' LIMIT 1").fetchone()
+                        claimed=overlapping_work(q,bounds,plan)
                     finally:
                         q.close()
                     if not claimed:

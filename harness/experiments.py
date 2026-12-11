@@ -143,6 +143,17 @@ def best_candidate(root: Path, row: Any) -> tuple[Path, dict] | None:
     except (OSError, ValueError):
         return None
     choices = []
+    # Every experiment repeats the same oracle/tool input hashes. On the host
+    # mount, rereading those inputs for hundreds of receipts makes a saved-match
+    # lookup take minutes. Cache within this lookup only; future calls must
+    # still detect changed canonical inputs.
+    input_digests = {}
+
+    def current_digest(relative):
+        if relative not in input_digests:
+            path = root / relative
+            input_digests[relative] = digest(path.read_bytes()) if path.is_file() else None
+        return input_digests[relative]
     for path in artifacts(root, unit, function).glob("attempt-*.checkpoint/scratch/**/experiments/*/result.json"):
         record = read_json(path)
         if (record.get("unit") != unit or record.get("function") != function
@@ -152,8 +163,7 @@ def best_candidate(root: Path, row: Any) -> tuple[Path, dict] | None:
                 or record.get("status") not in {"match", "diff"}):
             continue
         try:
-            if any(not (root / relative).is_file() or digest((root / relative).read_bytes()) != sha
-                   for relative, sha in record["inputs"].items()):
+            if any(current_digest(relative) != sha for relative, sha in record["inputs"].items()):
                 continue
             directory = path.parent
             if (directory / "expected.bin").read_bytes() != target:
@@ -176,9 +186,22 @@ def restore_checkpoint(root: Path, row: Any, workspace: Path) -> dict:
     unit, function = row["unit"], row["function"]
     history = attempt_history(root, unit, function, before=row["attempts"])
     restored = []
+    checkpoints = []
+    # A coordinator may preserve a corrected candidate/notes without spending
+    # another matching attempt. Prefer that checkpoint, fenced to this task's
+    # archive, rather than silently restoring older notes from attempt history.
+    saved = row["checkpoint_path"] if "checkpoint_path" in row.keys() else None
+    if saved:
+        checkpoint = Path(saved)
+        if not checkpoint.is_absolute():
+            checkpoint = root / checkpoint
+        if (not checkpoint.is_symlink() and checkpoint.is_dir()
+                and checkpoint.resolve().parent == artifacts(root, unit, function).resolve()):
+            checkpoints.append(checkpoint)
+    checkpoints.extend(artifacts(root, unit, function) / f"attempt-{attempt['attempt']}.checkpoint"
+                       for attempt in reversed(history))
     # Restore latest notes and last edited candidate even if compilation never finished.
-    for attempt in reversed(history):
-        checkpoint = artifacts(root, unit, function) / f"attempt-{attempt['attempt']}.checkpoint"
+    for checkpoint in checkpoints:
         source = scratch_files(unit, function)[0]
         if not (checkpoint / source).is_file():
             continue

@@ -51,6 +51,23 @@ before spending the remaining budget on genuinely hard code generation.
    one specific next experiment, and stable dependency keys. A known hard case
    is an acceptable outcome; do not spend the whole pass repeating old guesses.
 
+## Dolphin GX donor experiments
+
+For dolphin/gx, inspect the preserved source before redoing an assembly lift.
+When present, /work/scratch/gx-donor-pass/leads.json ranks Wind Waker source
+hypotheses by instruction sequence with different lengths allowed. Read donor C
+under /work/scratch/tww-sdk-comparison/upstream/src. Confirm identity using
+GX register selectors, FIFO writes, callers and sizes. Short opcode sequences
+frequently collide across unrelated libraries. A high score is only a lead.
+For GXInit, first restore the static gxData/FifoObj candidate from the fourth
+checkpoint and recheck it. The relocation checker now supports its verified BSS
+layout. Prioritize an independently extractable promoted source and compatible
+declarations. For fn_801EAE6C compare GXSetCopyClear in GXFrameBuf.c, align each
+operand and trace its register to its source expression. Compare alternative
+GX_WRITE macro expansions using the project's headers and neighboring verified
+setters. For targets outside recognizable GX code, check other library families
+using constants and call-graph neighbors before assuming a GX API identity.
+
 ## Boundaries
 
 Only edit assigned function source, necessary declarations in its unit C file,

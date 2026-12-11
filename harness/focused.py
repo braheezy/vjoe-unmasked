@@ -11,6 +11,7 @@ import time
 from harness.decompctl import (Queue, default_db, default_owner, coordinator_lock,
                               run_worker, run_review, integrate, utc_now)
 from harness.source_lock import source_lock
+from harness.workspace_cache import WorkspaceCache
 from tools.decomp_progress import atomic_json
 
 
@@ -20,12 +21,12 @@ def reserve(root, run_id, unit, function=None):
     try:
         q.connection.execute('BEGIN IMMEDIATE')
         rows = q.connection.execute("""SELECT function FROM tasks WHERE unit=?
-            AND (status='blocked' OR (status='ready' AND EXISTS (
+            AND (status='blocked' OR (status='ready' AND (? IS NOT NULL OR EXISTS (
                 SELECT 1 FROM task_blockers t JOIN blockers b ON b.key=t.blocker_key
-                WHERE t.unit=tasks.unit AND t.function=tasks.function AND b.status='open')))
+                WHERE t.unit=tasks.unit AND t.function=tasks.function AND b.status='open'))))
             AND compiler IN ('prodg', 'mwcc') AND focused_run_id IS NULL
             AND (? IS NULL OR function=?) ORDER BY size, function""",
-            (unit, function, function)).fetchall()
+            (unit, function, function, function)).fetchall()
         if not rows:
             raise ValueError('Choose blocked supported C functions without an active dedicated attempt')
         for row in rows:
@@ -125,6 +126,7 @@ def execute(root, record):
     publish(root, run_id, seed)
     count = 0
     summary = dict(dispatched=0, integrated_this_run=0, final_check='blocked', failure=None)
+    workspace_cache=WorkspaceCache(root)
 
     def stage(name):
         atomic_json(directory/'pipeline.json', {'stage':name, 'attempt':count,
@@ -145,6 +147,7 @@ def execute(root, record):
                 codex='codex', model=None, sandbox='danger-full-access', approval='never',
                 agent_timeout_seconds=options['agent_timeout_seconds'], stop_file=stop,
                 _source_lock=source_lock(root), _retain_workspace=True, _agent_role='decomp_focus',
+                _workspace_cache=workspace_cache, _check_storage=True,
                 _allow_blocked_dependencies=True)
             stage('matching')
             code = run_worker(args, root, private)
@@ -167,15 +170,14 @@ def execute(root, record):
                 raise RuntimeError('Review could not complete; matched patch is preserved')
             if review_code != 0:
                 from harness.decompctl import remove_worker_workspace
-                with source_lock(root):
-                    remove_worker_workspace(root, Path(row['worktree_path']))
+                remove_worker_workspace(root, Path(row['worktree_path']))
                 continue
             stage('waiting for integration')
             # Matching runs beside a batch; canonical integration waits until the
             # existing coordinator releases the project. No model is running here.
             while not stop.exists():
                 try:
-                    with coordinator_lock(root):
+                    with coordinator_lock(root), source_lock(root):
                         stage('integrating')
                         src = root / 'src' / (unit+'.c')
                         manifest = root / 'config/GVJE08/functions.json'
@@ -215,9 +217,9 @@ def execute(root, record):
         publish(root,run_id,row,final=True)
         if row['status']=='integrated' and row['worktree_path'] and Path(row['worktree_path']).exists():
             from harness.decompctl import remove_worker_workspace
-            with source_lock(root):
-                remove_worker_workspace(root,Path(row['worktree_path']))
+            remove_worker_workspace(root,Path(row['worktree_path']))
         private.close()
+        workspace_cache.close()
         stage('finished')
         print(json.dumps(summary,indent=2),flush=True)
 

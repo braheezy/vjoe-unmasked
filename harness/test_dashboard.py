@@ -32,6 +32,7 @@ class DashboardFixture:
         (config / 'splits.txt').write_text('Sections:\n\t.text type:code\nredhot/movie:\n\t.text start:0x80000000 end:0x80000020\nunknown/code:\n\t.text start:0x80000020 end:0x80000060\nredhot/snd_seq2:\n\t.text start:0x80000060 end:0x80000080\n')
         (config / 'symbols.txt').write_text('fn_done = .text:0x80000000; // type:function size:0x4\nfn_ready = .text:0x80000004; // type:function size:0x8\nfn_blocked = .text:0x8000000C; // type:function size:0x14\nfn_unknown = .text:0x80000020; // type:function size:0x40\nfn_cpp = .text:0x80000060; // type:function size:0x20\n')
         (config / 'functions.json').write_text(json.dumps({'redhot/movie': {'functions': {'fn_done': {'source':'src/redhot/movie.c','compiler':'prodg','version':'3.9.3'}}}}))
+        (config / 'compiler.json').write_text(json.dumps(dict(compiler='prodg',version='3.9.3',flags=['-c','-O3'],profiles={},units={})))
         for unit, names in [('redhot/movie', ['fn_done', 'fn_ready', 'fn_blocked']), ('redhot/snd_seq2', ['fn_cpp'])]:
             directory = self.root / 'asm/nonmatchings' / unit
             directory.mkdir(parents=True)
@@ -58,8 +59,8 @@ class DashboardTests(DashboardFixture, unittest.TestCase):
         self.assertEqual(state['totals']['source_percent'], 3.125)
         self.assertEqual(state['totals']['registered_functions'], 1)
         self.assertEqual(state['totals']['inventory_functions'], 4)
-        self.assertEqual(state['totals']['ready'], 1)
-        self.assertEqual(next(f for f in state['functions'] if f['name'] == 'fn_cpp')['compiler'], 'unclassified')
+        self.assertEqual(state['totals']['ready'], 2)
+        self.assertEqual(next(f for f in state['functions'] if f['name'] == 'fn_cpp')['compiler'], 'prodg')
         self.assertEqual(next(f for f in state['functions'] if f['name'] == 'fn_unknown')['status'], 'unscaffolded')
 
     def test_viewing_does_not_migrate_legacy_queue(self):
@@ -97,16 +98,17 @@ class DashboardTests(DashboardFixture, unittest.TestCase):
         self.assertIn('void fn_done', detail['source'])
 
     def test_start_requires_bounded_inputs_and_supported_unit(self):
-        for body in ({'max_tasks':0}, {'workers':True}, {'workers':5}, {'kind':'shell'}, {'unit':'redhot/snd_seq2'}, {'unit':'--skip-review'}, {'agent_timeout_seconds':0}):
+        for body in ({'max_tasks':0}, {'workers':True}, {'workers':5}, {'kind':'shell'}, {'unit':'missing/unit'}, {'unit':'--skip-review'}, {'agent_timeout_seconds':0}):
             with self.subTest(body=body), self.assertRaises(ValueError):
                 self.app.start(body)
 
-    def test_start_is_serialized_and_command_preserves_checks(self):
+    def test_batches_can_queue_and_commands_preserve_checks(self):
         child = MagicMock(pid=os.getpid())
         with patch('harness.dashboard.subprocess.Popen', return_value=child) as spawn:
             record = self.app.start({'unit':'redhot/movie','max_tasks':4})
-            with self.assertRaises(Conflict):
-                self.app.start({})
+            queued = self.app.start({})
+            self.assertEqual(queued['status'],'queued')
+            self.assertEqual(spawn.call_count,2)
         command = build_command(self.root, record)
         self.assertNotIn('--skip-review', command)
         self.assertNotIn('--skip-byte-check', command)
@@ -116,7 +118,7 @@ class DashboardTests(DashboardFixture, unittest.TestCase):
         self.assertTrue(spawn.call_args.kwargs['start_new_session'])
         self.assertNotIn('shell', spawn.call_args.kwargs)
         stopped = self.app.stop({'id':record['id']})
-        self.assertIn('verification', stopped['message'])
+        self.assertIn('Cancellation', stopped['message'])
         self.assertTrue((run_directory(self.root, record['id']) / 'stop').exists())
 
     def test_blocked_release_preserves_other_task_state(self):
@@ -159,14 +161,26 @@ class DashboardTests(DashboardFixture, unittest.TestCase):
                                   agent_timeout_seconds=60, skip_review=False, skip_byte_check=False,
                                   skip_final_check=False, codex='codex', model=None, owner=None,
                                   sandbox='danger-full-access', approval='never', stop_file=stop)
-        with patch('harness.decompctl.review_submissions', return_value=(0,0)) as review, \
-             patch('harness.decompctl.integrate_submissions', side_effect=[(1,0,0), (0,0,0)]) as integrate, \
-             patch('harness.decompctl.subprocess.run', return_value=argparse.Namespace(returncode=0)) as verify, \
-             patch('harness.decompctl.run_many') as worker, contextlib.redirect_stdout(io.StringIO()) as output:
-            self.assertEqual(run_factory(args, self.root, default_db(self.root)), 0)
+        q=Queue(default_db(self.root))
+        q.update_result(unit='redhot/movie',function='fn_ready',status='submitted',artifact_path=Path('saved.patch'))
+        q.close()
+        def approve(review_args,root,queue):
+            queue.update_review(unit='redhot/movie',function='fn_ready',status='approved',review_path=Path('review.json'))
+            return 0
+        def merged(*args,**kwargs):
+            q=Queue(default_db(self.root))
+            q.update_result(unit='redhot/movie',function='fn_ready',status='integrated')
+            q.close()
+            return (1,0,0)
+        with patch('harness.decompctl.run_review',side_effect=approve) as review, \
+             patch('harness.decompctl.integrate_submissions',side_effect=merged) as integrate, \
+             patch('harness.decompctl.integration_command',return_value=argparse.Namespace(returncode=0)) as verify, \
+             patch('harness.decompctl.run_worker') as worker,contextlib.redirect_stdout(io.StringIO()) as output:
+            code=run_factory(args,self.root,default_db(self.root))
+        self.assertEqual(code,0,output.getvalue())
         worker.assert_not_called()
-        self.assertGreater(review.call_count, 0)
-        self.assertGreater(integrate.call_count, 0)
+        self.assertGreater(review.call_count,0)
+        self.assertGreater(integrate.call_count,0)
         self.assertTrue(final_summary(output.getvalue())['stopped'])
         self.assertEqual(final_summary(output.getvalue())['final_check'], 'passed')
         self.assertTrue(any(call.args[0] == [sys.executable, 'tools/build.py', 'build'] for call in verify.call_args_list))

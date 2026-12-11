@@ -21,14 +21,18 @@ def main() -> None:
         request = json.loads(sys.stdin.read(2_500_001))
         action, body = request["action"], request.get("body", {})
         app = Dashboard(root)
+        app.defer_recovery = action in {"snapshot", "runs", "active"}
         actions = {
             "snapshot": app.snapshot, "runs": app.runs,
             "analytics": app.analytics,
+            "health": app.health,
+            "usage": app.usage,
             "active": lambda: {"active": app.active()},
             "queue-present": lambda: {"exists": default_db(root).exists()},
             "task": lambda: task_detail(root, body["unit"], body["function"]),
             "blocker": lambda: blocker_detail(root, body["key"]),
             "run": lambda: app.get_run(body["id"]),
+            "pool": lambda: app.configure_pool(body),
             "start": lambda: app.start(body), "stop": lambda: app.stop(body),
             "mutate": lambda: app.mutate_queue(body["action"], body["body"]),
         }
@@ -38,7 +42,7 @@ def main() -> None:
         directory.mkdir(parents=True, exist_ok=True)
         with (directory / "rpc.lock").open("a+") as lock:
             # Serialize starts/queue edits across independent SSH processes.
-            if action in {"start", "stop", "mutate"}:
+            if action in {"start", "stop", "mutate", "pool"}:
                 fcntl.flock(lock, fcntl.LOCK_EX)
             value = actions[action]()
         response = {"ok": True, "value": value}

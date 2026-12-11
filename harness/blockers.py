@@ -163,8 +163,62 @@ def allowed_path(path, units):
             or path in {Path("src") / f"{unit}.c" for unit in units})
 
 
+def refresh_private_tool_log(workspace):
+    """Reconcile copied tool mtimes with Ninja's copied installation records."""
+    log = workspace / "build/.ninja_log"
+    outputs = [name for name in ("native-tools/dtk", "native-tools/wibo", "tools/compilers")
+               if (workspace / "build" / name).exists()]
+    if not outputs or not log.is_file():
+        return
+    # Touching installed outputs alone is insufficient: Ninja compares download
+    # inputs with the *recorded* output mtime in .ninja_log. Snapshot creation
+    # gives download_tool.py a newer mtime than the installation's old record.
+    # Restat updates those timestamps without changing commands, tags, or tools.
+    # Ninja runs this tool before loading its manifest, so -f cannot select the
+    # builddir's log. Give it an isolated log and a build symlink for stat paths.
+    with tempfile.TemporaryDirectory(prefix="tool-restat-", dir=workspace / "build") as temporary:
+        temporary = Path(temporary)
+        (temporary / "build").symlink_to((workspace / "build").resolve(), target_is_directory=True)
+        copied_log = temporary / ".ninja_log"
+        shutil.copy2(log, copied_log)
+        subprocess.run(["ninja", "-t", "restat", *["build/" + name for name in outputs]],
+                       cwd=temporary, check=True)
+        copied_log.replace(log)
+
+
+def copy_private_build_inputs(root, workspace):
+    """Copy original split inputs, never other sessions or generated C objects."""
+    source = root / "build/GVJE08"
+    destination = workspace / "build/GVJE08"
+    if not source.is_dir():
+        return
+    destination.mkdir(parents=True, exist_ok=True)
+    for path in source.iterdir():
+        if path.is_file() and not path.is_symlink():
+            shutil.copy2(path, destination / path.name)
+    for name in ("asm", "include", "dep"):
+        if (source / name).is_dir():
+            shutil.copytree(source / name, destination / name)
+    config = source / "config.json"
+    if config.is_file():
+        for unit in json.loads(config.read_text()).get("units", []):
+            if not unit.get("object"):
+                continue
+            path = Path(unit["object"])
+            relative = path.relative_to("build/GVJE08")
+            if ".." in relative.parts or not (root / path).resolve().is_relative_to(source.resolve()):
+                raise ValueError(f"Split object escapes build inputs: {path}")
+            target = destination / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(root / path, target)
+
+
 def private_workspace(root, workspace):
     from harness.decompctl import create_worker_workspace
+    from harness.storage_health import storage_health
+    storage = storage_health(root / "build")
+    if not storage['ok']:
+        raise RuntimeError('Insufficient storage for private build snapshot: '+storage['reason'])
     create_worker_workspace(root, {"worktree_path": str(workspace)})
     # create_worker_workspace shares generated inputs for ordinary matching.
     # A tooling specialist can run configure/relink: give it private build outputs.
@@ -183,10 +237,11 @@ def private_workspace(root, workspace):
         target = workspace / "build" / output
         if target.exists():
             target.touch()
-    source = root / "build/GVJE08"
-    if source.exists():
-        shutil.copytree(source, workspace / "build/GVJE08",
-                        ignore=shutil.ignore_patterns("harness", "objdiff", "compiler-cache"))
+    copy_private_build_inputs(root, workspace)
+    # Reuse identical pinned compilation inputs when only the checkout path
+    # changed. The compiler helper refuses path/time-sensitive C and debug flags.
+    atomic_json(workspace/'build/compiler-cache-source.json', dict(root=str(root.resolve())))
+    refresh_private_tool_log(workspace)
     return workspace
 
 

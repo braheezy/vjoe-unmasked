@@ -22,6 +22,46 @@ from tools import compiler_config
 
 
 class PerformanceTests(unittest.TestCase):
+    def test_source_index_preserves_prefix_order_and_invalidates_edits(self):
+        from tools.relink import extract_c_function, _source_index
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/'source.c'
+            p.write_text('extern int before;\nint first(void) {\n return before;\n}\n'
+                'typedef struct { int x; } Later;\nextern int after;\n'
+                'int second(void) {\n return after;\n}\n')
+            _source_index.cache_clear()
+            self.assertEqual(extract_c_function(p,'first'),
+                'extern int before;\n\nint first(void) {\n return before;\n}\n')
+            second=extract_c_function(p,'second')
+            self.assertIn('typedef struct { int x; } Later;\nextern int after;',second)
+            self.assertEqual(_source_index.cache_info().misses,1)
+            stamp=p.stat()
+            p.write_text(p.read_text().replace('return after;','return before;'))
+            os.utime(p,ns=(stamp.st_atime_ns,stamp.st_mtime_ns))
+            self.assertIn('return before;',extract_c_function(p,'second'))
+            self.assertEqual(_source_index.cache_info().misses,2)
+
+    def test_function_context_keeps_private_storage_with_its_owner(self):
+        from tools.relink import extract_c_function
+        source = """typedef int Word;
+#pragma push /* first context */
+static Word pool[2];
+#define FIRST_SLOT pool[0]
+int first(void) {
+    return FIRST_SLOT;
+}
+#pragma pop
+int second(void) {
+    return 0;
+}
+"""
+        first = extract_c_function(Path("example.c"), "first", source_text=source)
+        second = extract_c_function(Path("example.c"), "second", source_text=source)
+        self.assertIn("static Word pool[2];", first)
+        self.assertIn("#define FIRST_SLOT pool[0]", first)
+        self.assertNotIn("pool", second)
+        self.assertNotIn("#pragma push", second)
+
     def test_declaration_edits_recheck_existing_replacements(self):
         from harness.decompctl import integration_byte_arguments
         before=b'extern int helper(int x);\nINCLUDE_ASM(fn)\n{\n}\n'
@@ -88,7 +128,10 @@ class PerformanceTests(unittest.TestCase):
                 first['flags'].append('-bad')
                 self.assertNotIn('-bad', compiler_config.compiler_settings('game/a')['flags'])
                 config['flags'] = ['-c', '-O2']
+                stamp=path.stat()
                 path.write_text(json.dumps(config))
+                # Shared VM temp directories may report whole-second mtimes.
+                os.utime(path,ns=(stamp.st_atime_ns,stamp.st_mtime_ns+1_000_000_000))
                 self.assertEqual(compiler_config.compiler_settings('game/a')['flags'], ['-c', '-O2'])
 
     def test_cached_worktrees_preserve_dirty_inputs_and_independent_baselines(self):
@@ -114,7 +157,7 @@ class PerformanceTests(unittest.TestCase):
             workspaces = []
             try:
                 cache.prepare()
-                first = cache.create({'worktree_path':str(root/'build/first')})
+                first = cache.create({'unit':'unit', 'worktree_path':str(root/'build/first')})
                 workspaces.append(first)
                 self.assertEqual((first/'src/unit.c').read_text(), 'unstaged\n')
                 self.assertFalse((first/'deleted').exists())
@@ -123,7 +166,7 @@ class PerformanceTests(unittest.TestCase):
                 (root/'src/unit.c').write_text('integrated\n')
                 cache.refresh(['src/unit.c'])
                 self.assertEqual((cache.tree/'src/unit.c').read_text(), 'unstaged\n')
-                second = cache.create({'worktree_path':str(root/'build/second')})
+                second = cache.create({'unit':'unit', 'worktree_path':str(root/'build/second')})
                 workspaces.append(second)
                 self.assertEqual((second/'src/unit.c').read_text(), 'integrated\n')
                 self.assertEqual((first/'src/unit.c').read_text(), 'worker edit\n')
@@ -131,7 +174,7 @@ class PerformanceTests(unittest.TestCase):
                 cache.invalidate()
                 old_generation = cache.tree
                 # A checkout already admitted remains usable during invalidation.
-                third = cache.create({'worktree_path':str(root/'build/third')})
+                third = cache.create({'unit':'unit', 'worktree_path':str(root/'build/third')})
                 workspaces.append(third)
                 cache.prepare()
                 self.assertNotEqual(old_generation, cache.tree)

@@ -263,3 +263,18 @@ pinned ProDG 3.5, 3.7, and 3.9.3 compilers inside the guest.
 - main.dol SHA1: `d146bb1d3ee33a3350a5c22117f64b65cd19296d`
 - Main DOL offset: `0x0001ec00`
 - FST offset: `0x00275a00`
+
+### SDK functions in ordinary batches
+
+Select a prepared `dolphin/` module on the map and choose **Decompile SDK
+functions**, or include it in **All supported units**. These functions use the
+same worker/review/integration pipeline as game C, with their assigned CodeWarrior
+profile. **Reuse donor source** is an optional shortcut, not a prerequisite.
+Workers receive saved donor references when available and otherwise reconstruct
+from assembly normally. Hardware/paired-single routines and unclassified compiler
+units stay outside this C lane.
+
+To prepare newly supported SDK functions in the VM, preview with
+`python3 -m harness.sdk_factory`; apply with `--apply`, optionally providing
+`--scan-run <completed-discovery-id>` to attach verified donor references. This is
+idempotent and preserves existing source, replacements and attempt history.

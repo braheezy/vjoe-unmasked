@@ -37,7 +37,11 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
                                    stop_file=stop_file, budget=budget)
     status_path = (Path(stop_file).parent if stop_file else
                    root / "build/GVJE08/harness") / "pipeline.json"
-    remote_limit = getattr(args, 'remote_workers', 0)
+    remote_limit = getattr(args, 'remote_workers', -1)
+    shared_workers = getattr(args, 'shared_workers', False)
+    from harness.worker_pool import capacity as machine_capacity, MAX_MATCHING
+    local_limit, effective_remote = machine_capacity(root, local_default=args.workers,
+                                                     remote_limit=remote_limit, shared=shared_workers)
     # The coordinator lock is already held. Fence unfinished transport jobs from
     # a previous coordinator before its recovered tasks can be dispatched again.
     from harness.runner_broker import home, Store
@@ -48,10 +52,10 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
                 remote_store.db.execute("UPDATE jobs SET state='cancelled',message='Coordinator restarted; prior reservation revoked' WHERE kind='match' AND state IN ('queued','leased')")
         finally:
             remote_store.close()
-    worker_limit = args.workers + remote_limit
+    worker_limit = local_limit + effective_remote
     reviewer_limit = max(1, args.workers // 2)
     pending_limit = max(2, worker_limit * 2)
-    worker_pool = ThreadPoolExecutor(max_workers=worker_limit)
+    worker_pool = ThreadPoolExecutor(max_workers=MAX_MATCHING)
     reviewer_pool = ThreadPoolExecutor(max_workers=reviewer_limit)
     integration_pool = ThreadPoolExecutor(max_workers=1)
     specialist_pool = ThreadPoolExecutor(max_workers=1)
@@ -74,8 +78,12 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
                     rounds=0, interrupted=False, stopped=False, stop_reason=None,
                     halted_reason=None)
     progress.update(blocker_investigations=0, blockers_resolved=0, blocker_fixes_rejected=0)
-    metrics = dict(worker_limit=worker_limit, local_worker_limit=args.workers,
-                   remote_worker_limit=remote_limit, reviewer_limit=reviewer_limit,
+    progress["integration_rejections"] = []
+    args._integration_rejections = progress["integration_rejections"]
+    progress["review_exhaustions"] = []
+    args._review_exhaustions = progress["review_exhaustions"]
+    metrics = dict(worker_limit=worker_limit, local_worker_limit=local_limit,
+                   remote_worker_limit=effective_remote, reviewer_limit=reviewer_limit,
                    pending_limit=pending_limit, peak_matching=0,
                    worker_seconds=0.0, review_seconds=0.0, integration_seconds=0.0)
     last_status = None
@@ -248,6 +256,7 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
                      rate_limit=rate_limit.snapshot(),
                      blocker_investigations=progress["blocker_investigations"],
                      blockers_resolved=progress["blockers_resolved"],
+                     integration_rejections=len(progress["integration_rejections"]),
                      pending=submitted, dispatched=progress["dispatched"],
                      integrated=progress["integrated_this_run"], **metrics)
         state["timings_seconds"] = timings.snapshot()
@@ -263,6 +272,13 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
                 if future.done():
                     record_cleanup(future)
                     cleanups.remove(future)
+            # Machine capacity is live; limits constrain new admissions only.
+            local_limit, effective_remote = machine_capacity(root, local_default=args.workers,
+                remote_limit=remote_limit, shared=shared_workers)
+            worker_limit = local_limit + effective_remote
+            pending_limit = max(2, worker_limit * 2)
+            metrics.update(worker_limit=worker_limit, local_worker_limit=local_limit,
+                           remote_worker_limit=effective_remote, pending_limit=pending_limit)
             stop = stop_requested()
             terminal = rate_limit.snapshot()["terminal"]
             if terminal and not halt_event.is_set():
@@ -325,13 +341,10 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
                              if args.max_tasks else worker_limit)
                 local_active = sum(not getattr(w, '_remote', False) for w in workers.values())
                 remote_active = len(workers) - local_active
-                remote_free = 0
-                if remote_limit:
-                    from harness.runner_broker import describe
-                    available = sum(max(0, r['capacity']-r['active']) for r in describe(root)['runners']
-                                    if r['online'] and r['kind']=='match')
-                    remote_free = min(remote_limit-remote_active, available)
-                slots = [False] * (args.workers-local_active) + [True] * max(0, remote_free)
+                # Count reserved/preparing jobs as occupied too; leases may not
+                # exist yet while their source snapshots are being packaged.
+                remote_free = max(0, effective_remote - remote_active)
+                slots = [False] * max(0, local_limit-local_active) + [True] * remote_free
                 capacity = min(len(slots), ready, allowance)
                 if len(rows) >= pending_limit:
                     capacity = 0
@@ -454,5 +467,6 @@ def run_pipeline(args, root: Path, db_path: Path) -> dict:
                              "integrating": 0, "pending": pending,
                              "dispatched": progress["dispatched"],
                              "integrated": progress["integrated_this_run"],
+                             "integration_rejections": len(progress["integration_rejections"]),
                              "updated_at": utc_now()})
     return progress

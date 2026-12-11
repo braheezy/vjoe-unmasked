@@ -140,6 +140,8 @@ def coordinator_busy(root: Path) -> bool:
 
 
 def project_snapshot(root: Path, *, ledger_view: tuple | None = None) -> dict:
+    from harness.retained_assembly import load, valid_record
+    retained_registry = load(root)
     ranges = code_ranges(root)
     ledger, blockers, links = read_ledger(root) if ledger_view is None else ledger_view
     replacements = {(entry.unit, entry.name): entry for entry in
@@ -157,7 +159,7 @@ def project_snapshot(root: Path, *, ledger_view: tuple | None = None) -> dict:
         unit = item["unit"]
         entry = units.setdefault(unit, {"name": unit, "code_bytes": 0, "registered_bytes": 0,
                                        "functions": 0, "registered_functions": 0, "inventory_functions": 0,
-                                       "ready": 0, "blocked": 0, "active": 0, "needs_deeper_work": 0})
+                                       "ready": 0, "blocked": 0, "active": 0, "needs_deeper_work": 0, "retained_asm_functions": 0, "retained_asm_bytes": 0})
         entry["code_bytes"] += item["end"] - item["start"]
     functions = []
     # Compiler profiles belong to units. Resolve once per unit in this snapshot
@@ -191,6 +193,11 @@ def project_snapshot(root: Path, *, ledger_view: tuple | None = None) -> dict:
         status = "integrated" if replacement else task.get("status", "ready" if in_inventory else "unscaffolded")
         if not replacement and status == "integrated":
             status = "ready" if in_inventory else "unscaffolded"
+        retained = valid_record(root, unit, name, retained_registry) if not replacement else None
+        if retained:
+            status = 'retained_asm'
+        elif status == 'retained_asm':
+            status = 'blocked'
         task_dependencies = dependencies.get(key, [])
         if status == "ready" and in_inventory and compiler not in SUPPORTED_COMPILERS:
             status = "unclassified"
@@ -208,32 +215,45 @@ def project_snapshot(root: Path, *, ledger_view: tuple | None = None) -> dict:
                  "best_mismatched_bytes": task.get("best_mismatched_bytes"),
                  "dependencies": task_dependencies,
                  "open_dependencies": [key for key in task_dependencies if key in open_keys],
-                 "registered": bool(replacement)}
+                 "registered": bool(replacement), "retained_assembly": retained}
         entry.update(attention.get(key, {"needs_deeper_work": False, "normal_attempts": 0,
                                          "dedicated_attempts": 0, "dedicated_infrastructure_failures": 0}))
+        if retained:
+            entry.update(needs_deeper_work=False, failure_kind=None, last_failure=None, next_experiment=None, open_dependencies=[])
         functions.append(entry)
         summary = units[unit]
         summary["functions"] += 1
         summary["inventory_functions"] += int(in_inventory)
+        summary["retained_asm_functions"] += int(bool(retained))
+        summary["retained_asm_bytes"] += min(size, span["end"] - address) if retained else 0
         summary["registered_functions"] += int(bool(replacement))
         summary["registered_bytes"] += min(size, span["end"] - address) if replacement else 0
         summary["ready"] += int(dispatchable)
         summary["blocked"] += int(status == "blocked")
         summary["needs_deeper_work"] += int(entry["needs_deeper_work"])
         summary["active"] += int(status in {"claimed", "submitted"})
+    retained_keys = {(f["unit"], f["name"]) for f in functions if f["status"] == "retained_asm"}
     for blocker in blockers:
         blocker["functions"] = [{"unit": link["unit"], "name": link["function"]}
-                                for link in links if link["blocker_key"] == blocker["key"]]
+                                for link in links if link["blocker_key"] == blocker["key"] and (link["unit"], link["function"]) not in retained_keys]
+    blockers = [b for b in blockers if b["functions"] or not any(l["blocker_key"] == b["key"] for l in links)]
     blockers.sort(key=lambda b: (b["status"] != "open", -len(b["functions"]), b["key"]))
     code_bytes = sum(unit["code_bytes"] for unit in units.values())
     registered = sum(unit["registered_bytes"] for unit in units.values())
-    totals = {"code_bytes": code_bytes, "registered_bytes": registered,
+    retained_bytes = sum(u["retained_asm_bytes"] for u in units.values())
+    totals = {"retained_asm_functions": sum(u["retained_asm_functions"] for u in units.values()), "retained_asm_bytes": retained_bytes, "handled_percent": (registered + retained_bytes) / code_bytes * 100 if code_bytes else 0, "code_bytes": code_bytes, "registered_bytes": registered,
               "source_percent": registered / code_bytes * 100 if code_bytes else 0,
               "functions": len(functions), "registered_functions": sum(f["registered"] for f in functions),
               "inventory_functions": sum(f["in_inventory"] for f in functions),
               "ready": sum(f["dispatchable"] for f in functions),
               "needs_deeper_work": sum(f["needs_deeper_work"] for f in functions),
               "statuses": dict(Counter(f["status"] for f in functions))}
+    # Accepted assembly is complete by decision, so it is not a C target.
+    totals["c_target_functions"] = totals["functions"] - totals["retained_asm_functions"]
+    totals["c_completion_percent"] = (totals["registered_functions"] / totals["c_target_functions"] * 100
+                                       if totals["c_target_functions"] else 100)
+    for unit in units.values():
+        unit["c_target_functions"] = unit["functions"] - unit["retained_asm_functions"]
     from harness.regions import candidates
     regions = candidates(root, list(units.values()))
     return {"regions": regions, "project": "Viewtiful Joe", "version": "GVJE08", "totals": totals,
@@ -273,9 +293,9 @@ def task_detail(root: Path, unit: str, name: str) -> dict:
     ledger, _, _ = read_ledger(root)
     row = ledger.get((unit, name))
     from harness.review_recovery import review_retry_available, matched_patch, replacement_from_patch
-    task["can_retry_review"] = bool(row and review_retry_available(root, row))
+    task["can_retry_review"] = bool(task["status"] != "retained_asm" and row and review_retry_available(root, row))
     request = read_json(directory / "review-retry.json")
-    task["review_retry_pending"] = request.get("state") == "queued"
+    task["review_retry_pending"] = task["status"] != "retained_asm" and request.get("state") == "queued"
     if task["registered"]:
         replacement = next(e for e in load_function_replacements(root / "config/GVJE08/functions.json")
                            if e.unit == unit and e.name == name)

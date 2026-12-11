@@ -1,6 +1,8 @@
 import {treemap, formatBytes, filterFunctions, filterUnits} from './layout.js';
 import {createInsights} from './analytics.js';
 import {createObservatory, observatoryCoverage} from './observatory.js';
+import {createFactoryHealth, createCodexUsage} from './factory-health.js';
+import {sdkJobs, sdkStatus} from './sdk-status.js';
 
 const $ = id => document.getElementById(id);
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));
@@ -8,8 +10,8 @@ const count = value => Number(value || 0).toLocaleString();
 const percent = value => Number(value || 0).toFixed(2) + '%';
 const date = value => value ? new Date(value).toLocaleString(undefined, {month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'}) : '—';
 const visualStatus = f => f.needs_deeper_work && ['blocked','ready'].includes(f.status) ? 'stubborn' : f.status;
-const statusNames = {stubborn:'Needs deeper work',integrated:'In C', ready:'Ready', claimed:'Working', submitted:'In review', blocked:'Blocked', unclassified:'Needs compiler', unscaffolded:'Outside inventory'};
-const colors = {stubborn:'#b44f55',integrated:'#3b9976', completeUnit:'#226347', ready:'#303d4d', claimed:'#439bbf', submitted:'#8971b8', blocked:'#a87d43', unclassified:'#494136', unscaffolded:'#29333f'};
+const statusNames = {retained_asm:'Retained ASM',stubborn:'Needs deeper work',integrated:'In C', ready:'Ready', claimed:'Working', submitted:'In review', blocked:'Blocked', unclassified:'Needs compiler', unscaffolded:'Outside inventory'};
+const colors = {retained_asm:'#718cb8',stubborn:'#b44f55',integrated:'#3b9976', completeUnit:'#226347', ready:'#303d4d', claimed:'#439bbf', submitted:'#8971b8', blocked:'#a87d43', unclassified:'#494136', unscaffolded:'#29333f'};
 const badge = status => `<span class="badge ${escape(status)}">${escape(statusNames[status] || status)}</span>`;
 let state = null, selectedUnit = '', page = 0, descending = true, currentTab = 'functions';
 let selectedRun = '', pending = false, connected = false, polling = false, mapSignature = '', toastTimer;
@@ -21,6 +23,8 @@ let blockerRequest = 0;
 let vmState = null, vmPending = '', vmConnected = false, vmPolling = false, vmRequestError = '';
 const PAGE_SIZE = 12;
 let insights = null;
+const factoryHealth = createFactoryHealth({element:$('factory-health'), request:api, getState:()=>state});
+const codexUsage = createCodexUsage({element:$('factory-health'), request:api});
 let floorSeen = new Map(), floorFinished = [], floorSignature = '', floorCheckedAt = 0;
 const floorLive = run => ['queued', 'starting', 'running'].includes(run.status);
 const floorKinds = {factory:'Matching batch', focused:'Dedicated attempt', region:'Region researcher', donor:'SDK source reuse', submission:'Source review', preflight:'Setup check'};
@@ -80,14 +84,17 @@ function renderFactoryFloor(fresh = false) {
     : working ? `${queued.length ? `${queued.length} batch${queued.length === 1 ? '' : 'es'} queued. ` : ''}Live stages below · select a runner to open its log.`
     : queued.length ? 'Queued work starts automatically when the coordinator is free.' : 'All quiet. The next discovery starts with a new batch.';
   $('floor-launch').disabled = batchUnavailable();
-  $('floor-launch').textContent = working || queued.length ? 'Queue more work ↗' : 'Set up a batch ↗';
+  $('floor-launch').textContent = working || queued.length ? 'Add more work ↗' : 'Set up a batch ↗';
   const html = [...active, ...queued].map(run => {
     const p = run.pipeline || {}, paused = p.rate_limit?.paused, waiting = run.status === 'queued';
     const phase = run.stop_requested ? 'Finishing active work' : paused ? `Cooling down${p.rate_limit.retry_at ? ` · retry ${new Date(p.rate_limit.retry_at).toLocaleTimeString()}` : ''}`
       : waiting ? `Queue position ${run.queue_position || 'pending'}` : p.stage || (run.kind === 'factory' ? `${count(p.matching)} matching · ${count(p.reviewing)} reviewing · ${count(p.integrating)} integrating${p.investigating ? ` · ${count(p.investigating)} investigating` : ''}` : 'Starting session');
-    const progress = run.kind === 'factory' && !waiting ? `${count(p.dispatched)} / ${count(run.options?.max_tasks)} attempts dispatched · ${count(p.integrated)} integrated`
+    const progress = run.kind === 'donor' && p.sdk_scan
+      ? `${count(p.sdk_scan.completed_recipes)} / ${count(p.sdk_scan.total_recipes)} compiler recipes checked · no Codex usage`
+      : run.kind === 'factory' && !waiting ? `${count(p.dispatched)} / ${count(run.options?.max_tasks)} attempts dispatched · ${count(p.integrated)} integrated`
       : Number.isInteger(p.matched) ? `${count(p.matched)} matched${p.targeted ? ` / ${count(p.targeted)} targets` : ''}` : 'Open live log →';
-    return `<button class="floor-runner ${paused || waiting ? 'is-waiting' : ''}" data-floor-run="${escape(run.id)}" ${available ? '' : 'disabled'}><span class="floor-runner-top"><span class="floor-beacon" aria-hidden="true"></span><strong>${escape(floorKinds[run.kind] || run.kind)}</strong><time data-elapsed="${escape(run.started_at || run.created_at)}"></time></span><span class="floor-scope" title="${escape(runScope(run))}">${escape(runScope(run))}</span><span class="floor-phase">${escape(phase)}</span><span class="floor-progress">${escape(progress)}</span></button>`;
+    const title = run.kind === 'donor' ? `${run.options?.library_family==='runtime' ? 'Runtime' : 'SDK'} ${run.options?.discovery || run.options?.mode==='scan' ? 'scan' : 'import'}` : floorKinds[run.kind] || run.kind;
+    return `<button class="floor-runner ${paused || waiting ? 'is-waiting' : ''}" data-floor-run="${escape(run.id)}" ${available ? '' : 'disabled'}><span class="floor-runner-top"><span class="floor-beacon" aria-hidden="true"></span><strong>${escape(title)}</strong><time data-elapsed="${escape(run.started_at || run.created_at)}"></time></span><span class="floor-scope" title="${escape(runScope(run))}">${escape(runScope(run))}</span><span class="floor-phase">${escape(phase)}</span><span class="floor-progress">${escape(progress)}</span></button>`;
   }).join('');
   // Keep the animated nodes alive between identical polls.
   if (html !== floorSignature) {$('floor-runners').innerHTML = html; floorSignature = html;}
@@ -106,10 +113,11 @@ function renderFactoryFloor(fresh = false) {
   updateFloorClock();
 }
 
-function openFloorRun(id) {
+async function openFloorRun(id) {
   selectedRun = id;
-  setTab('runs');
-  $('view-runs').scrollIntoView({block:'nearest'});
+  await setTab('runs');
+  if (progressRun?.id === selectedRun && progressRun.kind === 'donor') $('donor-report').open = true;
+  $('view-runs').scrollIntoView({block:'start',behavior:'smooth'});
 }
 $('floor-runners').addEventListener('click', event => {
   const button = event.target.closest('[data-floor-run]');
@@ -181,7 +189,7 @@ function runScope(run) {
   const unit = run.options?.unit || 'All units';
   if (run.kind === 'submission') return `${unit}/${run.options.function} · Submitted C`;
   if (run.kind === 'region') return `${unit} · Region preparation`;
-  if (run.kind === 'donor') return `${run.options?.unit || 'Supported SDK units'} · SDK ${run.options?.mode === 'scan' ? 'scan' : 'import'}`;
+  if (run.kind === 'donor') return `${run.options?.unit || 'All SDK modules'} · ${run.options?.library_family==='runtime' ? 'Runtime/MSL' : 'SDK'} ${run.options?.mode === 'scan' ? 'scan' : 'import'}`;
   if (run.kind !== 'focused') return unit;
   return run.options?.functions ? `${unit} · ${dedicatedTargets(run).length} functions · Unblock` : `${unit}/${run.options.function}`;
 }
@@ -190,13 +198,13 @@ function blockedTargets(unit) {
 }
 function renderGroupAction() {
   const button = $('unblock-unit');
-  const focus = state?.runs.find(r => r.kind === 'focused' && ['starting','running'].includes(r.status));
+  const focus = state?.runs.find(r => r.kind === 'focused' && r.options.unit === selectedUnit && ['starting','running'].includes(r.status));
   const targets = blockedTargets(selectedUnit);
   button.hidden = !selectedUnit || (!targets.length && focus?.options.unit !== selectedUnit);
   const viewing = focus?.options.unit === selectedUnit;
   button.textContent = viewing ? focus.kind === 'submission' ? 'View submitted replacement' : 'View dedicated session' : `Unblock ${targets.length} blocked function${targets.length === 1 ? '' : 's'}`;
-  button.disabled = !connected || state?.factory_available === false || (!viewing && (!!focus || !targets.length));
-  button.title = focus && !viewing ? 'A dedicated session is already running.' : 'Investigate blocked functions together in one dedicated session.';
+  button.disabled = !connected || state?.factory_available === false || (!viewing && !targets.length);
+  button.title = 'Independent dedicated sessions can run together; overlapping functions are reserved.';
 }
 
 let researchUnit = null;
@@ -234,28 +242,55 @@ function renderRegions() {
 }
 
 function activeRun() { return state?.runs.find(run => !['focused','submission','region','donor'].includes(run.kind) && ['starting','running'].includes(run.status)); }
-let donorUnit = null;
-function activeDonor() { return state?.runs.find(r => r.kind === 'donor' && ['starting','running'].includes(r.status)); }
-function renderDonor() {
-  const active = activeDonor(), source = state?.donor;
-  const own = active?.options?.unit === selectedUnit;
-  const button = $('donor-map-unit');
-  button.hidden = !(source?.units || []).includes(selectedUnit);
-  button.textContent = own ? 'View SDK session' : 'Import SDK matches';
-  button.disabled = batchUnavailable() || (!!active && !own);
-  button.title = active && !own ? `An SDK session is running for ${active.options?.unit || 'SDK units'}. See Run log.` : '';
-  $('donor-path').textContent = (source?.projects || []).map(p => `${p.name}: ${p.path}${p.available ? '' : ' · checkout not found'}`).join('\n') || 'Restart the host dashboard server to load the SDK checkouts.';
-  $('start-donor').disabled = batchUnavailable() || !source?.available || !!active;
+async function openSDKReport(id) {
+  selectedRun = id;
+  await setTab('runs');
+  if (selectedRun !== id) return;
+  $('donor-report').open = true;
+  $('view-runs').scrollIntoView({behavior:'smooth',block:'start'});
 }
-function openDonor() {
-  if (!(state?.donor?.units || []).includes(selectedUnit)) return;
-  const active = activeDonor();
+let donorUnit = null;
+function activeDonor() { const jobs = sdkJobs(state?.runs,selectedUnit.startsWith('runtime/') ? 'runtime' : 'sdk'); return jobs.importing || jobs.scan; }
+function renderDonor() {
+  const active = activeDonor(), source = state?.donor, family=selectedUnit.startsWith('runtime/') ? 'runtime' : 'sdk';
+  const jobs = sdkJobs(state?.runs,family), sdkScan = sdkJobs(state?.runs,'sdk').scan;
+  $('scan-sdk-all').disabled = batchUnavailable();
+  $('scan-sdk-all').textContent = sdkScan ? 'View SDK scan' : 'Scan all SDK modules';
+  const button = $('donor-map-unit');
+  button.hidden = !(source?.discovery_units || source?.units || []).includes(selectedUnit);
+  button.textContent = jobs.importing ? 'View SDK import' : jobs.scan ? 'View SDK scan' : (source?.units || []).includes(selectedUnit) ? 'Reuse donor source' : 'Scan SDK matches';
+  if (family==='runtime') button.textContent=button.textContent.replace('SDK','runtime');
+  button.disabled = batchUnavailable();
+  button.title = active ? sdkStatus(active) : '';
+  const activity = $('sdk-activity');
+  const allJobs=(state?.runs || []).filter(r=>r.kind==='donor' && ['starting','running','queued'].includes(r.status));
+  activity.hidden = !allJobs.length;
+  const html = allJobs.map(run=>[run,`${run.options?.library_family==='runtime' ? 'Runtime' : 'SDK'} ${run.options?.discovery ? 'scan' : 'import'}`, 'Open job'])
+    .map(([run,title,action])=>`<div class="sdk-activity-item"><strong>${title}</strong><span>${escape(sdkStatus(run))}</span><button class="button quiet small" data-sdk-run="${escape(run.id)}">${action}</button></div>`).join('');
+  if (activity.innerHTML !== html) activity.innerHTML = html;
+  $('donor-path').textContent = (source?.projects || []).map(p => `${p.name}: ${p.path}${p.available ? '' : ' · checkout not found'}`).join('\n') || 'Restart the host dashboard server to load the SDK checkouts.';
+  const conflict = $('donor-mode').value === 'scan' ? jobs.scan : jobs.importing;
+  $('start-donor').disabled = batchUnavailable() || !source?.available || !!conflict;
+  $('start-donor').title = conflict ? 'This SDK job is already active. Open it from the code map.' : '';
+}
+function openDonor(unit = selectedUnit) {
+  const explicitUnit = arguments.length > 0 && typeof unit === 'string';
+  if (typeof unit !== 'string') unit = selectedUnit;
+  if (!(state?.donor?.discovery_units || state?.donor?.units || []).includes(unit)) return;
+  const family = unit.startsWith('runtime/') ? 'runtime' : 'sdk';
+  const jobs = sdkJobs(state?.runs, family);
+  const active = jobs.importing || (!explicitUnit && jobs.scan);
   if (active) {
-    if (active.options?.unit === selectedUnit) { selectedRun = active.id; setTab('runs'); }
+    openSDKReport(active.id);
     return;
   }
-  donorUnit = selectedUnit;
+  donorUnit = unit;
+  const importable = (state?.donor?.units || []).includes(unit);
+  $('donor-mode').querySelector('[value=import]').disabled = !importable;
+  $('donor-mode').value = importable ? 'import' : 'scan';
+  $('donor-mode').dispatchEvent(new Event('change'));
   $('donor-scope').textContent = donorUnit;
+  $('donor-title').textContent = donorUnit.startsWith('runtime/') ? 'Find matching runtime/MSL source' : 'Reuse SDK source';
   $('donor-error').textContent = '';
   $('donor-dialog').showModal();
 }
@@ -312,6 +347,7 @@ function runOutcome(run) {
   if (run.kind === 'region' && run.summary?.final_check === 'proposal preserved') return {label:run.summary.stopped ? 'Stopped · proposal saved' : 'Proposal saved', className:'blocked'};
   if (run.options?.functions && run.summary?.final_check === 'passed' && (run.summary?.still_blocked || run.summary?.pending_integration)) return {label:'Partial', className:'blocked'};
   if (run.kind === 'focused' && run.summary?.final_check === 'blocked') return {label:'Still blocked', className:'blocked'};
+  if (run.summary?.final_check === 'passed' && (run.summary?.integration_rejections?.length || run.summary?.review_exhaustions?.length)) return {label: 'Completed with blockers', className: 'blocked'};
   if (run.summary?.final_check === 'passed' || (run.kind === 'preflight' && run.status === 'completed' && run.exit_code === 0)) return {label: 'Succeeded', className: 'integrated'};
   return {label: run.status === 'stopped' ? 'Stopped' : 'Completed', className: ''};
 }
@@ -319,16 +355,16 @@ function runOutcome(run) {
 function runDetails(run) {
   const summary = run.summary, details = [];
   if (run.status === 'queued') details.push(run.stop_requested ? 'Cancellation requested' : `Queue position ${run.queue_position || 'pending'} · starts when the coordinator is free`);
-  if (run.kind === 'factory') details.push(`${run.options.workers} workers · ${run.options.max_tasks} attempt budget`);
+  if (run.kind === 'factory') details.push(`${run.options.shared_workers ? "Online machines" : `${run.options.workers} VM workers`} · ${run.options.max_tasks} attempt budget`);
   if (['starting', 'running'].includes(run.status) && run.pipeline) {
     const pipeline = run.pipeline;
     if (pipeline.rate_limit?.paused) {
       const retryAt = new Date(pipeline.rate_limit.retry_at).toLocaleTimeString();
-      details.push(`Codex rate limit · paused until ${retryAt} · automatic retry (cooldown ${pipeline.rate_limit.cooldown}/6)`);
+      details.push(`Provider cooldown · paused until ${retryAt} · automatic retry (cooldown ${pipeline.rate_limit.cooldown})`);
     }
     if (run.kind === 'focused') details.push(`${pipeline.stage} · ${run.options?.functions ? 'pass' : 'attempt'} ${pipeline.attempt}/${pipeline.attempt_limit}`);
     else if (['region','submission','donor'].includes(run.kind)) details.push(pipeline.stage);
-    else details.push(`${count(pipeline.matching)} working · ${count(pipeline.reviewing)} reviewing · ${count(pipeline.integrating)} integrating`);
+    else details.push(`${count(pipeline.preparing)} preparing · ${count(pipeline.matching)} matching · ${count(pipeline.reviewing)} reviewing · ${count(pipeline.integrating)} integrating`);
     if (run.options?.functions) details.push(`${count(pipeline.matched)} / ${count(pipeline.targeted)} matched`);
     if (pipeline.investigating) details.push('1 blocker specialist active');
     if (!['region','submission','donor'].includes(run.kind)) details.push(`${count(pipeline.integrated)} integrated`);
@@ -340,16 +376,20 @@ function runDetails(run) {
   if (run.kind === 'submission') details.push('User-supplied C · byte check and review');
   if (run.kind === 'region') details.push(`Researcher · ${run.options.model || 'project role'} · ${run.options.reasoning_effort || 'xhigh'}`);
   if (run.kind === 'donor') {
-    details.push(run.options.mode === 'scan' ? 'Compiler scan · no agents' : `Up to ${run.options.max_functions} functions · ${run.options.agent_timeout_seconds / 60} shared minutes`);
+    const fast = run.options.mode === 'verified_import';
+    details.push(fast ? 'Saved SDK matches · no scan or adaptation agent' : run.options.mode === 'scan' ? 'Compiler scan · no agents' : `Up to ${run.options.max_functions} functions · ${run.options.agent_timeout_seconds / 60} shared minutes`);
     const donors = Object.keys(run.options.donor_snapshots || {mkdd: run.options.donor_snapshot});
     details.push(donors.map(name => name === 'tww' ? 'Wind Waker' : 'MKDD').join(' + '));
     if (summary) {
-      details.push(`${summary.candidates || 0} candidates · ${summary.exact_candidates || 0} exact before adaptation`);
+      details.push(fast ? `${summary.matched || 0} fresh byte matches · ${summary.deferred || 0} deferred`
+        : `${summary.candidates || 0} candidates · ${summary.exact_candidates || 0} ${run.options?.discovery ? 'byte-exact donor candidates · unimported' : 'exact before adaptation'}`);
       if (summary.compile_failures) details.push(`${summary.compile_failures} donor files failed to compile`);
       if (summary.reason) details.push(summary.reason);
     }
   }
   if (run.kind === 'region' && summary) { details.push(`${summary.new_functions || 0} functions added · ${summary.new_units?.length || 0} new source units`); if (summary.reason) details.push(summary.reason); }
+  if (summary?.integration_rejections?.length) details.push(`${count(summary.integration_rejections.length)} candidates blocked after safe rollback`);
+  if (summary?.review_exhaustions?.length) details.push(`${count(summary.review_exhaustions.length)} functions exhausted review attempts`);
   if (summary?.blockers_resolved) details.push(`${count(summary.blockers_resolved)} shared blockers resolved`);
   const usageDetails = weeklyBudgetDetails(run);
   if (usageDetails) details.push(usageDetails);
@@ -390,13 +430,14 @@ function renderControls() {
   const latest = recentBatches()[0], latestOutcome = latest ? runOutcome(latest) : null;
   $('run-fields').disabled = unavailable;
   $('batch-map-unit').disabled = unavailable;
+  $('batch-map-unit').textContent = selectedUnit.startsWith('dolphin/') ? 'Decompile SDK functions' : 'Use for batch';
   $('start-run').disabled = unavailable;
   $('check-setup').disabled = locked;
   $('sync-inventory').disabled = locked;
-  $('start-run').innerHTML = active || state?.coordinator_busy || queued.length ? '<span>＋</span> Queue batch' : '<span>▶</span> Start batch';
+  $('start-run').innerHTML = active || state?.coordinator_busy || queued.length ? '<span>＋</span> Add batch' : '<span>▶</span> Start batch';
   $('queued-batches-panel').hidden = !queued.length;
   $('queued-batch-count').textContent = queued.length;
-  const queueHtml = queued.map(run => `<li><button class="batch-row" data-batch-run="${escape(run.id)}" ${unavailable ? 'disabled' : ''}><span class="batch-row-heading">${run.stop_requested ? 'Cancelling' : `#${run.queue_position || '…'} · Queued`}</span><span class="batch-row-details">${escape(runScope(run))} · ${run.options.workers} workers · ${run.options.max_tasks} attempts</span></button><button class="text-button" data-cancel-batch="${escape(run.id)}" ${unavailable || run.stop_requested ? 'disabled' : ''}>Cancel</button></li>`).join('');
+  const queueHtml = queued.map(run => `<li><button class="batch-row" data-batch-run="${escape(run.id)}" ${unavailable ? 'disabled' : ''}><span class="batch-row-heading">${run.stop_requested ? 'Cancelling' : `#${run.queue_position || '…'} · Queued`}</span><span class="batch-row-details">${escape(runScope(run))} · ${run.options.shared_workers ? "online machines" : `${run.options.workers} VM workers`} · ${run.options.max_tasks} attempts</span></button><button class="text-button" data-cancel-batch="${escape(run.id)}" ${unavailable || run.stop_requested ? 'disabled' : ''}>Cancel</button></li>`).join('');
   if ($('queued-batches').innerHTML !== queueHtml) $('queued-batches').innerHTML = queueHtml;
   $('stop-run').hidden = !active || active.kind !== 'factory';
   $('stop-run').disabled = pending || Boolean(active?.stop_requested) || budgetStopping;
@@ -406,18 +447,49 @@ function renderControls() {
   $('run-message').textContent = state?.factory_available === false ? state.factory_message : budgetStopping ? `${budget.stop_reason === 'weekly budget reached' ? 'Weekly budget reached.' : 'Weekly usage check unavailable.'} Active agents will finish; unreviewed matches are saved for the next batch.` : active?.stop_requested ? 'The current batch and final verification will finish before stopping.'
     : active ? `${active.kind === 'preflight' ? 'Setup check' : 'Factory run'} started ${date(active.started_at || active.created_at)}. Output is in Run log.`
     : state?.coordinator_busy ? coordinator.message : queued.length ? 'Waiting to start the next batch.' : latest ? `Last batch: ${runDetails(latest)}. Select it in Recent runs to open the log.` : 'Batches run in the VM. The attempt budget includes retries.';
-  if (state?.factory_available !== false && (active || queued.length)) $('run-message').textContent += ` ${queued.length ? `${queued.length} batch${queued.length === 1 ? '' : 'es'} queued. ` : ''}New batches wait their turn and start automatically.`;
+  if (state?.factory_available !== false && (active || queued.length)) $('run-message').textContent += ` ${queued.length ? `${queued.length} batch${queued.length === 1 ? '' : 'es'} queued. ` : ''}Batches share machine capacity; matching can overlap while source integration stays serial.`;
+  if (state?.host_sleep_guard_active) $('run-message').textContent += ' Mac system sleep is prevented while factory work is active.';
   const usageText = weeklyBudgetDetails(active);
   $('weekly-budget-status').hidden = !usageText;
   $('weekly-budget-status').textContent = usageText + (budget?.checked_at ? ` · checked ${date(budget.checked_at)}` : '') + (budget?.error ? ` · ${budget.error}` : '');
   if (!state) return;
   const runners = state.runner_pool?.runners || [];
-  $('runner-pool').textContent = runners.length ? runners.map(r =>
-    `${r.id}: ${r.online ? `${r.active}/${r.capacity} busy` : 'offline'}${r.kind === 'commit' ? ' · commit exports' : ''}`
-  ).join(' · ') : 'No remote runners connected.';
+  renderMachinePool(state.runner_pool || {});
+  const capacity = runners.filter(r => r.kind === 'match' && r.online)
+    .reduce((sum, r) => sum + (r.effective_capacity ?? r.capacity), 0);
+  $('runner-pool').textContent = `${state.runner_pool?.local_workers ?? 2} Lima + ${capacity} online remote workers configured. ` +
+    runners.filter(r => !r.online && r.connection_error).map(r => `${r.id}: ${r.connection_error}`).join(' · ') +
+    (runners.some(r => !r.online && r.connection_error) ? ' · ' : '') +
+    (state.runner_pool?.preparing_remote ? `${state.runner_pool.preparing_remote} remote jobs preparing${state.coordinator_busy ? ' while integration holds the shared source lock' : ''}. ` : "") +
+    (active && !active.options?.shared_workers ? 'Current batch uses its original limits; new batches use automatic machine selection.' :
+    'Newly connected machines join the active automatic batch.');
   if ($('run-unit').value && !supportedUnits().some(u => u.name === $('run-unit').value)) setBatchUnit('');
   if ($('unit-dialog').open) renderUnitPicker();
 }
+
+let poolEditing = false, poolSignature = '';
+function renderMachinePool(pool) {
+  if (poolEditing) return;
+  const runners = (pool.runners || []).filter(r => r.kind === 'match');
+  $('pool-local-workers').value = pool.local_workers ?? 2;
+  const signature = JSON.stringify(runners.map(r => [r.id, r.online, r.reconnecting, r.active, r.effective_capacity ?? r.capacity]));
+  if (signature === poolSignature) return;
+  poolSignature = signature;
+  $('pool-machines').innerHTML = runners.map(r => `<label>${escape(r.id)} · ${r.online ? `${r.active} busy` : r.reconnecting ? 'reconnecting' : 'connection lost'}<input data-machine="${escape(r.id)}" type="number" min="0" max="32" value="${r.effective_capacity ?? r.capacity}" required></label>`).join('') ||
+    '<p class="budget-help">No remote machines registered yet.</p>';
+}
+$('pool-form').addEventListener('input', () => {poolEditing = true;});
+$('pool-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const runners = Object.fromEntries([...$('pool-machines').querySelectorAll('[data-machine]')]
+    .map(input => [input.dataset.machine, Number(input.value)]));
+  $('save-pool').disabled = true;
+  try {
+    const result = await action('/api/pool', {local_workers:Number($('pool-local-workers').value), runners},
+      'Machine limits saved. Active jobs finish; new work follows the new limits.');
+    if (result) {poolEditing = false; renderMachinePool(result);}
+  } finally {$('save-pool').disabled = false;}
+});
 
 function renderVM() {
   const status = vmPending || vmState?.operation || vmState?.status || 'checking';
@@ -483,9 +555,12 @@ function renderSummary() {
   $('coverage').innerHTML = percent(total.source_percent).replace('%', '<span>%</span>');
   $('coverage-meter').style.width = `${Math.min(100, total.source_percent)}%`;
   $('coverage-caption').textContent = `${formatBytes(total.registered_bytes)} / ${formatBytes(total.code_bytes)} code`;
-  $('matched').innerHTML = `${count(total.registered_functions)} <span>/ ${count(total.functions)}</span>`;
+  $('matched').innerHTML = `${count(total.registered_functions)} <span>/ ${count(total.c_target_functions ?? (total.functions - (total.retained_asm_functions || 0)))}</span>`;
+  $('retained-count').textContent = count(total.retained_asm_functions);
+  $('retained-caption').textContent = `${formatBytes(total.retained_asm_bytes || 0)} intentionally kept · not C coverage`;
+  $('matched-caption').textContent = `${percent(total.c_completion_percent ?? (total.registered_functions / Math.max(1, total.functions - (total.retained_asm_functions || 0)) * 100))} of C target · ${count(total.retained_asm_functions)} retained ASM excluded`;
   $('ready').textContent = count(total.ready);
-  $('inventory-caption').textContent = `${count(total.inventory_functions)} functions in the factory inventory`;
+  $('inventory-caption').textContent = `${count(total.statuses.submitted || 0)} submitted · ${count(total.inventory_functions)} in inventory`;
   $('blocked').textContent = count(total.statuses.blocked);
   const blockers = state.blockers.filter(b => b.status === 'open').length;
   $('blocked-caption').textContent = `${total.needs_deeper_work || 0} need deeper work · ${blockers} shared blocker${blockers === 1 ? '' : 's'} · specialists investigate during batches`;
@@ -506,7 +581,7 @@ function renderSummary() {
 
 let unitPickerMode = 'browse', unitPickerLimit = 50, unitPickerSignature = '';
 function supportedUnits() {
-  return (state?.units || []).filter(u => u.inventory_functions && u.name !== 'redhot/snd_seq2');
+  return (state?.units || []).filter(u => u.inventory_functions);
 }
 function setBatchUnit(unit) {
   $('run-unit').value = unit;
@@ -556,7 +631,7 @@ function renderMap() {
   const unit = state.units.find(u => u.name === selectedUnit);
   $('map-selection').textContent = selectedUnit ? `/ ${selectedUnit}` : '';
   $('map-browser').hidden = Boolean(selectedUnit);
-  $('unit-summary').textContent = unit ? `${unit.registered_functions}/${unit.functions} in C · ${unit.ready} ready · ${unit.blocked} blocked · ${unit.needs_deeper_work || 0} need deeper work` : '';
+  $('unit-summary').textContent = unit ? `${unit.registered_functions}/${unit.c_target_functions ?? (unit.functions - (unit.retained_asm_functions || 0))} C target · ${unit.retained_asm_functions || 0} retained ASM · ${unit.ready} ready · ${unit.blocked} blocked · ${unit.needs_deeper_work || 0} need deeper work` : '';
   $('show-unit-blocked').hidden = !unit?.blocked;
   $('show-unit-blocked').textContent = `Show ${unit?.blocked || 0} blocked`;
   $('batch-map-unit').hidden = !unit || !supportedUnits().some(u => u.name === unit.name);
@@ -564,7 +639,7 @@ function renderMap() {
   $('map-bytes').textContent = formatBytes(unit?.code_bytes ?? state.totals.code_bytes);
   $('map-caption').textContent = selectedUnit ? 'Each rectangle is a function. Select one to inspect its source and attempts.' : 'Area represents code size. Select a unit to explore its functions.';
   const items = selectedUnit ? state.functions.filter(f => f.unit === selectedUnit).map(f => ({id:f.name,value:f.size,task:f}))
-    : filterUnits(state.units, {search:$('map-search').value, status:$('map-filter').value}).filter(u => u.code_bytes).map(u => ({id:u.name,value:u.code_bytes,unit:u}));
+    : filterUnits(state.units, {search:$('map-search').value, status:$('map-filter').value, functions:state.functions}).filter(u => u.code_bytes).map(u => ({id:u.name,value:u.code_bytes,unit:u}));
   if (!selectedUnit) {
     $('map-caption').textContent = `${count(items.length)} units shown · area represents code size. Select a unit to explore.`;
     $('map-bytes').textContent = formatBytes(items.reduce((sum, item) => sum + item.value, 0));
@@ -581,11 +656,11 @@ function renderMap() {
     const status = item.task ? visualStatus(item.task) : 'unscaffolded';
     const text = item.unit ? item.unit.name : item.task.name;
     const short = text.length > Math.floor((width - 14) / 6.4) ? text.slice(0, Math.max(0, Math.floor((width - 14) / 6.4) - 1)) + '…' : text;
-    const tooltip = `${text}\n${formatBytes(item.value)} · ${item.unit ? `${completeUnit ? 'Complete · 100%' : percent(ratio * 100)} source coverage · ${item.unit.ready} ready · ${item.unit.blocked} blocked · ${item.unit.needs_deeper_work || 0} need deeper work` : statusNames[status]}`;
+    const tooltip = `${text}\n${formatBytes(item.value)} · ${item.unit ? `${completeUnit ? 'Complete · 100%' : percent(ratio * 100)} source coverage · ${item.unit.retained_asm_functions || 0} retained ASM · ${item.unit.ready} ready · ${item.unit.blocked} blocked · ${item.unit.needs_deeper_work || 0} need deeper work` : statusNames[status]}`;
     const blocked = item.unit?.blocked || 0;
     const deeper = item.unit?.needs_deeper_work || 0;
     const attention = blocked || deeper ? `<rect class="blocked-outline ${deeper ? 'stubborn-outline' : ''}" x="${x + 1}" y="${y + 1}" width="${Math.max(0,width-2)}" height="${Math.max(0,height-2)}" rx="2"/>${width > 88 && height > 76 ? `<text class="blocked-count ${deeper ? 'stubborn-count' : ''}" x="${x + 8}" y="${y + height - 12}">! ${deeper ? `${deeper} deeper work` : `${blocked} blocked`}</text>` : width > 15 && height > 15 ? `<path class="blocked-corner ${deeper ? 'stubborn-corner' : ''}" d="M${x+width-12},${y+2}h10v10z"/>` : ''}` : '';
-    return `<g class="map-cell" data-map="${index}" tabindex="0" role="button" aria-label="${escape(tooltip)}"><title>${escape(tooltip)}</title><rect x="${x}" y="${y}" width="${width}" height="${height}" rx="2" fill="${colors[status]}"/>${item.unit && ratio > 0 ? `<rect x="${x}" y="${y}" width="${width * ratio}" height="${height}" rx="1" fill="${completeUnit ? colors.completeUnit : colors.integrated}" stroke="none"/>` : ''}${width > 65 && height > 27 ? `<text x="${x + 8}" y="${y + 18}">${escape(short)}</text>${height > 46 ? `<text class="cell-sub" x="${x + 8}" y="${y + 35}">${escape(formatBytes(item.value))}${width > 145 && item.unit ? ` · ${percent(ratio * 100)}` : ''}</text>` : ''}` : ''}${attention}</g>`;
+    return `<g class="map-cell" data-map="${index}" tabindex="0" role="button" aria-label="${escape(tooltip)}"><title>${escape(tooltip)}</title><rect x="${x}" y="${y}" width="${width}" height="${height}" rx="2" fill="${colors[status]}"/>${item.unit && ratio > 0 ? `<rect x="${x}" y="${y}" width="${width * ratio}" height="${height}" rx="1" fill="${completeUnit ? colors.completeUnit : colors.integrated}" stroke="none"/>` : ''}${item.unit?.retained_asm_bytes ? `<rect x="${x + width * ratio}" y="${y}" width="${width * item.unit.retained_asm_bytes / item.unit.code_bytes}" height="${height}" rx="1" fill="${colors.retained_asm}" stroke="none"/>` : ''}${width > 65 && height > 27 ? `<text x="${x + 8}" y="${y + 18}">${escape(short)}</text>${height > 46 ? `<text class="cell-sub" x="${x + 8}" y="${y + 35}">${escape(formatBytes(item.value))}${width > 145 && item.unit ? ` · ${percent(ratio * 100)}` : ''}</text>` : ''}` : ''}${attention}</g>`;
   }).join('');
 }
 
@@ -628,7 +703,7 @@ function setTab(tab) {
     $(`tab-${name}`).setAttribute('aria-selected', String(name === tab));
     $(`tab-${name}`).tabIndex = name === tab ? 0 : -1;
   }
-  if (tab === 'runs') renderRuns();
+  if (tab === 'runs') return renderRuns();
   if (tab === 'insights') refreshInsights();
 }
 
@@ -646,16 +721,18 @@ function updateBatchProgress() {
   const reviewing = live ? numeric(p.reviewing) : 0;
   const integrating = live ? numeric(p.integrating) : 0;
   const investigating = live ? numeric(p.investigating) : 0;
-  const remaining = Math.max(0, total - completed - matching);
+  const preparing = live ? numeric(p.preparing) : 0;
+  const inFlight = live ? numeric(p.in_flight ?? matching + reviewing + preparing) : 0;
+  const remaining = Math.max(0, total - completed - inFlight);
   const stale = live && (!connected || state?.factory_available === false || Date.now() - progressCheckedAt > 15000);
   const paused = live && p.rate_limit?.paused;
   const stopping = live && (run.stop_requested || weeklyBudget(run)?.stop_reason);
   const hasCounts = p.dispatched !== undefined || summary.dispatched !== undefined;
-  const working = matching + reviewing + integrating + investigating;
+  const working = inFlight + integrating + investigating;
   const finishing = live && hasCounts && !working && total > 0 && completed >= total;
   let phase = queued ? 'Waiting to start' : !live ? runOutcome(run).label
     : stopping ? 'Saving active work' : paused ? 'Cooling down'
-    : p.stage || (!hasCounts ? 'Preparing the batch' : finishing ? 'Finishing batch' : working ? 'Work in motion' : 'Coordinating next steps');
+    : p.stage || (preparing ? `Preparing ${count(preparing)} · ${count(matching)} matching · ${count(reviewing)} reviewing` : '') || (!hasCounts ? 'Preparing the batch' : finishing ? 'Finishing batch' : working ? 'Work in motion' : 'Coordinating next steps');
   if (stale) phase = 'Reconnecting · last known progress';
   card.classList.toggle('is-flowing', live && !stale && !paused && !stopping && !p.stage && Boolean(working));
   card.classList.toggle('is-paused', Boolean(paused || stopping || stale));
@@ -665,17 +742,32 @@ function updateBatchProgress() {
   $('batch-limit').textContent = total ? ` / ${count(total)}` : '';
   const end = live ? Date.now() : Date.parse(run.ended_at);
   const seconds = Math.max(0, Math.floor((end - Date.parse(run.started_at)) / 1000));
-  $('batch-elapsed').textContent = queued || !Number.isFinite(seconds) ? '—'
-    : seconds < 60 ? `${seconds}s` : seconds < 3600 ? `${Math.floor(seconds / 60)}m ${seconds % 60}s`
-    : `${Math.floor(seconds / 3600)}h ${Math.floor(seconds % 3600 / 60)}m`;
+  const formatElapsed = value => value < 60 ? `${value}s` : value < 3600
+    ? `${Math.floor(value / 60)}m ${value % 60}s`
+    : `${Math.floor(value / 3600)}h ${Math.floor(value % 3600 / 60)}m`;
+  const activeSeconds = Number(run.active_elapsed_seconds);
+  const suspendedGap = live && Number.isFinite(activeSeconds) ? seconds - activeSeconds : 0;
+  if (queued || !Number.isFinite(seconds)) {
+    $('batch-elapsed').textContent = '—';
+    $('batch-elapsed-label').textContent = 'elapsed';
+    $('batch-elapsed').title = '';
+  } else if (suspendedGap > 120) {
+    $('batch-elapsed').textContent = formatElapsed(activeSeconds);
+    $('batch-elapsed-label').textContent = `active · ${formatElapsed(seconds)} wall`;
+    $('batch-elapsed').title = 'Active runtime measured from the VM process. Wall time includes time when the VM was suspended.';
+  } else {
+    $('batch-elapsed').textContent = formatElapsed(seconds);
+    $('batch-elapsed-label').textContent = 'elapsed';
+    $('batch-elapsed').title = 'Wall-clock elapsed time';
+  }
   const doneWidth = total ? Math.min(100, completed / total * 100) : 0;
-  const activeWidth = total ? Math.min(100 - doneWidth, matching / total * 100) : 0;
+  const activeWidth = total ? Math.min(100 - doneWidth, inFlight / total * 100) : 0;
   $('batch-track-done').style.width = `${doneWidth}%`;
   $('batch-track-active').style.width = `${activeWidth}%`;
   $('batch-track').setAttribute('aria-valuemax', total || 1);
   $('batch-track').setAttribute('aria-valuenow', Math.min(total, completed));
   $('batch-track').setAttribute('aria-valuetext', hasCounts
-    ? `${completed} of ${total} attempts completed, ${matching} in flight; ${numeric(integrated)} functions integrated`
+    ? `${completed} of ${total} attempts completed, ${inFlight} in flight; ${numeric(integrated)} functions integrated`
     : 'Waiting for attempt progress');
   $('batch-remaining').textContent = total
     ? `${count(remaining)} ${live || queued ? 'unassigned' : 'unused'}${matching ? ` · ${count(matching)} in flight` : ''}` : 'Budget unavailable';
@@ -691,10 +783,15 @@ function updateBatchProgress() {
   else if (stopping) rule = 'No new attempts. Active work is being saved before the batch stops.';
   else if (paused) {
     const retry = Date.parse(p.rate_limit.retry_at);
-    rule = Number.isFinite(retry) ? `Codex rate limit · automatic retry ${retry > Date.now() ? `at ${new Date(retry).toLocaleTimeString()}` : 'pending'}. Saved progress is retained.`
-      : 'Codex rate limit · waiting to retry automatically. Saved progress is retained.';
+    rule = Number.isFinite(retry) ? `Provider temporarily unavailable · automatic retry ${retry > Date.now() ? `at ${new Date(retry).toLocaleTimeString()}` : 'pending'}. Saved progress is retained.`
+      : 'Provider temporarily unavailable · waiting to retry automatically. Saved progress is retained.';
   } else if (p.stage) rule = 'Batch progress is preserved while the coordinator completes this phase.';
   else if (hasCounts && completed >= total && total) rule = 'Attempt budget reached · finishing remaining reviews, integration and verification.';
+  if (paused && p.rate_limit.reason) rule += ` ${p.rate_limit.reason}`;
+  const rejected = live ? p.integration_rejections : summary.integration_rejections?.length;
+  if (rejected) rule += ` ${count(rejected)} candidates blocked; other functions can continue.`;
+  if (live && !p.staged && (p.awaiting_integration || p.pending)) rule = `${count(p.awaiting_integration || p.pending)} saved matches ${p.awaiting_integration ? 'reviewed and waiting for integration' : 'await review or integration'}. Matching can continue; these do not need another decomp attempt.`;
+  if (live && p.staged) rule = `${count(p.staged)} byte-checked matches await full-game verification. Confirmed integrations update when that check passes.`;
   $('batch-end-rule').textContent = rule;
   const weekly = weeklyBudgetDetails(run);
   $('batch-weekly').hidden = !weekly;
@@ -723,7 +820,7 @@ async function renderRuns() {
     updateBatchProgress();
     const outcome = runOutcome(run);
     const details = run.kind === 'factory' && ['queued', 'starting', 'running'].includes(run.status)
-      ? `${run.options?.unit || 'All supported units'} · ${count(run.pipeline?.worker_limit ?? (Number(run.options?.workers || 0) + Number(run.options?.remote_workers || 0)))} workers`
+      ? `${run.options?.unit || 'All supported units'} · ${count(run.pipeline?.worker_limit ?? (Number(run.options?.workers || 0) + Math.max(0, Number(run.options?.remote_workers || 0))))} workers`
       : runDetails(run);
     $('run-summary').innerHTML = `<span class="badge ${outcome.className}">${escape(outcome.label)}</span><span>${run.execution === 'host' ? 'Host history' : 'Build VM'}</span><span>${escape(details)}</span>`;
     if (run.kind === 'submission' && run.byte_check?.status) {
@@ -745,6 +842,70 @@ async function renderRuns() {
     $('region-report').hidden = run.kind !== 'region' || !run.report;
     $('region-report-text').textContent = run.report || '';
     $('donor-report').hidden = run.kind !== 'donor' || !Number.isInteger(run.donor_scan?.compiled_files);
+    $('donor-report').querySelector('summary').textContent=run.options?.library_family==='runtime' ? 'Runtime/MSL scan and compiler evidence' : 'SDK scan and import results';
+    $('sdk-run-status').hidden = run.kind !== 'donor';
+    if (run.kind === 'donor') {
+      const status = sdkStatus(run);
+      if ($('sdk-run-status-text').textContent !== status) $('sdk-run-status-text').textContent = status;
+      const scan = run.options?.discovery || run.options?.mode === 'scan';
+      const completed = scan ? run.pipeline?.sdk_scan?.completed_recipes ?? run.donor_scan?.completed_hypotheses
+        ?? (!run.donor_scan?.partial ? Object.keys(run.donor_scan?.hypotheses || {}).length : null) : run.pipeline?.completed;
+      const total = scan ? run.pipeline?.sdk_scan?.total_recipes || Object.keys(run.donor_scan?.hypotheses || {}).length : run.pipeline?.total;
+      const progress = $('sdk-run-progress');
+      progress.hidden = !Number.isInteger(completed) || !total;
+      if (!progress.hidden) {progress.max=total;progress.value=completed;progress.setAttribute('aria-label',scan ? 'SDK compiler recipes checked' : 'SDK functions checked');}
+    }
+    const canImportSaved = run.kind === 'donor' && ['completed','failed','stopped'].includes(run.status)
+      && ((run.donor_scan?.exact_candidates || 0) > 0 || (run.donor_result?.imports?.length || 0) > 0);
+    $('sdk-fast-import').hidden = !canImportSaved;
+    $('import-verified-sdk').dataset.scanRun = run.options?.scan_run_id || run.id;
+    const activeImport = sdkJobs(state?.runs,run.options?.library_family || 'sdk').importing;
+    const needsRuntimeProfile=run.options?.library_family==='runtime' && !(state?.donor?.units || []).includes(run.options?.unit);
+    $('import-verified-sdk').dataset.evidenceOnly=needsRuntimeProfile ? 'true' : '';
+    $('import-verified-sdk').dataset.viewRun = activeImport?.id || '';
+    $('import-verified-sdk').textContent = activeImport ? 'View active SDK import' : 'Import verified matches';
+    $('import-verified-sdk').disabled = batchUnavailable();
+    $('sdk-import-status').textContent = activeImport ? sdkStatus(activeImport)
+      : 'Reuse this scan and saved C. Fresh byte checks first, one independent review, then a grouped game verification. No new scan or adaptation agent. Functions needing changes stay saved.';
+    if (needsRuntimeProfile) {
+      $('import-verified-sdk').textContent='View compiler evidence';
+      $('sdk-import-status').textContent='Runtime matches are discovery evidence. This unit needs an evidenced compiler profile before C can be imported. The recipe table below records the compiler settings and match counts.';
+    }
+    const discoverySummary = $('sdk-discovery-summary');
+    discoverySummary.replaceChildren();
+    if (run.donor_scan?.discovery_only) {
+      const caption = document.createElement('p');
+      caption.textContent = run.options?.mode === 'verified_import'
+        ? 'Saved scan evidence · these counts reflect the original scan. Import progress and completed functions are shown in this run’s results.'
+        : `${run.donor_scan.partial ? 'Partial results · '+run.donor_scan.completed_hypotheses+' compiler/donor recipes complete · ' : ''}Mechanical discovery only · unique unintegrated functions · no source or compiler assignments changed`;
+      discoverySummary.append(caption);
+      const table = document.createElement('table');
+      for (const values of [['Module','Unique exact functions','Exact bytes','Relocation candidates','Ambiguous identities'], ...(run.donor_scan.modules || []).map(m => [m.unit,m.exact_functions,m.exact_bytes,m.relocation_candidates,m.ambiguous_identities])]) {
+        const row = table.insertRow();
+        for (const value of values) {const cell=row.insertCell();cell.textContent=String(value);}
+      }
+      const eligible = new Set(state?.donor?.units || []);
+      for (const [index, module] of (run.donor_scan.modules || []).entries()) {
+        const cell = table.rows[index+1].insertCell();
+        if (eligible.has(module.unit)) {
+          const button = document.createElement('button');
+          button.className = 'button quiet small';
+          button.textContent = 'Start import batch';
+          button.dataset.sdkImportUnit = module.unit;
+          button.disabled = batchUnavailable();
+          cell.append(button);
+        } else cell.textContent = 'Compiler classification required';
+      }
+      table.rows[0].insertCell().textContent = 'Next step';
+      discoverySummary.append(table);
+      const hypotheses = document.createElement('table');
+      for (const values of [['Compiler / donor recipe','Compiled / failed files','Unique exact functions','Exact bytes'], ...Object.entries(run.donor_scan.hypotheses || {}).map(([name,h]) => [name,`${h.compiled_files || 0} / ${(h.failed_files || []).length}`,(h.modules || []).reduce((n,m)=>n+m.exact_functions,0),(h.modules || []).reduce((n,m)=>n+m.exact_bytes,0)])]) {
+        const row=hypotheses.insertRow();
+        for (const value of values) {const cell=row.insertCell();cell.textContent=String(value);}
+      }
+      discoverySummary.append(hypotheses);
+
+    }
     $('donor-report-text').textContent = run.kind === 'donor' ? JSON.stringify({scan:run.donor_scan, result:run.donor_result, review:run.donor_review, integrated:run.donor_imported}, null, 2) : '';
     if (run.status === 'queued') $('stop-selected-run').textContent = run.stop_requested ? 'Cancelling…' : 'Cancel queued batch';
     else if (['region','donor'].includes(run.kind)) $('stop-selected-run').textContent = 'Stop after phase';
@@ -774,6 +935,28 @@ async function openFunction(unit, name) {
       : !connected || state?.factory_available === false ? 'Connect to the build VM to return this function to the queue.'
       : pending ? 'Another dashboard request is finishing. Reopen this function in a moment.' : '';
     $('detail-content').innerHTML = `<div class="detail-meta">${badge(visualStatus(f))}<span>0x${f.address.toString(16).toUpperCase()}</span><span>${formatBytes(f.size)}</span><span>${escape(f.compiler)}</span><span>${f.attempts} attempts</span>${f.status === 'blocked' && f.in_inventory ? `<button class="button quiet" id="release-task" ${releaseReason ? 'disabled' : ''} aria-describedby="release-message">${f.review_retry_pending ? 'Review retry queued' : f.can_retry_review ? 'Retry review' : 'Return to queue'}</button>` : ''}</div>${f.status === 'blocked' && f.in_inventory ? `<p id="release-message" class="muted" role="status">${escape(releaseReason)}</p>` : ''}${f.needs_deeper_work ? `<p class="notice stubborn-notice">Needs deeper work: ${f.normal_attempts} normal attempts followed by ${f.dedicated_attempts} dedicated matching attempts without an exact match.${f.dedicated_infrastructure_failures ? ` ${f.dedicated_infrastructure_failures} interrupted dedicated attempts excluded.` : ''}</p>` : ''}${f.last_failure ? `<div class="notice error">${escape(f.last_failure)}</div>` : ''}${f.next_experiment ? `<p class="muted"><strong>Next experiment:</strong> ${escape(f.next_experiment)}</p>` : ''}${comparison ? `<div class="comparison">Best saved experiment: <span class="mono">${comparison.mismatched_bytes} differing bytes</span> · ${comparison.actual_size} / ${comparison.expected_size} bytes · ${escape(comparison.compiler === 'mwcc' ? 'CodeWarrior' : 'ProDG')} ${escape(comparison.compiler_version)}<br><small>Historical search evidence. A fresh check is required before integration.</small></div>` : ''}<div class="code-columns"><section><div class="code-heading"><h3>ORIGINAL ASSEMBLY</h3><button type="button" class="button quiet small" id="copy-assembly">Copy assembly</button></div><pre tabindex="0">${escape(detail.assembly || 'No assembly listing is available for this function.')}</pre></section><section><div class="code-heading"><h3>${escape(detail.source_label.toUpperCase())}</h3><div class="code-copy-actions"><button type="button" class="button quiet small" id="copy-source">Copy C</button><button type="button" class="button quiet small" id="copy-header-context">Copy header context</button></div></div><pre tabindex="0">${escape(detail.source || 'No candidate has been saved. New attempts preserve their source and compiler experiments.')}</pre></section></div><p class="muted code-copy-help">${detail.header_context ? 'Paste header context before the C source; resolved local includes are omitted from the C copy.' : 'No separate saved header definitions are available.'}${detail.missing_headers?.length ? ` Includes not bundled: ${escape(detail.missing_headers.join(', '))}.` : ''}</p><p class="muted" id="detail-copy-status" role="status" aria-live="polite"></p>${f.can_retry_review ? '<p class="muted">A matched source patch is preserved. Retry review reuses it without spending another function attempt. The saved match will be reviewed in the next batch; you can queue it while this batch runs.</p>' : ''}<h3>Attempt history</h3>${detail.history.length ? detail.history.slice().reverse().map(a => `<article class="attempt"><div class="attempt-header"><strong>Attempt ${a.attempt}</strong><span class="badge ${a.status === 'matched' ? 'integrated' : 'blocked'}">${escape(a.status)}</span><span class="muted">${escape(a.failure_kind === 'none' ? 'exact match reported' : a.failure_kind)}</span></div><p>${escape(a.summary)}</p>${a.next_experiment ? `<p><strong>Next:</strong> ${escape(a.next_experiment)}</p>` : ''}${a.experiments?.length ? `<ul>${a.experiments.map(e => `<li>${escape(e)}</li>`).join('')}</ul>` : ''}${a.review?.summary ? `<p><strong>Review:</strong> ${escape(a.review.summary)}</p>` : ''}</article>`).join('') : '<p class="empty">No attempts recorded for this function.</p>'}${detail.log ? `<details><summary>Latest worker log</summary><pre class="log">${escape(detail.log)}</pre></details>` : ''}${detail.review_log ? `<details><summary>Latest reviewer log</summary><pre class="log">${escape(detail.review_log)}</pre></details>` : ''}`;
+    if (!f.registered && detail.assembly && !['claimed','submitted'].includes(f.status)) {
+      const panel = document.createElement('section'); panel.className = 'assembly-decision';
+      const retained = f.retained_assembly;
+      panel.innerHTML = retained
+        ? `<h3>Intentionally retained assembly</h3><p>${escape(retained.reason)}</p><p class="muted">Evidence: ${escape(retained.evidence)}</p><p class="muted">Accepted ${date(retained.accepted_at)}. Counts as handled assembly, not C coverage. Attempt history is preserved.</p><button class="button quiet" id="reopen-assembly">Reopen decision</button>`
+        : `<details><summary>Accept as retained assembly…</summary><p class="muted">For an established assembly contract, not a difficult C match. This removes it from matching work without counting it as C.</p><label>Reason<textarea id="assembly-reason" rows="2" placeholder="Why should this remain assembly?"></textarea></label><label>Evidence<textarea id="assembly-evidence" rows="2" placeholder="Research report, calling convention, or original assembly evidence"></textarea></label><button class="button quiet" id="retain-assembly">Accept retained assembly</button></details>`;
+      $('detail-content').prepend(panel);
+      const button = $(retained ? 'reopen-assembly' : 'retain-assembly');
+      button.disabled = !connected || state?.factory_available === false;
+      button.onclick = async () => {
+        const body = {unit, function:name};
+        if (!retained) {
+          body.reason = $('assembly-reason').value.trim(); body.evidence = $('assembly-evidence').value.trim();
+          if (!body.reason || !body.evidence) { notify('Add a reason and supporting evidence.'); return; }
+        }
+        button.disabled = true;
+        try {
+          const result = await api(`/api/task/${retained ? 'reopen-assembly' : 'retain-assembly'}`, body);
+          notify(result.message); await refresh(); await openFunction(unit, name);
+        } catch (error) {notify(error.message); button.disabled = false;}
+      };
+    }
     for (const [id, text, label] of [
       ['copy-assembly', detail.assembly, 'Assembly'],
       ['copy-source', detail.source_copy ?? detail.source, 'C source'],
@@ -857,8 +1040,16 @@ async function refresh() {
     state = await api('/api/state');
     connected = true;
     renderFactoryFloor(true);
-    $('error').hidden = true;
-    $('connection').textContent = 'LOCAL · CONNECTED';
+    factoryHealth.render();
+    codexUsage.render();
+    if (state.snapshot_stale) {
+      $('error').textContent = `Showing the last VM snapshot; refresh is delayed: ${state.snapshot_error}`;
+      $('error').hidden = false;
+      $('connection').textContent = 'LOCAL · VM STATUS DELAYED';
+    } else {
+      $('error').hidden = true;
+      $('connection').textContent = 'LOCAL · CONNECTED';
+    }
     $('connection-dot').classList.add('online');
     renderSummary(); renderControls(); renderMap(); renderFunctions(); renderBlockers();
     if (currentTab === 'runs') await renderRuns();
@@ -891,11 +1082,36 @@ window.addEventListener('resize', () => state && renderMap());
 $('browse-units').addEventListener('click', () => openUnitPicker('browse'));
 $('choose-run-unit').addEventListener('click', () => openUnitPicker('batch'));
 $('donor-map-unit').addEventListener('click', openDonor);
+$('sdk-activity').addEventListener('click', event => {
+  const button = event.target.closest('[data-sdk-run]');
+  if (button) openSDKReport(button.dataset.sdkRun);
+});
+$('scan-sdk-all').addEventListener('click', async () => {
+  const active = sdkJobs(state?.runs,'sdk').scan;
+  if (active) {await openSDKReport(active.id);return;}
+  const result = await action('/api/run/start', {kind:'donor',mode:'scan',unit:null}, 'Mechanical SDK scan started. No AI agents are used.');
+  if (result) {selectedRun=result.id;setTab('runs');}
+});
+$('sdk-discovery-summary').addEventListener('click', event => {
+  const button = event.target.closest('[data-sdk-import-unit]');
+  if (button) openDonor(button.dataset.sdkImportUnit);
+});
 $('close-donor').addEventListener('click', () => $('donor-dialog').close());
+$('import-verified-sdk').addEventListener('click', async () => {
+  const button = $('import-verified-sdk');
+  if (button.dataset.evidenceOnly === 'true') {$('donor-report').open=true;$('sdk-discovery-summary').scrollIntoView({behavior:'smooth',block:'start'});return;}
+  if (button.dataset.viewRun) {await openSDKReport(button.dataset.viewRun);return;}
+  button.disabled = true;
+  const result = await action('/api/run/start', {kind:'donor', mode:'verified_import', scan_run_id:button.dataset.scanRun},
+    'Checking saved SDK matches. No scan or adaptation agent will run; passing C gets one group review.');
+  if (result) {selectedRun=result.id;setTab('runs');}
+  else button.disabled = false;
+});
 $('donor-mode').addEventListener('change', () => {
   const scan = $('donor-mode').value === 'scan';
   $('donor-limits').disabled = scan;
-  $('start-donor').textContent = scan ? 'Scan SDK sources' : 'Scan and import';
+  $('start-donor').textContent = scan ? (donorUnit?.startsWith('runtime/') ? 'Scan runtime sources' : 'Scan SDK sources') : 'Scan and import';
+  renderDonor();
 });
 $('donor-form').addEventListener('submit', async event => {
   event.preventDefault();
@@ -994,23 +1210,24 @@ $('unblock-form').addEventListener('submit', async event => {
 $('function-dialog').addEventListener('close', () => {detailRequest++; detailTask = null;});
 $('run-form').addEventListener('submit', async event => {
   event.preventDefault();
-  const options = {kind:'factory', unit:$('run-unit').value, workers:Number($('workers').value), remote_workers:Number($('remote-workers').value), max_tasks:Number($('max-tasks').value), max_attempts:Number($('max-attempts').value), agent_timeout_seconds:Number($('timeout').value) * 60};
+  const options = {kind:'factory', unit:$('run-unit').value, shared_workers:true, max_tasks:Number($('max-tasks').value), max_attempts:Number($('max-attempts').value), agent_timeout_seconds:Number($('timeout').value) * 60};
   options.max_blocker_investigations = Number($('max-blocker-investigations').value);
   options.blocker_timeout_seconds = Number($('blocker-timeout').value) * 60;
   if ($('weekly-remaining-min').value !== '') options.weekly_remaining_min = Number($('weekly-remaining-min').value);
-  const result = await action('/api/run/start', options, 'Batch queued. It will start automatically when the coordinator is free.');
+  const result = await action('/api/run/start', options, 'Batch added. Available machines can begin matching immediately.');
   if (result) {selectedRun = result.id; setTab('runs');}
 });
 $('check-setup').addEventListener('click', async () => {const result = await action('/api/run/start', {kind:'preflight'}, 'Setup check started.'); if (result) {selectedRun = result.id; setTab('runs');}});
 $('stop-run').addEventListener('click', () => {const run = activeRun(); if (run) action('/api/run/stop', {id:run.id}, result => result.message);});
 $('sync-inventory').addEventListener('click', () => action('/api/queue/sync', {}, result => `Synced ${result.discovered} inventory functions.`));
 $('run-select').addEventListener('change', () => {selectedRun = $('run-select').value; renderRuns();});
-function openBatchLog(event) {
+async function openBatchLog(event) {
   const button = event.target.closest('[data-batch-run]');
   if (!button || button.disabled) return;
   selectedRun = button.dataset.batchRun;
-  setTab('runs');
-  $('view-runs').scrollIntoView({block:'nearest'});
+  await setTab('runs');
+  if (progressRun?.id === selectedRun && progressRun.kind === 'donor') $('donor-report').open = true;
+  $('view-runs').scrollIntoView({block:'start',behavior:'smooth'});
 }
 $('recent-batches').addEventListener('click', openBatchLog);
 $('queued-batches').addEventListener('click', event => {
@@ -1068,6 +1285,12 @@ $('resolve-form').addEventListener('submit', async event => {
 renderControls();
 refresh();
 refreshVM();
+factoryHealth.refresh();
+codexUsage.refresh();
+setInterval(() => {if (!document.hidden) codexUsage.refresh();}, 60000);
+document.addEventListener('visibilitychange', () => {if (!document.hidden) codexUsage.refresh();});
+setInterval(() => {if (!document.hidden) factoryHealth.refresh();}, 30000);
+document.addEventListener('visibilitychange', () => {if (!document.hidden) factoryHealth.refresh();});
 setInterval(() => {if (!document.hidden) {refresh(); refreshVM();}}, 3000);
 document.addEventListener('visibilitychange', () => {if (!document.hidden) {refresh(); refreshVM();}});
 

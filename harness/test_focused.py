@@ -12,6 +12,21 @@ from harness.focused import reserve, execute, recover
 from tools.decomp_progress import atomic_json
 
 class FocusedTests(DashboardFixture, unittest.TestCase):
+    def test_independent_sessions_launch_together_but_cannot_overlap(self):
+        q=Queue(default_db(self.root))
+        q.update_result(unit='redhot/movie',function='fn_ready',status='blocked',failure='candidate differs')
+        q.close()
+        with patch('harness.dashboard.subprocess.Popen') as popen, patch('harness.agent_roles.load_role',return_value={'model':'gpt-6-astra'}):
+            popen.return_value.pid=os.getpid()
+            first=self.app.start(dict(kind='focused',**self.options()))
+            second=self.app.start(dict(kind='focused',**{**self.options(),'function':'fn_ready'}))
+            self.assertNotEqual(first['id'],second['id'])
+            with self.assertRaises(Conflict):self.app.start(dict(kind='focused',**self.options()))
+        q=Queue(default_db(self.root))
+        self.assertEqual(q.get('redhot/movie','fn_blocked')['focused_run_id'],first['id'])
+        self.assertEqual(q.get('redhot/movie','fn_ready')['focused_run_id'],second['id'])
+        q.close()
+
     def options(self):
         return dict(unit='redhot/movie',function='fn_blocked',max_attempts=2,
                     agent_timeout_seconds=3600,model='gpt-6-astra',reasoning_effort='xhigh')
@@ -39,7 +54,8 @@ class FocusedTests(DashboardFixture, unittest.TestCase):
         self.assertEqual(result['kind'],'focused')
         self.assertEqual(result['options']['max_attempts'],2)
         self.assertIn('harness.focused',build_command(self.root,result))
-        with self.assertRaises(Conflict):self.app.start(dict(kind='focused',**self.options()))
+        with patch('harness.agent_roles.load_role',return_value={'model':'gpt-6-astra'}), self.assertRaises(Conflict):
+            self.app.start(dict(kind='focused',**self.options()))
 
     def fake_blocked(self, args, root, q):
         canonical=Queue(default_db(root))

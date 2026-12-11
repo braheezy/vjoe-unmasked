@@ -65,6 +65,21 @@ def current_run_log(log: str) -> str:
     return log
 
 
+def recover_interrupted(root, path):
+    record = read_json(path)
+    if record.get("status") not in {"queued", "starting", "running"}:
+        return record
+    record["status"] = "interrupted"
+    if record.get("concurrent"):
+        from harness.batch_session import recover
+        recover(root, record)
+    if record.get("kind") in {"focused", "submission"}:
+        from harness.focused import recover
+        recover(root, record["id"], record["options"]["unit"], record["options"].get("function"))
+    atomic_json(path, record)
+    return record
+
+
 def process_exists(pid) -> bool:
     if not isinstance(pid, int) or pid <= 0:
         return False
@@ -77,6 +92,23 @@ def process_exists(pid) -> bool:
         return True
 
 
+def process_elapsed_seconds(pid):
+    """Return Linux process runtime, which pauses while the VM is suspended."""
+    stat_path = Path(f"/proc/{pid}/stat")
+    uptime_path = Path("/proc/uptime")
+    if not stat_path.exists() or not uptime_path.exists():
+        return None
+    try:
+        # comm is parenthesized and may contain spaces or ')'; fields after the
+        # last ')' begin at proc stat field 3. starttime is field 22 (index 19).
+        fields = stat_path.read_text().rsplit(")", 1)[1].split()
+        start_ticks = int(fields[19])
+        uptime = float(uptime_path.read_text().split()[0])
+        return max(0, int(uptime - start_ticks / os.sysconf("SC_CLK_TCK")))
+    except (OSError, ValueError, IndexError):
+        return None
+
+
 class Dashboard:
     def __init__(self, root: Path, *, remote: bool = False):
         self.root = root.resolve()
@@ -84,11 +116,84 @@ class Dashboard:
         self.lock = threading.RLock()
         self.cached = None
         self.cached_at = 0.0
+        self.remote_snapshot_lock = threading.Lock()
+        self.sleep_guard_lock = threading.Lock()
+        self.sleep_guard = None
         self.directory = self.root / "build/GVJE08/harness/dashboard"
         self.vm = BuildVM(self.root)
+        self.defer_recovery = False
         self.remote = remote
         self.analytics_cached = None
         self.analytics_cached_at = 0.0
+        self.runner_route_lock = threading.Lock()
+        self.runner_route_active = False
+        self.runner_route_checked_at = None
+
+    def ensure_base_runner_route(self, snapshot: dict) -> bool:
+        """Repair the Mac→Lima→Base SSH route when the runner heartbeat expires."""
+        runners = snapshot.get("runner_pool", {}).get("runners", [])
+        base = next((runner for runner in runners if runner.get("id") == "base"), None)
+        if not base or base.get("online"):
+            return False
+        now = time.monotonic()
+        with self.runner_route_lock:
+            if self.runner_route_active or (self.runner_route_checked_at is not None
+                                            and now - self.runner_route_checked_at < 60):
+                return self.runner_route_active
+            self.runner_route_active = True
+            self.runner_route_checked_at = now
+
+        def reconnect():
+            log_path = self.directory / "runner-route.log"
+            try:
+                result = subprocess.run([str(self.root / "runner-local/base-connect.sh")],
+                    cwd=self.root, capture_output=True, text=True, timeout=60, check=False)
+                detail = result.stdout + result.stderr
+                if result.returncode:
+                    detail += f"\nBase route reconnect exited {result.returncode}.\n"
+                else:
+                    detail += "\nBase route reconnect succeeded.\n"
+                log_path.parent.mkdir(parents=True, exist_ok=True)
+                log_path.write_text(detail[-12000:])
+            except (OSError, subprocess.SubprocessError) as error:
+                log_path.parent.mkdir(parents=True, exist_ok=True)
+                log_path.write_text(f"Base route reconnect failed: {error}\n")
+            finally:
+                with self.runner_route_lock:
+                    self.runner_route_active = False
+
+        threading.Thread(target=reconnect, name="base-runner-route", daemon=True).start()
+        return True
+
+    def update_host_sleep_guard(self, active: bool) -> bool:
+        """Keep macOS awake only while dashboard-managed factory work is active."""
+        if not self.remote or sys.platform != "darwin" or not Path("/usr/bin/caffeinate").exists():
+            return False
+        with self.sleep_guard_lock:
+            if active:
+                if self.sleep_guard is None or self.sleep_guard.poll() is not None:
+                    try:
+                        self.sleep_guard = subprocess.Popen(
+                            # `-i` alone still allows periodic macOS maintenance
+                            # sleep, which suspends Lima and lets remote runner
+                            # leases expire. `-s` prevents system sleep while
+                            # the dashboard owns active factory work (on AC).
+                            ["/usr/bin/caffeinate", "-i", "-s", "-w", str(os.getpid())],
+                            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                            stderr=subprocess.DEVNULL, start_new_session=True)
+                    except OSError:
+                        self.sleep_guard = None
+                return self.sleep_guard is not None and self.sleep_guard.poll() is None
+            if self.sleep_guard is not None:
+                if self.sleep_guard.poll() is None:
+                    self.sleep_guard.terminate()
+                    try:
+                        self.sleep_guard.wait(timeout=2)
+                    except subprocess.TimeoutExpired:
+                        self.sleep_guard.kill()
+                        self.sleep_guard.wait()
+                self.sleep_guard = None
+            return False
 
     def analytics(self) -> dict:
         # Deliberately separate from the three-second inventory poll. All saved
@@ -99,6 +204,18 @@ class Dashboard:
                 self.analytics_cached = self.vm.request("analytics") if self.remote else history_snapshot(self.root)
                 self.analytics_cached_at = time.monotonic()
             return self.analytics_cached
+
+    def health(self) -> dict:
+        if self.remote:
+            return self.vm.request('health')
+        from harness.factory_health import health_snapshot
+        return health_snapshot(self.root)
+
+    def usage(self) -> dict:
+        if self.remote:
+            return self.vm.request('usage')
+        from harness.weekly_budget import subscription_snapshot
+        return subscription_snapshot(self.root)
 
     def runs(self) -> list[dict]:
         if self.remote:
@@ -111,19 +228,34 @@ class Dashboard:
             if record.get("status") in {"queued", "starting", "running"}:
                 pid = record.get("pid") or read_json(path.parent / "launch.json").get("pid")
                 focused_pid = None
-                if record.get("kind") in {"focused", "submission", "region", "donor"}:
-                    pid_file = path.parent / ("focused.pid" if record["kind"] in {"focused", "submission"} else f'{record["kind"]}.pid')
+                if record.get("kind") in {"focused", "submission", "region", "donor"} or record.get('concurrent'):
+                    pid_file = path.parent / ('batch.pid' if record.get('concurrent') else
+                        "focused.pid" if record["kind"] in {"focused", "submission"} else f'{record["kind"]}.pid')
                     if pid_file.exists():
                         focused_pid = int(pid_file.read_text().strip())
                 age = (datetime.now(timezone.utc) - datetime.fromisoformat(record["created_at"])).total_seconds()
                 boot_path = Path("/proc/sys/kernel/random/boot_id")
                 rebooted = record.get("boot_id") and boot_path.exists() and record["boot_id"] != boot_path.read_text().strip()
                 if rebooted or (pid and not process_exists(pid) and not process_exists(focused_pid)) or (not pid and age > 30):
-                    record = {**record, "status": "interrupted"}
-                    if record.get("kind") in {"focused", "submission"}:
-                        from harness.focused import recover
-                        recover(self.root, record["id"], record["options"]["unit"], record["options"].get("function"))
-                    atomic_json(path, record)
+                    if self.defer_recovery:
+                        with (path.parent / "recovery.lock").open("a+") as lock:
+                            try:
+                                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                            except BlockingIOError:
+                                pass
+                            else:
+                                with (path.parent / "recovery.log").open("a") as log:
+                                    subprocess.Popen(
+                                        [sys.executable, "-m", "harness.dashboard_recovery", str(path)],
+                                        cwd=self.root, stdin=subprocess.DEVNULL, stdout=log, stderr=log,
+                                        start_new_session=True, pass_fds=(lock.fileno(),))
+                        record = {**record, "status": "interrupted"}
+                    else:
+                        with (path.parent / "recovery.lock").open("a+") as lock:
+                            fcntl.flock(lock, fcntl.LOCK_EX)
+                            record = recover_interrupted(self.root, path)
+                elif pid:
+                    record["active_elapsed_seconds"] = process_elapsed_seconds(pid)
             record["stop_requested"] = (path.parent / "stop").exists()
             if record.get("summary"):
                 record["summary"] = current_run_summary(record["summary"])
@@ -132,6 +264,10 @@ class Dashboard:
             if record.get("options", {}).get("weekly_remaining_min") is not None:
                 record["weekly_budget"] = read_json(path.parent / "weekly-budget.json")
             pipeline = read_json(path.parent / "pipeline.json")
+            if record.get('kind') == 'donor' and record.get('options',{}).get('discovery') and record['status'] in {'starting','running'}:
+                from harness.sdk_discovery import scan_activity
+                donors = record['options'].get('donor_snapshots') or {'mkdd':record['options'].get('donor_snapshot')}
+                pipeline['sdk_scan'] = {**pipeline.get('sdk_scan',{}), **scan_activity(self.root,path.parent,len(donors),record['options'].get('library_family','sdk'))}
             if pipeline:
                 record["pipeline"] = pipeline
             result.append(record)
@@ -142,6 +278,35 @@ class Dashboard:
         # Pending batches must stay visible even when more than 30 runs exist.
         recent = {r["id"] for r in ordered[:30]}
         return [r for r in ordered if r["id"] in recent or r["status"] in {"queued", "starting", "running"}]
+
+    def configure_pool(self, body: dict) -> dict:
+        if self.remote:
+            result = self.vm.request("pool", body)
+            self.cached = None
+            return result
+        from harness.runner_broker import Store, describe
+        local = integer(body.get('local_workers'), 'Lima workers', 0, 4)
+        requested = body.get('runners', {})
+        if not isinstance(requested, dict):
+            raise ValueError('Expected machine capacities')
+        existing = {r['id']: r for r in describe(self.root)['runners']}
+        limits = {}
+        for name, value in requested.items():
+            if name not in existing or existing[name]['kind'] != 'match':
+                raise ValueError('Unknown matching machine: ' + str(name))
+            limits[name] = integer(value, 'Machine workers', 0, 32)
+        with self.lock:
+            store = Store(self.root)
+            try:
+                with store.db:
+                    for name, value in limits.items():
+                        store.db.execute('INSERT INTO runner_limits VALUES (?,?) '
+                            'ON CONFLICT(id) DO UPDATE SET capacity=excluded.capacity', (name, value))
+                    atomic_json(self.root / 'build/GVJE08/harness/worker-pool.json',
+                                {'local_workers': local})
+            finally:
+                store.close()
+        return describe(self.root)
 
     def snapshot(self, *, fresh: bool = False) -> dict:
         with self.lock:
@@ -167,18 +332,46 @@ class Dashboard:
     def remote_snapshot(self, *, fresh: bool = False) -> dict:
         from harness.donor_sources import describe
         error = None
-        if fresh or self.cached is None or time.monotonic() - self.cached_at > 2:
-            try:
-                self.cached = self.vm.request("snapshot")
-                self.cached_at = time.monotonic()
-            except (ValueError, RuntimeError, OSError) as exception:
-                error = str(exception)
+        if fresh or self.cached is None or time.monotonic() - self.cached_at > 15:
+            with self.remote_snapshot_lock:
+                if fresh or self.cached is None or time.monotonic() - self.cached_at > 15:
+                    try:
+                        self.cached = self.vm.request("snapshot")
+                        self.cached_at = time.monotonic()
+                    except (ValueError, RuntimeError, OSError) as exception:
+                        error = str(exception)
         if error:
-            snapshot = self.cached or {**project_snapshot(self.root, ledger_view=({}, [], [])), "runs": [], "progress_history": []}
-            runs = [{**run, "status": "interrupted"} if run["status"] in {"queued", "starting", "running"} else run for run in snapshot["runs"]]
-            return {**snapshot, "donor": describe(self.root), "runs": runs, "coordinator_busy": False, "factory_available": False,
-                    "factory_message": error, "execution": "vm", "csrf_token": self.token, "updated_at": utc_now()}
-        return {**self.cached, "donor": describe(self.root), "factory_available": True, "execution": "vm", "csrf_token": self.token, "updated_at": utc_now()}
+            if self.cached is not None:
+                active = self.cached.get("coordinator_busy", False) or any(
+                    run.get("status") in {"queued", "starting", "running"}
+                    for run in self.cached.get("runs", []))
+                sleep_guard = self.update_host_sleep_guard(active)
+                return {**self.cached, "donor": describe(self.root), "snapshot_stale": True,
+                        "snapshot_error": error, "factory_available": True, "execution": "vm",
+                        "host_sleep_guard_active": sleep_guard,
+                        "csrf_token": self.token, "updated_at": utc_now()}
+            snapshot = {**project_snapshot(self.root, ledger_view=({}, [], [])), "runs": [], "progress_history": []}
+            self.update_host_sleep_guard(False)
+            return {**snapshot, "donor": describe(self.root), "coordinator_busy": False,
+                    "factory_available": False, "factory_message": error, "execution": "vm",
+                    "csrf_token": self.token, "updated_at": utc_now()}
+        reconnecting = self.ensure_base_runner_route(self.cached)
+        runners = self.cached.get("runner_pool", {}).get("runners", [])
+        route_log = text_file(self.directory / "runner-route.log", 4000, tail=True)
+        route_error = next((line.strip() for line in reversed(route_log.splitlines())
+                            if line.startswith("ssh:") or "reconnect failed:" in line.lower()), None)
+        self.cached = {**self.cached, "runner_pool": {**self.cached.get("runner_pool", {}),
+            "runners": [{**runner,
+                **({"reconnecting": True} if reconnecting and runner.get("id") == "base" else {}),
+                **({"connection_error": route_error} if runner.get("id") == "base"
+                   and not runner.get("online") and not reconnecting and route_error else {})}
+                for runner in runners]}}
+        active = self.cached.get("coordinator_busy", False) or any(
+            run.get("status") in {"queued", "starting", "running"}
+            for run in self.cached.get("runs", []))
+        sleep_guard = self.update_host_sleep_guard(active)
+        return {**self.cached, "donor": describe(self.root), "factory_available": True, "execution": "vm",
+                "host_sleep_guard_active": sleep_guard, "csrf_token": self.token, "updated_at": utc_now()}
 
     def active(self) -> bool:
         if self.remote:
@@ -189,12 +382,16 @@ class Dashboard:
         if self.remote:
             self.vm.migrate_legacy()
             if body.get("kind") == "donor":
-                from harness.donor_sources import donor_units, snapshots
-                if body.get('unit') not in donor_units(self.root):
+                from harness.donor_sources import donor_units, discovery_units, snapshots
+                saved = body.get('mode') == 'verified_import'
+                if body.get('unit') not in (discovery_units(self.root) if body.get('mode') == 'scan' else donor_units(self.root)) and not ((body.get('mode') == 'scan' or saved) and not body.get('unit')):
                     raise ValueError('Select a supported Dolphin SDK module on the code map')
-                body = {**body, "donor_snapshots": snapshots(self.root)}
+                if not saved:
+                    family='runtime' if (body.get('unit') or '').startswith('runtime/') else 'sdk'
+                    body = {**body, "donor_snapshots": snapshots(self.root,family), 'library_family':family}
             result = self.vm.request("start", body)
             self.cached = None
+            self.update_host_sleep_guard(True)
             return result
         with self.lock:
             kind = body.get("kind", "factory")
@@ -205,11 +402,13 @@ class Dashboard:
                 # Reservation below rejects only competing work on this function.
                 pass
             elif kind == "donor":
-                if any(r["kind"] == "donor" for r in live):
-                    raise Conflict("An SDK import session is already active; open its log first")
+                family='runtime' if (body.get('unit') or '').startswith('runtime/') else 'sdk'
+                if any(r["kind"] == "donor" and r.get('options',{}).get('library_family','sdk')==family and bool(r.get("options", {}).get("discovery")) == (body.get("mode") == "scan") for r in live):
+                    raise Conflict("An SDK session of this type is already active; open its log first")
             elif kind == "focused":
-                if any(r["kind"] == "focused" for r in live):
-                    raise Conflict("A dedicated attempt is already running; open its log first")
+                # Canonical task reservations below reject overlapping targets.
+                # Independent sessions use private ledgers and serial integration.
+                pass
             elif kind == "region":
                 if any(r["kind"] == "region" for r in live):
                     raise Conflict("A region researcher is already running; open its log first")
@@ -220,29 +419,38 @@ class Dashboard:
             if kind not in {"factory", "preflight", "focused", "submission", "region", "donor"}:
                 raise ValueError("Unknown run type")
             options = {"workers": integer(body.get("workers", 2), "Workers", 1, 4),
-                       "remote_workers": integer(body.get("remote_workers", 0), "Remote workers", 0, 32),
+                       "remote_workers": integer(body.get("remote_workers", -1), "Remote workers", -1, 32),
                        "max_tasks": integer(body.get("max_tasks", 8), "Attempt budget", 1, 1000),
                        "max_attempts": integer(body.get("max_attempts", 3), "Attempts per function", 1, 20),
                        "agent_timeout_seconds": integer(body.get("agent_timeout_seconds", 900), "Worker time limit", 30, 14400 if kind == "region" else 7200),
                        "max_blocker_investigations": integer(body.get("max_blocker_investigations", 2), "Specialist sessions", 0, 20),
                        "blocker_timeout_seconds": integer(body.get("blocker_timeout_seconds", 1800), "Specialist time limit", 30, 7200),
                        "unit": body.get("unit") or None}
+            if not isinstance(body.get('shared_workers', False), bool):
+                raise ValueError('Shared machine selection must be boolean')
+            options['shared_workers'] = body.get('shared_workers', False)
             if body.get("weekly_remaining_min") is not None:
                 options["weekly_remaining_min"] = integer(
                     body["weekly_remaining_min"], "Weekly remaining limit", 0, 100,
                 )
             if kind not in {'submission', 'donor'}:
-                available = {u["name"] for u in self.snapshot(fresh=True)["units"] if u["inventory_functions"]
-                             and u["name"] != "redhot/snd_seq2"}
+                available = {u["name"] for u in self.snapshot(fresh=True)["units"] if u["inventory_functions"]}
                 if kind != "region" and options["unit"] is not None and options["unit"] not in available:
                     raise ValueError("Choose a supported C unit")
             if kind == "donor":
-                from harness.donor_sources import donor_units
+                from harness.donor_sources import donor_units, discovery_units
                 from harness.agent_roles import load_role
-                if options['unit'] not in donor_units(self.root):
+                discovery = body.get('mode') == 'scan'
+                saved = body.get('mode') == 'verified_import'
+                if options['unit'] not in (discovery_units(self.root) if discovery else donor_units(self.root)) and not ((discovery or saved) and options['unit'] is None):
                     raise ValueError('Choose an SDK unit with an assigned CodeWarrior profile')
                 from harness.donor_sources import DONORS
                 identities = body.get('donor_snapshots') or {'mkdd': body.get('donor_snapshot')}
+                if saved:
+                    from harness.donor_fast import saved_scan
+                    original, _, _ = saved_scan(self.root, body.get('scan_run_id'))
+                    identities = read_json(original/'run.json')['options']['donor_snapshots']
+                    options['scan_run_id'] = body['scan_run_id']
                 if not isinstance(identities, dict) or not identities or set(identities) - DONORS.keys():
                     raise ValueError('Choose supported SDK donor snapshots')
                 for donor, identity in identities.items():
@@ -251,10 +459,11 @@ class Dashboard:
                     if not (self.root/'scratch/donor-snapshots'/identity/'snapshot.json').is_file():
                         raise ValueError(f'The {donor} snapshot is unavailable in the VM')
                 mode = body.get('mode', 'import')
-                if mode not in {'scan', 'import'}:
+                if mode not in {'scan', 'import', 'verified_import'}:
                     raise ValueError('Choose scan or import mode')
-                role = load_role(self.root, 'donor_importer')
-                options.update(donor_snapshots=identities, mode=mode,
+                role = {} if discovery or saved else load_role(self.root, 'donor_importer')
+                options.update(donor_snapshots=identities, mode=mode, discovery=discovery,
+                               library_family='runtime' if (options['unit'] or '').startswith('runtime/') else 'sdk',
                                max_functions=integer(body.get('max_functions', 8), 'Import limit', 1, 32),
                                agent_timeout_seconds=integer(body.get('agent_timeout_seconds', 1200), 'Shared import time limit', 60, 3600),
                                model=role.get('model'), reasoning_effort=role.get('model_reasoning_effort'))
@@ -303,7 +512,11 @@ class Dashboard:
                 record.update(execution="vm", boot_id=Path("/proc/sys/kernel/random/boot_id").read_text().strip())
             if kind == "focused":
                 from harness.focused import reserve
-                functions = reserve(self.root, run_id, options["unit"], options.get("function"))
+                try:
+                    functions = reserve(self.root, run_id, options["unit"], options.get("function"))
+                except ValueError as error:
+                    directory.rmdir()
+                    raise Conflict(str(error)) from error
                 if options["scope"] == "unit":
                     options["functions"] = functions
             if kind == 'submission':
@@ -345,11 +558,16 @@ class Dashboard:
             detail['byte_check'] = read_json(directory/'byte-check.json')
         if record['kind'] == 'donor':
             detail['donor_scan'] = read_json(directory/'scan.json')
+            if record.get('options',{}).get('discovery') and not detail['donor_scan']:
+                from harness.sdk_discovery import progress
+                from harness.donor_sources import discovery_units
+                units = [record['options']['unit']] if record['options'].get('unit') else [u for u in discovery_units(self.root) if u.startswith('runtime/' if record['options'].get('library_family')=='runtime' else 'dolphin/')]
+                detail['donor_scan'] = progress(directory,units)
             detail['donor_result'] = read_json(directory/'import.json')
             detail['donor_review'] = read_json(directory/'review.json')
             detail['donor_imported'] = read_json(directory.with_name(directory.name+'-names')/'imported.json') or read_json(directory/'imported.json')
             phase = read_json(directory/'pipeline.json').get('stage')
-            if phase in {'adapting donor C', 'reviewing donor imports'}:
+            if phase in {'adapting donor C', 'reviewing donor imports', 'reviewing verified SDK C'}:
                 events = 'import.events.jsonl' if phase == 'adapting donor C' else 'review.events.jsonl'
                 detail['log'] += '\n' + events + '\n' + text_file(directory/events, 16000, tail=True)
         if record["kind"] == "region":
@@ -386,6 +604,17 @@ class Dashboard:
             self.cached = None
             return result
         with self.lock:
+            if action in {"retain-assembly", "reopen-assembly"}:
+                from harness.retained_assembly import change
+                from harness.source_lock import source_lock
+                with source_lock(self.root):
+                    queue = Queue(default_db(self.root))
+                    try:
+                        result = change(self.root, queue, unit=body.get('unit'), function=body.get('function'), reason=body.get('reason',''), evidence=body.get('evidence',''), reopen=action == 'reopen-assembly')
+                    finally:
+                        queue.close()
+                self.cached = None
+                return result
             if action == "release":
                 from harness.review_recovery import review_retry_available, queue_review_retry
                 from harness.source_lock import source_lock
@@ -485,6 +714,10 @@ class Handler(BaseHTTPRequestHandler):
                 self.json(self.app.snapshot())
             elif parsed.path == "/api/analytics":
                 self.json(self.app.analytics())
+            elif parsed.path == "/api/health":
+                self.json(self.app.health())
+            elif parsed.path == "/api/usage":
+                self.json(self.app.usage())
             elif parsed.path == "/api/vm":
                 self.json(self.app.vm.state())
             elif parsed.path == "/api/task":
@@ -497,7 +730,7 @@ class Handler(BaseHTTPRequestHandler):
                 body = {"key": query.get("key", [""])[0]}
                 self.json(self.app.vm.request("blocker", body) if self.app.remote
                           else blocker_detail(self.app.root, body["key"]))
-            elif parsed.path in {"/", "/index.html", "/app.js", "/layout.js", "/analytics.js", "/observatory.js", "/style.css"}:
+            elif parsed.path in {"/", "/index.html", "/app.js", "/layout.js", "/analytics.js", "/observatory.js", "/factory-health.js", "/sdk-status.js", "/style.css"}:
                 path = STATIC / ("index.html" if parsed.path == "/" else parsed.path[1:])
                 self.send(200, path.read_bytes(), mimetypes.guess_type(path.name)[0] or "text/plain")
             else:
@@ -524,9 +757,12 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(body, dict):
                 raise ValueError("Expected a JSON object")
             actions = {"/api/run/start": self.app.start, "/api/run/stop": self.app.stop,
+                       "/api/pool": self.app.configure_pool,
                        "/api/vm/start": lambda b: self.app.vm.change("up"),
                        "/api/vm/stop": lambda b: self.app.vm.change("down"),
                        "/api/queue/sync": lambda b: self.app.mutate_queue("sync", b),
+                       "/api/task/retain-assembly": lambda b: self.app.mutate_queue("retain-assembly", b),
+                       "/api/task/reopen-assembly": lambda b: self.app.mutate_queue("reopen-assembly", b),
                        "/api/task/release": lambda b: self.app.mutate_queue("release", b),
                        "/api/blocker/investigate": lambda b: self.app.mutate_queue("investigate", b),
                        "/api/blocker/resolve": lambda b: self.app.mutate_queue("resolve", b)}

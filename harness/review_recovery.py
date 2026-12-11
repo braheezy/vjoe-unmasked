@@ -11,6 +11,16 @@ from contextlib import nullcontext
 from tools.decomp_progress import atomic_json
 
 
+def inaccessible_review(review):
+    """A reviewer unable to read its inputs has not rejected the candidate."""
+    if review.get('approved'):
+        return False
+    text=' '.join([review.get('summary',''),*review.get('issues',[])]).lower()
+    cannot_inspect=re.search(r'unable|could not|cannot|failed to|blocked before',text)
+    sandbox_failure=re.search(r'bubblewrap|user.namespace|create.{0,35}namespace|sandbox.{0,60}(?:blocked|failed|denied)|blocked.{0,60}sandbox|shell could not start|restricted environment|file access failed',text)
+    return bool(cannot_inspect and sandbox_failure)
+
+
 def matched_patch(root, row):
     from harness.decompctl import path_from_root, validate_result
     if not row["artifact_path"] or not row["result_path"]:

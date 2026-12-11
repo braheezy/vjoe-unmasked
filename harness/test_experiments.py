@@ -107,6 +107,47 @@ class ExperimentTests(unittest.TestCase):
         (best[0] / "fn_test.c").write_text("corrupted")
         self.assertIsNone(best_candidate(self.root, row))
 
+    def test_restore_coordinator_checkpoint_keeps_corrected_candidate_and_notes(self):
+        row, workspace = self.claim()
+        self.candidate(workspace, "/* old candidate */")
+        self.capture(row)
+        shutil.rmtree(workspace)
+        self.queue.release(self.unit, self.function)
+        row, workspace = self.claim()
+        row = dict(row)
+        archive = artifacts(self.root, self.unit, self.function)
+        corrected = archive / "attempt-1-recovery.checkpoint"
+        shutil.copytree(archive / "attempt-1.checkpoint", corrected)
+        source, _, notes = scratch_files(self.unit, self.function)
+        (corrected / source).write_text("/* ABI-correct candidate */")
+        (corrected / notes).write_text("Retain the established int-return API.")
+        row["checkpoint_path"] = str(corrected)
+        context = restore_checkpoint(self.root, row, workspace)
+        self.assertTrue(context["must_recheck"])
+        self.assertEqual((workspace / source).read_text(), "/* ABI-correct candidate */")
+        self.assertEqual((workspace / notes).read_text(), "Retain the established int-return API.")
+
+    def test_restore_explicit_checkpoint_cannot_escape_its_task_archive(self):
+        row, workspace = self.claim()
+        self.candidate(workspace, "/* preserved candidate */")
+        self.capture(row)
+        shutil.rmtree(workspace)
+        self.queue.release(self.unit, self.function)
+        row, workspace = self.claim()
+        row = dict(row)
+        archive = artifacts(self.root, self.unit, self.function)
+        outside = self.root / "another-task.checkpoint"
+        shutil.copytree(archive / "attempt-1.checkpoint", outside)
+        source = scratch_files(self.unit, self.function)[0]
+        (outside / source).write_text("/* unrelated source */")
+        escape = archive / "attempt-escape.checkpoint"
+        escape.symlink_to(outside, target_is_directory=True)
+        for checkpoint in (outside, escape):
+            with self.subTest(checkpoint=checkpoint):
+                row["checkpoint_path"] = str(checkpoint)
+                restore_checkpoint(self.root, row, workspace)
+                self.assertEqual((workspace / source).read_text(), "/* preserved candidate */")
+
     def test_target_change_invalidates_best_measurement(self):
         row, workspace = self.claim()
         self.candidate(workspace, actual=self.expected)
