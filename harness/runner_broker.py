@@ -37,6 +37,10 @@ class Store:
         self.db.executescript('''
           CREATE TABLE IF NOT EXISTS runners (
             id TEXT PRIMARY KEY, seen REAL NOT NULL, capacity INTEGER NOT NULL, kind TEXT NOT NULL);
+          CREATE TABLE IF NOT EXISTS runner_limits (
+            id TEXT PRIMARY KEY, capacity INTEGER NOT NULL);
+          CREATE TABLE IF NOT EXISTS runner_storage (
+            id TEXT PRIMARY KEY, health TEXT NOT NULL);
           CREATE TABLE IF NOT EXISTS jobs (
             id TEXT PRIMARY KEY, kind TEXT NOT NULL, state TEXT NOT NULL, created REAL NOT NULL,
             runner TEXT, lease TEXT, expires REAL, heartbeat REAL, input_sha TEXT NOT NULL,
@@ -71,7 +75,7 @@ class Store:
             if request['op'] == 'wait':
                 value = cooldown.wait()
             else:
-                if request.get('kind') not in {'quota', 'rate_limit'}:
+                if request.get('kind') not in {'quota', 'rate_limit', 'provider_unavailable'}:
                     raise ValueError('Unknown provider failure')
                 value = cooldown.failed(request['kind'], str(request['message'])[:1200], int(request['generation']))
             response = {'value': value}
@@ -105,14 +109,24 @@ class Store:
         with self.db:
             self.db.execute("UPDATE jobs SET state='expired',message='Runner heartbeat expired; evidence retained on runner' WHERE state='leased' AND expires < ?",(time.time(),))
 
-    def poll(self, runner, capacity, kind):
+    def capacity(self, runner, default):
+        row = self.db.execute('SELECT capacity FROM runner_limits WHERE id=?', (runner,)).fetchone()
+        return row['capacity'] if row else default
+
+    def poll(self, runner, capacity, kind, running=0, storage=None):
         self.expire()
         self.db.execute('BEGIN IMMEDIATE')
         try:
             self.db.execute('INSERT INTO runners VALUES (?,?,?,?) ON CONFLICT(id) DO UPDATE SET seen=excluded.seen,capacity=excluded.capacity,kind=excluded.kind',
                             (runner,time.time(),capacity,kind))
+            capacity = self.capacity(runner, capacity)
+            if storage is not None:
+                self.db.execute('INSERT OR REPLACE INTO runner_storage VALUES (?,?)',
+                                (runner,json.dumps(storage)))
+                if not storage.get('ok', False):
+                    capacity = 0
             active = self.db.execute("SELECT count(*) FROM jobs WHERE runner=? AND state='leased'",(runner,)).fetchone()[0]
-            row = None if active >= capacity else self.db.execute(
+            row = None if max(active, running) >= capacity else self.db.execute(
                 "SELECT * FROM jobs WHERE state='queued' AND kind=? ORDER BY created LIMIT 1",(kind,)).fetchone()
             if row:
                 self.db.execute("UPDATE jobs SET state='leased',runner=?,lease=?,expires=?,heartbeat=? WHERE id=?",
@@ -164,16 +178,29 @@ class Store:
 def describe(root):
     directory = home(root)
     if not (directory/'runners.sqlite3').exists():
-        return {'runners':[], 'jobs':[]}
+        from harness.worker_pool import local_capacity
+        return {'runners':[], 'jobs':[], 'local_workers':local_capacity(root)}
     with sqlite3.connect(f'file:{directory}/runners.sqlite3?mode=ro', uri=True, timeout=2) as db:
         db.row_factory=sqlite3.Row
         runners=[dict(r) for r in db.execute('SELECT * FROM runners ORDER BY id')]
+        tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        limits = dict(db.execute('SELECT id,capacity FROM runner_limits')) if 'runner_limits' in tables else {}
+        health = dict(db.execute('SELECT id,health FROM runner_storage')) if 'runner_storage' in tables else {}
         jobs=[dict(r) for r in db.execute('SELECT id,kind,state,runner,heartbeat,message FROM jobs ORDER BY created DESC LIMIT 50')]
         active = dict(db.execute("SELECT runner,count(*) FROM jobs WHERE state='leased' AND expires>? GROUP BY runner", (time.time(),)))
     for runner in runners:
         runner['online']=time.time()-runner['seen'] < LEASE_SECONDS
         runner['active']=active.get(runner['id'], 0)
-    return {'runners':runners,'jobs':jobs}
+        runner['effective_capacity']=limits.get(runner['id'], runner['capacity'])
+        runner['storage'] = json.loads(health[runner['id']]) if runner['id'] in health else None
+        if runner['storage'] and not runner['storage'].get('ok', False):
+            runner['effective_capacity'] = 0
+    from harness.worker_pool import local_capacity
+    from harness.machine_slots import activity
+    reserved = activity(root)
+    preparing = max(0, reserved['remote']-sum(r['active'] for r in runners if r['kind']=='match'))
+    return {'runners':runners,'jobs':jobs,'local_workers':local_capacity(root),
+            'reserved':reserved,'preparing_remote':preparing}
 
 
 def collect(root, identifier, destination):
@@ -266,7 +293,14 @@ class Handler(BaseHTTPRequestHandler):
                 runner=body['runner']; capacity=int(body['capacity']); kind=body.get('kind','match')
                 if not re.fullmatch(r'[a-zA-Z0-9_-]{1,80}',runner) or not 1<=capacity<=32 or kind not in {'match','commit'}:
                     raise ValueError('Invalid runner registration')
-                self.reply({'protocol':PROTOCOL,'job':store.poll(runner,capacity,kind)})
+                running = body.get('running', 0)
+                if isinstance(running, bool) or not isinstance(running, int) or not 0 <= running <= 32:
+                    raise ValueError('Invalid runner occupancy')
+                storage = body.get('storage')
+                job = store.poll(runner, capacity, kind, running=running, storage=storage)
+                self.reply({'protocol':PROTOCOL,'job':job,'capacity':store.capacity(runner, capacity),
+                            'storage_pause':storage.get('reason', 'Insufficient storage')
+                            if storage and not storage.get('ok', False) else None})
             elif match and action=='heartbeat' and self.command=='POST':
                 self.reply({'state':store.heartbeat(identifier,lease,str(body.get('message','')))})
             elif match and action=='admission' and self.command=='POST':

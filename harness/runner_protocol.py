@@ -6,6 +6,7 @@ import json
 import shutil
 import subprocess
 import tarfile
+import tempfile
 from pathlib import Path, PurePosixPath
 
 PROTOCOL = 1
@@ -58,7 +59,7 @@ def pack(directory, archive):
     archive=Path(archive)
     temporary=archive.with_name(archive.name+'.packing')
     try:
-        with tarfile.open(temporary, 'w:gz') as tar:
+        with tarfile.open(temporary, 'w:gz', compresslevel=1) as tar:
             for path in sorted(Path(directory).rglob('*')):
                 if path.is_symlink():
                     raise ValueError(f'Runner archive contains a symlink: {path}')
@@ -78,6 +79,7 @@ def snapshot(root, destination, job):
     git(root, 'bundle', 'create', str(destination/'repository.bundle'), 'HEAD')
     names = git(root, 'ls-files', '-z', '--cached', '--others', '--exclude-standard').split(b'\0')
     files = []
+    task_unit = (job.get('task') or {}).get('unit')
     for raw in sorted(set(names)):
         if not raw:
             continue
@@ -91,6 +93,13 @@ def snapshot(root, destination, job):
                               'runner-local', '.env', '.aws', '.ssh'} or name.endswith('.iso'):
             continue
         if path.parts[0] == '.codex' and path.parts[1:2] != ('agents',):
+            continue
+        # Each job needs its unit's original assembly, not thousands of other
+        # functions' scaffold files. Shared sources, headers and config remain.
+        if task_unit and path.parts[:2] == ('asm', 'nonmatchings'):
+            if path.parent.as_posix() != 'asm/nonmatchings/' + task_unit:
+                continue
+        if path.parts[:2] == ('research', 'regions') and 'artifacts' in path.parts:
             continue
         source = root/name
         if not source.exists():
@@ -136,3 +145,42 @@ def provision(root, inputs, cache):
             source = cache/name
         if source.exists():
             shutil.copytree(source, root/'build'/name, dirs_exist_ok=True)
+
+
+def short_compiler_directory(root, state):
+    """ProDG NgcAs crashes when its physical executable path is too long.
+
+    Keep mutable compiler configurations job-private; do not share the tool cache.
+    Older job provisioners follow this directory symlink when copying tools.
+    """
+    target = root/'build/tools/compilers'
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if target.exists() or target.is_symlink():
+        return target.resolve()
+    parent = state/'t'
+    parent.mkdir(parents=True, exist_ok=True)
+    directory = Path(tempfile.mkdtemp(prefix='c-',dir=parent))
+    if len(str(directory/'ProDG/3.9.3/NgcAs.exe')) >= 80:
+        directory.rmdir()
+        raise ValueError('Runner state path is too long for the ProDG assembler; use /state')
+    target.symlink_to(directory, target_is_directory=True)
+    return directory
+
+
+def compiler_probe(root, unit, function="factory_runner_compiler_probe"):
+    """Require a real object before spending an agent turn on a new runner job."""
+    from tools.compiler_config import compiler_settings
+    from tools.relink import compile_c_function, read_elf_section_data
+    settings = compiler_settings(unit, function=function)
+    directory = root/'scratch/runner-preflight'
+    directory.mkdir(parents=True, exist_ok=True)
+    source = directory/'probe.c'
+    if not function.isascii() or not function.isidentifier():
+        raise ValueError('Invalid function name for runner compiler probe')
+    source.write_text(f'int {function}(int value) {{ return value + 1; }}\n')
+    output = directory/'probe.o'
+    compile_c_function(Path('build/native-tools/wibo'),Path('build/tools/compilers'),
+        source,function,settings['version'],output,
+        unit=unit,compiler=settings['compiler'])
+    if not output.is_file() or not read_elf_section_data(output,'.text'):
+        raise ValueError('Runner compiler preflight produced no executable code')

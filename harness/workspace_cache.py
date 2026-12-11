@@ -68,6 +68,11 @@ class WorkspaceCache:
                 # probe sources and compiler receipts remain available.
                 if path.parts[:2] == ("research", "regions") and "artifacts" in path.parts:
                     continue
+                # The include-asm scaffold contains thousands of unrelated
+                # files. A worker needs the assigned unit's original asm only;
+                # generated split asm remains available via build/.
+                if path.parts[:2] == ("asm", "nonmatchings"):
+                    continue
                 if path.parts[0] in {"build", "scratch", "out", "commit-plans", ".git"}:
                     continue
                 source, target = self.root / name, tree / name
@@ -98,29 +103,60 @@ class WorkspaceCache:
 
     def create(self, row):
         workspace = Path(row["worktree_path"])
+        if workspace.exists():
+            raise FileExistsError(f"worker workspace already exists: {workspace}")
         workspace.parent.mkdir(parents=True, exist_ok=True)
         with self.lock:
             if self.head is None:
                 raise RuntimeError("Batch baseline was not prepared under the source lock")
             head, tree, overlays = self.head, self.tree, dict(self.overlays)
-        with worktree_lock(self.root):
-            subprocess.run(["git", "worktree", "add", "--detach", "--no-checkout", str(workspace), head],
-                           cwd=self.root, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
-            subprocess.run(["git", "read-tree", head], cwd=workspace, check=True)
-        shutil.copytree(tree, workspace, dirs_exist_ok=True, symlinks=True)
-        for name, (kind, contents, mode) in overlays.items():
-            target = workspace / name
-            target.unlink(missing_ok=True)
-            if kind == "deleted":
-                continue
-            target.parent.mkdir(parents=True, exist_ok=True)
-            if kind == "link":
-                target.symlink_to(contents)
-            else:
-                target.write_bytes(contents)
-                target.chmod(mode)
-        share_inputs(self.root, workspace)
-        return workspace
+        registered = False
+        add_attempted = False
+        try:
+            with worktree_lock(self.root):
+                add_attempted = True
+                subprocess.run(["git", "worktree", "add", "--detach", "--no-checkout", str(workspace), head],
+                               cwd=self.root, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+                registered = True
+                subprocess.run(["git", "read-tree", head], cwd=workspace, check=True)
+                unit_parts = Path(row["unit"]).parts
+                indexed = subprocess.check_output(
+                    ["git", "ls-files", "-z", "--", "asm/nonmatchings"], cwd=workspace)
+                omitted = [name for name in indexed.split(b"\0") if name and
+                           Path(name.decode()).parts[2:2 + len(unit_parts)] != unit_parts]
+                if omitted:
+                    subprocess.run(["git", "update-index", "--skip-worktree", "-z", "--stdin"],
+                                   cwd=workspace, input=b"\0".join(omitted) + b"\0", check=True)
+            shutil.copytree(tree, workspace, dirs_exist_ok=True, symlinks=True)
+            unit_asm = self.root / "asm/nonmatchings" / row["unit"]
+            if unit_asm.is_dir():
+                shutil.copytree(unit_asm, workspace / "asm/nonmatchings" / row["unit"], symlinks=True)
+            for name, (kind, contents, mode) in overlays.items():
+                target = workspace / name
+                target.unlink(missing_ok=True)
+                if kind == "deleted":
+                    continue
+                target.parent.mkdir(parents=True, exist_ok=True)
+                if kind == "link":
+                    target.symlink_to(contents)
+                else:
+                    target.write_bytes(contents)
+                    target.chmod(mode)
+            share_inputs(self.root, workspace)
+            return workspace
+        except BaseException:
+            # Failed copyouts must not leave thousands of partial files or a
+            # stale worktree registration that consumes the VM's inode budget.
+            if registered or (add_attempted and workspace.exists()):
+                with worktree_lock(self.root):
+                    subprocess.run(["git", "worktree", "remove", "--force", str(workspace)],
+                                   cwd=self.root, check=False, stdout=subprocess.DEVNULL,
+                                   stderr=subprocess.DEVNULL)
+                    if workspace.exists():
+                        shutil.rmtree(workspace, ignore_errors=True)
+                    subprocess.run(["git", "worktree", "prune"], cwd=self.root, check=False,
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            raise
 
     def close(self):
         shutil.rmtree(self.directory, ignore_errors=True)

@@ -1,10 +1,10 @@
 FROM --platform=linux/amd64 node:22-bookworm-slim
 
-ARG CODEX_VERSION=0.164.0
+ARG CODEX_VERSION=0.171.0
 ARG PERMUTER_REVISION=8556c81d80d1c1af98a858c8f4dc951357f29139
 RUN apt-get update && apt-get install -y --no-install-recommends \
       python3 python3-venv git ninja-build gcc binutils-powerpc-linux-gnu \
-      ca-certificates curl unzip file gosu libc6-i386 \
+      ca-certificates curl unzip file gosu libc6-i386 ripgrep \
     && rm -rf /var/lib/apt/lists/* \
     && npm install -g @openai/codex@${CODEX_VERSION} \
     && useradd --create-home --uid 1001 runner \
@@ -17,6 +17,8 @@ COPY harness/ ./harness/
 COPY tools/ ./tools/
 COPY config/GVJE08/compiler.json ./config/GVJE08/compiler.json
 COPY runner/entrypoint.sh /usr/local/bin/factory-entrypoint
+COPY runner/codex.sh /usr/local/bin/factory-codex
+COPY runner/preflight.py /opt/factory/runner/preflight.py
 RUN git -C /opt/permuter/repo init \
     && git -C /opt/permuter/repo remote add origin https://github.com/simonlindholm/decomp-permuter.git \
     && git -C /opt/permuter/repo fetch --depth 1 origin ${PERMUTER_REVISION} \
@@ -29,8 +31,10 @@ RUN git -C /opt/permuter/repo init \
     && touch /opt/decomp-permuter-install.lock \
     && chown runner:runner /opt/decomp-permuter-install.lock \
     && chown -R runner:runner /opt/permuter \
-    && chmod +x /usr/local/bin/factory-entrypoint
+    && chmod +x /usr/local/bin/factory-entrypoint /usr/local/bin/factory-codex \
+    && mv /usr/local/bin/codex /usr/local/bin/codex-real \
+    && mv /usr/local/bin/factory-codex /usr/local/bin/codex
 
-ENV CODEX_HOME=/codex DECOMP_PERMUTER_HOME=/opt/permuter PYTHONUNBUFFERED=1
+ENV FACTORY_DEFER_REVIEW=1 CODEX_HOME=/codex DECOMP_PERMUTER_HOME=/opt/permuter PYTHONUNBUFFERED=1
 ENTRYPOINT ["factory-entrypoint"]
 CMD ["python3", "-u", "-m", "harness.runner"]

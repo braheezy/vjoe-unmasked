@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from contextlib import ExitStack
 import shutil
 import time
 import uuid
@@ -25,7 +26,13 @@ def run_remote_worker(args, root, queue):
     directory=home(root)/'jobs'/identifier
     workspace=None
     row=None
+    dispatched=False
+    preparation=ExitStack()
     try:
+        gate=getattr(args, '_remote_prepare_slots', None)
+        if gate is not None:
+            with phase(timings, 'remote_preparation_wait'):
+                preparation.enter_context(gate)
         # The same admission gate covers local agents and remote dispatch.
         with phase(timings, 'remote_admission'):
             args._rate_limit.wait()
@@ -34,7 +41,7 @@ def run_remote_worker(args, root, queue):
                 return 0
             if not getattr(args, '_inventory_ready', False):
                 queue.sync(root,args.unit)
-            row=queue.claim(unit=args.unit,function=None,owner=args.owner,
+            row=queue.claim(unit=args.unit,function=getattr(args, "function", None),owner=args.owner,
                             worktree_root=default_worktree_root(root),compiler='auto')
             args._worker_row=row
             baseline = getattr(args, '_workspace_cache', None)
@@ -61,8 +68,16 @@ def run_remote_worker(args, root, queue):
                 shutil.copytree(artifact,directory/'package/history',dirs_exist_ok=True)
         with phase(timings, 'remote_archive'):
             pack(directory/'package',directory/'input.tar.gz')
+        # The immutable archive is the transport/recovery copy. Keep job.json
+        # for reservation fencing, but discard the expanded source duplicate.
+        for name in ('project', 'history'):
+            shutil.rmtree(directory/'package'/name, ignore_errors=True)
+        (directory/'package/repository.bundle').unlink(missing_ok=True)
         store.enqueue(identifier,'match',directory/'input.tar.gz')
+        dispatched=True
+        preparation.close()
         print(f"Remote matching {row['unit']}/{row['function']} · job {identifier}",flush=True)
+        getattr(args, '_phase_callback', lambda value: None)('matching')
         queued_at=time.monotonic()
         while True:
             store.expire()
@@ -148,16 +163,22 @@ def run_remote_worker(args, root, queue):
         if row is not None:
             current=queue.get(row['unit'],row['function'])
             if current['status']=='claimed' and current['owner']==row['owner']:
-                failure={'unit':row['unit'],'function':row['function'],'status':'blocked',
-                         'byte_check':'NOT_RUN','failure_kind':'infrastructure',
-                         'summary':f'Remote worker infrastructure: {error}', 'experiments':[],
-                         'next_experiment':'Restore saved runner evidence and retry after connectivity/setup is fixed.'}
-                if workspace and workspace.exists():
-                    capture_worker_result(root=root,queue=queue,row=row,result=failure,
-                        result_file=directory/'failure.json',events_file=directory/'received/events.jsonl')
-                    args._worker_captured=True
+                if not dispatched:
+                    released = queue.release_unstarted(
+                        row, reason=f'Remote setup failed before dispatch; no agent ran: {error}')
+                    if released and hasattr(args, '_worker_row'):
+                        del args._worker_row
                 else:
-                    queue.update_result(unit=row['unit'],function=row['function'],status='blocked',failure=failure['summary'])
+                    failure={'unit':row['unit'],'function':row['function'],'status':'blocked',
+                             'byte_check':'NOT_RUN','failure_kind':'infrastructure',
+                             'summary':f'Remote worker infrastructure: {error}', 'experiments':[],
+                             'next_experiment':'Restore saved runner evidence and retry after connectivity/setup is fixed.'}
+                    if workspace and workspace.exists():
+                        capture_worker_result(root=root,queue=queue,row=row,result=failure,
+                            result_file=directory/'failure.json',events_file=directory/'received/events.jsonl')
+                        args._worker_captured=True
+                    else:
+                        queue.update_result(unit=row['unit'],function=row['function'],status='blocked',failure=failure['summary'])
             args._failure_detail={'task':f"{row['unit']}/{row['function']}",'stage':'Remote matching','message':str(error)}
         if (directory/'input.tar.gz').exists():
             try: store.cancel(identifier,str(error))
@@ -166,6 +187,7 @@ def run_remote_worker(args, root, queue):
         # A disconnected machine must not cancel healthy local matching slots.
         return 1
     finally:
+        preparation.close()
         store.close()
         if workspace and workspace.exists() and not getattr(args,'_worker_captured',False):
             with args._source_lock: remove_worker_workspace(root,workspace)

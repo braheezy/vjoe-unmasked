@@ -28,6 +28,8 @@ def matching(root, package, output, inputs, cache):
         for name in ('native-tools','tools/compilers'):
             if (root/'build'/name).exists() and not (cache/name).exists():
                 shutil.copytree(root/'build'/name,cache/name)
+    from harness.runner_protocol import compiler_probe
+    compiler_probe(root,task['unit'],task['function'])
     queue=Queue(default_db(root))
     queue.sync(root,task['unit'])
     history=default_artifact_root(root)/task['unit']/task['function']
@@ -53,7 +55,7 @@ def matching(root, package, output, inputs, cache):
             print(f'Remote matching interrupted: {error}', flush=True)
         row=queue.get(task['unit'],task['function'])
         review=None
-        if row['status']=='submitted' and not abort.is_set():
+        if row['status']=='submitted' and not abort.is_set() and os.environ.get('FACTORY_DEFER_REVIEW')!='1':
             review_args=argparse.Namespace(unit=task['unit'],function=task['function'],codex='codex',
                 model=job.get('model'),sandbox='read-only',approval='never',
                 agent_timeout_seconds=job['timeout'],workspace=Path(row['worktree_path']),

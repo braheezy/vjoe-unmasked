@@ -10,5 +10,7 @@
 !runner/
 !runner/Dockerfile
 !runner/entrypoint.sh
+!runner/codex.sh
+!runner/preflight.py
 **/__pycache__/
 **/*.pyc

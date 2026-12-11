@@ -92,6 +92,15 @@ def execute(client,job,directory,args,stopping):
                 metadata=checkout(directory/'package',directory/'work')
                 if metadata['id']!=job['id'] or metadata['kind']!=job['kind']:
                     raise ValueError('Snapshot assignment mismatch')
+                if job['kind']=='match':
+                    from harness.runner_protocol import short_compiler_directory
+                    compiler_root=short_compiler_directory(directory/'work',args.state)
+                    atomic_json(directory/'compiler-root.json',{'path':str(compiler_root)})
+                    with (directory/'preflight.log').open('w') as preflight:
+                        subprocess.run(['python3','/opt/factory/runner/preflight.py',
+                            '--root',str(directory/'work'),'--inputs',str(args.inputs),
+                            '--cache',str(args.state/'cache'),'--unit',metadata['task']['unit']],
+                            cwd=directory/'work',stdout=preflight,stderr=subprocess.STDOUT,check=True)
                 atomic_json(directory/'started.json',{'at':time.time()})
                 command=['python3','-u','-m','harness.runner_job','--package',str(directory/'package'),
                          '--output',str(directory/'output'),'--inputs',str(args.inputs),'--cache',str(args.state/'cache')]
@@ -171,7 +180,18 @@ def main():
     if args.kind=='match':
         subprocess.run(['codex','login','status'],check=True)
     client=Client(args.coordinator,args.token_file,args.ca)
-    with ThreadPoolExecutor(max_workers=args.slots) as pool:
+    from harness.storage_health import storage_health
+    last_storage_reason = None
+    next_cleanup = 0
+    cleanup_thread = None
+    def cleanup():
+        from harness.runner_housekeeping import prune_delivered
+        try:
+            cleaned=prune_delivered(args.state)
+            if cleaned:print(f'Runner storage: reclaimed {cleaned} acknowledged job workspaces; results retained',flush=True)
+        except OSError as error:
+            print(f'Runner cleanup deferred: {error}',flush=True)
+    with ThreadPoolExecutor(max_workers=32) as pool:
         futures=[]
         for assignment in sorted((args.state/'jobs').glob('*/assignment.json')):
             if not (assignment.parent/'delivered.json').exists() and not (assignment.parent/'interrupted.json').exists():
@@ -179,13 +199,25 @@ def main():
         while not stopping.is_set():
             futures=[f for f in futures if not f.done()]
             try:
-                # Poll only with capacity. Busy slots refresh runner liveness via heartbeats.
-                if len(futures)<args.slots:
-                    response=client.request('/v1/poll',{'runner':args.name,'capacity':args.slots,'kind':args.kind})
-                    if response['protocol']!=PROTOCOL: raise ValueError('Coordinator protocol differs')
-                    job=response['job']
-                    if job:
-                        futures.append(pool.submit(execute,client,job,args.state/'jobs'/job['id'],args,stopping))
+                if time.monotonic() >= next_cleanup and (cleanup_thread is None or not cleanup_thread.is_alive()):
+                    # Deleting large old checkouts must not block registration,
+                    # capacity updates or keepalive polling.
+                    cleanup_thread=threading.Thread(target=cleanup,daemon=True)
+                    cleanup_thread.start()
+                    next_cleanup=time.monotonic()+3600
+                # Poll while busy/paused too, so machine limits can change live.
+                # The broker grants work only below this machine's current limit.
+                response=client.request('/v1/poll',{'runner':args.name,'capacity':args.slots,
+                                                  'kind':args.kind,'running':len(futures),
+                                                  'storage':storage_health(args.state)})
+                reason = response.get('storage_pause')
+                if reason != last_storage_reason:
+                    print('Runner storage: '+(reason or 'headroom restored; accepting work'), flush=True)
+                    last_storage_reason = reason
+                if response['protocol']!=PROTOCOL: raise ValueError('Coordinator protocol differs')
+                job=response['job']
+                if job:
+                    futures.append(pool.submit(execute,client,job,args.state/'jobs'/job['id'],args,stopping))
             except (OSError,ValueError) as error:
                 print(f'Runner connection: {error}; retrying',flush=True)
             stopping.wait(5)
