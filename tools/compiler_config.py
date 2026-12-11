@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = Path("config/GVJE08/compiler.json")
 SUPPORTED_PRODG = {"3.5", "3.7", "3.9.3"}
-SUPPORTED_COMPILERS = {"prodg": SUPPORTED_PRODG, "mwcc": {"1.2.5n"}}
+SUPPORTED_COMPILERS = {"prodg": SUPPORTED_PRODG, "mwcc": {"1.2.5n", "1.3", "1.3.2", "2.6"}}
 
 
 @lru_cache(maxsize=16)
@@ -24,7 +24,7 @@ def configuration() -> dict:
 
 def game_c_compiler(config: dict | None = None) -> dict:
     config = configuration() if config is None else config
-    config = {key: value for key, value in config.items() if key not in {"profiles", "units"}}
+    config = {key: value for key, value in config.items() if key not in {"profiles", "units", "functions"}}
     if config.get("compiler") != "prodg" or config.get("version") not in SUPPORTED_PRODG:
         raise ValueError(f"{CONFIG_PATH}: unsupported game C compiler")
     flags = config.get("flags")
@@ -50,12 +50,13 @@ def compiler_profiles(config: dict | None = None) -> list[dict]:
     ]
 
 
-def compiler_settings(unit: str, *, compiler: str | None = None,
+def compiler_settings(unit: str, *, function: str | None = None, compiler: str | None = None,
                       version: str | None = None) -> dict:
     config = configuration()
     if unit.startswith(("dolphin/", "runtime/")) and unit not in config.get("units", {}):
         raise ValueError(f"{unit}: no compiler profile assigned; classify this library unit first")
     profile = config.get("units", {}).get(unit, "game-c")
+    profile = config.get("functions", {}).get(unit, {}).get(function, profile)
     profiles = {entry["profile"]: entry for entry in compiler_profiles(config)}
     if profile not in profiles:
         raise ValueError(f"{unit}: unknown compiler profile {profile!r}")
@@ -63,6 +64,8 @@ def compiler_settings(unit: str, *, compiler: str | None = None,
     family = selected.get("compiler")
     if compiler is not None and compiler != family:
         raise ValueError(f"{unit}: profile {profile} requires {family}, not {compiler}")
+    if family == 'mwcc' and version is not None and version != selected.get('version'):
+        raise ValueError(f"{unit}: profile {profile} requires MWCC {selected.get('version')}; classify a different profile before using {version}")
     selected["version"] = version or selected.get("version")
     if family not in SUPPORTED_COMPILERS or selected["version"] not in SUPPORTED_COMPILERS[family]:
         raise ValueError(f"{unit}: unsupported compiler {family}/{selected['version']}")

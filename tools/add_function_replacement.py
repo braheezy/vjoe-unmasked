@@ -30,7 +30,7 @@ def add_replacement(
     units = load_split_units(splits_path)
     if unit not in units:
         raise ValueError(f"{unit}: unit is not in {splits_path}")
-    settings = compiler_settings(unit, compiler=compiler, version=version)
+    settings = compiler_settings(unit, function=function, compiler=compiler, version=version)
     compiler, version = settings["compiler"], settings["version"]
     if not source.exists():
         raise ValueError(f"{source}: source file does not exist")

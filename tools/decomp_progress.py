@@ -58,7 +58,7 @@ def begin_experiment(root: Path, unit: str, function: str, version: str,
         path = root / relative
         if path.is_file():
             inputs[relative] = digest(path.read_bytes())
-    settings = compiler_settings(unit, version=version)
+    settings = compiler_settings(unit, function=function, version=version)
     record = {
         "unit": unit, "function": function, "compiler": settings["compiler"],
         "compiler_version": settings["version"], "flags": settings["flags"],

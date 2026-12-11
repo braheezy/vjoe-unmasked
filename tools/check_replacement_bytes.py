@@ -56,6 +56,9 @@ def check_replacement(replacement: FunctionReplacement, context: dict | None = N
     ensure_tool("compilers", compilers, COMPILERS_TAG)
 
     compiled = build_dir / "obj" / "check" / replacement.unit / f"{replacement.name}.o"
+    sources = context.setdefault('source_texts', {})
+    if replacement.source not in sources:
+        sources[replacement.source] = replacement.source.read_text()
     compile_c_function(
         wibo,
         compilers,
@@ -65,6 +68,7 @@ def check_replacement(replacement: FunctionReplacement, context: dict | None = N
         compiled,
         unit=replacement.unit,
         compiler=replacement.compiler,
+        source_text=sources[replacement.source],
     )
 
     text = bytearray(read_elf_section_data(compiled, ".text"))

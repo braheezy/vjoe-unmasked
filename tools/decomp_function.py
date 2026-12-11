@@ -5,6 +5,7 @@ import argparse
 import json
 import os
 import platform
+import re
 import shlex
 import subprocess
 import sys
@@ -286,7 +287,7 @@ def write_objdiff_sandbox(unit: str, function: str, *, version: str, force: bool
                         "base_path": rel(split_object_path(unit)),
                         "scratch": {
                             "platform": "gc_wii",
-                            "compiler": f"{compiler_settings(unit)['compiler']}_{version}",
+                            "compiler": f"{compiler_settings(unit, function=function)['compiler']}_{version}",
                             "c_flags": "-O3",
                             "ctx_path": rel(scratch_header_path(unit, function)),
                             "source_path": rel(scratch_path(unit, function)),
@@ -315,23 +316,45 @@ def extract_function_text(source: Path, function: str) -> str:
     start = None
     for index, line in enumerate(lines):
         match = FUNCTION_DEFINITION_RE.match(line)
-        if match and match.group("name") == function:
+        if (match and match.group("name") == function
+                and not line.lstrip().startswith(("extern ", "typedef "))
+                and not line.rstrip().endswith(";")):
+            signature = "\n".join(lines[index:])
+            opening = signature.find("{")
+            semicolon = signature.find(";")
+            if opening < 0 or 0 <= semicolon < opening:
+                continue
             start = index
             break
     if start is None:
         raise ValueError(f"{function}: C definition missing in {source}")
 
+    marker = f"#pragma push /* {function} context */"
+    prefix = lines[lines.index(marker):start] if marker in lines[:start] else []
     body: list[str] = []
     depth = 0
     saw_open = False
-    for line in lines[start:]:
+    for index, line in enumerate(lines[start:], start):
         body.append(line)
         depth += line.count("{")
         if "{" in line:
             saw_open = True
         depth -= line.count("}")
         if saw_open and depth == 0:
-            return "\n".join(body) + "\n"
+            # A compiler-state pop after the closing brace must survive promotion.
+            balance = sum(bool(re.match(r"^\s*#pragma\s+push(?:\s*/\*.*\*/)?\s*$", x)) -
+                          bool(re.match(r"^\s*#pragma\s+pop\s*$", x)) for x in prefix + body)
+            for trailing in lines[index + 1:]:
+                if not trailing.strip():
+                    continue
+                if balance > 0 and re.match(r"^\s*#pragma\s+pop\s*$", trailing):
+                    body.append(trailing)
+                    balance -= 1
+                else:
+                    break
+            if balance:
+                raise ValueError(f"{function}: unbalanced compiler pragma scope")
+            return "\n".join(prefix + body) + "\n"
     raise ValueError(f"{function}: unterminated C function in {source}")
 
 
@@ -364,16 +387,26 @@ def replace_include_asm(source: Path, function: str, c_function: str) -> None:
     source.write_text("\n".join(lines[:start] + replacement + lines[end:]) + "\n")
 
 
+def declaration_key(declaration: str) -> tuple[str, ...]:
+    """Ignore formatting/comments, preserving C tokens and literal contents."""
+    tokens = re.findall(
+        r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|/\*.*?\*/|//[^\n]*|'
+        r'\w+|>>=|<<=|\.\.\.|->|\+\+|--|<<|>>|<=|>=|==|!=|&&|\|\||'
+        r'[+*/%&|^!-]=|\S', declaration, flags=re.DOTALL)
+    return tuple(token for token in tokens if not token.startswith(('/*', '//')))
+
+
 def promote(unit: str, function: str, *, compiler: str, version: str, force: bool) -> None:
-    settings = compiler_settings(unit, compiler=compiler, version=version)
+    settings = compiler_settings(unit, function=function, compiler=compiler, version=version)
     compiler, version = settings["compiler"], settings["version"]
     scratch = scratch_path(unit, function)
     src = source_path(unit)
     c_function = extract_function_text(scratch, function)
     header = scratch_header_path(unit, function)
     declarations = c_declarations(header.read_text() if header.exists() else "")
-    declarations += c_declarations(scratch.read_text())
-    normalize = lambda declaration: " ".join(declaration.split())
+    # Local definitions inside the explicitly marked region travel with the body.
+    declarations += c_declarations(scratch.read_text().split(f"#pragma push /* {function} context */", 1)[0])
+    normalize = declaration_key
     existing = {normalize(declaration) for declaration in read_prefix(src, function)}
     needed = []
     for declaration in declarations:
@@ -399,7 +432,7 @@ def promote(unit: str, function: str, *, compiler: str, version: str, force: boo
 
 
 def native_try(unit: str, function: str, *, version: str) -> int:
-    settings = compiler_settings(unit, version=version)
+    settings = compiler_settings(unit, function=function, version=version)
     scratch = scratch_path(unit, function)
     if not scratch.exists():
         raise ValueError(f"{scratch}: scratch file does not exist")
@@ -465,7 +498,7 @@ def native_try(unit: str, function: str, *, version: str) -> int:
 
 
 def native_objdiff_build(unit: str, function: str, *, version: str) -> int:
-    settings = compiler_settings(unit, version=version)
+    settings = compiler_settings(unit, function=function, version=version)
     scratch = scratch_path(unit, function)
     if not scratch.exists():
         raise ValueError(f"{scratch}: scratch file does not exist")
@@ -571,7 +604,7 @@ def main() -> int:
     try:
         if hasattr(args, "version"):
             unit = args.unit or resolve_unit(args.function)
-            settings = compiler_settings(unit, compiler=getattr(args, "compiler", None), version=args.version)
+            settings = compiler_settings(unit, function=args.function, compiler=getattr(args, "compiler", None), version=args.version)
             args.version = settings["version"]
             if hasattr(args, "compiler"):
                 args.compiler = settings["compiler"]

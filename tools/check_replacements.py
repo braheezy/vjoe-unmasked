@@ -15,6 +15,12 @@ from tools.compiler_config import compiler_settings
 INCLUDE_ASM_RE = re.compile(r"^\s*INCLUDE_ASM\((?P<name>[A-Za-z_]\w*)\)")
 FUNCTION_NAME_RE = re.compile(r"\b(?P<name>[A-Za-z_]\w*)\s*\(")
 CONTROL_KEYWORDS = {"if", "for", "while", "switch", "return", "sizeof"}
+NON_CODE_RE = re.compile(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'', re.S)
+
+
+def c_code_text(text: str) -> str:
+    """Mask comments/literals while preserving source lines and token spacing."""
+    return NON_CODE_RE.sub(lambda match: ''.join('\n' if c == '\n' else ' ' for c in match[0]), text)
 
 
 def load_split_units(path: Path) -> set[str]:
@@ -34,13 +40,27 @@ def c_function_names(path: Path, text: str | None = None) -> set[str]:
     names: set[str] = set()
     pending_signature = ""
     brace_depth = 0
-    for raw_line in (path.read_text() if text is None else text).splitlines():
+    source = path.read_text() if text is None else text
+    private_region = context_code = False
+    pragma_stack = []
+    for original, raw_line in zip(source.splitlines(), c_code_text(source).splitlines()):
         if brace_depth > 0:
             brace_depth += raw_line.count("{")
             brace_depth -= raw_line.count("}")
             continue
 
         line = raw_line.strip()
+        if line.startswith("#pragma"):
+            if line == "#pragma push":
+                pragma_stack.append((private_region, context_code))
+                if re.fullmatch(r"#pragma push /\* (?:\w+ context|context for \w+(?: \w+)*) \*/", original.strip()):
+                    private_region = True
+            elif line == "#pragma pop" and pragma_stack:
+                private_region, context_code = pragma_stack.pop()
+            elif line.startswith("#pragma section code_type"):
+                # Only .text is installed. The VI relinker verifies the timing
+                # dispatcher emitted in this private companion section.
+                context_code = private_region and original.strip() == '#pragma section code_type ".vi_context"'
         if not line or line.startswith("#"):
             pending_signature = ""
             continue
@@ -63,7 +83,9 @@ def c_function_names(path: Path, text: str | None = None) -> set[str]:
             continue
         match = FUNCTION_NAME_RE.search(signature)
         if match and match.group("name") not in CONTROL_KEYWORDS:
-            names.add(match.group("name"))
+            if not (re.match(r"^static\s+inline\b", signature)
+                    or (context_code and signature.startswith("static "))):
+                names.add(match.group("name"))
             brace_depth += raw_line.count("{")
             brace_depth -= raw_line.count("}")
     return names
@@ -71,7 +93,7 @@ def c_function_names(path: Path, text: str | None = None) -> set[str]:
 
 def include_asm_names(path: Path, text: str | None = None) -> set[str]:
     names: set[str] = set()
-    for line in (path.read_text() if text is None else text).splitlines():
+    for line in c_code_text(path.read_text() if text is None else text).splitlines():
         match = INCLUDE_ASM_RE.match(line)
         if match:
             names.add(match.group("name"))
@@ -111,7 +133,7 @@ def validate_replacement(
     if replacement.unit not in units:
         errors.append(f"{replacement.unit}.{replacement.name}: unit is not in splits.txt")
     try:
-        compiler_settings(replacement.unit, compiler=replacement.compiler, version=replacement.version)
+        compiler_settings(replacement.unit, function=replacement.name, compiler=replacement.compiler, version=replacement.version)
     except ValueError as error:
         errors.append(f"{replacement.unit}.{replacement.name}: {error}")
 

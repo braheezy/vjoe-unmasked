@@ -27,7 +27,7 @@ from tools.compiler_config import compiler_settings, compiler_command
 from tools.decomp_progress import atomic_json
 from tools.relink import (apply_compiled_relocations, read_asm_function_bytes,
     read_asm_text_base, read_function_metadata, read_symbol_addresses,
-    read_elf_section_data, extract_c_function, ensure_prodg_config)
+    read_elf_section_data, extract_c_function, ensure_prodg_config, isolated_mwcc_source)
 
 REPOSITORY = 'https://github.com/simonlindholm/decomp-permuter.git'
 
@@ -94,6 +94,14 @@ def compile_candidate(session, source, output):
         elf_text(output,bytes(text),info['address'])
     return bytes(text)
 
+def preprocess_source(input_file, include_dir, compiler):
+    preprocessed = subprocess.check_output(['cpp','-P','-nostdinc','-DPERMUTER',
+        '-I',str(include_dir),'-I',str(ROOT/'include'),str(input_file)],text=True)
+    # The permuter preserves MWCC's scoped code-generation directives in its AST.
+    if compiler == 'mwcc':
+        return preprocessed
+    return re.sub(r'^\s*#pragma.*$', '', preprocessed, flags=re.MULTILINE)
+
 def setup(args):
     home = install()
     if not re.fullmatch(r'[A-Za-z0-9_/-]+',args.unit) or '..' in args.unit.split('/'):
@@ -106,7 +114,7 @@ def setup(args):
     session = (ROOT/'build/GVJE08/permuter'/args.unit/args.function/(args.label+'-'+uuid.uuid4().hex[:8])).resolve()
     session.mkdir(parents=True)
     (session/'tmp').mkdir()
-    config = compiler_settings(args.unit)
+    config = compiler_settings(args.unit, function=args.function)
     executable, _ = compiler_command(ROOT/'build/tools/compilers', config)
     if config['compiler'] == 'prodg':
         ensure_prodg_config(executable.parent)
@@ -114,10 +122,10 @@ def setup(args):
     if not source.is_file(): raise ValueError(f'No candidate at {source}; restore scratch or pass --source')
     # Extract a single function from canonical C; scratch retains its includes.
     text = extract_c_function(source,args.function) if source == ROOT/'src'/f'{args.unit}.c' else source.read_text()
+    if config['compiler'] == 'mwcc':
+        text = isolated_mwcc_source(text)
     (session/'input.c').write_text(text)
-    preprocessed = subprocess.check_output(['cpp','-P','-nostdinc','-DPERMUTER',
-        '-I',str(source.parent),'-I',str(ROOT/'include'),str(session/'input.c')],text=True)
-    preprocessed = re.sub(r'^\s*#pragma.*$', '', preprocessed, flags=re.MULTILINE)
+    preprocessed = preprocess_source(session/'input.c', source.parent, config['compiler'])
     (session/'base.c').write_text(preprocessed)
     (session/'original-base.c').write_text(preprocessed)
     shutil.copyfile(original,session/'original.o')
