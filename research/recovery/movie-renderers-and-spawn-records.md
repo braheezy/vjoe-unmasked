@@ -35,6 +35,12 @@ The float-first order can therefore be used in a future coordinated source chang
 
 Factory attempt 9 for `fn_800ED1D0` reduced the difference from 69 to 67 of 2,076 bytes. The C takes pointers to the second object and second wing before the first clear. The object pointer serves both its clear and the later spawn calls. Experiment `de5529fc292042e6931658fdf0656f19` preserves the candidate. Its retail comparison target also matched the corresponding 2,076 bytes extracted directly from the disc DOL.
 
+### December 11 follow-up
+
+The 2,076-byte candidate now differs in 42 bytes. Keeping the camera calculation from attempt 10 and taking the second object and wing addresses directly at their uses recovered the first three pointer calculations. ProDG still places the fourth address calculation after the second clear. The other differences are two pairs of stores at `+0x25c/+0x264` and `+0x2ac/+0x2b4`.
+
+The candidate agreed with retail on 72 emulated cases using substitute child and camera helpers. Submission `3920d026317645c9babf303cbd30fb3e` preserves the source, context and scratch comparison. Checkout creation failed after the comparison, so use the submission files to resume. The local copies are `scratch/dec11/fn_800ED1D0.e03.c` and `scratch/dec11/fn_800ED1D0.clean.h`.
+
 ## Framebuffer and GX FIFO comparisons
 
 The two movie renderers were executed on an emulated PowerPC 750 at their original code addresses. Each test ran the extracted disc instructions, the relocated C candidate, and an independent scalar YUV calculation. The guest supplied the movie entry and planar image, stubbed the frame and dimension accessors, and recorded the address and length of each cache flush. Comparison covered the entire destination, including untouched bytes before and after the image. Removing one pixel store changed the framebuffer while preserving the return value and flush trace.
