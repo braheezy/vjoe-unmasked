@@ -26873,6 +26873,135 @@
       }
     }
   },
+  "runtime/scalar_math": {
+    "functions": {
+      "func_801B5CF8": {
+        "source": "src/runtime/scalar_math.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B535C": {
+        "source": "src/runtime/scalar_math.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B6934": {
+        "source": "src/runtime/scalar_math.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B6040": {
+        "source": "src/runtime/scalar_math.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B6538": {
+        "source": "src/runtime/scalar_math.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B5C1C": {
+        "source": "src/runtime/scalar_math.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B5D1C": {
+        "source": "src/runtime/scalar_math.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B7C10": {
+        "source": "src/runtime/scalar_math.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B527C": {
+        "source": "src/runtime/scalar_math.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B5398": {
+        "source": "src/runtime/scalar_math.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B6450": {
+        "source": "src/runtime/scalar_math.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B5F4C": {
+        "source": "src/runtime/scalar_math.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B7CE8": {
+        "source": "src/runtime/scalar_math.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B5A0C": {
+        "source": "src/runtime/scalar_math.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B40E4": {
+        "source": "src/runtime/scalar_math.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B5478": {
+        "source": "src/runtime/scalar_math.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B56C8": {
+        "source": "src/runtime/scalar_math.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B5DF8": {
+        "source": "src/runtime/scalar_math.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B7218": {
+        "source": "src/runtime/scalar_math.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B7E04": {
+        "source": "src/runtime/scalar_math.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B4340": {
+        "source": "src/runtime/scalar_math.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B503C": {
+        "source": "src/runtime/scalar_math.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B5900": {
+        "source": "src/runtime/scalar_math.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B4DD8": {
+        "source": "src/runtime/scalar_math.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B65E4": {
+        "source": "src/runtime/scalar_math.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
   "dolphin/processor_os_startup": {
     "functions": {
       "func_801BD6FC": {
