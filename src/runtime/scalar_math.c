@@ -1095,9 +1095,232 @@ double func_801B6040(double x, double y, int iy)
     return result;
 }
 
-INCLUDE_ASM(func_801B60EC)
+extern const int lbl_80338BD0[] __attribute__((section(".sdata2")));
+
+extern const int lbl_80338AC8[] __attribute__((section(".sdata2")));
+
+int func_801B60EC(double x, double *out)
 {
-#include "asm/nonmatchings/runtime/scalar_math/func_801B60EC.s"
+
+    /* @(#)e_rem_pio2.c 5.1 93/09/24 */
+    /*
+     * ====================================================
+     * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+     *
+     * Developed at SunPro, a Sun Microsystems, Inc. business.
+     * Permission to use, copy, modify, and distribute this
+     * software is freely granted, provided that this notice
+     * is preserved.
+     * ====================================================
+     *
+     */
+
+    extern const double lbl_80337BD8, lbl_80337BE0, lbl_80337BE8, lbl_80337BF0, lbl_80337BF8;
+    extern const double lbl_80337C00, lbl_80337C08, lbl_80337C18, lbl_80337C20;
+    extern int func_801B698C(double *, double *, int, int, int, const int *);
+
+    double z;
+    double t;
+    register double fn asm("fr9");
+    double r;
+    double w;
+    double tx[3];
+    union {
+        double d;
+        unsigned int w[2];
+        unsigned long long u;
+    } bits;
+    int i, n, ix, hx;
+    register int j asm("r8");
+    int e0, nx;
+    register double *y asm("r30") = out;
+    asm("" : : "r"(y));
+
+    {
+        register double copy asm("fr0") = x;
+        asm("" : "+f"(copy));
+        bits.d = copy;
+        {
+            register unsigned msw asm("r9");
+            asm("lwz %0,%1\n\tlwz 10,%L1" : "=r"(msw) : "m"(bits.u) : "r10");
+            hx = msw;
+        }
+    } /* high word of x */
+    ix = hx & 0x7fffffff;
+    asm("" : : "r"(ix));
+    if (ix <= 0x3fe921fb) /* |x| ~<= pi/4 , no need for reduction */
+    {
+        y[0] = x;
+        y[1] = lbl_80337BD8;
+        return 0;
+    }
+    if (ix < 0x4002d97c) { /* |x| < 3pi/4, special case with n=+-1 */
+        if (hx > 0) {
+            register int lim asm("r0") = 0x3ff921fb;
+            int masked = ix;
+            register double high asm("fr0") = lbl_80337BE0;
+            asm("" : "+f"(high) : "r"(lim));
+            {
+                register double first asm("fr11") = x - high;
+                asm("" : "+f"(first));
+                z = first;
+            }
+            if (masked != lim) { /* 33+53 bit pi is good enough */
+                y[0] = z - lbl_80337BE8;
+                y[1] = (z - y[0]) - lbl_80337BE8;
+            } else { /* near pi/2, use 33+33+53 bit pi */
+                z -= lbl_80337BF0;
+                y[0] = z - lbl_80337BF8;
+                y[1] = (z - y[0]) - lbl_80337BF8;
+            }
+            return 1;
+        } else { /* negative x */
+            register int lim asm("r0") = 0x3ff921fb;
+            int masked = ix;
+            register double high asm("fr0") = lbl_80337BE0;
+            asm("" : "+f"(high) : "r"(lim));
+            {
+                register double first asm("fr11") = x + high;
+                asm("" : "+f"(first));
+                z = first;
+            }
+            if (masked != lim) { /* 33+53 bit pi is good enough */
+                y[0] = z + lbl_80337BE8;
+                y[1] = (z - y[0]) + lbl_80337BE8;
+            } else { /* near pi/2, use 33+33+53 bit pi */
+                z += lbl_80337BF0;
+                y[0] = z + lbl_80337BF8;
+                y[1] = (z - y[0]) + lbl_80337BF8;
+            }
+            return -1;
+        }
+    }
+    if (ix <= 0x413921fb) {
+        register double inv asm("fr13"), rounding asm("fr12");
+        double scaled;
+        double head, tail;
+        t = func_801B535C(x);
+        rounding = lbl_80337C08;
+        asm("" : : "f"(rounding));
+        inv = lbl_80337C00;
+        scaled = t * inv + rounding;
+        asm("lfd %0,%2\n\tlfd %1,%3" : "=f"(head), "=f"(tail) : "m"(lbl_80337BE0), "m"(lbl_80337BE8));
+        n = (int)scaled;
+        fn = (double)n;
+        asm("" : "+f"(fn));
+        {
+            register double product asm("fr12") = fn * head;
+            w = fn * tail;
+            asm("" : "+f"(w), "+f"(product));
+            r = t - product;
+        }
+        if (n < 32 && ix != lbl_80338BD0[n - 1]) {
+            y[0] = r - w; /* quick check no cancellation */
+        } else {
+            unsigned int high;
+            asm("srawi %0,%1,20" : "=r"(j) : "r"(ix));
+            y[0] = r - w;
+            {
+                bits.d = y[0];
+                {
+                    register unsigned msw asm("r9");
+                    asm("lwz %0,%1\n\tlwz 10,%L1" : "=r"(msw) : "m"(bits.u) : "r10");
+                    high = msw;
+                }
+            }
+            i = j - ((high >> 20) & 0x7ff);
+            if (i > 16) { /* 2nd iteration needed, good to 118 */
+                t = r;
+                w = fn * lbl_80337BF0;
+                r = t - w;
+                w = fn * lbl_80337BF8 - ((t - r) - w);
+                y[0] = r - w;
+                {
+                    bits.d = y[0];
+                    {
+                        register unsigned msw asm("r9");
+                        asm("lwz %0,%1\n\tlwz 10,%L1" : "=r"(msw) : "m"(bits.u) : "r10");
+                        high = msw;
+                    }
+                }
+                i = j - ((high >> 20) & 0x7ff);
+                if (i > 49) { /* 3rd iteration need, 151 bits acc */
+                    t = r;    /* will cover all possible cases */
+                    w = fn * lbl_80337C18;
+                    r = t - w;
+                    w = fn * lbl_80337C20 - ((t - r) - w);
+                    y[0] = r - w;
+                }
+            }
+        }
+        y[1] = (r - y[0]) - w;
+        if (hx < 0) {
+            y[0] = -y[0];
+            y[1] = -y[1];
+            return -n;
+        } else
+            return n;
+    }
+
+    if (ix >= 0x7ff00000) { /* x is inf or NaN */
+        y[0] = y[1] = x - x;
+        return 0;
+    }
+    /* Normalize the magnitude, then split it into base-2^24 digits. */
+    {
+        register int exp asm("r8");
+        register unsigned shifted asm("r0");
+        register unsigned long long raw asm("r11");
+        register unsigned low asm("r10"), high asm("r9");
+        bits.d = x;
+        asm("" : : "m"(bits));
+        raw = bits.u;
+        /* Preserve the scratch store from f11. Both words are
+         * replaced below before the normalized value is loaded. */
+        asm("stfd 11,%0" : "=m"(bits) : "r"(raw));
+        low = (unsigned)raw;
+        asm("" : : "r"(low));
+        asm("srawi %0,%1,20" : "=r"(exp) : "r"(ix));
+        e0 = exp - 1046;
+        shifted = (unsigned)e0 << 20;
+        asm("" : "+r"(shifted));
+        high = (unsigned)ix - shifted;
+        asm("" : "+r"(high), "+r"(low) : "r"(e0));
+        bits.w[0] = high;
+        bits.w[1] = low;
+        asm("" : : "m"(bits));
+        asm("fmr %0,%1" : "=f"(z) : "f"(bits.d));
+    }
+    {
+        double *base, *cursor, *last;
+        double factor;
+        asm volatile("" : "+f"(z) : : "memory");
+        asm("la %0,%3\n\taddi %1,%0,8\n\tmr %2,%0"
+            : "=&b"(base), "=r"(last), "=b"(cursor)
+            : "m"(tx[0]));
+        do {
+            double part;
+            asm("" : "+f"(z));
+            /* Hoist the 24-bit radix with the signed conversion bias. */
+            asm("" : "=f"(factor) : "0"(16777216.0), "f"(4503601774854144.0), "b"(0x43300000));
+            *cursor = (double)(int)z;
+            part = z - *cursor;
+            ++cursor;
+            asm("" : "+f"(part) : "r"(cursor));
+            z = part * factor;
+        } while ((int)cursor <= (int)last);
+        tx[2] = z;
+        nx = 3;
+        while (base[nx - 1] == lbl_80337BD8)
+            nx--;
+    }
+    n = func_801B698C(tx, y, e0, nx, 2, lbl_80338AC8);
+    if (hx < 0) {
+        y[0] = -y[0];
+        y[1] = -y[1];
+        return -n;
+    }
+    return n;
 }
 
 float func_801B6450(float arg, float y)

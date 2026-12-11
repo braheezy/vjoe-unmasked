@@ -921,3 +921,15 @@ In the SI/DVD split, PSMTXRotRad, C_MTXLookAt, and C_MTXLightPerspective all mat
 **Evidence:** Changing only the stored register from r1 to r31 in a diagnostic copy corrected 2,333 result words and 540 floating-point status words across 8,420 PPC750 comparisons with the original DOL. The repaired C passed the same cases. See research/recovery/sn-scalar-math-pass.md, section Square roots and powers against newlib 1.8.2.
 
 **Limits:** This observation concerns one compiled candidate. An r1 store can be legitimate elsewhere. Check the original data flow and compare execution before changing a register binding.
+
+
+<!-- finding: 85c2e5ebddcf09be324574182725631fe455b9f9dcffde79f624c9c82ccf4a49 -->
+## 2026-12-11 — Group the digit scale and signed conversion constants in ProDG loops
+
+**Applies to:** ProDG 3.9.3 -O3 -msafe-sda when a loop extracts an integer digit from a float or double, converts it back, and scales the fractional part.
+
+**Finding:** Immediately before the ordinary C cast, use asm("" : "=f"(factor) : "0"(scale), "f"(4503601774854144.0), "b"(0x43300000)) and multiply the remainder by factor. The tied input passes scale through unchanged. The compiler hoisted the scale, the signed int-to-double bias and its high word in the required order and reused the constants for the cast. No instruction is emitted by this constraint.
+
+**Evidence:** In runtime/scalar_math.c, func_801B65E4 uses 256.0f and func_801B60EC uses 16777216.0. Both functions matched all 848 and 868 bytes respectively in fresh scratch and promoted checks. In the float loop, also keeping the base pointer live at the top of the loop resolved the remaining base and cursor register swap.
+
+**Limits:** Check the actual conversion and constants in the target first. Unsigned conversions can use a different bias. This is a compiler-specific scheduling technique and does not identify historical source.

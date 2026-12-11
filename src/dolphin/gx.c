@@ -626,6 +626,253 @@ unscaled:
     return f - term;
 }
 
+float fn_801F6518(float input, float tail, int iy)
+{
+    /* kf_tan.c -- float version of k_tan.c
+     * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.
+     */
+
+    /*
+     * ====================================================
+     * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+     *
+     * Developed at SunPro, a Sun Microsystems, Inc. business.
+     * Permission to use, copy, modify, and distribute this
+     * software is freely granted, provided that this notice
+     * is preserved.
+     * ====================================================
+     */
+
+    extern float func_801B5CF8(float);
+    extern float lbl_803380C0, lbl_803380C4, lbl_803380C8, lbl_803380CC;
+    extern float lbl_803380D0;
+    extern const float lbl_80339D1C, lbl_80339D24, lbl_80339D2C, lbl_80339D34;
+    extern const float lbl_80339D3C, lbl_80339D44, lbl_80339D4C;
+    extern const float lbl_80339D20, lbl_80339D28, lbl_80339D30, lbl_80339D48;
+    extern double lbl_803380D8;
+
+    register float x asm("fr3") = input, y asm("fr1") = tail;
+    float odd, even;
+    int transformed;
+    register float z asm("fr4");
+    register float w asm("fr5");
+    register float s asm("fr2");
+    float r;
+    register int ix asm("r11"), hx asm("r8");
+    union {
+        float f;
+        int i;
+    } bits;
+    union {
+        double d;
+        struct {
+            unsigned hi, lo;
+        } w;
+    } cv;
+
+    asm("" : "+f"(x), "+f"(y));
+    {
+        float temp = x;
+        asm("" : "+f"(temp));
+        bits.f = temp;
+        asm("" : : "m"(bits));
+    }
+    hx = bits.i;
+    ix = hx & 0x7fffffff;
+    {
+        register int limit asm("r0");
+        asm("" : "+r"(ix) : : "r0");
+        limit = 0x317fffff;
+        if (ix <= limit) {
+            register float copy asm("fr0") = x;
+            register double tmp asm("fr13");
+            register int integer asm("r9");
+            asm("fctiwz %0,%1" : "=f"(tmp) : "f"(copy));
+            cv.d = tmp;
+            asm("" : : "m"(cv));
+            integer = cv.w.lo;
+            if (integer == 0) {
+                if ((ix | (iy + 1)) == 0)
+                    return lbl_803380C0 / func_801B5CF8(x);
+                return iy == 1 ? x : lbl_803380C4 / x;
+            }
+        }
+    }
+    /* Fold angles near pi/4 before evaluating the polynomial. */
+    if (ix >= 0x3f2ca140) {
+        if (hx < 0) {
+            x = -x;
+            y = -y;
+        }
+        {
+            register float high asm("fr0") = lbl_803380C8, low asm("fr13") = lbl_803380CC;
+            asm("" : "+f"(low) : "f"(high));
+            z = high - x;
+            w = low - y;
+        }
+        x = z + w;
+        y = lbl_803380D0;
+    }
+
+    {
+        /* Evaluate the odd and even coefficients in parallel. Preserve the
+         * interleaving of the coefficient loads with the fused operations. */
+        register int bound asm("r0");
+        register float k0 asm("fr9");
+        register float k1 asm("fr12");
+        register float k2 asm("fr11");
+        register float k3 asm("fr6");
+        register float k4 asm("fr10");
+        register float k5 asm("fr8");
+        register float k6 asm("fr7");
+        register float k7 asm("fr11");
+        register float k8 asm("fr9");
+        register float k9 asm("fr10");
+        register float k10 asm("fr12");
+        register float k11 asm("fr13");
+        register float k12 asm("fr0");
+        z = x * x;
+        asm("" : "+f"(z));
+        k9 = 7.81794442e-05f;
+        k10 = lbl_80339D44;
+        asm("lis %0,0x3f2c\n\tlfs %1,%2\n\tori %0,%0,0xa13f"
+            : "=r"(bound), "=f"(k11)
+            : "m"(lbl_80339D48), "f"(k9), "f"(k10));
+        asm volatile("" : "+f"(z) : "r"(bound) : "memory");
+        w = z * z;
+        k12 = lbl_80339D4C;
+        k7 = 0.000588041265f;
+        asm("" : "+f"(z) : "f"(k12));
+        s = z * x;
+        k8 = lbl_80339D3C;
+        transformed = ix > bound;
+        asm("" : "+f"(w) : "f"(s), "f"(k8), "f"(k7));
+        odd = w * k11 + k9;
+        even = w * k12 + k10;
+        asm("lfs %0,%1" : "=f"(k5) : "m"(lbl_80339D30), "f"(w));
+        asm("lfs %0,%2\n\tlfs %1,%3"
+            : "=f"(k6), "=f"(k4)
+            : "m"(lbl_80339D34), "m"(lbl_80339D2C), "f"(w));
+        odd = w * odd + k7;
+        asm("" : "+f"(odd) : "f"(w));
+        asm("lfs %0,%1" : "=f"(k3) : "m"(lbl_80339D28), "f"(even));
+        even = w * even + k8;
+        asm("lfs %0,%1" : "=f"(k1) : "m"(lbl_80339D20), "f"(odd));
+        asm("lfs %0,%1" : "=f"(k2) : "m"(lbl_80339D24), "f"(even));
+        odd = w * odd + k5;
+        asm("lfs %0,%1" : "=f"(k0) : "m"(lbl_80339D1C), "f"(odd));
+        asm("" : "+f"(even) : "f"(k2));
+        even = w * even + k6;
+        odd = w * odd + k3;
+        asm("" : "+f"(even) : "f"(odd));
+        even = w * even + k4;
+        {
+            register float sum asm("fr10") = w * odd + k1;
+            asm("" : "+f"(sum));
+            odd = sum;
+        }
+        even = w * even + k2;
+        even = z * even + odd;
+        even = s * even + y;
+        r = z * even + y;
+        r = k0 * s + r;
+        w = x + r;
+    }
+
+    if (transformed) {
+        register float squared asm("fr13");
+        register float quadrant asm("fr11");
+        register float sign_value asm("fr1");
+        register float denominator asm("fr0");
+        int sign_word;
+        register float ratio asm("fr13");
+        register double wide asm("fr0");
+        register double sign_wide asm("fr1");
+        register double bias asm("fr12");
+        register unsigned high asm("r10");
+        register unsigned mag asm("r9");
+        register unsigned low asm("r0") = (unsigned)iy ^ 0x80000000;
+        /* Convert iy and the sign through the same double slot. Each
+         * low-word store is followed by the 0x4330 exponent word
+         * before the double is read. The bias is 2^52 + 2^31. */
+        asm("stw %2,%L0\n\tlis %1,0x4330" : "=m"(cv.d), "=b"(high) : "r"(low));
+        asm("lfd %0,%1" : "=f"(bias) : "m"(lbl_803380D8), "m"(cv));
+        asm("" : "+f"(w) : "f"(bias), "m"(cv));
+        squared = w * w;
+        cv.w.hi = high;
+        asm("" : "+r"(hx) : "f"(squared), "m"(cv));
+        sign_word = 1 - ((hx >> 30) & 2);
+        /* ProDG keeps a redundant copy of the magnitude here. */
+        asm volatile("mr %0,%1" : "=r"(mag) : "r"(ix));
+        wide = cv.d;
+        low = (unsigned)sign_word ^ 0x80000000;
+        asm("stw %1,%L0" : "=m"(cv.d) : "r"(low));
+        wide -= bias;
+        asm("" : "+b"(high) : "f"(wide));
+        cv.w.hi = high;
+        asm("frsp %0,%1" : "=f"(quadrant) : "f"(wide), "m"(cv));
+        sign_wide = cv.d;
+        sign_wide -= bias;
+        asm("" : "+f"(quadrant) : "f"(sign_wide));
+        denominator = w + quadrant;
+        asm("" : "+f"(sign_wide) : "f"(denominator));
+        sign_value = (float)sign_wide;
+        asm("" : "+f"(sign_value) : "f"(squared), "f"(quadrant));
+        ratio = squared / denominator;
+        ratio -= r;
+        ratio = x - ratio;
+        ratio += ratio;
+        return sign_value * (quadrant - ratio);
+    }
+
+    if (iy == 1)
+        return w;
+    {
+        /* Split the sum and its reciprocal to recover the low part. */
+        float minus_one;
+        register float delta asm("fr12");
+        float reciprocal;
+        register float one asm("fr0");
+        register float truncated_sum asm("fr4");
+        register float residue asm("fr11");
+        register float truncated_recip asm("fr1");
+        register float correction asm("fr2");
+        register float sum_copy asm("fr0");
+        register float recip_copy asm("fr11");
+        minus_one = lbl_803380C4;
+        sum_copy = w;
+        asm("" : "+f"(sum_copy));
+        reciprocal = minus_one / w;
+        bits.f = sum_copy;
+        {
+            register int raw asm("r0") = bits.i;
+            register int word asm("r9");
+            word = raw & 0xfffff000;
+            bits.i = word;
+        }
+        truncated_sum = bits.f;
+        one = lbl_803380C0;
+
+        delta = truncated_sum - x;
+        recip_copy = reciprocal;
+        asm("" : "+f"(recip_copy));
+        bits.f = recip_copy;
+        residue = r - delta;
+        {
+            register int raw asm("r0") = bits.i;
+            register int word asm("r9");
+            word = raw & 0xfffff000;
+            bits.i = word;
+        }
+        truncated_recip = bits.f;
+        correction = one + truncated_recip * truncated_sum;
+        {
+            register float err asm("fr0") = correction + truncated_recip * residue;
+            return truncated_recip + reciprocal * err;
+        }
+    }
+}
+
 /* Wind Waker SDK reuse, revision 8b93b372dc8e841f12ddfb7e0215626f62b05417.
  * Macro constants/types retain upstream semantics; see research/sdk/tww-comparison. */
 typedef unsigned char u8;
@@ -7979,11 +8226,6 @@ INCLUDE_ASM(fn_801F5620)
 INCLUDE_ASM(fn_801F5AD8)
 {
 #include "asm/nonmatchings/dolphin/gx/fn_801F5AD8.s"
-}
-
-INCLUDE_ASM(fn_801F6518)
-{
-#include "asm/nonmatchings/dolphin/gx/fn_801F6518.s"
 }
 
 

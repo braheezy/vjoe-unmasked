@@ -11,7 +11,21 @@ In both recovered sources, ordinary C casts compiled with ProDG 3.9.3 at `-O3` p
 
 The function-specific `sn-runtime-small-data` profile records the reproducible compiler setting. The evidence establishes how to reproduce these conversions and leaves the historical build command open. The earlier archive comparison records the library provenance and the whole-function differences. [Archive comparison](sn-scalar-math-pass.md#historical-library-comparison)
 
-## Source checkpoints
+## Retail matches, December 11
+
+All three functions now reproduce retail with the existing ProDG 3.9.3 `-O3 -msafe-sda` profile. Each passed independent review, promoted-source and unit checks. The combined build validated 5,440 replacements. All 2,452,928 bytes matched the original DOL, SHA-1 `d146bb1d3ee33a3350a5c22117f64b65cd19296d`.
+
+| Function | Matched bytes | PowerPC 750 cases | Verified submission |
+| --- | ---: | ---: | --- |
+| [`func_801B65E4`](../../src/runtime/scalar_math.c) | 848 | 2,286 | `3783603e94a4482e9b952b19fa1a6e22` |
+| [`func_801B60EC`](../../src/runtime/scalar_math.c) | 868 | 4,278 | `6b05b715a9f94f3d86ca5327704b4700` |
+| [`fn_801F6518`](../../src/dolphin/gx.c) | 548 | 6,496 direct and 5,376 through `fn_801F6208` | `9d1c40bdb5954721a3924d55cd42c9ad` |
+
+Both reducers use a tied register constraint before the signed cast to keep the digit scale, conversion bias and exponent word together. ProDG then hoists the constants in retail order. The float version also keeps the initial digit pointer live across the loop. The double version addresses the low word through `%L` on the same memory operand as the high word. Tests compared the quotient and both remainder components.
+
+The tangent kernel evaluates the odd and even polynomial chains in C. Inline PowerPC schedules coefficient loads and reproduces the integer conversions. The reciprocal path needs the copy of the reciprocal stored before the residue takes over its register. Tests compared the result and floating-point status in all four rounding modes. The definition sits with the other SN math functions so that its isolated compiler input excludes the later CodeWarrior SDK declarations.
+
+## Earlier source checkpoints
 
 | Function | Starting candidate | New candidate | Retail size | Factory submission |
 | --- | --- | --- | ---: | --- |
@@ -84,3 +98,14 @@ Both attempt 6 checkpoints have the retail size. PowerPC 750 emulation compared 
 With each saved source held fixed, explicitly tuning for the 750 and 7400 reproduced the original byte distances. Tuning for the 601, 603, 604, 604e, common PowerPC, or disabling either instruction-scheduling pass individually increased the distances for both kernels.
 
 The double-precision power function also uses this profile. Its single signed conversion has the same eight-byte bias in the rebuilt newlib object and in retail at `func_801B45C0+0x554`. [Archive and retail verification](sn-scalar-math-pass.md#square-roots-and-powers-against-newlib-182)
+
+### December 11 kernel checkpoints
+
+Separating the initial quotient from its nonnegative mask and advancing the input index first in the table setup loop improved both 2,188-byte candidates. The quotient uses r11 for double and r9 for float. Both masks use r0. The candidates repeated the direct and wrapper tests above with zero differences in the quotient or output buffer.
+
+| Kernel | Differing bytes | Submission containing the tested source |
+| --- | ---: | --- |
+| `func_801B698C` | 296 | `88a7b4da0819488191da3e061f5bb146` |
+| `func_801B7384` | 299 | `25a883c1d1af41219855c49abca3da40` |
+
+The scratch comparisons completed before checkout creation failed. Resume from `submission.c` and `context.h` in the corresponding VM run directory or the local `scratch/dec11/<function>.k04.c` and `.k04.h` pair. Both kernels remain blocked.
