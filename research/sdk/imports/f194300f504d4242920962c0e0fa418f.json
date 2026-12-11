@@ -1,0 +1,149 @@
+{
+  "snapshot": {
+    "mkdd": {
+      "donor": "mkdd",
+      "snapshot": "2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f",
+      "source": "/Users/braheezy/code/vjoe/mkdd",
+      "license_sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "sources": {
+        "libs/dolphin/dvd/dvd.c": "4d5f9f496e6beb084747fced6710aec808f468d4b979812a0832fb57af2f8638"
+      }
+    },
+    "tww": {
+      "donor": "tww",
+      "snapshot": "7a39a186f800b0d11ec3fb939fbf5d2b99742663652d0ccbfdc697eeaaf194a8",
+      "source": "/Users/braheezy/code/vjoe/unmasked-gc/scratch/tww-sdk-comparison/upstream",
+      "license_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "sources": {
+        "src/dolphin/gx/GXTexture.c": "b52092553f56941fcdbaafff97eb2a30b8b848b5b37eca31fa2cdebac1baabbe",
+        "src/dolphin/gx/GXFifo.c": "4a003796c20c9cde9215776cc0382bcc9fec7e440309521a6b4a8e1ba15b12a8",
+        "src/dolphin/dvd/dvd.c": "7997325dc196a1cd2ed820338ad01b4f5199e8940f666fb26f7cec8b583e59da"
+      }
+    }
+  },
+  "imports": [
+    {
+      "unit": "dolphin/gx",
+      "function": "fn_801EC498",
+      "source": "src/dolphin/gx/GXTexture.c",
+      "donor_name": "GXInvalidateTexAll",
+      "adaptation": "Expanded MMIO macro; retained existing flush symbol.",
+      "donor": "tww",
+      "identity_ambiguous": false,
+      "snapshot": "7a39a186f800b0d11ec3fb939fbf5d2b99742663652d0ccbfdc697eeaaf194a8",
+      "source_sha256": "b52092553f56941fcdbaafff97eb2a30b8b848b5b37eca31fa2cdebac1baabbe"
+    },
+    {
+      "unit": "dolphin/gx",
+      "function": "fn_801EBE7C",
+      "source": "src/dolphin/gx/GXTexture.c",
+      "donor_name": "GXInitTexObjCI",
+      "adaptation": "Preserved donor types and ABI; bound initialization callee to original symbol.",
+      "donor": "tww",
+      "identity_ambiguous": false,
+      "snapshot": "7a39a186f800b0d11ec3fb939fbf5d2b99742663652d0ccbfdc697eeaaf194a8",
+      "source_sha256": "b52092553f56941fcdbaafff97eb2a30b8b848b5b37eca31fa2cdebac1baabbe"
+    },
+    {
+      "unit": "dolphin/gx",
+      "function": "fn_801E847C",
+      "source": "src/dolphin/gx/GXFifo.c",
+      "donor_name": "__GXCleanGPFifo",
+      "adaptation": "Reused complete FIFO layout and bound existing getter and interrupt symbols.",
+      "donor": "tww",
+      "identity_ambiguous": false,
+      "snapshot": "7a39a186f800b0d11ec3fb939fbf5d2b99742663652d0ccbfdc697eeaaf194a8",
+      "source_sha256": "4a003796c20c9cde9215776cc0382bcc9fec7e440309521a6b4a8e1ba15b12a8"
+    }
+  ],
+  "compiler": {
+    "dolphin/gx": {
+      "compiler": "mwcc",
+      "version": "1.2.5n",
+      "flags": [
+        "-c",
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "off",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-pragma",
+        "warn_notinlined off",
+        "-use_lmw_stmw",
+        "on",
+        "-common",
+        "on",
+        "-maxerrors",
+        "1",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-fp_contract",
+        "on",
+        "-multibyte",
+        "-lang=c",
+        "-fp",
+        "fmadd",
+        "-fp_contract",
+        "off",
+        "-char",
+        "signed",
+        "-str",
+        "reuse",
+        "-common",
+        "off",
+        "-O4,p"
+      ],
+      "scope": "Dolphin SDK C",
+      "decision": "Use the verified MKDD SDK configuration for imported SDK C. Other SDK functions still require exact checks.",
+      "evidence": "research/sdk/mkdd-comparison/README.md",
+      "display_flags": [
+        "-O4,p",
+        "-inline auto",
+        "-fp fmadd",
+        "-fp_contract off",
+        "-char signed",
+        "-str reuse",
+        "-common off"
+      ],
+      "profile": "dolphin-sdk"
+    }
+  },
+  "dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "run_id": "f194300f504d4242920962c0e0fa418f",
+  "created_at": "2026-11-08T04:03:36+00:00",
+  "renames": [
+    {
+      "unit": "dolphin/gx",
+      "old": "fn_801EC498",
+      "name": "GXInvalidateTexAll",
+      "address": "0x801EC498",
+      "source": "src/dolphin/gx/GXTexture.c"
+    },
+    {
+      "unit": "dolphin/gx",
+      "old": "fn_801EBE7C",
+      "name": "GXInitTexObjCI",
+      "address": "0x801EBE7C",
+      "source": "src/dolphin/gx/GXTexture.c"
+    },
+    {
+      "unit": "dolphin/gx",
+      "old": "fn_801E847C",
+      "name": "__GXCleanGPFifo",
+      "address": "0x801E847C",
+      "source": "src/dolphin/gx/GXFifo.c"
+    }
+  ],
+  "names_deferred": []
+}

@@ -1,0 +1,2596 @@
+{
+  "run_id": "f75915b57eed4dc0b78ec14c370f48ed",
+  "completed_at": "2026-11-07T21:11:19+00:00",
+  "discovery_only": true,
+  "ai_agents_started": 0,
+  "imported_functions": 0,
+  "compiler_assignments_changed": false,
+  "original_dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "donors": {
+    "mkdd": "8fd0fec089c6746f0da37c2957ef9c9589e34ef4ae30efa44ef08c1a8d1e065c",
+    "tww": "301b62c3b425b5f6d433405ff47e363fa54cba1c77807fed8ab29a8c2dfc2f19"
+  },
+  "modules": [
+    {
+      "unit": "dolphin/gx",
+      "candidates": 14,
+      "exact_functions": 0,
+      "exact_bytes": 0,
+      "relocation_candidates": 13,
+      "ambiguous_identities": 1
+    },
+    {
+      "unit": "dolphin/os_exi",
+      "candidates": 68,
+      "exact_functions": 10,
+      "exact_bytes": 1216,
+      "relocation_candidates": 58,
+      "ambiguous_identities": 0
+    },
+    {
+      "unit": "dolphin/si_dvd",
+      "candidates": 37,
+      "exact_functions": 5,
+      "exact_bytes": 216,
+      "relocation_candidates": 30,
+      "ambiguous_identities": 2
+    },
+    {
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "candidates": 102,
+      "exact_functions": 22,
+      "exact_bytes": 2552,
+      "relocation_candidates": 78,
+      "ambiguous_identities": 2
+    }
+  ],
+  "unique_candidates": 221,
+  "unique_exact_functions": 37,
+  "exact_bytes": 3984,
+  "relocation_candidates": 179,
+  "relocation_candidate_bytes": 42532,
+  "ambiguous_identities": 5,
+  "hypotheses": {
+    "mkdd-1.2.5n-release": {
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "compiled_files": 67,
+      "failed_files": [],
+      "modules": [
+        {
+          "unit": "dolphin/gx",
+          "candidates": 1,
+          "exact_functions": 0,
+          "exact_bytes": 0,
+          "relocation_candidates": 0,
+          "ambiguous_identities": 1
+        },
+        {
+          "unit": "dolphin/os_exi",
+          "candidates": 65,
+          "exact_functions": 10,
+          "exact_bytes": 1216,
+          "relocation_candidates": 55,
+          "ambiguous_identities": 0
+        },
+        {
+          "unit": "dolphin/si_dvd",
+          "candidates": 34,
+          "exact_functions": 5,
+          "exact_bytes": 216,
+          "relocation_candidates": 27,
+          "ambiguous_identities": 2
+        },
+        {
+          "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+          "candidates": 92,
+          "exact_functions": 24,
+          "exact_bytes": 2568,
+          "relocation_candidates": 68,
+          "ambiguous_identities": 0
+        }
+      ],
+      "optimization_recipe": "release"
+    },
+    "tww-1.2.5n-release": {
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "compiled_files": 79,
+      "failed_files": [],
+      "modules": [
+        {
+          "unit": "dolphin/gx",
+          "candidates": 6,
+          "exact_functions": 0,
+          "exact_bytes": 0,
+          "relocation_candidates": 5,
+          "ambiguous_identities": 1
+        },
+        {
+          "unit": "dolphin/os_exi",
+          "candidates": 63,
+          "exact_functions": 10,
+          "exact_bytes": 1216,
+          "relocation_candidates": 53,
+          "ambiguous_identities": 0
+        },
+        {
+          "unit": "dolphin/si_dvd",
+          "candidates": 34,
+          "exact_functions": 5,
+          "exact_bytes": 216,
+          "relocation_candidates": 27,
+          "ambiguous_identities": 2
+        },
+        {
+          "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+          "candidates": 93,
+          "exact_functions": 24,
+          "exact_bytes": 2568,
+          "relocation_candidates": 69,
+          "ambiguous_identities": 0
+        }
+      ],
+      "optimization_recipe": "release"
+    },
+    "mkdd-1.2.5n--O3,p": {
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "compiled_files": 67,
+      "failed_files": [],
+      "modules": [
+        {
+          "unit": "dolphin/gx",
+          "candidates": 0,
+          "exact_functions": 0,
+          "exact_bytes": 0,
+          "relocation_candidates": 0,
+          "ambiguous_identities": 0
+        },
+        {
+          "unit": "dolphin/os_exi",
+          "candidates": 27,
+          "exact_functions": 5,
+          "exact_bytes": 108,
+          "relocation_candidates": 22,
+          "ambiguous_identities": 0
+        },
+        {
+          "unit": "dolphin/si_dvd",
+          "candidates": 6,
+          "exact_functions": 4,
+          "exact_bytes": 200,
+          "relocation_candidates": 1,
+          "ambiguous_identities": 1
+        },
+        {
+          "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+          "candidates": 16,
+          "exact_functions": 13,
+          "exact_bytes": 248,
+          "relocation_candidates": 3,
+          "ambiguous_identities": 0
+        }
+      ],
+      "optimization_recipe": "-O3,p"
+    },
+    "tww-1.2.5n--O3,p": {
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "compiled_files": 79,
+      "failed_files": [],
+      "modules": [
+        {
+          "unit": "dolphin/gx",
+          "candidates": 0,
+          "exact_functions": 0,
+          "exact_bytes": 0,
+          "relocation_candidates": 0,
+          "ambiguous_identities": 0
+        },
+        {
+          "unit": "dolphin/os_exi",
+          "candidates": 26,
+          "exact_functions": 5,
+          "exact_bytes": 108,
+          "relocation_candidates": 21,
+          "ambiguous_identities": 0
+        },
+        {
+          "unit": "dolphin/si_dvd",
+          "candidates": 6,
+          "exact_functions": 4,
+          "exact_bytes": 200,
+          "relocation_candidates": 1,
+          "ambiguous_identities": 1
+        },
+        {
+          "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+          "candidates": 17,
+          "exact_functions": 14,
+          "exact_bytes": 276,
+          "relocation_candidates": 3,
+          "ambiguous_identities": 0
+        }
+      ],
+      "optimization_recipe": "-O3,p"
+    },
+    "mkdd-1.2.5n--O4,p": {
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "compiled_files": 67,
+      "failed_files": [],
+      "modules": [
+        {
+          "unit": "dolphin/gx",
+          "candidates": 1,
+          "exact_functions": 0,
+          "exact_bytes": 0,
+          "relocation_candidates": 0,
+          "ambiguous_identities": 1
+        },
+        {
+          "unit": "dolphin/os_exi",
+          "candidates": 65,
+          "exact_functions": 10,
+          "exact_bytes": 1216,
+          "relocation_candidates": 55,
+          "ambiguous_identities": 0
+        },
+        {
+          "unit": "dolphin/si_dvd",
+          "candidates": 34,
+          "exact_functions": 5,
+          "exact_bytes": 216,
+          "relocation_candidates": 27,
+          "ambiguous_identities": 2
+        },
+        {
+          "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+          "candidates": 92,
+          "exact_functions": 24,
+          "exact_bytes": 2568,
+          "relocation_candidates": 68,
+          "ambiguous_identities": 0
+        }
+      ],
+      "optimization_recipe": "-O4,p"
+    },
+    "tww-1.2.5n--O4,p": {
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n"
+      },
+      "compiled_files": 79,
+      "failed_files": [],
+      "modules": [
+        {
+          "unit": "dolphin/gx",
+          "candidates": 6,
+          "exact_functions": 0,
+          "exact_bytes": 0,
+          "relocation_candidates": 5,
+          "ambiguous_identities": 1
+        },
+        {
+          "unit": "dolphin/os_exi",
+          "candidates": 44,
+          "exact_functions": 10,
+          "exact_bytes": 1216,
+          "relocation_candidates": 34,
+          "ambiguous_identities": 0
+        },
+        {
+          "unit": "dolphin/si_dvd",
+          "candidates": 34,
+          "exact_functions": 5,
+          "exact_bytes": 216,
+          "relocation_candidates": 27,
+          "ambiguous_identities": 2
+        },
+        {
+          "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+          "candidates": 93,
+          "exact_functions": 24,
+          "exact_bytes": 2568,
+          "relocation_candidates": 69,
+          "ambiguous_identities": 0
+        }
+      ],
+      "optimization_recipe": "-O4,p"
+    },
+    "mkdd-1.3.2-release": {
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.3.2"
+      },
+      "compiled_files": 66,
+      "failed_files": [
+        {
+          "source": "libs/dolphin/os/OSCache.c",
+          "error": "Compiler exit 2",
+          "log": "/work/build/GVJE08/harness/donor-cache/0f206f8e737045a82aafaa86083aa757509d005b99e5b0d76407a6c720c089d0/libs/dolphin/os/OSCache.log"
+        }
+      ],
+      "modules": [
+        {
+          "unit": "dolphin/gx",
+          "candidates": 0,
+          "exact_functions": 0,
+          "exact_bytes": 0,
+          "relocation_candidates": 0,
+          "ambiguous_identities": 0
+        },
+        {
+          "unit": "dolphin/os_exi",
+          "candidates": 6,
+          "exact_functions": 3,
+          "exact_bytes": 40,
+          "relocation_candidates": 3,
+          "ambiguous_identities": 0
+        },
+        {
+          "unit": "dolphin/si_dvd",
+          "candidates": 5,
+          "exact_functions": 2,
+          "exact_bytes": 28,
+          "relocation_candidates": 3,
+          "ambiguous_identities": 0
+        },
+        {
+          "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+          "candidates": 15,
+          "exact_functions": 8,
+          "exact_bytes": 124,
+          "relocation_candidates": 5,
+          "ambiguous_identities": 2
+        }
+      ],
+      "optimization_recipe": "release"
+    },
+    "tww-1.3.2-release": {
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.3.2"
+      },
+      "compiled_files": 79,
+      "failed_files": [],
+      "modules": [
+        {
+          "unit": "dolphin/gx",
+          "candidates": 7,
+          "exact_functions": 0,
+          "exact_bytes": 0,
+          "relocation_candidates": 7,
+          "ambiguous_identities": 0
+        },
+        {
+          "unit": "dolphin/os_exi",
+          "candidates": 6,
+          "exact_functions": 3,
+          "exact_bytes": 40,
+          "relocation_candidates": 3,
+          "ambiguous_identities": 0
+        },
+        {
+          "unit": "dolphin/si_dvd",
+          "candidates": 5,
+          "exact_functions": 2,
+          "exact_bytes": 28,
+          "relocation_candidates": 3,
+          "ambiguous_identities": 0
+        },
+        {
+          "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+          "candidates": 14,
+          "exact_functions": 8,
+          "exact_bytes": 124,
+          "relocation_candidates": 4,
+          "ambiguous_identities": 2
+        }
+      ],
+      "optimization_recipe": "release"
+    },
+    "mkdd-1.3.2--O3,p": {
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.3.2"
+      },
+      "compiled_files": 66,
+      "failed_files": [
+        {
+          "source": "libs/dolphin/os/OSCache.c",
+          "error": "Compiler exit 2",
+          "log": "/work/build/GVJE08/harness/donor-cache/70782085a186b69c09872f816ad027e1c7bb5816ab7612c2630bf7d54dbd51a2/libs/dolphin/os/OSCache.log"
+        }
+      ],
+      "modules": [
+        {
+          "unit": "dolphin/gx",
+          "candidates": 0,
+          "exact_functions": 0,
+          "exact_bytes": 0,
+          "relocation_candidates": 0,
+          "ambiguous_identities": 0
+        },
+        {
+          "unit": "dolphin/os_exi",
+          "candidates": 5,
+          "exact_functions": 3,
+          "exact_bytes": 40,
+          "relocation_candidates": 2,
+          "ambiguous_identities": 0
+        },
+        {
+          "unit": "dolphin/si_dvd",
+          "candidates": 3,
+          "exact_functions": 2,
+          "exact_bytes": 28,
+          "relocation_candidates": 1,
+          "ambiguous_identities": 0
+        },
+        {
+          "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+          "candidates": 14,
+          "exact_functions": 8,
+          "exact_bytes": 124,
+          "relocation_candidates": 4,
+          "ambiguous_identities": 2
+        }
+      ],
+      "optimization_recipe": "-O3,p"
+    },
+    "tww-1.3.2--O3,p": {
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.3.2"
+      },
+      "compiled_files": 79,
+      "failed_files": [],
+      "modules": [
+        {
+          "unit": "dolphin/gx",
+          "candidates": 3,
+          "exact_functions": 0,
+          "exact_bytes": 0,
+          "relocation_candidates": 3,
+          "ambiguous_identities": 0
+        },
+        {
+          "unit": "dolphin/os_exi",
+          "candidates": 5,
+          "exact_functions": 3,
+          "exact_bytes": 40,
+          "relocation_candidates": 2,
+          "ambiguous_identities": 0
+        },
+        {
+          "unit": "dolphin/si_dvd",
+          "candidates": 3,
+          "exact_functions": 2,
+          "exact_bytes": 28,
+          "relocation_candidates": 1,
+          "ambiguous_identities": 0
+        },
+        {
+          "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+          "candidates": 13,
+          "exact_functions": 8,
+          "exact_bytes": 124,
+          "relocation_candidates": 3,
+          "ambiguous_identities": 2
+        }
+      ],
+      "optimization_recipe": "-O3,p"
+    },
+    "mkdd-1.3.2--O4,p": {
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.3.2"
+      },
+      "compiled_files": 66,
+      "failed_files": [
+        {
+          "source": "libs/dolphin/os/OSCache.c",
+          "error": "Compiler exit 2",
+          "log": "/work/build/GVJE08/harness/donor-cache/0f206f8e737045a82aafaa86083aa757509d005b99e5b0d76407a6c720c089d0/libs/dolphin/os/OSCache.log"
+        }
+      ],
+      "modules": [
+        {
+          "unit": "dolphin/gx",
+          "candidates": 0,
+          "exact_functions": 0,
+          "exact_bytes": 0,
+          "relocation_candidates": 0,
+          "ambiguous_identities": 0
+        },
+        {
+          "unit": "dolphin/os_exi",
+          "candidates": 6,
+          "exact_functions": 3,
+          "exact_bytes": 40,
+          "relocation_candidates": 3,
+          "ambiguous_identities": 0
+        },
+        {
+          "unit": "dolphin/si_dvd",
+          "candidates": 5,
+          "exact_functions": 2,
+          "exact_bytes": 28,
+          "relocation_candidates": 3,
+          "ambiguous_identities": 0
+        },
+        {
+          "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+          "candidates": 15,
+          "exact_functions": 8,
+          "exact_bytes": 124,
+          "relocation_candidates": 5,
+          "ambiguous_identities": 2
+        }
+      ],
+      "optimization_recipe": "-O4,p"
+    },
+    "tww-1.3.2--O4,p": {
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.3.2"
+      },
+      "compiled_files": 79,
+      "failed_files": [],
+      "modules": [
+        {
+          "unit": "dolphin/gx",
+          "candidates": 7,
+          "exact_functions": 0,
+          "exact_bytes": 0,
+          "relocation_candidates": 7,
+          "ambiguous_identities": 0
+        },
+        {
+          "unit": "dolphin/os_exi",
+          "candidates": 5,
+          "exact_functions": 3,
+          "exact_bytes": 40,
+          "relocation_candidates": 2,
+          "ambiguous_identities": 0
+        },
+        {
+          "unit": "dolphin/si_dvd",
+          "candidates": 5,
+          "exact_functions": 2,
+          "exact_bytes": 28,
+          "relocation_candidates": 3,
+          "ambiguous_identities": 0
+        },
+        {
+          "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+          "candidates": 14,
+          "exact_functions": 8,
+          "exact_bytes": 124,
+          "relocation_candidates": 4,
+          "ambiguous_identities": 2
+        }
+      ],
+      "optimization_recipe": "-O4,p"
+    }
+  },
+  "exact_candidates": [
+    {
+      "target": {
+        "unit": "dolphin/os_exi",
+        "name": "fn_801C0E2C",
+        "address": 2149322284
+      },
+      "bytes": 728,
+      "donor": "mkdd",
+      "source": "libs/dolphin/os/OSInterrupt.c",
+      "donor_name": "SetInterruptMask",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+        "name": "fn_801E5154",
+        "address": 2149470548
+      },
+      "bytes": 504,
+      "donor": "mkdd",
+      "source": "libs/dolphin/card/CARDStat.c",
+      "donor_name": "UpdateIconOffsets",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+        "name": "fn_801E017C",
+        "address": 2149450108
+      },
+      "bytes": 416,
+      "donor": "mkdd",
+      "source": "libs/dolphin/dsp/dsp_task.c",
+      "donor_name": "__DSP_exec_task",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+        "name": "fn_801D04F8",
+        "address": 2149385464
+      },
+      "bytes": 372,
+      "donor": "mkdd",
+      "source": "libs/dolphin/pad/Pad.c",
+      "donor_name": "SPEC0_MakeStatus",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+        "name": "fn_801D066C",
+        "address": 2149385836
+      },
+      "bytes": 372,
+      "donor": "mkdd",
+      "source": "libs/dolphin/pad/Pad.c",
+      "donor_name": "SPEC1_MakeStatus",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+        "name": "fn_801D17AC",
+        "address": 2149390252
+      },
+      "bytes": 240,
+      "donor": "mkdd",
+      "source": "libs/dolphin/ar/ar.c",
+      "donor_name": "ARStartDMA",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/os_exi",
+        "name": "fn_801C1104",
+        "address": 2149323012
+      },
+      "bytes": 136,
+      "donor": "mkdd",
+      "source": "libs/dolphin/os/OSInterrupt.c",
+      "donor_name": "__OSMaskInterrupts",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/os_exi",
+        "name": "fn_801C118C",
+        "address": 2149323148
+      },
+      "bytes": 136,
+      "donor": "mkdd",
+      "source": "libs/dolphin/os/OSInterrupt.c",
+      "donor_name": "__OSUnmaskInterrupts",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+        "name": "fn_801D0EE0",
+        "address": 2149388000
+      },
+      "bytes": 136,
+      "donor": "mkdd",
+      "source": "libs/dolphin/ai/ai.c",
+      "donor_name": "AIInitDMA",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+        "name": "fn_801E40EC",
+        "address": 2149466348
+      },
+      "bytes": 104,
+      "donor": "mkdd",
+      "source": "libs/dolphin/card/CARDOpen.c",
+      "donor_name": "__CARDCompareFileName",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+        "name": "fn_801E15F4",
+        "address": 2149455348
+      },
+      "bytes": 100,
+      "donor": "mkdd",
+      "source": "libs/dolphin/card/CARDBios.c",
+      "donor_name": "__CARDPutControlBlock",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/si_dvd",
+        "name": "fn_801CC2EC",
+        "address": 2149368556
+      },
+      "bytes": 96,
+      "donor": "mkdd",
+      "source": "libs/dolphin/dvd/dvdqueue.c",
+      "donor_name": "__DVDDequeueWaitingQueue",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/si_dvd",
+        "name": "fn_801CB9A8",
+        "address": 2149366184
+      },
+      "bytes": 76,
+      "donor": "mkdd",
+      "source": "libs/dolphin/dvd/dvd.c",
+      "donor_name": "DVDGetCommandBlockStatus",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/os_exi",
+        "name": "fn_801C1B90",
+        "address": 2149325712
+      },
+      "bytes": 72,
+      "donor": "mkdd",
+      "source": "libs/dolphin/os/OSReset.c",
+      "donor_name": "__OSDoHotReset",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+        "name": "fn_801CF12C",
+        "address": 2149380396
+      },
+      "bytes": 60,
+      "donor": "mkdd",
+      "source": "libs/dolphin/vi/vi.c",
+      "donor_name": "VIGetDTVStatus",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/os_exi",
+        "name": "fn_801C1E60",
+        "address": 2149326432
+      },
+      "bytes": 48,
+      "donor": "mkdd",
+      "source": "libs/dolphin/os/OSReset.c",
+      "donor_name": "OSGetResetCode",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/os_exi",
+        "name": "func_801BF810",
+        "address": 2149316624
+      },
+      "bytes": 36,
+      "donor": "mkdd",
+      "source": "libs/dolphin/os/OSContext.c",
+      "donor_name": "OSClearContext",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+        "name": "fn_801D1240",
+        "address": 2149388864
+      },
+      "bytes": 28,
+      "donor": "mkdd",
+      "source": "libs/dolphin/ai/ai.c",
+      "donor_name": "AISetStreamVolLeft",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+        "name": "fn_801D126C",
+        "address": 2149388908
+      },
+      "bytes": 28,
+      "donor": "mkdd",
+      "source": "libs/dolphin/ai/ai.c",
+      "donor_name": "AISetStreamVolRight",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+        "name": "fn_801D0F68",
+        "address": 2149388136
+      },
+      "bytes": 24,
+      "donor": "mkdd",
+      "source": "libs/dolphin/ai/ai.c",
+      "donor_name": "AIStartDMA",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+        "name": "fn_801DFAD8",
+        "address": 2149448408
+      },
+      "bytes": 24,
+      "donor": "mkdd",
+      "source": "libs/dolphin/dsp/dsp.c",
+      "donor_name": "DSPReadMailFromDSP",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/os_exi",
+        "name": "func_801BE1D8",
+        "address": 2149310936
+      },
+      "bytes": 20,
+      "donor": "mkdd",
+      "source": "libs/dolphin/os/OS.c",
+      "donor_name": "__OSGetDIConfig",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/si_dvd",
+        "name": "fn_801C76E4",
+        "address": 2149349092
+      },
+      "bytes": 20,
+      "donor": "mkdd",
+      "source": "libs/dolphin/si/SIBios.c",
+      "donor_name": "SISetCommand",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+        "name": "fn_801D1148",
+        "address": 2149388616
+      },
+      "bytes": 20,
+      "donor": "mkdd",
+      "source": "libs/dolphin/ai/ai.c",
+      "donor_name": "AIGetDSPSampleRate",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+        "name": "fn_801DFAF0",
+        "address": 2149448432
+      },
+      "bytes": 20,
+      "donor": "mkdd",
+      "source": "libs/dolphin/dsp/dsp.c",
+      "donor_name": "DSPSendMailToDSP",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/os_exi",
+        "name": "func_801BE264",
+        "address": 2149311076
+      },
+      "bytes": 16,
+      "donor": "mkdd",
+      "source": "libs/dolphin/os/OSAlarm.c",
+      "donor_name": "OSCreateAlarm",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/si_dvd",
+        "name": "fn_801C76F8",
+        "address": 2149349112
+      },
+      "bytes": 16,
+      "donor": "mkdd",
+      "source": "libs/dolphin/si/SIBios.c",
+      "donor_name": "SITransferCommands",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+        "name": "fn_801D1058",
+        "address": 2149388376
+      },
+      "bytes": 16,
+      "donor": "mkdd",
+      "source": "libs/dolphin/ai/ai.c",
+      "donor_name": "AIGetStreamPlayState",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+        "name": "fn_801D1230",
+        "address": 2149388848
+      },
+      "bytes": 16,
+      "donor": "mkdd",
+      "source": "libs/dolphin/ai/ai.c",
+      "donor_name": "AIGetStreamSampleRate",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+        "name": "fn_801D125C",
+        "address": 2149388892
+      },
+      "bytes": 16,
+      "donor": "mkdd",
+      "source": "libs/dolphin/ai/ai.c",
+      "donor_name": "AIGetStreamVolLeft",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+        "name": "fn_801D1288",
+        "address": 2149388936
+      },
+      "bytes": 16,
+      "donor": "mkdd",
+      "source": "libs/dolphin/ai/ai.c",
+      "donor_name": "AIGetStreamVolRight",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+        "name": "fn_801DFAB8",
+        "address": 2149448376
+      },
+      "bytes": 16,
+      "donor": "mkdd",
+      "source": "libs/dolphin/dsp/dsp.c",
+      "donor_name": "DSPCheckMailToDSP",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+        "name": "fn_801DFAC8",
+        "address": 2149448392
+      },
+      "bytes": 16,
+      "donor": "mkdd",
+      "source": "libs/dolphin/dsp/dsp.c",
+      "donor_name": "DSPCheckMailFromDSP",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/os_exi",
+        "name": "func_801BF6A4",
+        "address": 2149316260
+      },
+      "bytes": 12,
+      "donor": "mkdd",
+      "source": "libs/dolphin/os/OSContext.c",
+      "donor_name": "OSGetCurrentContext",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/os_exi",
+        "name": "fn_801C2F5C",
+        "address": 2149330780
+      },
+      "bytes": 12,
+      "donor": "mkdd",
+      "source": "libs/dolphin/os/OSThread.c",
+      "donor_name": "OSGetCurrentThread",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/si_dvd",
+        "name": "fn_801CBF38",
+        "address": 2149367608
+      },
+      "bytes": 8,
+      "donor": "mkdd",
+      "source": "libs/dolphin/dvd/dvd.c",
+      "donor_name": "DVDGetCurrentDiskID",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    },
+    {
+      "target": {
+        "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+        "name": "fn_801D1960",
+        "address": 2149390688
+      },
+      "bytes": 8,
+      "donor": "mkdd",
+      "source": "libs/dolphin/ar/ar.c",
+      "donor_name": "ARGetBaseAddress",
+      "compiler": {
+        "compiler": "mwcc",
+        "version": "1.2.5n",
+        "optimization": "donor-release"
+      },
+      "equivalent_recipes": [
+        [
+          "1.2.5n",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.2.5n",
+          "donor-release",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "-O3,p",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "-O3,p",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "-O4,p",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "-O4,p",
+          "tww"
+        ],
+        [
+          "1.3.2",
+          "donor-release",
+          "mkdd"
+        ],
+        [
+          "1.3.2",
+          "donor-release",
+          "tww"
+        ]
+      ]
+    }
+  ],
+  "full_results": "/work/build/GVJE08/harness/dashboard/runs/f75915b57eed4dc0b78ec14c370f48ed/scan.json",
+  "limits": "Donor object bytes precede standalone adaptation. Exact bytes do not by themselves establish SDK identity or authorize source promotion. Relocation candidates remain unverified. Handwritten assembly and known assembly wrappers are excluded. Compiler/flag variants are exploratory, not assignments.",
+  "compiler_config_sha256": "b6789eb8b0b7067c001df99c1b1aa69c885fa0bf3ac45118c9edbe524d936a77",
+  "recipe_generator": "harness/donor_sources.py:compile_flags"
+}

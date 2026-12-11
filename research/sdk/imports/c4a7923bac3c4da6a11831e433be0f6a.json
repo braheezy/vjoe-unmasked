@@ -1,0 +1,127 @@
+{
+  "snapshot": {
+    "mkdd": {
+      "snapshot": "2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f",
+      "source": "/Users/braheezy/code/vjoe/mkdd",
+      "license_sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673"
+    },
+    "tww": {
+      "snapshot": "7a39a186f800b0d11ec3fb939fbf5d2b99742663652d0ccbfdc697eeaaf194a8",
+      "source": "/Users/braheezy/code/vjoe/unmasked-gc/scratch/tww-sdk-comparison/upstream",
+      "license_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    }
+  },
+  "imports": [
+    {
+      "unit": "dolphin/os_exi",
+      "function": "func_801BF6A4",
+      "source": "libs/dolphin/os/OSContext.c",
+      "donor_name": "OSGetCurrentContext",
+      "adaptation": "Preserved pointer ABI and documented low-memory slot; retained task name.",
+      "donor": "mkdd",
+      "recovered_from": "/work/build/GVJE08/harness/dashboard/runs/a2f94e9dbb814bd58e5a600bc13b9aae/proposed/src/dolphin/os_exi.c",
+      "recovered_source_sha256": "5fb2582f49a6223a58a1a849faf9f9a5a4251e56af211696e98e67357ceaba99",
+      "snapshot": "2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f",
+      "source_sha256": "4735426915bc1cf9f3549d43d6763a31f5d87f49de3310d92f9517336e34ed52",
+      "identity_ambiguous": false
+    },
+    {
+      "unit": "dolphin/os_exi",
+      "function": "fn_801C2F5C",
+      "source": "libs/dolphin/os/OSThread.c",
+      "donor_name": "OSGetCurrentThread",
+      "adaptation": "Reused existing thread type and documented low-memory slot; retained task name.",
+      "donor": "mkdd",
+      "recovered_from": "/work/build/GVJE08/harness/dashboard/runs/a2f94e9dbb814bd58e5a600bc13b9aae/proposed/src/dolphin/os_exi.c",
+      "recovered_source_sha256": "5fb2582f49a6223a58a1a849faf9f9a5a4251e56af211696e98e67357ceaba99",
+      "snapshot": "2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f",
+      "source_sha256": "1bc60152c73182bae99aaf58b1a0575a646533f3b1facb3ae6d054cf1e65ab41",
+      "identity_ambiguous": false
+    }
+  ],
+  "compiler": {
+    "dolphin/os_exi": {
+      "compiler": "mwcc",
+      "version": "1.2.5n",
+      "flags": [
+        "-c",
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "off",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-pragma",
+        "warn_notinlined off",
+        "-use_lmw_stmw",
+        "on",
+        "-common",
+        "on",
+        "-maxerrors",
+        "1",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-fp_contract",
+        "on",
+        "-multibyte",
+        "-lang=c",
+        "-fp",
+        "fmadd",
+        "-fp_contract",
+        "off",
+        "-char",
+        "signed",
+        "-str",
+        "reuse",
+        "-common",
+        "off",
+        "-O4,p"
+      ],
+      "scope": "Dolphin SDK C",
+      "decision": "Use the verified MKDD SDK configuration for imported SDK C. Other SDK functions still require exact checks.",
+      "evidence": "research/sdk/mkdd-comparison/README.md",
+      "display_flags": [
+        "-O4,p",
+        "-inline auto",
+        "-fp fmadd",
+        "-fp_contract off",
+        "-char signed",
+        "-str reuse",
+        "-common off"
+      ],
+      "profile": "dolphin-sdk"
+    }
+  },
+  "dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "run_id": "c4a7923bac3c4da6a11831e433be0f6a",
+  "saved_scan": "a2f94e9dbb814bd58e5a600bc13b9aae",
+  "adaptation_agents": 0,
+  "created_at": "2026-11-08T07:57:22+00:00",
+  "renames": [
+    {
+      "unit": "dolphin/os_exi",
+      "old": "func_801BF6A4",
+      "name": "OSGetCurrentContext",
+      "address": "0x801BF6A4",
+      "source": "libs/dolphin/os/OSContext.c"
+    },
+    {
+      "unit": "dolphin/os_exi",
+      "old": "fn_801C2F5C",
+      "name": "OSGetCurrentThread",
+      "address": "0x801C2F5C",
+      "source": "libs/dolphin/os/OSThread.c"
+    }
+  ],
+  "names_deferred": []
+}

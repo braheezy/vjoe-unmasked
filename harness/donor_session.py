@@ -14,10 +14,11 @@ import time
 from harness.agent_roles import role_arguments
 from harness.blockers import code_snapshot, private_workspace, write_changes
 from harness.decompctl import (CoordinatorBusy, Queue, coordinator_lock, default_db,
-                               ensure_worker_cli, in_build_vm, run_agent_process, source_patch, utc_now)
+                               ensure_worker_cli, in_build_vm, integration_command,
+                               run_agent_process, source_patch, utc_now)
 from harness.donor_scan import scan_projects, ScanStopped
 from harness.donor_sources import donor_units, verified_snapshot, digest
-from harness.donor_symbols import plan as plan_names, migrate_queue, validate_queue, require_idle, SYMBOLS, ALIASES
+from harness.donor_symbols import plan as plan_names, migrate_queue, validate_queue, require_targets_idle, SYMBOLS, ALIASES
 from harness.experiments import read_json, event_usage
 from harness.source_lock import source_lock
 from tools.check_replacements import include_asm_names
@@ -30,7 +31,8 @@ MANIFEST = Path('config/GVJE08/functions.json')
 
 
 def check(root, *arguments):
-    subprocess.run([sys.executable, *arguments], cwd=root, check=True, timeout=1800)
+    integration_command([sys.executable, *arguments], cwd=root, timeout=1800,
+                        stage='SDK import verification')
 
 
 def verify(root, units):
@@ -83,8 +85,10 @@ def agent(root, workspace, directory, context, *, review=False, timeout=900):
                                           stdout=log, stderr=subprocess.STDOUT, timeout=timeout)
             if completed.returncode:
                 print(f'Donor {label} exited {completed.returncode}; saved work remains in {workspace}', flush=True)
+                atomic_json(directory/f'{label}-failure.json',dict(message=f'Donor {label} exited {completed.returncode}; source and event log preserved'))
         except subprocess.TimeoutExpired:
             print(f'Donor {label} reached its time limit; inspecting its saved result.', flush=True)
+            atomic_json(directory/f'{label}-failure.json',dict(message=f'Donor {label} timed out after {timeout} seconds; source and event log preserved'))
     return read_json(result)
 
 
@@ -138,7 +142,7 @@ def integrate(root, directory, baseline, proposed, imports, settings, stop, rece
     # The caller owns coordinator + source locks. No current task is displaced.
     q = Queue(default_db(root))
     try:
-        require_idle(q)
+        require_targets_idle(q, imports)
         for item in imports:
             row = q.connection.execute('SELECT status,focused_run_id FROM tasks WHERE unit=? AND function=?',
                                        (item['unit'], item['function'])).fetchone()
@@ -240,7 +244,7 @@ def rename_import(root, run_id):
     with coordinator_lock(root), source_lock(root):
         q = Queue(default_db(root))
         try:
-            require_idle(q)
+            require_targets_idle(q, receipt['imports'])
         finally:
             q.close()
         changes, renames, skipped = plan_names(root, receipt['imports'])
@@ -259,7 +263,77 @@ def rename_import(root, run_id):
         print(json.dumps(dict(renamed=renames, names_deferred=skipped), indent=2), flush=True)
 
 
+def reviewed_proposal(directory):
+    """Recover the exact pre-review baseline from the saved reversible patch."""
+    context = read_json(directory/'review-context.json') or read_json(directory/'context.json')
+    # Older sessions saved the adapter context before adding review fields.
+    if not context.get('imports'):
+        dol = directory/'workspace/build/GVJE08/main.dol'
+        if dol.is_file() and hashlib.sha1(dol.read_bytes()).hexdigest() == EXPECTED_DOL:
+            context['dol_sha1'] = EXPECTED_DOL
+            context['imports'] = read_json(directory/'import.json').get('imports', [])
+            candidates = read_json(directory/'scan.json').get('candidates', [])
+            for item in context['imports']:
+                candidate = next(c for c in candidates if c['target']['unit']==item['unit'] and c['target']['name']==item['function'])
+                provenance = context['provenance'][item['donor']]
+                item.update(snapshot=provenance['snapshot'],source_sha256=provenance['sources'][item['source']],
+                            identity_ambiguous=candidate.get('identity_ambiguous',True))
+    if read_json(directory/'review.json').get('approved') is not True or context.get('dol_sha1') != EXPECTED_DOL:
+        raise ValueError('Resume requires a reviewed, privately verified SDK proposal')
+    imports = context.get('imports', [])
+    if not imports:
+        raise ValueError('No reviewed imports to resume')
+    allowed = {MANIFEST} | {Path('src')/f'{i["unit"]}.c' for i in imports}
+    allowed |= {Path('asm/nonmatchings')/i['unit']/f'{i["function"]}.s' for i in imports}
+    proposed = code_snapshot(directory/'proposed')
+    if MANIFEST not in proposed or proposed.keys() - allowed:
+        raise ValueError('Saved proposal contains files outside its reviewed scope')
+    with tempfile.TemporaryDirectory() as temporary:
+        before = Path(temporary)
+        write_changes(before, proposed)
+        command = ['git','apply','--no-index','--reverse',str((directory/'import.patch').resolve())]
+        subprocess.run([*command[:4],'--check',command[4]],cwd=before,check=True,capture_output=True)
+        subprocess.run(command,cwd=before,check=True,capture_output=True)
+        baseline = code_snapshot(before)
+        if baseline.keys() - allowed:
+            raise ValueError('Saved patch escapes its reviewed scope')
+    return context, baseline, proposed
+
+
+def resume_reviewed(root, record):
+    directory = root/'build/GVJE08/harness/dashboard/runs'/record['id']
+    stop = directory/'stop'
+    context, baseline, proposed = reviewed_proposal(directory)
+    imports = context['imports']
+    identities = record['options'].get('donor_snapshots', {})
+    for identity in identities.values():
+        verified_snapshot(root, identity)
+    settings = {i['unit']:compiler_settings(i['unit']) for i in imports}
+    receipt = dict(snapshot=context['provenance'], imports=imports, compiler=settings,
+                   dol_sha1=EXPECTED_DOL, run_id=record['id'], created_at=utc_now(), resumed_review=True)
+    while not stop.exists():
+        try:
+            with coordinator_lock(root), source_lock(root):
+                atomic_json(directory/'pipeline.json',dict(stage='merging reviewed SDK imports',matched=len(imports),updated_at=utc_now()))
+                integrate(root,directory,baseline,proposed,imports,settings,stop,receipt)
+            result = dict(final_check='passed',imported=len(imports),integrated_this_run=len(imports),
+                          renamed=len(receipt.get('renames',[])),resumed_review=True)
+            print(json.dumps(result,indent=2),flush=True)
+            return 0
+        except CoordinatorBusy as error:
+            atomic_json(directory/'pipeline.json',dict(stage='waiting for SDK integration lock or overlapping target',
+                matched=len(imports),reason=str(error),updated_at=utc_now()))
+            time.sleep(2)
+    print(json.dumps(dict(final_check='proposal preserved',stopped=True,imported=0)),flush=True)
+    return 0
+
+
 def execute(root, record):
+    if record['options'].get('resume_reviewed'):
+        return resume_reviewed(root, record)
+    if record['options'].get('mode') == 'verified_import':
+        from harness.donor_fast import execute_saved
+        return execute_saved(root, record)
     directory = root/'build/GVJE08/harness/dashboard/runs'/record['id']
     workspace = directory/'workspace'
     options = record['options']
@@ -275,6 +349,15 @@ def execute(root, record):
         (directory/'donor.pid').write_text(str(os.getpid()))
         identities = options.get('donor_snapshots') or {'mkdd': options['donor_snapshot']}
         donors = {key: verified_snapshot(root, identity) for key, identity in identities.items()}
+        if options.get('discovery'):
+            from harness.sdk_discovery import discover
+            stage('mechanical runtime/MSL discovery — no AI' if options.get('library_family')=='runtime' else 'mechanical SDK discovery — no AI')
+            report = discover(root, donors, directory, stop,
+                              [options['unit']] if options.get('unit') else None)
+            summary.update(final_check='scan complete', candidates=len(report['candidates']),
+                           exact_candidates=report['exact_candidates'], compiled_files=report['compiled_files'],
+                           modules=report['modules'], discovery_only=True)
+            return 0
         units = [options['unit']] if options.get('unit') else donor_units(root)
         if not units or any(u not in donor_units(root) for u in units):
             raise ValueError('Choose a Dolphin SDK unit with an assigned CodeWarrior profile')
@@ -394,6 +477,7 @@ def execute(root, record):
         affected = sorted({u for u, _ in names})
         verify(workspace, affected)
         context.update(imports=imports, patch=str(directory/'import.patch'), dol_sha1=EXPECTED_DOL)
+        atomic_json(directory/'review-context.json', context)
         stage('reviewing donor imports', matched=len(imports))
         review = agent(root, workspace, directory, context, review=True, timeout=600)
         if review.get('approved') is not True:
@@ -408,7 +492,7 @@ def execute(root, record):
                 with coordinator_lock(root), source_lock(root):
                     q = Queue(default_db(root))
                     try:
-                        require_idle(q)
+                        require_targets_idle(q, imports)
                     finally:
                         q.close()
                     stage('integrating donor imports', matched=len(imports))
@@ -418,7 +502,8 @@ def execute(root, record):
                     summary.update(final_check='passed', imported=len(imports), integrated_this_run=len(imports),
                                    renamed=len(receipt.get('renames', [])), names_deferred=receipt.get('names_deferred', []))
                     break
-            except CoordinatorBusy:
+            except CoordinatorBusy as error:
+                stage('waiting for SDK integration lock or overlapping target', matched=len(imports), reason=str(error))
                 time.sleep(2)
         if stop.exists() and not summary['imported']:
             raise ScanStopped()

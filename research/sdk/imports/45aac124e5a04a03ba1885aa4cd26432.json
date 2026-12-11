@@ -1,0 +1,144 @@
+{
+  "kind": "blocked-sdk-candidate-recovery",
+  "run_id": "45aac124e5a04a03ba1885aa4cd26432",
+  "created_at": "2026-11-27T23:08:00+00:00",
+  "compiler": {
+    "dolphin/vi_pad_ai_ar_ax_dsp_card": {
+      "compiler": "mwcc",
+      "version": "1.2.5n",
+      "flags": [
+        "-c",
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "off",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-pragma",
+        "warn_notinlined off",
+        "-use_lmw_stmw",
+        "on",
+        "-common",
+        "on",
+        "-maxerrors",
+        "1",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-fp_contract",
+        "on",
+        "-multibyte",
+        "-lang=c",
+        "-fp",
+        "fmadd",
+        "-fp_contract",
+        "off",
+        "-char",
+        "signed",
+        "-str",
+        "reuse",
+        "-common",
+        "off",
+        "-O4,p"
+      ],
+      "scope": "Dolphin SDK C",
+      "decision": "GC/1.2.5n (2.3.3 build 163) uniquely matches the six SDK controls among 20 installed executables with these flags. Verify additional functions individually.",
+      "evidence": "research/compiler-probes/release-identification/README.md#dolphin-sdk",
+      "display_flags": [
+        "-O4,p",
+        "-inline auto",
+        "-fp fmadd",
+        "-fp_contract off",
+        "-char signed",
+        "-str reuse",
+        "-common off"
+      ],
+      "profile": "dolphin-sdk"
+    }
+  },
+  "dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "imports": [
+    {
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "function": "fn_801CF7AC",
+      "source": "preserved factory checkpoint",
+      "size": 812
+    },
+    {
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "function": "fn_801CFE10",
+      "source": "preserved factory checkpoint",
+      "size": 536
+    },
+    {
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "function": "fn_801D58C4",
+      "source": "preserved factory checkpoint",
+      "size": 616
+    }
+  ],
+  "ordinary_bss": {
+    "fn_801CF7AC": [
+      [
+        0,
+        "lbl_80318E60",
+        0
+      ],
+      [
+        4,
+        "lbl_80318E70",
+        0
+      ],
+      [
+        8,
+        "lbl_80318E70",
+        48
+      ]
+    ],
+    "fn_801CFE10": [
+      [
+        0,
+        "lbl_80318E60",
+        0
+      ],
+      [
+        4,
+        "lbl_80318E70",
+        0
+      ],
+      [
+        8,
+        "lbl_80318E70",
+        48
+      ]
+    ],
+    "fn_801D58C4": [
+      [
+        0,
+        "lbl_80320B40",
+        0
+      ],
+      [
+        4,
+        "lbl_80320B40",
+        15104
+      ],
+      [
+        8,
+        "lbl_80320B40",
+        19200
+      ]
+    ]
+  },
+  "review": "/work/build/GVJE08/harness/dashboard/runs/45aac124e5a04a03ba1885aa4cd26432/review.json",
+  "unit_checks": 323
+}

@@ -1,0 +1,174 @@
+{
+  "snapshot": {
+    "mkdd": {
+      "donor": "mkdd",
+      "snapshot": "2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f",
+      "source": "/Users/braheezy/code/vjoe/mkdd",
+      "license_sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "sources": {
+        "libs/dolphin/card/CARDDir.c": "cd22d43e3d2cb82de4096dfaa278ed19d30f52ccf94ee7edd93ab6e8b3ccea17",
+        "libs/dolphin/card/CARDBlock.c": "cdeace10f280e35f033f587b44acb3d6ac82e8081735f55a5fd1b4d3754ee83f",
+        "libs/dolphin/card/CARDFormat.c": "d84aa284dba7846e5d09f60fa3bdc747003ee8d08e135965d56ea1b09353c242",
+        "libs/dolphin/card/CARDCheck.c": "f480ee9253c5072d5db8e70e76b7de5d2e33813fcd5ae8f1fc91d7fa0af97d4d",
+        "libs/dolphin/card/CARDUnlock.c": "6599ec5f5ad9d6720dd1a1fb7b6c30269b665c25d302dc9c6d6b67edd641a31f"
+      }
+    },
+    "tww": {
+      "donor": "tww",
+      "snapshot": "7a39a186f800b0d11ec3fb939fbf5d2b99742663652d0ccbfdc697eeaaf194a8",
+      "source": "/Users/braheezy/code/vjoe/unmasked-gc/scratch/tww-sdk-comparison/upstream",
+      "license_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "sources": {
+        "src/dolphin/card/CARDDir.c": "2123fc7aa285bd0a372e320f18922a15e01039fa4ad3a41a241e6070253d4d40",
+        "src/dolphin/card/CARDBlock.c": "8adb8257e241376f4b202b9aa16767375db67bb20da0fe87dd9040ef11f44403",
+        "src/dolphin/card/CARDFormat.c": "144b3004b9eb683bc252a59ebbc29bc7df43d9e118b641bf72eb9e82d308ced6",
+        "src/dolphin/card/CARDCheck.c": "3996cab6d260b88b5d4f551f6f604dce1ec42f9daa237339dfecff0504c7c842",
+        "src/dolphin/card/CARDUnlock.c": "e4ca4d6f6958bb26bb059eb7ad37009393afbc8c5c3fc5fa0b1cd5e22c7105a0"
+      }
+    }
+  },
+  "imports": [
+    {
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "function": "fn_801E1CC4",
+      "source": "libs/dolphin/card/CARDDir.c",
+      "donor_name": "__CARDGetDirBlock",
+      "adaptation": "Used existing CARDControl layout and preserved donor ABI and field access.",
+      "donor": "mkdd",
+      "snapshot": "2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f",
+      "source_sha256": "cd22d43e3d2cb82de4096dfaa278ed19d30f52ccf94ee7edd93ab6e8b3ccea17",
+      "identity_ambiguous": false
+    },
+    {
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "function": "fn_801E18C0",
+      "source": "libs/dolphin/card/CARDBlock.c",
+      "donor_name": "__CARDGetFatBlock",
+      "adaptation": "Used existing CARDControl layout and preserved donor ABI and field access.",
+      "donor": "mkdd",
+      "snapshot": "2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f",
+      "source_sha256": "cdeace10f280e35f033f587b44acb3d6ac82e8081735f55a5fd1b4d3754ee83f",
+      "identity_ambiguous": false
+    },
+    {
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "function": "fn_801E235C",
+      "source": "libs/dolphin/card/CARDCheck.c",
+      "donor_name": "VerifyDir",
+      "adaptation": "Removed static, expanded constants, retained the donor checksum as an inline C helper, and bound the evidenced copy function.",
+      "donor": "mkdd",
+      "snapshot": "2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f",
+      "source_sha256": "f480ee9253c5072d5db8e70e76b7de5d2e33813fcd5ae8f1fc91d7fa0af97d4d",
+      "identity_ambiguous": false
+    },
+    {
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "function": "fn_801E259C",
+      "source": "libs/dolphin/card/CARDCheck.c",
+      "donor_name": "VerifyFAT",
+      "adaptation": "Removed static, expanded constants, retained the donor checksum as an inline C helper, and bound the evidenced copy function.",
+      "donor": "mkdd",
+      "snapshot": "2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f",
+      "source_sha256": "f480ee9253c5072d5db8e70e76b7de5d2e33813fcd5ae8f1fc91d7fa0af97d4d",
+      "identity_ambiguous": false
+    }
+  ],
+  "compiler": {
+    "dolphin/vi_pad_ai_ar_ax_dsp_card": {
+      "compiler": "mwcc",
+      "version": "1.2.5n",
+      "flags": [
+        "-c",
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "off",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-pragma",
+        "warn_notinlined off",
+        "-use_lmw_stmw",
+        "on",
+        "-common",
+        "on",
+        "-maxerrors",
+        "1",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-fp_contract",
+        "on",
+        "-multibyte",
+        "-lang=c",
+        "-fp",
+        "fmadd",
+        "-fp_contract",
+        "off",
+        "-char",
+        "signed",
+        "-str",
+        "reuse",
+        "-common",
+        "off",
+        "-O4,p"
+      ],
+      "scope": "Dolphin SDK C",
+      "decision": "Use the verified MKDD SDK configuration for imported SDK C. Other SDK functions still require exact checks.",
+      "evidence": "research/sdk/mkdd-comparison/README.md",
+      "display_flags": [
+        "-O4,p",
+        "-inline auto",
+        "-fp fmadd",
+        "-fp_contract off",
+        "-char signed",
+        "-str reuse",
+        "-common off"
+      ],
+      "profile": "dolphin-sdk"
+    }
+  },
+  "dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "run_id": "8aacb038d34a4752b2b766ad372f1f8e",
+  "created_at": "2026-11-08T03:24:40+00:00",
+  "resumed_review": true,
+  "renames": [
+    {
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "old": "fn_801E1CC4",
+      "name": "__CARDGetDirBlock",
+      "address": "0x801E1CC4",
+      "source": "libs/dolphin/card/CARDDir.c"
+    },
+    {
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "old": "fn_801E18C0",
+      "name": "__CARDGetFatBlock",
+      "address": "0x801E18C0",
+      "source": "libs/dolphin/card/CARDBlock.c"
+    },
+    {
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "old": "fn_801E235C",
+      "name": "VerifyDir",
+      "address": "0x801E235C",
+      "source": "libs/dolphin/card/CARDCheck.c"
+    },
+    {
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "old": "fn_801E259C",
+      "name": "VerifyFAT",
+      "address": "0x801E259C",
+      "source": "libs/dolphin/card/CARDCheck.c"
+    }
+  ],
+  "names_deferred": []
+}

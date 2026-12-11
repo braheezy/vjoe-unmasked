@@ -35,6 +35,9 @@ def checkout(root, donor):
 
 def compile_flags(donor, path, settings, source):
     """Donor discovery uses that donor's release settings, not target overrides."""
+    from harness.runtime_donors import RUNTIME_ROOTS, runtime_flags
+    if source.is_relative_to(path/RUNTIME_ROOTS[donor]):
+        return runtime_flags(donor,path,source)
     if donor == 'mkdd':
         flags = [*settings['flags'], '-DBUILD_VERSION=1', '-DVERSION_Release_eu', '-DMATCHING=1']
     elif donor == 'tww':
@@ -56,7 +59,11 @@ def compile_flags(donor, path, settings, source):
     return flags
 
 
-def source_files(path, donor):
+def source_files(path, donor, family='sdk'):
+    if family == 'runtime':
+        from harness.runtime_donors import runtime_sources
+        yield from runtime_sources(path,donor)
+        return
     excluded = {'ip', 'eth', 'gd', 'lg', 'hio', 'odenotstub', 'amcstubs', 'gba'}
     for source in sorted((path / DONORS[donor]['source']).glob('*/*.c')):
         if source.parent.name in excluded or not source.stat().st_size:
@@ -78,14 +85,20 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def discovery_units(root):
+    """SDK ownership establishes discovery scope, independently of compiler admission."""
+    return sorted(line[:-1] for line in (root/'config/GVJE08/splits.txt').read_text().splitlines()
+                  if line.startswith(('dolphin/','runtime/')) and line.endswith(':'))
+
+
 def donor_units(root):
     config = json.loads((root / 'config/GVJE08/compiler.json').read_text())
     return sorted(unit for unit, profile in config.get('units', {}).items()
-                  if unit.startswith('dolphin/') and config.get('profiles', {}).get(profile, {}).get('compiler') == 'mwcc')
+                  if unit.startswith(('dolphin/','runtime/')) and config.get('profiles', {}).get(profile, {}).get('compiler') == 'mwcc')
 
 
 def describe(root, *, local_checkout=True):
-    metadata = dict(name='MKDD + Wind Waker', units=donor_units(root))
+    metadata = dict(name='MKDD + Wind Waker', units=donor_units(root), discovery_units=discovery_units(root))
     # The guest only knows destination units. The checkout lives on the host;
     # resolving ../mkdd from /work would advertise the nonexistent /mkdd.
     if not local_checkout:
@@ -96,20 +109,21 @@ def describe(root, *, local_checkout=True):
     return dict(metadata, projects=projects, available=any(p['available'] for p in projects))
 
 
-def snapshot(root, donor='mkdd'):
+def snapshot(root, donor='mkdd', family='sdk'):
     definition = DONORS[donor]
     source = checkout(root, donor)
     if not (source / definition['source']).is_dir():
         raise ValueError(f'{definition["name"]} checkout not found at {source}')
     files = {}
-    for name in [definition['source'], *definition['includes']]:
+    from harness.runtime_donors import RUNTIME_ROOTS
+    for name in [RUNTIME_ROOTS[donor] if family=='runtime' else definition['source'], *definition['includes']]:
         directory = source / name
         if not directory.is_dir():
             raise ValueError(f'{definition["name"]} is missing {name}')
         for path in directory.rglob('*'):
             if path.is_symlink():
                 raise ValueError(f'Donor snapshots require regular files: {path}')
-            if path.is_file() and path.suffix in {'.c', '.h', '.inc'}:
+            if path.is_file() and path.suffix in {'.c', '.h', '.inc', '.cp', '.cpp'}:
                 if not path.resolve().is_relative_to(source.resolve()):
                     raise ValueError('Donor file escapes checkout')
                 files[path.relative_to(source).as_posix()] = path.read_bytes()
@@ -145,8 +159,8 @@ def snapshot(root, donor='mkdd'):
     return identity
 
 
-def snapshots(root):
-    selected = {p['id']: snapshot(root, p['id']) for p in describe(root)['projects'] if p['available']}
+def snapshots(root, family='sdk'):
+    selected = {p['id']: snapshot(root, p['id'],family) for p in describe(root)['projects'] if p['available']}
     if not selected:
         raise ValueError('No SDK donor checkout found. Use ../mkdd and/or ../tww.')
     return selected

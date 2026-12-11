@@ -1,0 +1,177 @@
+{
+  "snapshot": {
+    "mkdd": {
+      "snapshot": "2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f",
+      "source": "/Users/braheezy/code/vjoe/mkdd",
+      "license_sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673"
+    },
+    "tww": {
+      "snapshot": "7a39a186f800b0d11ec3fb939fbf5d2b99742663652d0ccbfdc697eeaaf194a8",
+      "source": "/Users/braheezy/code/vjoe/unmasked-gc/scratch/tww-sdk-comparison/upstream",
+      "license_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    }
+  },
+  "imports": [
+    {
+      "unit": "dolphin/si_dvd",
+      "function": "fn_801CC2EC",
+      "donor": "mkdd",
+      "source": "libs/dolphin/dvd/dvdqueue.c",
+      "donor_name": "__DVDDequeueWaitingQueue",
+      "adaptation": "Mechanically preprocessed original donor headers; no AI adaptation",
+      "snapshot": "2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f",
+      "source_sha256": "3d159eab24a78844a0b51bc893a84c15b926cc59cda2c8a3ff2e86b388a94da6",
+      "identity_ambiguous": false
+    },
+    {
+      "unit": "dolphin/si_dvd",
+      "function": "fn_801CB9A8",
+      "donor": "mkdd",
+      "source": "libs/dolphin/dvd/dvd.c",
+      "donor_name": "DVDGetCommandBlockStatus",
+      "adaptation": "Mechanically preprocessed original donor headers; no AI adaptation",
+      "snapshot": "2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f",
+      "source_sha256": "4d5f9f496e6beb084747fced6710aec808f468d4b979812a0832fb57af2f8638",
+      "identity_ambiguous": false
+    },
+    {
+      "unit": "dolphin/si_dvd",
+      "function": "fn_801C76E4",
+      "donor": "mkdd",
+      "source": "libs/dolphin/si/SIBios.c",
+      "donor_name": "SISetCommand",
+      "adaptation": "Mechanically preprocessed original donor headers; no AI adaptation",
+      "snapshot": "2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f",
+      "source_sha256": "f0a948a1c61f7b5d25b7e2945c52b28633b2125530bc1cb25414a7e79c3349b7",
+      "identity_ambiguous": false
+    },
+    {
+      "unit": "dolphin/si_dvd",
+      "function": "fn_801C76F8",
+      "donor": "mkdd",
+      "source": "libs/dolphin/si/SIBios.c",
+      "donor_name": "SITransferCommands",
+      "adaptation": "Mechanically preprocessed original donor headers; no AI adaptation",
+      "snapshot": "2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f",
+      "source_sha256": "f0a948a1c61f7b5d25b7e2945c52b28633b2125530bc1cb25414a7e79c3349b7",
+      "identity_ambiguous": false
+    },
+    {
+      "unit": "dolphin/si_dvd",
+      "function": "fn_801CBF38",
+      "donor": "mkdd",
+      "source": "libs/dolphin/dvd/dvd.c",
+      "donor_name": "DVDGetCurrentDiskID",
+      "adaptation": "Mechanically preprocessed original donor headers; no AI adaptation",
+      "snapshot": "2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f",
+      "source_sha256": "4d5f9f496e6beb084747fced6710aec808f468d4b979812a0832fb57af2f8638",
+      "identity_ambiguous": false
+    }
+  ],
+  "compiler": {
+    "dolphin/si_dvd": {
+      "compiler": "mwcc",
+      "version": "1.2.5n",
+      "flags": [
+        "-c",
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "off",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-pragma",
+        "warn_notinlined off",
+        "-use_lmw_stmw",
+        "on",
+        "-common",
+        "on",
+        "-maxerrors",
+        "1",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-fp_contract",
+        "on",
+        "-multibyte",
+        "-lang=c",
+        "-fp",
+        "fmadd",
+        "-fp_contract",
+        "off",
+        "-char",
+        "signed",
+        "-str",
+        "reuse",
+        "-common",
+        "off",
+        "-O4,p"
+      ],
+      "scope": "Dolphin SDK C",
+      "decision": "Use the verified MKDD SDK configuration for imported SDK C. Other SDK functions still require exact checks.",
+      "evidence": "research/sdk/mkdd-comparison/README.md",
+      "display_flags": [
+        "-O4,p",
+        "-inline auto",
+        "-fp fmadd",
+        "-fp_contract off",
+        "-char signed",
+        "-str reuse",
+        "-common off"
+      ],
+      "profile": "dolphin-sdk"
+    }
+  },
+  "dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "run_id": "6c0dd3f5c5cf4cba84b47979da61d1eb",
+  "saved_scan": "110b1790b27141859ea84d84be027c94",
+  "adaptation_agents": 0,
+  "created_at": "2026-11-08T20:44:09+00:00",
+  "renames": [
+    {
+      "unit": "dolphin/si_dvd",
+      "old": "fn_801CC2EC",
+      "name": "__DVDDequeueWaitingQueue",
+      "address": "0x801CC2EC",
+      "source": "libs/dolphin/dvd/dvdqueue.c"
+    },
+    {
+      "unit": "dolphin/si_dvd",
+      "old": "fn_801CB9A8",
+      "name": "DVDGetCommandBlockStatus",
+      "address": "0x801CB9A8",
+      "source": "libs/dolphin/dvd/dvd.c"
+    },
+    {
+      "unit": "dolphin/si_dvd",
+      "old": "fn_801C76E4",
+      "name": "SISetCommand",
+      "address": "0x801C76E4",
+      "source": "libs/dolphin/si/SIBios.c"
+    },
+    {
+      "unit": "dolphin/si_dvd",
+      "old": "fn_801C76F8",
+      "name": "SITransferCommands",
+      "address": "0x801C76F8",
+      "source": "libs/dolphin/si/SIBios.c"
+    },
+    {
+      "unit": "dolphin/si_dvd",
+      "old": "fn_801CBF38",
+      "name": "DVDGetCurrentDiskID",
+      "address": "0x801CBF38",
+      "source": "libs/dolphin/dvd/dvd.c"
+    }
+  ],
+  "names_deferred": []
+}

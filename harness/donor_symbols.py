@@ -16,11 +16,16 @@ PLACEHOLDER = re.compile(r'(?:fn|func)_[0-9A-Fa-f]{8}')
 IDENTIFIER = re.compile(r'[A-Za-z_]\w*')
 
 
-def require_idle(queue):
+def require_targets_idle(queue, imports):
+    """Only overlapping targets block publication; unrelated checkouts are private."""
     from harness.decompctl import CoordinatorBusy
-    # Renaming symbols regenerates split inputs used even by unrelated workers.
-    if queue.connection.execute("SELECT 1 FROM tasks WHERE status='claimed' OR focused_run_id IS NOT NULL LIMIT 1").fetchone():
-        raise CoordinatorBusy('Waiting for active function work before renaming SDK symbols')
+    for item in imports:
+        name = item.get('function', item.get('old'))
+        row = queue.connection.execute(
+            "SELECT status,focused_run_id FROM tasks WHERE unit=? AND function=?",
+            (item['unit'], name)).fetchone()
+        if row and (row['status'] in {'claimed','submitted'} or row['focused_run_id']):
+            raise CoordinatorBusy(f"Target has active work: {item['unit']}/{name}")
 
 
 def plan(root, imports):

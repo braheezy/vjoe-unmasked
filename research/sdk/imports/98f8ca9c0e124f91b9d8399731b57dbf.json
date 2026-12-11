@@ -1,0 +1,187 @@
+{
+  "snapshot": {
+    "mkdd": {
+      "donor": "mkdd",
+      "snapshot": "2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f",
+      "source": "/Users/braheezy/code/vjoe/mkdd",
+      "license_sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "sources": {
+        "libs/dolphin/card/CARDFormat.c": "d84aa284dba7846e5d09f60fa3bdc747003ee8d08e135965d56ea1b09353c242",
+        "libs/dolphin/card/CARDCheck.c": "f480ee9253c5072d5db8e70e76b7de5d2e33813fcd5ae8f1fc91d7fa0af97d4d",
+        "libs/dolphin/card/CARDUnlock.c": "6599ec5f5ad9d6720dd1a1fb7b6c30269b665c25d302dc9c6d6b67edd641a31f",
+        "libs/dolphin/card/CARDBios.c": "d46ee0cb8a73be6a6466d30f3a4d25da69c150a802a00d88f506e2d47052d13f",
+        "libs/dolphin/card/CARDCreate.c": "3b037ad3bd2edacf952a65b7673aa5db2018acfec14d2085ed3f3ac1c24e62b4",
+        "libs/dolphin/vi/vi.c": "a9273b2ddbf71e14f4ded26071377e36de8ca6d5f5182980bd32cc39d2004a33",
+        "libs/dolphin/card/CARDRead.c": "7f8c6bdf7f401d93b9b45cf1b1a839477cf7bc1909c9b54245d8de0290cc0a28",
+        "libs/dolphin/card/CARDMount.c": "ea7b281feb665abc6417b2ea012210f72a17f79b08c36e1901b9f2852160692e",
+        "libs/dolphin/dsp/dsp_task.c": "fd5a969c669295a17dd8543016c0530aea48c1a2e526b52726403ef3ba7baaa7",
+        "libs/dolphin/card/CARDStat.c": "00e32751aabc240e697a8b9219ad56636a9c5340dc07f2ae2b7bf932b2de82b5",
+        "libs/dolphin/card/CARDWrite.c": "659eccd0444ce696f8fca30e408a923a550b73aa905c7bbc051a79758698d883"
+      }
+    },
+    "tww": {
+      "donor": "tww",
+      "snapshot": "7a39a186f800b0d11ec3fb939fbf5d2b99742663652d0ccbfdc697eeaaf194a8",
+      "source": "/Users/braheezy/code/vjoe/unmasked-gc/scratch/tww-sdk-comparison/upstream",
+      "license_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "sources": {
+        "src/dolphin/card/CARDFormat.c": "144b3004b9eb683bc252a59ebbc29bc7df43d9e118b641bf72eb9e82d308ced6",
+        "src/dolphin/card/CARDCheck.c": "3996cab6d260b88b5d4f551f6f604dce1ec42f9daa237339dfecff0504c7c842",
+        "src/dolphin/card/CARDUnlock.c": "e4ca4d6f6958bb26bb059eb7ad37009393afbc8c5c3fc5fa0b1cd5e22c7105a0",
+        "src/dolphin/card/CARDBios.c": "5c676a2b7fed476375af1941ee694aa4411e7fe583094f8503d9a0661ce7da27",
+        "src/dolphin/card/CARDCreate.c": "7395aea2760e6314695c84fe9da03b5b7d0b6d453f0fbb5370fb9a486a384e11",
+        "src/dolphin/vi/vi.c": "02dd1a17ea75e5f4b009569814f171538f5d89db6f3352ac0b311e2b1c2b2ead",
+        "src/dolphin/card/CARDRead.c": "96933a07596469f90012dc4d1d15b9339f555ddef4e36181692eb50b61151dfa",
+        "src/dolphin/card/CARDMount.c": "c9de8a2bf4c852dc8067b6657a4dabef8daadbbbb65e582f415aedfc74f7a02f",
+        "src/dolphin/dsp/dsp_task.c": "bb81120b70b84a63f6f8c5d58a7c99b0db90f7fc34c65aab7e5fc075b3cadba7",
+        "src/dolphin/card/CARDOpen.c": "6445964bb8d2762227a8812b5aeb9c26a793b0941d1608abd818f7deda891b0c",
+        "src/dolphin/card/CARDStat.c": "e07a4ae3273f2562e2afd4311f5a23113f575a4b265c9d58c80d9b3dc5c51501",
+        "src/dolphin/card/CARDWrite.c": "af9a9fed3d4b7c848fcd0a5607831a8b1e43f4247c49695dbf0ea9ff55a1fd8f"
+      }
+    }
+  },
+  "imports": [
+    {
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "function": "fn_801E483C",
+      "source": "libs/dolphin/card/CARDRead.c",
+      "donor_name": "__CARDSeek",
+      "adaptation": "Expanded donor macros, reused CARD types, and bound evidenced calls.",
+      "donor": "mkdd",
+      "identity_ambiguous": false,
+      "snapshot": "2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f",
+      "source_sha256": "7f8c6bdf7f401d93b9b45cf1b1a839477cf7bc1909c9b54245d8de0290cc0a28"
+    },
+    {
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "function": "fn_801CD95C",
+      "source": "libs/dolphin/vi/vi.c",
+      "donor_name": "__VIInit",
+      "adaptation": "Preserved timing types and volatile MMIO semantics; bound getTiming.",
+      "donor": "mkdd",
+      "identity_ambiguous": false,
+      "snapshot": "2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f",
+      "source_sha256": "a9273b2ddbf71e14f4ded26071377e36de8ca6d5f5182980bd32cc39d2004a33"
+    },
+    {
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "function": "fn_801E1688",
+      "source": "libs/dolphin/card/CARDBios.c",
+      "donor_name": "CARDFreeBlocks",
+      "adaptation": "Retained the donor control-block helper as pure-C extern inline context.",
+      "donor": "mkdd",
+      "identity_ambiguous": false,
+      "snapshot": "2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f",
+      "source_sha256": "d46ee0cb8a73be6a6466d30f3a4d25da69c150a802a00d88f506e2d47052d13f"
+    },
+    {
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "function": "fn_801E461C",
+      "source": "libs/dolphin/card/CARDCreate.c",
+      "donor_name": "CARDCreateAsync",
+      "adaptation": "Completed DVDDiskID declarations and bound evidenced callbacks and string callees.",
+      "donor": "mkdd",
+      "identity_ambiguous": false,
+      "snapshot": "2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f",
+      "source_sha256": "3b037ad3bd2edacf952a65b7673aa5db2018acfec14d2085ed3f3ac1c24e62b4"
+    }
+  ],
+  "compiler": {
+    "dolphin/vi_pad_ai_ar_ax_dsp_card": {
+      "compiler": "mwcc",
+      "version": "1.2.5n",
+      "flags": [
+        "-c",
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "off",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-pragma",
+        "warn_notinlined off",
+        "-use_lmw_stmw",
+        "on",
+        "-common",
+        "on",
+        "-maxerrors",
+        "1",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-fp_contract",
+        "on",
+        "-multibyte",
+        "-lang=c",
+        "-fp",
+        "fmadd",
+        "-fp_contract",
+        "off",
+        "-char",
+        "signed",
+        "-str",
+        "reuse",
+        "-common",
+        "off",
+        "-O4,p"
+      ],
+      "scope": "Dolphin SDK C",
+      "decision": "Use the verified MKDD SDK configuration for imported SDK C. Other SDK functions still require exact checks.",
+      "evidence": "research/sdk/mkdd-comparison/README.md",
+      "display_flags": [
+        "-O4,p",
+        "-inline auto",
+        "-fp fmadd",
+        "-fp_contract off",
+        "-char signed",
+        "-str reuse",
+        "-common off"
+      ],
+      "profile": "dolphin-sdk"
+    }
+  },
+  "dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "run_id": "98f8ca9c0e124f91b9d8399731b57dbf",
+  "created_at": "2026-11-08T07:17:51+00:00",
+  "resumed_review": true,
+  "renames": [
+    {
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "old": "fn_801E483C",
+      "name": "__CARDSeek",
+      "address": "0x801E483C",
+      "source": "libs/dolphin/card/CARDRead.c"
+    },
+    {
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "old": "fn_801CD95C",
+      "name": "__VIInit",
+      "address": "0x801CD95C",
+      "source": "libs/dolphin/vi/vi.c"
+    },
+    {
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "old": "fn_801E1688",
+      "name": "CARDFreeBlocks",
+      "address": "0x801E1688",
+      "source": "libs/dolphin/card/CARDBios.c"
+    },
+    {
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "old": "fn_801E461C",
+      "name": "CARDCreateAsync",
+      "address": "0x801E461C",
+      "source": "libs/dolphin/card/CARDCreate.c"
+    }
+  ],
+  "names_deferred": []
+}

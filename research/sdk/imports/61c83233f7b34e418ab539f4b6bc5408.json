@@ -1,0 +1,122 @@
+{
+  "imports": [
+    {
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "function": "fn_801E436C",
+      "donor": "tww",
+      "donor_name": "CARDOpen",
+      "source": "src/dolphin/card/CARDOpen.c",
+      "snapshot": "7a39a186f800b0d11ec3fb939fbf5d2b99742663652d0ccbfdc697eeaaf194a8",
+      "source_sha256": "6445964bb8d2762227a8812b5aeb9c26a793b0941d1608abd818f7deda891b0c",
+      "identity_ambiguous": false,
+      "adaptation": "Keep the donor directory lookup private to CARDOpen"
+    },
+    {
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "function": "fn_801CE4D4",
+      "donor": "mkdd",
+      "donor_name": "VIConfigure",
+      "source": "libs/dolphin/vi/vi.c",
+      "snapshot": "2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f",
+      "source_sha256": "a9273b2ddbf71e14f4ded26071377e36de8ca6d5f5182980bd32cc39d2004a33",
+      "identity_ambiguous": false,
+      "adaptation": "Retail version string and panic line 1884. Preserve predecessor storage context in a separate, uninstalled section. Verify initialized data, BSS owners, dispatcher and jump-table relocations."
+    }
+  ],
+  "snapshot": {
+    "mkdd": {
+      "snapshot": "2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f",
+      "source": "/Users/braheezy/code/vjoe/mkdd",
+      "license_sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673"
+    },
+    "tww": {
+      "snapshot": "7a39a186f800b0d11ec3fb939fbf5d2b99742663652d0ccbfdc697eeaaf194a8",
+      "source": "/Users/braheezy/code/vjoe/unmasked-gc/scratch/tww-sdk-comparison/upstream",
+      "license_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    }
+  },
+  "compiler": {
+    "dolphin/vi_pad_ai_ar_ax_dsp_card": {
+      "compiler": "mwcc",
+      "version": "1.2.5n",
+      "flags": [
+        "-c",
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "off",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-pragma",
+        "warn_notinlined off",
+        "-use_lmw_stmw",
+        "on",
+        "-common",
+        "on",
+        "-maxerrors",
+        "1",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-fp_contract",
+        "on",
+        "-multibyte",
+        "-lang=c",
+        "-fp",
+        "fmadd",
+        "-fp_contract",
+        "off",
+        "-char",
+        "signed",
+        "-str",
+        "reuse",
+        "-common",
+        "off",
+        "-O4,p"
+      ],
+      "scope": "Dolphin SDK C",
+      "decision": "GC/1.2.5n (2.3.3 build 163) uniquely matches the six SDK controls among 20 installed executables with these flags. Verify additional functions individually.",
+      "evidence": "research/compiler-probes/release-identification/README.md#dolphin-sdk",
+      "display_flags": [
+        "-O4,p",
+        "-inline auto",
+        "-fp fmadd",
+        "-fp_contract off",
+        "-char signed",
+        "-str reuse",
+        "-common off"
+      ],
+      "profile": "dolphin-sdk"
+    }
+  },
+  "dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+  "run_id": "61c83233f7b34e418ab539f4b6bc5408",
+  "saved_scan": "110b1790b27141859ea84d84be027c94",
+  "created_at": "2026-11-26T02:03:07+00:00",
+  "renames": [
+    {
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "old": "fn_801E436C",
+      "name": "CARDOpen",
+      "address": "0x801E436C",
+      "source": "src/dolphin/card/CARDOpen.c"
+    },
+    {
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "old": "fn_801CE4D4",
+      "name": "VIConfigure",
+      "address": "0x801CE4D4",
+      "source": "libs/dolphin/vi/vi.c"
+    }
+  ],
+  "names_deferred": []
+}
