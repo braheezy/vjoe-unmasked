@@ -1,0 +1,1919 @@
+{
+  "dol_sha256": "8d890faa8c3576ae628ff042fbbdf4c6c6afe468c3ba67e8432b304e72eb8fff",
+  "version_order": {
+    "GC": [
+      "GC/1.0",
+      "GC/1.1",
+      "GC/1.1p1",
+      "GC/1.2.5",
+      "GC/1.2.5n",
+      "GC/1.3",
+      "GC/1.3.2",
+      "GC/1.3.2r",
+      "GC/2.0",
+      "GC/2.0p1",
+      "GC/2.5",
+      "GC/2.6",
+      "GC/2.7",
+      "GC/3.0a3",
+      "GC/3.0a3.2",
+      "GC/3.0a3.3",
+      "GC/3.0a3.4",
+      "GC/3.0a3p1",
+      "GC/3.0a5",
+      "GC/3.0a5.2"
+    ],
+    "ProDG": [
+      "ProDG/3.5",
+      "ProDG/3.5b140",
+      "ProDG/3.7",
+      "ProDG/3.8.1",
+      "ProDG/3.9.3"
+    ]
+  },
+  "tools": {
+    "GC/1.0": {
+      "pe_date_utc": "2000-04-13",
+      "compiler": "2.3.3 build 144",
+      "macro": "0x2301",
+      "comment_prefix": "436f646557617272696f720802030001",
+      "compiler_sha256": "646a07efa700f7e82141124830a025d723e96950c48c116035b8b4948c4e23d6"
+    },
+    "GC/1.1": {
+      "pe_date_utc": "2001-02-07",
+      "compiler": "2.3.3 build 159",
+      "macro": "0x2301",
+      "comment_prefix": "436f646557617272696f720802030001",
+      "compiler_sha256": "f3a87d502d785ab132a775fb05d041e34ca96072f21421c36f357fee9a1db8d7"
+    },
+    "GC/1.1p1": {
+      "pe_date_utc": "2001-02-07",
+      "compiler": "2.3.3 build 159",
+      "macro": "0x2301",
+      "comment_prefix": "436f646557617272696f720802030001",
+      "compiler_sha256": "d877e9365ba40eee2939aa119ac3e92dbbfdc62c8d9aaf35d54babdbd9a1e6ce"
+    },
+    "GC/1.2.5": {
+      "pe_date_utc": "2001-04-23",
+      "compiler": "2.3.3 build 163",
+      "macro": "0x2301",
+      "comment_prefix": "436f646557617272696f720802030001",
+      "compiler_sha256": "0443b5c02b1aa7b575b61e0e24c4d5ad6bed8fd54cc42de5a2204a5216001914"
+    },
+    "GC/1.2.5n": {
+      "pe_date_utc": "2001-04-23",
+      "compiler": "2.3.3 build 163",
+      "macro": "0x2301",
+      "comment_prefix": "436f646557617272696f720802030001",
+      "compiler_sha256": "ccf4b465cec73b5aae9c5c5543dcf8cda8a62aba246f89e2e0b200d742f2e55c"
+    },
+    "GC/1.3": {
+      "pe_date_utc": "2002-01-10",
+      "compiler": "2.4.2 build 53",
+      "macro": "0x2406",
+      "comment_prefix": "436f646557617272696f720a02040201",
+      "compiler_sha256": "4e502c38465500d4fda8d966b268151a6c74c730508e3d9b7efd23d1a6083715"
+    },
+    "GC/1.3.2": {
+      "pe_date_utc": "2002-05-07",
+      "compiler": "2.4.2 build 81",
+      "macro": "0x2407",
+      "comment_prefix": "436f646557617272696f720a02040201",
+      "compiler_sha256": "7cbae0a5bd81e07d7fa8975bbc4e969b5dea265cc29c5ee6bae0453a6e25f225"
+    },
+    "GC/1.3.2r": {
+      "pe_date_utc": "2002-05-07",
+      "compiler": "2.4.2 build 81",
+      "macro": "0x2407",
+      "comment_prefix": "436f646557617272696f720a02040201",
+      "compiler_sha256": "e066c7c9fa5f21681b287be199018905c2cbb21b557ce99bc75e29291f363227"
+    },
+    "GC/2.0": {
+      "pe_date_utc": "2002-09-16",
+      "compiler": "2.4.7 build 92",
+      "macro": "0x2407",
+      "comment_prefix": "436f646557617272696f720a02040701",
+      "compiler_sha256": "b79ee3e358fe18d7b492c3400169efc1a9bc5dff1a120dcb025f7869ab772022"
+    },
+    "GC/2.0p1": {
+      "pe_date_utc": "2002-09-16",
+      "compiler": "2.4.7 build 92",
+      "macro": "0x2407",
+      "comment_prefix": "436f646557617272696f720a02040701",
+      "compiler_sha256": "afb7fecaab5c3dff9541c41476d07bb2b79f90f90ed0f577fd9b0a1ededb0e11"
+    },
+    "GC/2.5": {
+      "pe_date_utc": "2003-02-20",
+      "compiler": "2.4.7 build 105",
+      "macro": "0x2407",
+      "comment_prefix": "436f646557617272696f720a02040701",
+      "compiler_sha256": "f68a29252b1f79d820f36184912d2163082d4bb4c394559586bf7276878c6248"
+    },
+    "GC/2.6": {
+      "pe_date_utc": "2003-07-14",
+      "compiler": "2.4.7 build 107",
+      "macro": "0x2407",
+      "comment_prefix": "436f646557617272696f720a02040701",
+      "compiler_sha256": "316e2a98236c23f3fc902243b157eaebf8ef2ad6edb88cfd632a15b6676fa9a8"
+    },
+    "GC/2.7": {
+      "pe_date_utc": "2004-07-22",
+      "compiler": "2.4.7 build 108",
+      "macro": "0x2407",
+      "comment_prefix": "436f646557617272696f720b02040701",
+      "compiler_sha256": "04ece8178961bdbaeebe2d4e5922ed542c4d82b2fc3de996c41c9e193bd49eea"
+    },
+    "GC/3.0a3": {
+      "pe_date_utc": "2005-12-13",
+      "compiler": "4.1 build 51213",
+      "macro": "0x4100",
+      "comment_prefix": "436f646557617272696f720e04000001",
+      "compiler_sha256": "66553cf100ee7e1793f368a39be6218292cd19a7c8636f2f1493b572ad5eaec2"
+    },
+    "GC/3.0a3.2": {
+      "pe_date_utc": "2006-01-26",
+      "compiler": "4.1 build 60126",
+      "macro": "0x4200",
+      "comment_prefix": "436f646557617272696f720e04000001",
+      "compiler_sha256": "f9fe7fc263792af500d955f68bf2ceff4b2a81c0067129df75e7920092e7f792"
+    },
+    "GC/3.0a3.3": {
+      "pe_date_utc": "2006-02-12",
+      "compiler": "4.1 build 60209",
+      "macro": "0x4200",
+      "comment_prefix": "436f646557617272696f720e04000001",
+      "compiler_sha256": "645931f9585c3bdb143875c4f4922a445440218b5176eadd42303a60233c1b78"
+    },
+    "GC/3.0a3.4": {
+      "pe_date_utc": "2006-03-08",
+      "compiler": "4.2 build 60308",
+      "macro": "0x4200",
+      "comment_prefix": "436f646557617272696f720e04000001",
+      "compiler_sha256": "f67510b17bf8d26ead5e5dcf653a19979c0c415f8d33a96f285eb776e234eb89"
+    },
+    "GC/3.0a3p1": {
+      "pe_date_utc": "2005-12-13",
+      "compiler": "4.1 build 51213",
+      "macro": "0x4100",
+      "comment_prefix": "436f646557617272696f720e04000001",
+      "compiler_sha256": "a601144936eab972a9c9d7c443bef80e417260a5940cac083373dfe1eb5cafc9"
+    },
+    "GC/3.0a5": {
+      "pe_date_utc": "2006-04-23",
+      "compiler": "4.2 build 60422",
+      "macro": "0x4200",
+      "comment_prefix": "436f646557617272696f720f04000001",
+      "compiler_sha256": "3e7b352594acd0657995962139b6c51d2a194dd7875d3dd3809d4511cfc54ba1"
+    },
+    "GC/3.0a5.2": {
+      "pe_date_utc": "2006-08-31",
+      "compiler": "4.1 build 60831",
+      "macro": "0x4199",
+      "comment_prefix": "436f646557617272696f720f04000001",
+      "compiler_sha256": "bfa9fd1794736e0aaa937ad8786956b2bc5cd7fddcc6fe20af45798812e1918d"
+    },
+    "ProDG/3.5": {
+      "pe_date_utc": "2001-08-20",
+      "compiler": "2.95.2 GameCube BUILD V1.37",
+      "executables": {
+        "NgcAs.exe": "dee9fa4dfeb73962522bbbfc5b6daa50776fe1a7af39f29a247d68dabc49e474",
+        "cc1.exe": "d335624186070c7722e2ace7a71cf7828d8f0d1ebb5c2c008500bb63b38c1833",
+        "cc1plus.exe": "67bf05deaff7975cf02a28655897e854a615d091e6f70681926669f3d14c9203",
+        "cpp.exe": "5dc84c6b07f2ad581c1785d10490e1618302dff86e1352f95fefe3e0a82a4da2",
+        "ngcasm.exe": "2cbd2f5d95a4efab5bda917b9aae44a9277a6efd49337bda0a55f71121903f4b",
+        "ngccc.exe": "2021997d83387071c5377449fe2a700c0c16d1f34ef68e294c345d477f110231",
+        "ngccc.orig.exe": "b90fa38c032a40a4aeccdaee3d506f81246d09d5dd9edde6e925ae8ce9a60e7b",
+        "ngcld.exe": "88b66be9bc67e35cc193f4fb2ab5b3319280a68817e48e766352c59e9c46e398"
+      },
+      "driver_backends": {
+        "C": "GNU C version 2.95.2 GameCube BUILD V1.37 (Dolphin) compiled by CC.",
+        "C++": "GNU C++ version 2.95.2 GameCube BUILD V1.37 (Dolphin) compiled by CC."
+      }
+    },
+    "ProDG/3.5b140": {
+      "pe_date_utc": "2001-09-10",
+      "compiler": "2.95.2 SN BUILD v1.40 for Nintendo Gamecube",
+      "executables": {
+        "NgcAs.exe": "dee9fa4dfeb73962522bbbfc5b6daa50776fe1a7af39f29a247d68dabc49e474",
+        "cc1.exe": "838e3aae85ceb00fc908d8ea699b33f5c05ff3ea70295db3388498230e4f5b77",
+        "cc1plus.exe": "7b244f8724acbd04db97333b1f8db5a4e599264c769fd9ba55ee3534349afbd5",
+        "cpp.exe": "5dc84c6b07f2ad581c1785d10490e1618302dff86e1352f95fefe3e0a82a4da2",
+        "ngcasm.exe": "2cbd2f5d95a4efab5bda917b9aae44a9277a6efd49337bda0a55f71121903f4b",
+        "ngccc.exe": "2021997d83387071c5377449fe2a700c0c16d1f34ef68e294c345d477f110231",
+        "ngccc.orig.exe": "b90fa38c032a40a4aeccdaee3d506f81246d09d5dd9edde6e925ae8ce9a60e7b",
+        "ngcld.exe": "88b66be9bc67e35cc193f4fb2ab5b3319280a68817e48e766352c59e9c46e398"
+      },
+      "driver_backends": {
+        "C": "GNU C version 2.95.2 SN BUILD v1.40 for Nintendo Gamecube (Dolphin) compiled by CC.",
+        "C++": "GNU C++ version 2.95.2 SN BUILD v1.40 for Nintendo Gamecube (Dolphin) compiled by CC."
+      }
+    },
+    "ProDG/3.7": {
+      "pe_date_utc": "2001-11-05",
+      "compiler": "2.95.2 SN BUILD v1.46 for Nintendo Gamecube",
+      "executables": {
+        "NgcAs.exe": "cf4afe12f0f9adaec633f845c294c9800f400c03ee0bac05714be80891d453b4",
+        "cc1.exe": "ed229f34358a8e11ea2c72b73b7c0a71778605694a9472fbb1ebcdffa79ac47c",
+        "cc1plus.exe": "5a4cf1751f7d99c4a1f9fca63e43068ed09f0bcea094d18cf39d42054c5b49ca",
+        "cpp.exe": "4806201253bb8da2f4cb7719a35f43076623635d76afb0dc24e3bb9736810b74",
+        "ngcasm.exe": "2cbd2f5d95a4efab5bda917b9aae44a9277a6efd49337bda0a55f71121903f4b",
+        "ngccc.exe": "de14c57ceabbb03e0eafb03833b23eb01d947e8e7d131672b660684ac1980d51",
+        "ngccc.orig.exe": "1dda1094389e3b803b2e9fe71f589767eee5f9b26cce54b9c760f2fb1629195d",
+        "ngcld.exe": "254a33cb6e760e9e5f44d538d398851ec4d381f99e9a51dc2f13c85bd586a7cd"
+      },
+      "driver_backends": {
+        "C": "GNU C version 2.95.2 SN BUILD v1.46 for Nintendo Gamecube (Dolphin) compiled by CC.",
+        "C++": "GNU C++ version 2.95.2 SN BUILD v1.46 for Nintendo Gamecube (Dolphin) compiled by CC."
+      }
+    },
+    "ProDG/3.8.1": {
+      "pe_date_utc": "2002-01-30",
+      "compiler": "2.95.2 SN BUILD v1.54 for Nintendo Gamecube",
+      "executables": {
+        "NgcAs.exe": "4ca278d5d558ea86266d8338c65cf8c9cdb23ce8cef59857d967633a143c74db",
+        "cc1.exe": "c8b1e6739b6a3b2ed63cd13be52a2a86a8ddbdb64247162255ab2558f83b96e8",
+        "cc1plus.exe": "5768c7fba187f21cf21327cf1a5abb23144da6c72ae2ccadc65e93faf9b2e7cd",
+        "cpp.exe": "e6918e5192edfa9db60cc17ff6d3bfbfe9fc71aad5ec36953384e7dbddb9b659",
+        "ngcasm.exe": "222046d9baf5b38faba202263805ad17f4af161c221888ee2d2c5a3a654c01d5",
+        "ngccc.exe": "a1c157666fca3790ff2ffdc2f0b5c0bc1a3f4ecf4231e8b51f23540807bbf1d2",
+        "ngccc.orig.exe": "d5d25173b5f30398013054fd3e4785bf7a22a4fb2f160b8b3b28418adea2a286",
+        "ngcld.exe": "254a33cb6e760e9e5f44d538d398851ec4d381f99e9a51dc2f13c85bd586a7cd"
+      },
+      "driver_backends": {
+        "C": "GNU C version 2.95.2 SN BUILD v1.54 for Nintendo Gamecube (Dolphin) compiled by CC.",
+        "C++": "GNU C++ version 2.95.2 SN BUILD v1.55 for Nintendo Gamecube (Dolphin) compiled by CC."
+      }
+    },
+    "ProDG/3.9.3": {
+      "pe_date_utc": "2003-03-07",
+      "compiler": "2.95.3 SN BUILD v1.76 for Nintendo Gamecube",
+      "executables": {
+        "CPP.exe": "8dd945d1c4ffabeb116440cce43435782daf9922a9f5c7f159348e1a4a9ba4ea",
+        "NgcAs.exe": "83978d5025899b39a6d532a6e54cb79fcb80838fab756130f8529b29e6048679",
+        "cc1.exe": "f72f09daad839440d8bed38b766e0207fcb8c9eacf0be1ca04e91dc60a91bdba",
+        "cc1plus.exe": "4144aa022769bdd25edf59af606e89e8dc80704ea92c80a43cf824ffebb84841",
+        "ngcasm.exe": "222046d9baf5b38faba202263805ad17f4af161c221888ee2d2c5a3a654c01d5",
+        "ngccc.exe": "78c8cba5bdc4512908425629539b8a3510a8fa464b4ad784cd7b6715e7057c13",
+        "ngccc.orig.exe": "4b44f15ae5545e96c4f5ae65144125feba1e3be9fd1740eab62f1a6f264443e4",
+        "ngcld.exe": "36a864a81dcfbf36807ded66bba519b27e8882fa60b4cd158ed706b1fc8f9265"
+      },
+      "driver_backends": {
+        "C": "GNU C version 2.95.3 SN BUILD v1.76 for Nintendo Gamecube (Dolphin) compiled by CC.",
+        "C++": "GNU C++ version 2.95.3 SN BUILD v1.76 for Nintendo Gamecube (Dolphin) compiled by CC."
+      }
+    }
+  },
+  "functions": {
+    "fn_801EFF7C": {
+      "unit": "dolphin/gx",
+      "group": "decoder",
+      "source_sha256": "b7eaf1295e0c8ff14c8f9d1e29250d4f1e33b1947186b5ce2d8fbaa7473d7931",
+      "size": 96,
+      "original_sha256": "12d82621fafe39d8c177b9211102fca7f9fb3fab53e55074c7917b03ebe8410e",
+      "family": "GC",
+      "flags": [
+        "-c",
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "off",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-pragma",
+        "warn_notinlined off",
+        "-use_lmw_stmw",
+        "on",
+        "-common",
+        "on",
+        "-maxerrors",
+        "1",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-fp_contract",
+        "on",
+        "-multibyte",
+        "-lang=c",
+        "-fp",
+        "fmadd",
+        "-fp_contract",
+        "off",
+        "-char",
+        "signed",
+        "-str",
+        "reuse",
+        "-common",
+        "off",
+        "-O4,p"
+      ],
+      "distances": [
+        11,
+        11,
+        11,
+        11,
+        11,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42
+      ]
+    },
+    "fn_801F001C": {
+      "unit": "dolphin/gx",
+      "group": "decoder",
+      "source_sha256": "6e21a55b5133e24dc0dfcecd2fdd8cb45fa2653f3d31a653bf6b000e67b85e30",
+      "size": 112,
+      "original_sha256": "e9a6fe7e2494f8acc2a8037494a843b223594e658f53ba286972d026a5a516f5",
+      "family": "GC",
+      "flags": [
+        "-c",
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "off",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-pragma",
+        "warn_notinlined off",
+        "-use_lmw_stmw",
+        "on",
+        "-common",
+        "on",
+        "-maxerrors",
+        "1",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-fp_contract",
+        "on",
+        "-multibyte",
+        "-lang=c",
+        "-fp",
+        "fmadd",
+        "-fp_contract",
+        "off",
+        "-char",
+        "signed",
+        "-str",
+        "reuse",
+        "-common",
+        "off",
+        "-O4,p"
+      ],
+      "distances": [
+        98,
+        98,
+        97,
+        98,
+        98,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68
+      ]
+    },
+    "fn_801F0DB0": {
+      "unit": "dolphin/gx",
+      "group": "decoder",
+      "source_sha256": "0bf5109fab1468c7c8c9069a701c104aef4d22e4622e738dbaeb61fbb5e1c113",
+      "size": 632,
+      "original_sha256": "7c37dee6ee8fa97e067cdf300f23506aa8e4dc2289d11ee8a96bbadff1cc15e8",
+      "family": "GC",
+      "flags": [
+        "-c",
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "off",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-pragma",
+        "warn_notinlined off",
+        "-use_lmw_stmw",
+        "on",
+        "-common",
+        "on",
+        "-maxerrors",
+        "1",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-fp_contract",
+        "on",
+        "-multibyte",
+        "-lang=c",
+        "-fp",
+        "fmadd",
+        "-fp_contract",
+        "off",
+        "-char",
+        "signed",
+        "-str",
+        "reuse",
+        "-common",
+        "off",
+        "-O4,p"
+      ],
+      "distances": [
+        82,
+        82,
+        52,
+        82,
+        82,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        461,
+        461,
+        461,
+        461,
+        461,
+        461,
+        461
+      ]
+    },
+    "fn_801F2DB4": {
+      "unit": "dolphin/gx",
+      "group": "decoder",
+      "source_sha256": "74ebee4f0b084f5428c4c2ed73c598c6dee9da514480439c37f449368538a16c",
+      "size": 396,
+      "original_sha256": "5219d5146d68c4f4716fb01a4ea44537596fa58267fd2b33d7a6fdc57a29cad3",
+      "family": "GC",
+      "flags": [
+        "-c",
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "off",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-pragma",
+        "warn_notinlined off",
+        "-use_lmw_stmw",
+        "on",
+        "-common",
+        "on",
+        "-maxerrors",
+        "1",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-fp_contract",
+        "on",
+        "-multibyte",
+        "-lang=c",
+        "-fp",
+        "fmadd",
+        "-fp_contract",
+        "off",
+        "-char",
+        "signed",
+        "-str",
+        "reuse",
+        "-common",
+        "off",
+        "-O4,p"
+      ],
+      "distances": [
+        74,
+        74,
+        365,
+        74,
+        74,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        288,
+        288,
+        288,
+        288,
+        288,
+        288,
+        288
+      ]
+    },
+    "fn_801F40FC": {
+      "unit": "dolphin/gx",
+      "group": "decoder",
+      "source_sha256": "1e99852568d527dc9a3b036c11a76fb319588623b08836a0e5933c9a338921c2",
+      "size": 104,
+      "original_sha256": "da389b755a81527e2830221d6f309b48a655146ef09709d59fd3d2c87849d55b",
+      "family": "GC",
+      "flags": [
+        "-c",
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "off",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-pragma",
+        "warn_notinlined off",
+        "-use_lmw_stmw",
+        "on",
+        "-common",
+        "on",
+        "-maxerrors",
+        "1",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-fp_contract",
+        "on",
+        "-multibyte",
+        "-lang=c",
+        "-fp",
+        "fmadd",
+        "-fp_contract",
+        "off",
+        "-char",
+        "signed",
+        "-str",
+        "reuse",
+        "-common",
+        "off",
+        "-O4,p"
+      ],
+      "distances": [
+        82,
+        82,
+        75,
+        82,
+        82,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ]
+    },
+    "fn_801F4C7C": {
+      "unit": "dolphin/gx",
+      "group": "decoder",
+      "source_sha256": "0c801b965ed5fa79c2d4add23b362f8c2ac728c73a147b63c9567f106591bf1e",
+      "size": 36,
+      "original_sha256": "74e7f10cdfb77af8af6745e755ff1ec9943366319fd1f4db12754b44351d4dd2",
+      "family": "GC",
+      "flags": [
+        "-c",
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "off",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-pragma",
+        "warn_notinlined off",
+        "-use_lmw_stmw",
+        "on",
+        "-common",
+        "on",
+        "-maxerrors",
+        "1",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-fp_contract",
+        "on",
+        "-multibyte",
+        "-lang=c",
+        "-fp",
+        "fmadd",
+        "-fp_contract",
+        "off",
+        "-char",
+        "signed",
+        "-str",
+        "reuse",
+        "-common",
+        "off",
+        "-O4,p"
+      ],
+      "distances": [
+        24,
+        24,
+        26,
+        24,
+        24,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36
+      ]
+    },
+    "GXSetCopyClear": {
+      "unit": "dolphin/gx",
+      "group": "sdk",
+      "source_sha256": "8355295dc8b5694a1adc17db231f06e94960e6be2cd769985788c0c1fef9929b",
+      "size": 104,
+      "original_sha256": "6bb92f5eda3830c2cce45cb1a3633181af9cb83aab3f1746d6f53ec763b9f3da",
+      "family": "GC",
+      "flags": [
+        "-c",
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "off",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-pragma",
+        "warn_notinlined off",
+        "-use_lmw_stmw",
+        "on",
+        "-common",
+        "on",
+        "-maxerrors",
+        "1",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-fp_contract",
+        "on",
+        "-multibyte",
+        "-lang=c",
+        "-fp",
+        "fmadd",
+        "-fp_contract",
+        "off",
+        "-char",
+        "signed",
+        "-str",
+        "reuse",
+        "-common",
+        "off",
+        "-O4,p"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        50,
+        50,
+        50,
+        50,
+        50,
+        65,
+        65,
+        65,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96
+      ]
+    },
+    "fn_801C0028": {
+      "unit": "dolphin/os_exi",
+      "group": "sdk",
+      "source_sha256": "a355bd0b94bccf1150f2d06adc49ca39421abab764b3eacc38cd39fe5138c40d",
+      "size": 744,
+      "original_sha256": "369d9c50b1b07feedf0230a5a2e4b47531d831f7df3c7ecf5c63fe9cc1bcc812",
+      "family": "GC",
+      "flags": [
+        "-c",
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "off",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-pragma",
+        "warn_notinlined off",
+        "-use_lmw_stmw",
+        "on",
+        "-common",
+        "on",
+        "-maxerrors",
+        "1",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-fp_contract",
+        "on",
+        "-multibyte",
+        "-lang=c",
+        "-fp",
+        "fmadd",
+        "-fp_contract",
+        "off",
+        "-char",
+        "signed",
+        "-str",
+        "reuse",
+        "-common",
+        "off",
+        "-O4,p"
+      ],
+      "distances": [
+        0,
+        0,
+        "Local jump tables require matching function extent",
+        0,
+        0,
+        "Local jump tables require matching function extent",
+        "Local jump tables require matching function extent",
+        "Local jump tables require matching function extent",
+        "Local jump tables require matching function extent",
+        "Local jump tables require matching function extent",
+        "Local jump tables require matching function extent",
+        "Local jump tables require matching function extent",
+        "Local jump tables require matching function extent",
+        "Local jump tables require matching function extent",
+        "Local jump tables require matching function extent",
+        "Local jump tables require matching function extent",
+        "Local jump tables require matching function extent",
+        "Local jump tables require matching function extent",
+        "Local jump tables require matching function extent",
+        "Local jump tables require matching function extent"
+      ]
+    },
+    "fn_801C1214": {
+      "unit": "dolphin/os_exi",
+      "group": "sdk",
+      "source_sha256": "d22109afd98fee1f3c85feac427c212033edc977638a8b179ea4ed17578cbe25",
+      "size": 836,
+      "original_sha256": "f476b40707f91db6b512b6e8de3ace3ec8ed848169e86a9f1abb6005bbfb04f3",
+      "family": "GC",
+      "flags": [
+        "-c",
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "off",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-pragma",
+        "warn_notinlined off",
+        "-use_lmw_stmw",
+        "on",
+        "-common",
+        "on",
+        "-maxerrors",
+        "1",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-fp_contract",
+        "on",
+        "-multibyte",
+        "-lang=c",
+        "-fp",
+        "fmadd",
+        "-fp_contract",
+        "off",
+        "-char",
+        "signed",
+        "-str",
+        "reuse",
+        "-common",
+        "off",
+        "-O4,p"
+      ],
+      "distances": [
+        11,
+        11,
+        17,
+        11,
+        0,
+        460,
+        699,
+        699,
+        699,
+        699,
+        699,
+        699,
+        699,
+        715,
+        715,
+        715,
+        715,
+        715,
+        715,
+        715
+      ]
+    },
+    "ClampStick": {
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "group": "sdk",
+      "source_sha256": "cdc3b488be49cc8176fbe105103e587685e580c7f99101c4ab22d2a755cf04d5",
+      "size": 304,
+      "original_sha256": "2e82c06c5647078f548b19ac11f87a15db6f6bb8385572de2488051496c2c791",
+      "family": "GC",
+      "flags": [
+        "-c",
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "off",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-pragma",
+        "warn_notinlined off",
+        "-use_lmw_stmw",
+        "on",
+        "-common",
+        "on",
+        "-maxerrors",
+        "1",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-fp_contract",
+        "on",
+        "-multibyte",
+        "-lang=c",
+        "-fp",
+        "fmadd",
+        "-fp_contract",
+        "off",
+        "-char",
+        "signed",
+        "-str",
+        "reuse",
+        "-common",
+        "off",
+        "-O4,p"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        246,
+        246,
+        246,
+        246,
+        246,
+        246,
+        246,
+        246,
+        224,
+        224,
+        224,
+        224,
+        224,
+        224,
+        224
+      ]
+    },
+    "__CARDCheckSum": {
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "group": "sdk",
+      "source_sha256": "b8f45f3a7c114394d291c2feff088cf09a1246cc812c822dddaad802bcc0e25a",
+      "size": 432,
+      "original_sha256": "0922574138d53c6cbeb974ea093c3769c6f4c3e330c9e084428793e100bc1fa8",
+      "family": "GC",
+      "flags": [
+        "-c",
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "off",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-pragma",
+        "warn_notinlined off",
+        "-use_lmw_stmw",
+        "on",
+        "-common",
+        "on",
+        "-maxerrors",
+        "1",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-fp_contract",
+        "on",
+        "-multibyte",
+        "-lang=c",
+        "-fp",
+        "fmadd",
+        "-fp_contract",
+        "off",
+        "-char",
+        "signed",
+        "-str",
+        "reuse",
+        "-common",
+        "off",
+        "-O4,p"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        365,
+        365,
+        365,
+        365,
+        365,
+        365,
+        365,
+        365,
+        419,
+        419,
+        419,
+        419,
+        419,
+        419,
+        419
+      ]
+    },
+    "bitrev": {
+      "unit": "dolphin/vi_pad_ai_ar_ax_dsp_card",
+      "group": "sdk",
+      "source_sha256": "dbba42e452428dc6e57295bd61134fd76639661daf6e7fc883f407249634baca",
+      "size": 364,
+      "original_sha256": "a8657f6fdfd7efd447166846466a445a91cb4e5f7833389043880cb0f28a274b",
+      "family": "GC",
+      "flags": [
+        "-c",
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "off",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-pragma",
+        "warn_notinlined off",
+        "-use_lmw_stmw",
+        "on",
+        "-common",
+        "on",
+        "-maxerrors",
+        "1",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-fp_contract",
+        "on",
+        "-multibyte",
+        "-lang=c",
+        "-fp",
+        "fmadd",
+        "-fp_contract",
+        "off",
+        "-char",
+        "signed",
+        "-str",
+        "reuse",
+        "-common",
+        "off",
+        "-O4,p"
+      ],
+      "distances": [
+        0,
+        0,
+        88,
+        0,
+        0,
+        238,
+        238,
+        238,
+        238,
+        238,
+        238,
+        238,
+        238,
+        238,
+        238,
+        238,
+        238,
+        238,
+        238,
+        238
+      ]
+    },
+    "fn_801F678C": {
+      "unit": "dolphin/gx",
+      "group": "runtime",
+      "source_sha256": "9d89df21505ffa1ca1e36e8f396c7e2719fb3501738051418ffe0b370056974f",
+      "size": 144,
+      "original_sha256": "b8160b09d08e27340a895cc2cb508f3626b83da16a893960c3970f3b684dd4df",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_801F6908": {
+      "unit": "dolphin/gx",
+      "group": "runtime",
+      "source_sha256": "ceda40413086bd50e455b4eb9324ac7230c94924594cd1a4f5d44b975e393efb",
+      "size": 224,
+      "original_sha256": "e03e05f6879c37f4e3839c2d82d222f5e17ca109abdfad32d5e59518225fc954",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_801F69E8": {
+      "unit": "dolphin/gx",
+      "group": "runtime",
+      "source_sha256": "1528d3a5f98d6941030b75194cacf1de8aec6a139001880ec5cbe3807999cb7c",
+      "size": 204,
+      "original_sha256": "6b947efae4f5179d125c6670636eb1f38df6288292222c4a3716154619fdb4f7",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_800E5ED0": {
+      "unit": "redhot/movie",
+      "group": "game",
+      "source_sha256": "4a0e24eae3bd61d2c68ae4d9bd64334189f24e55d1e0ffeaf505c9e37ba5a090",
+      "size": 1484,
+      "original_sha256": "a359c52258e50900565bb388ad7f22cae5f1da15a8d8f8cc49535eb198740906",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_800E73B0": {
+      "unit": "redhot/movie",
+      "group": "game",
+      "source_sha256": "2ff576f75158613a9b600f701c0f34c9a8ff799d284fc27fd5f041ce419b67c8",
+      "size": 1072,
+      "original_sha256": "91a527dc9e472e95f1565e0333f43ce484cb363dc198727f38efc2a34986cba8",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_800EB188": {
+      "unit": "redhot/mvpl_sub",
+      "group": "game",
+      "source_sha256": "45c8e929cb7d1e95c5127bfd0a8f561d8b46ac613dc7fe784fd10454241c1b78",
+      "size": 1616,
+      "original_sha256": "159c152ff068af21ddb9483536948b67ac08415581b87b485a91731b49223b7c",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_800ED9EC": {
+      "unit": "redhot/mvpl_sub",
+      "group": "game",
+      "source_sha256": "2aef16a81a67ebc98b43ba43ce785da4ad1c421517dc23cfa4d869e1ba329a2d",
+      "size": 1008,
+      "original_sha256": "44dbb9e2160d3fdcfb2f6f86081881e423bd7b940a50ad04bc0851c94ae0ed26",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_8011E47C": {
+      "unit": "game/upgrade_shop",
+      "group": "game",
+      "source_sha256": "23a42a3845c03f563b7ec0c6d83487fd7434fbeefa1acc848e4b934c7c1f519d",
+      "size": 1356,
+      "original_sha256": "f5672544a9c44cc03a99bfbf0d7c5424fec0d0150fdd09db324698ba10618073",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_8011D378": {
+      "unit": "game/upgrade_shop",
+      "group": "game",
+      "source_sha256": "6f85fa9369bc740e9d7b797335f6784d5b60f8bb0445f560e12292a5f608684f",
+      "size": 1240,
+      "original_sha256": "cbd47f9ec18c068a5a352614fce6cd5c3230e475ab24b169f2437c90aa69a799",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_801218F8": {
+      "unit": "redhot/snd_seq2",
+      "group": "sound_cpp",
+      "source_sha256": "055b8519771b99061f2d305baed4b20acdf0595d56a59eba4acb730efb53661b",
+      "size": 780,
+      "original_sha256": "48251b3fe7ec8b8809683f6892cd3bcbed0971e648a01e7f8f0a01316a469cea",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-lang=c++",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_80123CA8": {
+      "unit": "redhot/snd_seq2",
+      "group": "sound_cpp",
+      "source_sha256": "0b81ac3b5d484367df1c321c30ef91ee3738d3564e2efc3b0dc7e07fcfc9e1c4",
+      "size": 712,
+      "original_sha256": "cbab5065eacbccb90a793e3390ebe646adb342ca320eaa2a34aaa654a98b01c0",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-lang=c++",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_8012282C": {
+      "unit": "redhot/snd_seq2",
+      "group": "sound_cpp",
+      "source_sha256": "678b192e65349b97fa517b7617237788a257f78a3b96f8c906e0139719c5b6e4",
+      "size": 476,
+      "original_sha256": "2507bc5a1f82c3eb5608306e6e0cb5087464c49d157c4fa49b9b6a0a72d7ce2f",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-lang=c++",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "func_801B4340": {
+      "unit": "runtime/scalar_math",
+      "group": "runtime",
+      "source_sha256": "4f3690b3cfb58cfc72f91ea224d195edf1e21743fd6997bef2d858d1b0ed3e51",
+      "size": 640,
+      "original_sha256": "e99bcfc564bfd0421a0862f8e18db476bd64f39794555e77df6e8154ded5c688",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "func_801B40E4": {
+      "unit": "runtime/scalar_math",
+      "group": "runtime",
+      "source_sha256": "65defd49e75efa4250dacde595d14d7580171b7d5ead09a1b39f5c39413adecc",
+      "size": 604,
+      "original_sha256": "53270e5d88670597cf51e2d293b5d54d98c21731aadf38179dfbb4285446600b",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "func_801BC1A4": {
+      "unit": "runtime/c_library_support",
+      "group": "runtime",
+      "source_sha256": "43e49abdc5a796da68e768482cc8d8c23ba3bf335a8c040e33fbe722a5fce627",
+      "size": 1404,
+      "original_sha256": "c0834948260569a6c726db77b1c6f3d4c08c9397e0d39b5916ec5cb22425557a",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "func_801BC768": {
+      "unit": "runtime/c_library_support",
+      "group": "runtime",
+      "source_sha256": "775faf8b53bfa4ff6ed5261e2b63d347030448abe8b2db1c1c738471dbbf0cd0",
+      "size": 1332,
+      "original_sha256": "6087da00d1571f19e53e49664aca0643ececf2ea32fe4359ea9238df76844fc7",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_80004214": {
+      "unit": "game/camera_and_stage_coordinates",
+      "group": "game",
+      "source_sha256": "b0b7f34e52aa012885ce3230d1e9902c787620511d6cc50a5cf306a750690cf7",
+      "size": 3556,
+      "original_sha256": "40e508ade6c361a922896f3dc879b6986ca2c19f14146d35f2b7f3874751cf72",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_80006260": {
+      "unit": "game/camera_and_stage_coordinates",
+      "group": "game",
+      "source_sha256": "f26e2951442afbfaaa560a71726b65f337e98c24a39afa52bd668b25b74fc57f",
+      "size": 1392,
+      "original_sha256": "559e8a4c8ec4b6f715296ce4a759104b84a1b219a469800985bd2624e279a0c7",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_80007034": {
+      "unit": "game/camera_and_stage_coordinates",
+      "group": "game",
+      "source_sha256": "8049ca954ac53f4576e5c787f0792cb992ae30ee2ee5fcf4e7d239465e2664f4",
+      "size": 1072,
+      "original_sha256": "92b5018c0798bdee9ddef9c3a12c658baedef6000e70ff8df1eea7b07732bd49",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_800DA3EC": {
+      "unit": "game/contact_collision_service",
+      "group": "game",
+      "source_sha256": "9fe8ac5e53218820cdf67f25afae8cb1eca766ace460a22218b5c1bc45d91352",
+      "size": 1908,
+      "original_sha256": "bfaec24585ce7fe7cd8bc1d94801bbe81bea524c8c8297658f049f69e4296161",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_800DBE2C": {
+      "unit": "game/contact_collision_service",
+      "group": "game",
+      "source_sha256": "46ab4c6044cf8eade18b5164901da8aa8e17c09464247c2b80e8c790d377e5bb",
+      "size": 1712,
+      "original_sha256": "b6543cac3d95dc7286b86f9e79847718d33013d2099ce0f03c5461bbdbd834be",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_800DDE20": {
+      "unit": "game/contact_collision_service",
+      "group": "game",
+      "source_sha256": "fca98710f2dade9b4aab2adb8c8723a5c2aed4d5230f05298d3f44b4871d7cfe",
+      "size": 1416,
+      "original_sha256": "134590cea36e4a4c683b48385bedbe67e3db83b62bff9682eeb77465182722d4",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_8003307C": {
+      "unit": "game/wrapped_actor_geometry",
+      "group": "game",
+      "source_sha256": "f251af72be761e89864ade83d4a5a9a0b96531b6a7fa98beed51f0df69947397",
+      "size": 268,
+      "original_sha256": "414752e18c01eb70ec3f06d7ef2781ef3cf328f34cca01e764657355ae523ef5",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_80032D24": {
+      "unit": "game/wrapped_actor_geometry",
+      "group": "game",
+      "source_sha256": "073e9a76e7078d48c71f69333b086cda2a8c7ccd8ac90fec7f9cba808bf822e2",
+      "size": 188,
+      "original_sha256": "23f78ad0d84230c82d00a1310efb3ead4004732911cefa1ef7787933b4ccf659",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_80032FC0": {
+      "unit": "game/wrapped_actor_geometry",
+      "group": "game",
+      "source_sha256": "1ac4085696faa830cea8c344b289b79be67c92d5c19d9d5227bcddfdb95b42e6",
+      "size": 188,
+      "original_sha256": "24c360169a494217b5ac2a721828ca19b8afdc69294e3d72184517085631779f",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_80007B0C": {
+      "unit": "game/save_card_service",
+      "group": "game",
+      "source_sha256": "392dee450c1d52fe4142a9b7b462883d72702f7280662e1277b02061a810e8a0",
+      "size": 1196,
+      "original_sha256": "5545b6fd818b021fb3264966057715d5b407bf4a999eac3d24fa5bead9a16098",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_80009384": {
+      "unit": "game/save_card_service",
+      "group": "game",
+      "source_sha256": "9587e39f270847a9a0404195610914d28ae62a95a46abce503015134aa4008b8",
+      "size": 932,
+      "original_sha256": "fb39f698c1829cf6494221a59296dcd9f34565aaece1d597969dcb866448ed1b",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_80009728": {
+      "unit": "game/save_card_service",
+      "group": "game",
+      "source_sha256": "28d329158141ff128e1c766152610f7c5386be455e33c21f1f23a9bb53f392a5",
+      "size": 852,
+      "original_sha256": "ab5463f0bb1fee9a59e49b243f7d30b91de161ede8745bc06a82bf31c4f88a2d",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_800E01F8": {
+      "unit": "redhot/main_or_core",
+      "group": "game",
+      "source_sha256": "addaee70b118160064e8ee8e044aa4b9ae14e7f1069bd804f94731368b1f138c",
+      "size": 856,
+      "original_sha256": "5e354d3a26e4c2298464d7473ce4ab5b2a5ccc1df306c605bf222adae7a6606a",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_800E1090": {
+      "unit": "redhot/main_or_core",
+      "group": "game",
+      "source_sha256": "7819b66e58ca7b3716bf28c89897db674b9fd2b7b9640c57adaf88c1483a4e54",
+      "size": 756,
+      "original_sha256": "e9b72bea6a043c35b8489444200a873ecafda4612db93e61f5e235b5af0571e9",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_800E1758": {
+      "unit": "redhot/main_or_core",
+      "group": "game",
+      "source_sha256": "774a99f6c3db87a2454267e47122ff00883df1e1af3af70f6eeb57deffecf7ed",
+      "size": 664,
+      "original_sha256": "9c4994e442b8670981ab3dac8d875c113e4d9de024fca73aa6adb98b6a6ba5d9",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_801A5F10": {
+      "unit": "game/actor_model_render",
+      "group": "game",
+      "source_sha256": "7bf9821dcd74118333a9ab3510b53330a89e35296135d32b2c2f805f084c6c1b",
+      "size": 3168,
+      "original_sha256": "980d4bf233bf9b83ba747525e393609c4e7344f194f62dbf0d7f40e9a2b1420c",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_801A7560": {
+      "unit": "game/actor_model_render",
+      "group": "game",
+      "source_sha256": "1c52c5d649ed46c4d6794ee040eb926dda9e91f00165ba9b8408719d4c5da119",
+      "size": 1844,
+      "original_sha256": "0f687158f82bd0f07f01fc9940325fc28fe67586a32b03a3b8c8ac269fc7ed6d",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_801A6E94": {
+      "unit": "game/actor_model_render",
+      "group": "game",
+      "source_sha256": "61c42b72e0d3800b6fa92820379639c8c3dcb15bfa2dfd4ef455b82e70699506",
+      "size": 848,
+      "original_sha256": "f576d2493013384b29bfb6b8ca522237a352b9a19a1692b121c6b77019950e9f",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_800C2790": {
+      "unit": "game/debug_text_format_queue",
+      "group": "game",
+      "source_sha256": "a7a0669b9dea5e98feb8ae7b6d46fc9ade45bc0058824d5a1239943ea9926e14",
+      "size": 1860,
+      "original_sha256": "8fab50788907d835b4c8d84a475ad261642b90ea5478af4dbf5c9c40cc162455",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_800C2ED4": {
+      "unit": "game/debug_text_format_queue",
+      "group": "game",
+      "source_sha256": "a4e8fb3619e581f81d232d2a9fb33a1f838c6a599a59d7034fe4ac88032f7fa6",
+      "size": 704,
+      "original_sha256": "a2d6433e33f2f97a38e041893468cd2af1fa305e4708ac128ea68778025b918c",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_800C3194": {
+      "unit": "game/debug_text_format_queue",
+      "group": "game",
+      "source_sha256": "7453bb997cb3a299a496a5615da223780d3784e6200cc8e7500b9231a4009c33",
+      "size": 256,
+      "original_sha256": "ea0e1ffad9ac493ca660db8198a8ffb1da79726a135db86aa441b2f4717e5cdb",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_80125390": {
+      "unit": "audio/stream_and_sound_support",
+      "group": "game",
+      "source_sha256": "366855cec76821f1eda9cdeff6faac926fdbb366b73be508a32d2dbc469e0aa6",
+      "size": 696,
+      "original_sha256": "25485ee7d4fc719aac20d9db9cc8c40c92a38d165e59d6635262c4be89ca913c",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_801263E4": {
+      "unit": "audio/stream_and_sound_support",
+      "group": "game",
+      "source_sha256": "f4a97128b0904047c838aa7708cbb50db38f92f04b9ddb99b1bb01272540be5b",
+      "size": 424,
+      "original_sha256": "74d30b6fce5030acc81c629a0286302558b48430639fece93ae31406f0d866ce",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fn_80125724": {
+      "unit": "audio/stream_and_sound_support",
+      "group": "game",
+      "source_sha256": "9ff6a8ceb61396b2f5738355ef613fb6086d14b44bf12997e136ef47a2cb903a",
+      "size": 344,
+      "original_sha256": "ff493f77d62364b1437ef0a41b7a740f2dbaf957e0ee1e3cc70c5f3ec9685ff3",
+      "family": "ProDG",
+      "flags": [
+        "-c",
+        "-O3"
+      ],
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

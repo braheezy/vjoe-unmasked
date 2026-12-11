@@ -1,0 +1,649 @@
+{
+  "redhot/movie": {
+    "compared": 104,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "c8f63d4d348584deb256cae25c9340662d191c958b9f9eafb7f2b39aaa8d239a"
+  },
+  "redhot/mvpl_sub": {
+    "compared": 174,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "0f5a07adcde505facebb96c34b6377d87f99170df3349997e109e69a3f0a8686"
+  },
+  "redhot/main_or_core": {
+    "compared": 34,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "6ea10d0bdcaecdd42043ca1f030e15b5c5992f5ae7f36d4e8f0eb3403698439f"
+  },
+  "redhot/main_sub": {
+    "compared": 52,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "4dff27dce16943883fdb1ee956f0291ef7b506198e789c7767e434d1e5be3abb"
+  },
+  "game/upgrade_shop": {
+    "compared": 17,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "27914c0f50df9ea3eed0d59d9c465d5c8ac8a7b12dc86e46c584b88653d78da6"
+  },
+  "game/entity_lookup": {
+    "compared": 1,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "f4d28193c9c7c63dffa6ea4dd2216e62d20845b38e040013f0b375bca965479d"
+  },
+  "audio/aux_effects_front": {
+    "compared": 4,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "feb580e945800375437a4d58d5fcc3248ab4b714de04036acd12589ea1736cd1"
+  },
+  "game/actor_common_actions_tail": {
+    "compared": 27,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "714d38b9f315c484f147b2260093cd03dbf8ecea9c7d309c397b1864e0086011"
+  },
+  "game/actor_controller_01_b3": {
+    "compared": 26,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "4da39cbd1a7e99a96086fd5502e5043aa3275219f011e7b0c23149f744dce85c"
+  },
+  "game/stage_flow_effect_helpers": {
+    "compared": 29,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "90c2e0b5d644c6a031957ad148bccd03c1928caa1b318207200a38b988508ada"
+  },
+  "game/stage_event_116_front": {
+    "compared": 2,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "6f09473aba4e7b17df56d99624179a255a608bbe65b56c0b6ce15ea64aae9c2c"
+  },
+  "game/screen_effects_front": {
+    "compared": 18,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "f91baf6bf74ced6898bd3712121c29d48463c5cb647fdbe0d9d53e7a0418090e"
+  },
+  "game/actor_model_render": {
+    "compared": 34,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "cd13e76bd204b707c0b86edc9685a0e8ac4b3ce70d70ee73cb68b9bb8a1c4a60"
+  },
+  "game/actor_model_setup": {
+    "compared": 17,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "c172d02432cb06efe38d215ee90b24bfacb6d5a6a10cbff7a25c289e6c239d5f"
+  },
+  "audio/stream_and_sound_support": {
+    "compared": 78,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "b5a751184315d0f84f876706327dc7caaf21557fdacf3c5725b4f0a617016bd8"
+  },
+  "audio/sound_debugger_body": {
+    "compared": 27,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "2d8da45ec830cba1fe406387fced3793dbfd7ea82cc455428de9cceaea1b5d81"
+  },
+  "game/stage_audio_controls_front": {
+    "compared": 8,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "c773d3edac327e9933c6c9f1d7bea058aaca0f7bfcb2c07ccaf799713491c61c"
+  },
+  "game/stage_actor_environment_events": {
+    "compared": 121,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "cb43821acb281750468298f743e3e3ffa7949212f055cb2be4d30db2f9d4e497"
+  },
+  "game/stage_actor_controllers_4d_74": {
+    "compared": 155,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "cd7849b6693a59f92eeb71fbac2668bb3e895ab1cd6c61345815de0ed10b135f"
+  },
+  "game/linked_actor_motion_75_90_9e": {
+    "compared": 19,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "fe4562c7d6925f57505eba467a19a9e77e49436e7bad125b025599793d65c55a"
+  },
+  "game/actor_controller_a5_tail": {
+    "compared": 7,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "7e47a8cde5cedaf33aad2385c7e73e78443b45ef2db2dbc5fc17c2f30e78492b"
+  },
+  "game/actor_controllers_a7_a8": {
+    "compared": 16,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "ebc01402fed691f2e4d6ccc43c278db2623d06c6bdd53da4ff9be4f1ecfec122"
+  },
+  "game/screen_effects_tail": {
+    "compared": 28,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "37b08c1df949c91517dab2a79bd6c0e5dbf29310a3d1d3195726db0250826695"
+  },
+  "game/actor_controller_a9_front": {
+    "compared": 28,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "419b27fd54b4df51e5659fec88496f353809755af27eb116e8ab4fdc1eda3356"
+  },
+  "game/actor_controller_76_front": {
+    "compared": 5,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "30b2a1a6a001e0ab841d734d1fa0b3f8c577ec80ad828478d35614fef5a7c58b"
+  },
+  "game/common_action35_effect_support_tail": {
+    "compared": 5,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "6fba1ef0f8c0c1fdae856d4c2ddccbdda887929a5ffb766a155d8445ba41f817"
+  },
+  "game/screen_capture_effects_tail": {
+    "compared": 2,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "b9adc7faa5e38be675905fbf29bc8a806287ddb6dbeb74eca31e2f98ad62ebbc"
+  },
+  "game/actor_controllers_db_fa_tail": {
+    "compared": 48,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "1327b9a02ccdcde0dfcd7a539a263171ac5aaa3607e925940cf48085b46d2c63"
+  },
+  "game/esp_effects_front": {
+    "compared": 172,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "f48b50807d3627c319c60ed9227a68e7edc86405ab4b9e2f8588ee640abe8f19"
+  },
+  "game/debug_text_format_queue": {
+    "compared": 7,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "5f254801b2c1e3aa839dccbfd6fbb2d7333c4b21fae78bcb58ff302ba9b24d92"
+  },
+  "game/stage_scene_events_f8_103": {
+    "compared": 15,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "d429c26f10d471b174fd5afacf4c497823026daa3f47d623c494cab630ea0c4a"
+  },
+  "game/camera_and_stage_coordinates": {
+    "compared": 41,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "1ff4dac170d9091906c114db1eaa4e52cfaae182424f556b6ec37c1fa13341c8"
+  },
+  "game/disc_loader_and_loading_display": {
+    "compared": 34,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "8503954570d8552cd95598849fbfb929a81c353f35d11d0023b3dc5938277f83"
+  },
+  "game/save_card_service": {
+    "compared": 32,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "06178db78eac688aa09796a44de716e1677c205f6f5a78b0149faa9fb3db1998"
+  },
+  "game/actor_common_actions_front": {
+    "compared": 31,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "00b997dc03d68b8a819f4af8da9a078090c303b10cab59426ac9ce1002d4de23"
+  },
+  "game/actor_controller_0b": {
+    "compared": 42,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "9c61612ad30ab4a4b5d505c7ef0bd2e62b3b6f57a5cff0ef658dd790ac33db43"
+  },
+  "game/actor_variant_actions": {
+    "compared": 15,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "0116c7db17ff201f024298d191fc315d8e37de1ea691454da927d12f76b100d0"
+  },
+  "game/actor_controller_0d_front": {
+    "compared": 19,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "2f3bc4e02952b8ecfbc0e23f167cf749b917e4ea87edf0fbc6802661e4899640"
+  },
+  "game/actor_controller_09": {
+    "compared": 22,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "cf34ecdc201dc577d0bad5782fd21664d41eeea7da23c8091265047d25aa334a"
+  },
+  "game/actor_controller_a9_tail": {
+    "compared": 26,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "436ea67ddb575a62e12ec2e9aec8fbd10475804e4c9a74f54dadb06b737344d8"
+  },
+  "game/actor_controllers_ad_be": {
+    "compared": 83,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "a7a4d1edeb042b384d0f443e0ab89518ab7299c4434a3c263b779833f8ad6c4f"
+  },
+  "game/actor_controllers_c1_db_front": {
+    "compared": 82,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "b868c5a4d676d9dbe5ec6746d5b3059e6fe557eeef619946358db3cbd3ccf34f"
+  },
+  "game/actor_controller_76_tail": {
+    "compared": 13,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "ec42db6ca083c065d23e7d58d261fea4bab1910f529e5246583e58fb84783bf1"
+  },
+  "game/stage_actor_controllers_77_7d": {
+    "compared": 45,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "18d95bbdf3f372fbc30b49686f547d23c69089d2eb5ce1c74f4f8cc5c0cfd105"
+  },
+  "game/actor_controller_7e": {
+    "compared": 19,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "42e4dc745925393a841847bcca2c963d92f884e6d8af20388dc82ceda64ef328"
+  },
+  "game/stage_actor_controllers_7f_8f": {
+    "compared": 126,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "dcd04aef8f39df3f898059be3ce150cdd5f4d6aef55d7ff662f08c53b717d0a6"
+  },
+  "game/actor_controller_02_b2_tail": {
+    "compared": 19,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "f01aff4db99e8351d4031ba0361bc6f6450ed92f2de2770c1b8c6ed02eff28bb"
+  },
+  "game/actor_controllers_15_tail_16": {
+    "compared": 22,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "4d48cb71dc19cfde3fca0a210e3d00fa5952e31c8e6efa3ad550b311de4e0ec7"
+  },
+  "game/actor_controller_17_d1": {
+    "compared": 40,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "c41e27dcbdd73a965416091db9fbf95fc4e659ddea65395c3b5cb67dda7e5fbe"
+  },
+  "game/actor_controller_18_97": {
+    "compared": 40,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "8d7384d65b4c7b7bb86bc18f4ac812563e6b2a69743b2a371eeafadf52ce909a"
+  },
+  "game/actor_controllers_1a_25_and_aliases": {
+    "compared": 84,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "0f9e25fe64112ae3790e181644584e3a5be59143247b64a2c257638d54b580ff"
+  },
+  "game/stage_scene_menu_events": {
+    "compared": 52,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "c073ca78185370197b6da80a23f6f48606176d9666502d4b856f39c81ee750e2"
+  },
+  "game/stage_scene_events_116_11c": {
+    "compared": 51,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "471678773efa699178e6ca5e5f9178f1a7f95e851124fad07deb9b7384b634fa"
+  },
+  "game/actor_controller_03_b4": {
+    "compared": 26,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "479e61f2044c4628b3440160085fa49d0a791e58de69731dfbff8e288c0d066a"
+  },
+  "game/actor_controller_04_b5": {
+    "compared": 38,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "494b5d1f9b9b953a32175348eca779c57eb9f65cffd04a0082532e44c541005e"
+  },
+  "game/actor_controller_05_front": {
+    "compared": 13,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "1bcbec4df01e661f1bf4a8c2fba9bcb5eed2a17cc837e05ecd9186100b82fa5a"
+  },
+  "game/entity_pool_and_core_utilities": {
+    "compared": 49,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "f542c06bb7ae965793eb19817fb615f6dd622f6dcd7f9c9a4156eb6f5ca5ab5c"
+  },
+  "game/actor_controller_05_tail": {
+    "compared": 25,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "86a466acce835a6b84e4485bddb79737e1316fce0fcde6ca1c59d17f6125c3c8"
+  },
+  "game/actor_controller_06_0c_da": {
+    "compared": 64,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "57df3d3a721d65e778d0ff973ce7a7c8a97b105965849016d56dfe97e19fb920"
+  },
+  "game/actor_controller_07_e9": {
+    "compared": 15,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "6c01dedc1b922a0e73d22be5a63b6ca8e0e0aca9a39b49dd27ff401ab2941853"
+  },
+  "game/stage_event_services": {
+    "compared": 83,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "567815a3520b9fcbdd56a082c37fb6397e37bf98310da9bd61122e95a8eaf271"
+  },
+  "game/wrapped_actor_geometry": {
+    "compared": 12,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "3c8bf736cffb52b747f780cc2b3925113fa7cf26d1ef8afdbb141cfb803393a7"
+  },
+  "game/stage_actor_controllers_26_4b": {
+    "compared": 201,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "2b200bfbb81673b4d2c39f4ad67536c45a9a18a6d0b3dd6e05165d9a53f09ace"
+  },
+  "game/stage_scene_events_028_054_front": {
+    "compared": 143,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "e1f911a46e0223502f9e773ce7aa8aebfbe93335d7e67fba914028e248ad87e8"
+  },
+  "game/esp_effects_tail": {
+    "compared": 31,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "28061e423e47ae5a157d44930fa2e8fcc3de05d6c2af3d6c78ffd7c6046bcc63"
+  },
+  "game/etask_stage_control": {
+    "compared": 42,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "87c725500c61fd6180d6d962ba2d9f280e3045cf7edb48fd8a54e31307197f0d"
+  },
+  "game/contact_collision_service": {
+    "compared": 56,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "b2cc29daff838d6f48529acaf00f21ee52c0124f81fdb216be23dea172ee8537"
+  },
+  "game/actor_controller_91_96_b9_front": {
+    "compared": 6,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "a2bafd8e99993349b378181dff3afab88d6988a16ee99bff6de866f89d3a92a9"
+  },
+  "game/stage_lifecycle_support": {
+    "compared": 33,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "891a60cea133337ac8f5220afbb54b92e2984fca093ee0e5b29f3b83b310587e"
+  },
+  "game/actor_controller_0d_tail": {
+    "compared": 19,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "1e6e7a4f37dae6e77881a8f3f90218047b36ca246c4af1adb3c0e097c621ce21"
+  },
+  "game/actor_controller_0e_52": {
+    "compared": 9,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "7d650b90fcc7eff9f4f82b5af02eecc9ec31021eefedc5bb334290b16d3f8e55"
+  },
+  "game/actor_controllers_10_13_and_1f": {
+    "compared": 72,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "219b57c624da36ef99203d15e95a259eba7223b7bad10e35e5fd509bbb1ceed2"
+  },
+  "game/actor_common_actions_31_37_support": {
+    "compared": 19,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "927ef91b035dcc001c52118ca8ca45e24d1bf3c22aa8e1e595d80bf0b3f5fb5b"
+  },
+  "game/actor_controller_15_front": {
+    "compared": 18,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "2d2b431d6473a4c03dd063c4a2f43bf36feee44abe007aac6b2b9c24cfde167f"
+  },
+  "game/actor_controllers_91_tail_9f": {
+    "compared": 59,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "e70d7d16db29a2268ca2bd5288e4cb35e335f9c0898afbfb2f4ca925b132aa03"
+  },
+  "game/actor_lifecycle_combat_support": {
+    "compared": 78,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "fe7125960f83c49a666320f8a96dc448ea118a9034a9c3e6830e973d37502c9b"
+  },
+  "game/actor_controllers_a0_a4": {
+    "compared": 94,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "7e9b665ff9bdf129e3eddfd7dbf63618276195a8d0e459cf7c07a2701aaac9f9"
+  },
+  "game/stage_scene_events_001_026": {
+    "compared": 147,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "e0d5e91758d18ecddb3835311540f4b3590d6e11c96a967ac39794b307316154"
+  },
+  "game/stage_audio_controls_tail": {
+    "compared": 24,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "973cfe815c36a3ee074cdb5502d0dce28b3f3f0ca8a3d3c8edd3e55320c29bd8"
+  },
+  "game/om_objects": {
+    "compared": 240,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "f29b82e14f6d095ac652e631ed7fabc91fd1ae4b2ead18c4d2181c1ce56f625f"
+  },
+  "game/player_actions_front": {
+    "failed_version": "3.5",
+    "isolated": {
+      "compared": 101,
+      "different": [],
+      "errors": [],
+      "exact_both": 101,
+      "bytes": 63660,
+      "receipt_sha256": "c27bfd82054251b1f73b2563bdf6a5d745a73fbc4b9c7f449ac225fec0027cd8"
+    }
+  },
+  "game/player_actions_tail": {
+    "compared": 57,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "9b9583cc8ae9658fb7f1cd82381510043becac0466fd52ca723650c853cfa404"
+  },
+  "game/stage_progression_support": {
+    "compared": 88,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "3b8dc16267c5c157199745d4af3e3764e4a62d5fe941853b0036e7efb218db0d"
+  },
+  "game/stage_scene_events_91_f7": {
+    "compared": 158,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "ffc9331637421f427d83fde10a3f10976b5b8a74bf145ec77f2bcbf5d0117954"
+  },
+  "game/save_load_menu": {
+    "compared": 19,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "3e89e15c6565587570da916658008cfab0f8387b1087ba06ece354b3b2cbbcc6"
+  },
+  "game/stage_scene_events_054_05e": {
+    "compared": 31,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "f2b6233f2277298e7bb8f41c0708252d4eeaf3446f8a611cb12c4e68796efcb4"
+  },
+  "game/actor_controller_a5_front": {
+    "compared": 6,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "0ab124b69c5db72a9c63dd4d73aba3580ee21eac99837b7e246a518167e74306"
+  },
+  "game/menu_widgets": {
+    "compared": 8,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "f0d05133d642052058447008de5061600ce6d89e52d5b54b7f5bf2c7b120241c"
+  },
+  "game/draw_order_queue": {
+    "compared": 5,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "d5ae2a23ab138a090ae64a9244126349cdcf436698e6a0cf6b655ac2e50cb073"
+  },
+  "game/pad_input": {
+    "compared": 3,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "ce021dc990b54cc1d175586411fbec8894b8d5ed90fc6a1015a02c1ac09ea2ba"
+  },
+  "game/transform_helpers": {
+    "compared": 4,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "184391a9bf703bd77fe2fcfbd6eac6b3cbbb6338683908a9a127ee776cb4da50"
+  },
+  "game/title_menu_control": {
+    "compared": 20,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "41744ee8c04eae6646affde3cdf262633eadc3bf368b4dd2fe641eac9113d805"
+  },
+  "game/primitive_and_overlay_render": {
+    "compared": 11,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "ec4ef7ca28cd98018dc5207de2e73cf121127013aa03a9f7f755d1bff56b3a7c"
+  },
+  "game/stage_event_05e_tail": {
+    "compared": 3,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "de7ca0942e07e92ca3bca5c6910b3600b21ee335b3066e60cda5b94772db9831"
+  },
+  "game/common_actions27_30_effect_support": {
+    "compared": 19,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "7c5bcadd9d685adc75ec95ab5a2f54c33800a07526e879591533e27cfff1a50e"
+  },
+  "game/stage_event_027_sequence": {
+    "compared": 8,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "42f5c4dc86a6f49814bf83908dc6e2046672fde7f31d8a52a0cd704e894d50d2"
+  },
+  "game/scr_scene": {
+    "compared": 4,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "58010ee40e1b3cd72bad8cb7d8b4b21400648628162ed622e5932f1c8d591c61"
+  },
+  "game/scripted_actor_sequence_tail": {
+    "compared": 3,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "92c62f2437e044dcc01bd89c152fe74e61de895681a4e6ec552531f660eeca98"
+  },
+  "game/actor_controller_02_b2_front": {
+    "compared": 7,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "1562231a207250868c2bf90a0a9887f265c41e272e81eefbb75e24c987e16b09"
+  },
+  "game/actor_common_actions_17_19_38": {
+    "compared": 5,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "334cea4103e68ac7b4c573b88a5cb8846c4f7f2c051531da8334d619c30fdd3a"
+  },
+  "game/progressive_scan_prompt": {
+    "compared": 3,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "395a69b5efb852dd3158a5c8474b606c10e3070a434622d2f8d7590077d59de8"
+  },
+  "game/actor_common_actions_12_13": {
+    "compared": 2,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "421de878606649e64ad7d3ce6acf5e836db040445fe087a84d8e75208665a709"
+  },
+  "game/actor_common_actions_14_16": {
+    "compared": 3,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "29a31a1964dee0c9434f71aadcb855d2cd2191208a4763fbb954de3113a95fd2"
+  },
+  "game/scripted_entity_layout": {
+    "compared": 2,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "5e6901a93c37687cfcee97da15e707916ee25b0c91f72800f81d86beb2945d0b"
+  },
+  "game/actor_presentation_parameters": {
+    "compared": 2,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "9438d0b412fd263ab3df20e58814092fd659754af6131bcd929d9f07e479f80c"
+  },
+  "game/screen_ripple_fastcast": {
+    "compared": 1,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "e24b34e1ba827d7017559459a84b9a898f5b1fa8d0baa5eec13f64447501f27d"
+  },
+  "redhot/snd_seq2": {
+    "compared": 122,
+    "different": [],
+    "unmatched_symbols": [],
+    "source_sha256": "4ee542b7a5d9d145537bfc6174684d406d8b226583c405e5c5d1d3dc42fc2415"
+  }
+}

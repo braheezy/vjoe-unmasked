@@ -16,6 +16,38 @@ removed. The shared native compiler/linker implementation is `tools/relink.py`.
 
 ## Toolchain Evidence
 
+The [compiler release investigation](research/compiler-probes/release-identification/README.md)
+compares 20 CodeWarrior and five ProDG packages against retail instructions.
+It identifies the SDK control that distinguishes GC/1.2.5n, records Hudson's
+decoder object metadata, and ties named runtime functions to ProDG 3.9.3 archives.
+
+Two more Hudson decoder functions in the coarse GX split now use the existing
+GC/1.3 movie-decoder profile. Their relocated archive functions match all 520
+and 1,480 retail bytes. Both C candidates still differ in register allocation.
+[Decoder comparisons](research/recovery/synth-reverb-and-hudson.md#hudson-movie-decoder)
+
+The same GC/1.3 profile reproduces all 1,732 bytes of Hudson’s movie buffer
+initializer and the entry and interpolation paths of its block predictor.
+[Buffer and prediction comparison](research/recovery/hudson-buffer-and-prediction.md)
+
+Three math routines in the coarse GX split reproduce retail bytes with ProDG
+3.9.3 at `-O3`. The shipped `sf_tan.o` also reproduces the tangent after all
+relocations. The two logarithms required C reconstruction. [Math comparisons](research/recovery/sn-scalar-math-pass.md)
+
+The float tangent kernel called by that wrapper now uses the same small-data
+profile as the SN argument reducers. Its C reproduces the retail size and the
+conversion-bias load at `+0x158`. [Tangent kernel comparison](research/recovery/sn-argument-reducer-small-data.md#float-tangent-kernel)
+
+The same GX split contains double-precision `fmod` and single-precision `powf`.
+Both have named counterparts in the ProDG math archive. The retail signed-zero
+table and conversion-bias load distinguish their data references. [Remainder
+and power comparison](research/recovery/sn-scalar-math-pass.md#remainder-and-power)
+
+Named Pikmin and historical math sources were compiled against all six GX
+targets. The Pikmin decoder supplied the control flow for exact reconstructions
+of `PrediAotBlock` and `spread_PB_descMap`. [Per-function C references and
+comparisons](research/recovery/gx-named-c-references.md)
+
 ### Legacy movie candidate recovery
 
 The old `fn_800E8700`, `fn_800E8A34`, and `fn_800E5DC4` attempts compared
@@ -91,9 +123,11 @@ uses the selected 3.9.3 configuration consistently. Differences on individual
 functions are preserved as search evidence; they do not automatically change
 the compiler decision.
 
-This choice covers game C matching. `redhot/snd_seq2` is C++ and remains
-unclassified. Runtime/MSL and Dolphin SDK compiler configurations remain research
-questions. The use of the Metrowerks linker is a separate build decision.
+Game C and the `redhot/snd_seq2` C++ profile both select ProDG 3.9.3.
+The 40 relocated game, sound and runtime controls also match four earlier
+ProDG packages. Selected Dolphin SDK C uses GC/1.2.5n. The HVQM4 decoder
+has separate CodeWarrior evidence. The reconstruction linker is a separate
+build decision. See the [release comparison](research/compiler-probes/release-identification/README.md).
 
 ### Metrowerks / CodeWarrior
 
@@ -577,3 +611,11 @@ both callers, with exact checks covering the registered audio functions.
 - Region preparation session: [unknown_game_or_lib_0_1_1-98af5546](research/regions/unknown_game_or_lib_0_1_1-98af5546/report.md).
 
 - Identified tiny game support: [quantized vertex transforms, screen ripple fast casts, and scripted entity layout](research/regions/tiny-game-support/report.md). Naming is separate from factory admission and C completion.
+
+- Region preparation session: [game_scripted_entity_layout-e90d3e14](research/regions/game_scripted_entity_layout-e90d3e14/report.md).
+
+- Region preparation session: [dolphin_si_dvd-3ce0b366](research/regions/dolphin_si_dvd-3ce0b366/report.md).
+
+- Region preparation session: [runtime_msl-2b04b425](research/regions/runtime_msl-2b04b425/report.md).
+
+- Region preparation session: [game_screen_ripple_fastcast-73d164cf](research/regions/game_screen_ripple_fastcast-73d164cf/report.md).

@@ -1,0 +1,272 @@
+{
+  "dol_sha256": "8d890faa8c3576ae628ff042fbbdf4c6c6afe468c3ba67e8432b304e72eb8fff",
+  "archives": {
+    "hvqm4-base.a": {
+      "debug_instruction_lines": {},
+      "archive_sha256": "09d8b3294c52c7f90e100764d87d4fd5ad5ce0c106940dc3ca60fac3d06f1547",
+      "member": "hvqm4dec.o",
+      "member_sha256": "6cfdded252c002689944e4b8682ec8b96ef468b0863afdc3a78c059f3154edfc",
+      "comment_format": 8,
+      "compiler_version": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "matches": {
+        "getBit": {
+          "address": "0x801effdc",
+          "size": 64,
+          "sha256": "1f9195db011c7433f7ed7ceec7288bd994cf22040dc855c4dadebf9013526db7",
+          "resolved_calls": []
+        },
+        "HVQM4InitSeqObj": {
+          "address": "0x801f40d8",
+          "size": 36,
+          "sha256": "05cc90dac2eafca55e8507805636bd4607c24286651bc4abf1ce5c05b57bca7b",
+          "resolved_calls": []
+        }
+      }
+    },
+    "HVQM4DEC.A": {
+      "debug_instruction_lines": {},
+      "archive_sha256": "4f70f982289f00ba64038845821d562fc2992a8aba0818af2738198ef7acbc6d",
+      "member": "hvqm4dec.o",
+      "member_sha256": "560c9d8869f1907d2ba94bc2d88461342bb768bc5d092dd85739e773926327b8",
+      "comment_format": 10,
+      "compiler_version": [
+        2,
+        4,
+        2,
+        1
+      ],
+      "matches": {
+        "getBit": {
+          "address": "0x801effdc",
+          "size": 64,
+          "sha256": "1f9195db011c7433f7ed7ceec7288bd994cf22040dc855c4dadebf9013526db7",
+          "resolved_calls": []
+        },
+        "getByte": {
+          "address": "0x801eff7c",
+          "size": 96,
+          "sha256": "12d82621fafe39d8c177b9211102fca7f9fb3fab53e55074c7917b03ebe8410e",
+          "resolved_calls": []
+        },
+        "Ipic_BasisNumDec": {
+          "address": "0x801f008c",
+          "size": 700,
+          "sha256": "0b5b512ba564758a48b749130f074abe1afb4fd5cb4cff1b6f1495a2f78fb9c4",
+          "resolved_calls": []
+        },
+        "MakeNest": {
+          "address": "0x801f0520",
+          "size": 928,
+          "sha256": "9aa3bf5bc73157ab78e6f3989fc829d92c54e7482ad8cff58ef413b4ec9f276c",
+          "resolved_calls": []
+        },
+        "MakeNestMinMax": {
+          "address": "0x801f08c0",
+          "size": 280,
+          "sha256": "0faa02df5492f2d7f28f254c6d8288c6fc4473170972706001ace65d5abefbbb",
+          "resolved_calls": []
+        },
+        "_MotionComp_00": {
+          "address": "0x801f18e4",
+          "size": 36,
+          "sha256": "02c8baeb319cbc238eb08a9d56cdc8552ea44fe73fde70711e759ea9605d260e",
+          "resolved_calls": []
+        },
+        "_MotionComp_10": {
+          "address": "0x801f1908",
+          "size": 292,
+          "sha256": "b0753acab639d45b299a95c52ec73edef7f63f0301fc0470277941d9de529887",
+          "resolved_calls": []
+        },
+        "_MotionComp_01": {
+          "address": "0x801f1a2c",
+          "size": 276,
+          "sha256": "bf195bf4a276c5a1b5b8417bf1c4720599725c8b719fd5e2ca1367a12d1f47f0",
+          "resolved_calls": []
+        },
+        "_MotionComp_11": {
+          "address": "0x801f1b40",
+          "size": 372,
+          "sha256": "335e5fac57d7fe2ba3094d95215f732aeb65448e9e5e287d06fbe4c539aef55b",
+          "resolved_calls": []
+        },
+        "decode_PB_cc": {
+          "address": "0x801f1cb4",
+          "size": 1012,
+          "sha256": "bb66b297e35735cdd086008bb5f035d3f73b7fc96f531bde6fdd512d07115a8b",
+          "resolved_calls": []
+        },
+        "HVQM4InitSeqObj": {
+          "address": "0x801f40d8",
+          "size": 36,
+          "sha256": "05cc90dac2eafca55e8507805636bd4607c24286651bc4abf1ce5c05b57bca7b",
+          "resolved_calls": []
+        },
+        "HVQM4BuffSize": {
+          "address": "0x801f40fc",
+          "size": 104,
+          "sha256": "da389b755a81527e2830221d6f309b48a655146ef09709d59fd3d2c87849d55b",
+          "resolved_calls": []
+        }
+      }
+    },
+    "HVQM4D~1.A": {
+      "debug_instruction_lines": {},
+      "archive_sha256": "8e88fe2931500d58d1ba2cfce11296d75910bbfc781efda8fbd393a347a7f059",
+      "member": "hvqm4dec.o",
+      "member_sha256": "57e7a6bead89ad55c1ed6656938158c1b84d2b5c1ec1bd08e4d6bad61d737b2b",
+      "comment_format": 10,
+      "compiler_version": [
+        2,
+        4,
+        2,
+        1
+      ],
+      "matches": {
+        "getBit": {
+          "address": "0x801effdc",
+          "size": 64,
+          "sha256": "1f9195db011c7433f7ed7ceec7288bd994cf22040dc855c4dadebf9013526db7",
+          "resolved_calls": []
+        },
+        "getByte": {
+          "address": "0x801eff7c",
+          "size": 96,
+          "sha256": "12d82621fafe39d8c177b9211102fca7f9fb3fab53e55074c7917b03ebe8410e",
+          "resolved_calls": []
+        },
+        "Ipic_BasisNumDec": {
+          "address": "0x801f008c",
+          "size": 700,
+          "sha256": "0b5b512ba564758a48b749130f074abe1afb4fd5cb4cff1b6f1495a2f78fb9c4",
+          "resolved_calls": []
+        },
+        "MakeNest": {
+          "address": "0x801f0520",
+          "size": 928,
+          "sha256": "9aa3bf5bc73157ab78e6f3989fc829d92c54e7482ad8cff58ef413b4ec9f276c",
+          "resolved_calls": []
+        },
+        "MakeNestMinMax": {
+          "address": "0x801f08c0",
+          "size": 280,
+          "sha256": "0faa02df5492f2d7f28f254c6d8288c6fc4473170972706001ace65d5abefbbb",
+          "resolved_calls": []
+        },
+        "_MotionComp_00": {
+          "address": "0x801f18e4",
+          "size": 36,
+          "sha256": "02c8baeb319cbc238eb08a9d56cdc8552ea44fe73fde70711e759ea9605d260e",
+          "resolved_calls": []
+        },
+        "_MotionComp_10": {
+          "address": "0x801f1908",
+          "size": 292,
+          "sha256": "b0753acab639d45b299a95c52ec73edef7f63f0301fc0470277941d9de529887",
+          "resolved_calls": []
+        },
+        "_MotionComp_01": {
+          "address": "0x801f1a2c",
+          "size": 276,
+          "sha256": "bf195bf4a276c5a1b5b8417bf1c4720599725c8b719fd5e2ca1367a12d1f47f0",
+          "resolved_calls": []
+        },
+        "_MotionComp_11": {
+          "address": "0x801f1b40",
+          "size": 372,
+          "sha256": "335e5fac57d7fe2ba3094d95215f732aeb65448e9e5e287d06fbe4c539aef55b",
+          "resolved_calls": []
+        },
+        "decode_PB_cc": {
+          "address": "0x801f1cb4",
+          "size": 1012,
+          "sha256": "bb66b297e35735cdd086008bb5f035d3f73b7fc96f531bde6fdd512d07115a8b",
+          "resolved_calls": []
+        },
+        "HVQM4InitSeqObj": {
+          "address": "0x801f40d8",
+          "size": 36,
+          "sha256": "05cc90dac2eafca55e8507805636bd4607c24286651bc4abf1ce5c05b57bca7b",
+          "resolved_calls": []
+        },
+        "HVQM4BuffSize": {
+          "address": "0x801f40fc",
+          "size": 104,
+          "sha256": "da389b755a81527e2830221d6f309b48a655146ef09709d59fd3d2c87849d55b",
+          "resolved_calls": []
+        }
+      }
+    },
+    "HVQM4D~3.A": {
+      "debug_instruction_lines": {
+        "_MotionComp_00": {
+          "first_line": 2088,
+          "last_line": 2096,
+          "distinct_instruction_lines": 9
+        },
+        "_MotionComp_10": {
+          "first_line": 2153,
+          "last_line": 2240,
+          "distinct_instruction_lines": 73
+        },
+        "_MotionComp_01": {
+          "first_line": 2372,
+          "last_line": 2458,
+          "distinct_instruction_lines": 69
+        },
+        "_MotionComp_11": {
+          "first_line": 2589,
+          "last_line": 2704,
+          "distinct_instruction_lines": 93
+        }
+      },
+      "archive_sha256": "c2605bcf71a6deb2f93fe1849e00feb26f7ef67b2b6cd5133cdf021228bca596",
+      "member": "hvqm4dec.o",
+      "member_sha256": "48593a64958364cdfe07f4854a6d54472612aebfe1a85469f4e5189ba91a8068",
+      "comment_format": 10,
+      "compiler_version": [
+        2,
+        4,
+        2,
+        1
+      ],
+      "matches": {
+        "_MotionComp_00": {
+          "address": "0x801f18e4",
+          "size": 36,
+          "sha256": "02c8baeb319cbc238eb08a9d56cdc8552ea44fe73fde70711e759ea9605d260e",
+          "resolved_calls": []
+        },
+        "_MotionComp_10": {
+          "address": "0x801f1908",
+          "size": 292,
+          "sha256": "b0753acab639d45b299a95c52ec73edef7f63f0301fc0470277941d9de529887",
+          "resolved_calls": []
+        },
+        "_MotionComp_01": {
+          "address": "0x801f1a2c",
+          "size": 276,
+          "sha256": "bf195bf4a276c5a1b5b8417bf1c4720599725c8b719fd5e2ca1367a12d1f47f0",
+          "resolved_calls": []
+        },
+        "_MotionComp_11": {
+          "address": "0x801f1b40",
+          "size": 372,
+          "sha256": "335e5fac57d7fe2ba3094d95215f732aeb65448e9e5e287d06fbe4c539aef55b",
+          "resolved_calls": []
+        },
+        "HVQM4InitSeqObj": {
+          "address": "0x801f40d8",
+          "size": 36,
+          "sha256": "05cc90dac2eafca55e8507805636bd4607c24286651bc4abf1ce5c05b57bca7b",
+          "resolved_calls": []
+        }
+      }
+    }
+  }
+}

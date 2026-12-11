@@ -1,0 +1,653 @@
+{
+  "date": "2026-11-07",
+  "completed_at": "2026-11-07T19:35:29+00:00",
+  "purpose": "Recover already-produced function matches without new AI matching attempts.",
+  "new_functions": 67,
+  "new_source_bytes": 56180,
+  "reconciled_existing": [
+    [
+      "game/esp_effects_front",
+      "fn_800C3370"
+    ]
+  ],
+  "registered_functions_before": 4304,
+  "registered_functions_after": 4371,
+  "total_executable_functions": 5652,
+  "verification": {
+    "private_dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+    "canonical_dol_sha1": "d146bb1d3ee33a3350a5c22117f64b65cd19296d",
+    "affected_registered_function_checks": 3009,
+    "preintegration_targeted_checks": 206,
+    "composed_type_checks": 50,
+    "independent_review": {
+      "key": "recovery/saved-matches-final",
+      "approved": true,
+      "summary": "Approve only the specified recovery and snapshot optimization. The patch matches all 50 source snapshots and hashes; manifest changes are exactly 67 additions, with fn_800C3370 reconciliation only. Saved approvals and byte receipts cover every promotion. Final ABI and trailing-storage corrections address prior rejections. The optimization preserves compiler inputs, cache identity, relocation handling, and exact comparisons. Recorded 206 byte checks and 50 composed syntax checks support the proposal within their inspected limits. No edits, builds/tests, or nested agents performed. Completion still requires all affected registered-replacement checks and private/canonical native full-DOL diffs with SHA1 d146bb1d3ee33a3350a5c22117f64b65cd19296d before task-state updates; those pending gates are not certified here.",
+      "issues": []
+    },
+    "native_private_rebuild_functions": 4371,
+    "canonical_manifest_sha256": "c0f6b3195cd5fd6a6a2fc2f11874f1df2574513df49e915afe7a5a03b68bfc68",
+    "source_sha256": {
+      "src/game/esp_effects_tail.c": "7d660fd67d253f377ceed34f4f2898612862257bad570b8376531d8d916b08b0",
+      "src/game/actor_common_actions_front.c": "fa465ab7b7d0d15ad46932767992ac2588bffea8e94b93fe2dc90ea8c8f87bc3",
+      "src/game/actor_controllers_1a_25_and_aliases.c": "cd125e26aaa097ce7598e22dd89ba2a825ab9793af1f074006df16758c82210d",
+      "src/game/stage_actor_controllers_4d_74.c": "1b9e8688e29c043e0bb74ad25aef1e33f0ff8499991f63eca2a62943539fede2",
+      "src/game/stage_actor_environment_events.c": "5e5daf338ef399e1afce2ace81d5688707c4a7fba05e31c0d1b9f18d917f2732",
+      "src/game/om_objects.c": "b039e6029ab349f34743c829cd6d9e52e8c7fd386bb451f97dcd6cf769ffe075",
+      "src/game/actor_model_render.c": "e08cbbad242dfc4d04460b46aa0a9c4ebcd9abc9d801f73d777c3276f1a6f9b1",
+      "src/game/actor_controller_91_96_b9_front.c": "5a6e34527fa2bc180671c1b9cbce0780c9d4e9932bde8437b45b13ae1a1db033",
+      "src/game/actor_controller_04_b5.c": "abaeb739aacef54fc3530934709e20c0a020676cd497e4bf5db64b3ca0f2f5a0",
+      "src/game/actor_common_actions_12_13.c": "f33b672a98653a7211a2611fccaae258c13dcdfc0b8ebb926ded3c7875eec010",
+      "src/game/actor_controller_17_d1.c": "5844f362b35b68531541f89ad5137048d7bcce4ce6c6b7f51f31649f365fa73d",
+      "src/game/actor_controllers_91_tail_9f.c": "b71555f44bab348f2a9a7c4af895f270d4fe68b0246c523757a164f2048f72b8",
+      "src/game/actor_lifecycle_combat_support.c": "a0261255df1ccc1fb708c1339e522a35ff3322ae0f4e75b4dc790828c8a4b7ad",
+      "src/game/actor_controllers_a0_a4.c": "029c28e6f2b25f4c63873d581281d3b862c673be2e77acb9e7035d50803d3e05",
+      "src/game/scripted_actor_sequence_tail.c": "ffdd5dc66ad141d5c0ed39fa524f0637f5fb323b6c92ecdd80ea3cf9c5247dc1",
+      "src/game/stage_event_services.c": "8a4e5e80a22b700c7f7f1b08baec7d023c31d714be9c74e6ff045f1221efb227",
+      "src/game/actor_controllers_db_fa_tail.c": "edbcee92e3c1f85c79e41bdcef31f8761c8220d353b0294f562dfde70b48907c",
+      "src/game/actor_controllers_15_tail_16.c": "4ebcba2fbf6beb5770b6b2b52c690930af44f43dde42984ef1fc272c75521adf",
+      "src/game/actor_controller_0d_tail.c": "7efb55f5c36db4bb8f94316a38b1d51f8b41886289493faf027a6a9f4bde21e6",
+      "src/game/stage_scene_events_001_026.c": "91587f609d2c5d48a8582be1ee6ecb125ae7b63de283b12fd4f074e6a31ccd91",
+      "src/game/actor_controller_18_97.c": "530f540a8314c18ed76fc182ecdaeef7ab97aa75823f9666a3c20815c1d368af",
+      "src/game/stage_scene_events_028_054_front.c": "5d937d823ef423ad680584232f9a0d552ed594d68309161522f7d0e9decc12fc",
+      "src/game/actor_variant_actions.c": "49fa6c0af5336c3d29f741a2df01502d2565b9100c0631ce50db70fc75eedaae",
+      "src/game/stage_actor_controllers_7f_8f.c": "65f751ad65abf4c7377d629c506d5515afe09d51d388a0df59bc07c39994e27a",
+      "src/game/actor_controller_09.c": "0836d1175d7b7d05feba553c3fa0935733bc353745546519a79384ad3684897b",
+      "src/game/entity_pool_and_core_utilities.c": "042a7c08ed3cae209eede3f343c11a6601b566becaded2ea82a9d3e51060e341",
+      "src/game/actor_controller_0b.c": "60c3ac0d4d433124c2a46a428da770ab2268de8f0e70f390817c7b7ac3a50c45",
+      "src/game/stage_flow_effect_helpers.c": "693bd42383552c5b54e0ec50545512daf6c5e2af459fbd9cf7a5405a0314ac80",
+      "src/game/actor_common_actions_tail.c": "cef408150aadda465bf692a981b56cafb5603ba8262a71fd9fcc641eabb42cf6",
+      "src/game/stage_scene_menu_events.c": "500be962ae29ce67e19116251fdec12766af31b80eb2f10ff5507e68bf502410",
+      "src/game/stage_lifecycle_support.c": "c67adcd796f854f080bc77e287b7e0bf0e3627da9cfa0c09294f5e1e1fe6ef94",
+      "src/game/actor_common_actions_31_37_support.c": "093b9290fde77d05ded6591a4c6d96306cb7ffe716b837f2bf2c518f27b29c42",
+      "src/game/stage_event_027_sequence.c": "f62359d9659ce08fabfcf2841c0a072c2b4bbf8723680d2d3576dfb167662336",
+      "src/game/actor_controllers_ad_be.c": "931d0b346a793fe15e8b45aa20c8d5e358ace43f70300cf6f23ccb7d64fe3daf",
+      "src/game/player_actions_tail.c": "71a3e10c38c4183f1527795376bbb94098bc35f0cd4f636db14a4da5f35e069f",
+      "src/game/actor_common_actions_14_16.c": "5d57d503c8e9430af10ab0870d54c050817447f8798331050e63997c3531f854",
+      "src/game/esp_effects_front.c": "e67df35efa30c7972566109dda30aada93798f7b95b603147a920abfde2d8961",
+      "src/game/actor_controller_a9_front.c": "4265e405dcfa454141f862d60d881b3ca2ebcae6b298016f280583cf0e41d160",
+      "src/game/stage_scene_events_91_f7.c": "c84bf304bfb2eeeaddc864c04396439fc99195c1aba6fdf322385bc538961dfe",
+      "src/game/actor_controller_0d_front.c": "04c55b52cb4c12436835d1ae069704f8a9293828f8df4b59d97446d11ec9673e",
+      "src/game/etask_stage_control.c": "a0693926742c5649c5868dc59213f52db6ed086e716116dafd82f75170027277",
+      "src/game/upgrade_shop.c": "db0393487980b50e196d9d1c3396306083fc96195b9727a097dd2bf321658881",
+      "src/game/stage_actor_controllers_77_7d.c": "3e7a767129e8a0f4f86f253e3960cd0ae4986c4ac80c837e52cbf9b5dc70c166",
+      "src/game/save_load_menu.c": "212a440b1d273b90e2d3a9833d822a20d61dff83dc109e9a8d04280754a5717a",
+      "src/game/actor_controller_76_tail.c": "dfc79002dfe9d9784f6a804384e3ef99bb9e8c08c65644f167c92b024d2a337f",
+      "src/game/actor_controller_06_0c_da.c": "de112e594e9a2e6b91375512c1b7adfe77413fd5a15612719c9ac03656a3761e",
+      "src/game/stage_actor_controllers_26_4b.c": "13116d63e5ce20be66423a6c10b5a472d2ab0f6c674769a57a86166b243b1436",
+      "src/game/actor_controllers_c1_db_front.c": "e8eb917d62d92d6a77a6ee2e3f3de160cb24737823452378503c18fb86d26f58",
+      "src/audio/stream_and_sound_support.c": "440a2466a7c65df9155f8e233827080bd657ff5ab81d79361d7035f55eff433c",
+      "src/audio/sound_debugger_body.c": "3f2bdae652ded5ae653a4645df573df93d6da6918f0fa244d8d8fbdbd7f9fb56"
+    },
+    "dashboard_snapshot_fresh": true,
+    "checkpoint_restore_regression_tests": 4
+  },
+  "corrections": [
+    "Reconcile shared actor callback and helper parameter declarations across saved callers and definitions.",
+    "Use a mixed-argument effect signature preserving original GPR/FPR argument order and exact existing callers.",
+    "Replace false one-element trailing arrays with supported GNU zero-length trailing members where backing storage is evidenced.",
+    "Restore reviewed bodies into current source rather than applying stale overlapping patches.",
+    "Recheck and reconcile an already-registered submission instead of applying it twice."
+  ],
+  "resolved_shared_blockers": [
+    "infrastructure/disk-space",
+    "tooling/prodg-output-path-length",
+    "tooling/relocations/local-rodata-aggregate",
+    "tooling/relocations/local-rodata-aggregates",
+    "tooling/relocations/mixed-lfs-lwz-float-padding",
+    "tooling/remote-prodg-output-path",
+    "types/game/actor-common-action-callback",
+    "types/game/actor-controller-callback-abi",
+    "types/game/actor-effect-callback",
+    "types/game/actor_common_actions_tail/callback-80012E44",
+    "types/game/actor_common_actions_tail/callback-abi",
+    "types/game/actor_common_actions_tail/fn_80012E44-callback",
+    "types/game/actor_controller_0d/fn_800518BC",
+    "types/game/actor_controller_0d/fn_800518BC-float-argument",
+    "types/game/actor_controllers_a0_a4/lbl_8021DB80",
+    "types/game/camera-and-stage-coordinates/fn_80005378",
+    "types/game/contact_collision_service/fn_800DDB4C-return",
+    "types/game/esp_effects_front/fn_800C52FC-argument-order",
+    "types/game/fn_800A0780-mode",
+    "types/game/scripted_actor_sequence_tail/fn_8018F740-abi",
+    "types/game/stage-audio-controls/fn_8012A368-input",
+    "types/game/stage_actor_environment_events/fn_8015988C",
+    "types/runtime/memset_like",
+    "types/runtime/memset_like-return"
+  ],
+  "tooling": [
+    "Cache repeated tool-input digests within one saved-candidate lookup; revalidate on future lookups.",
+    "Restore coordinator-preserved checkpoints and corrected notes before older attempt snapshots; fence explicit paths to their task archive.",
+    "Read each source generation once per replacement-check/relink invocation; preserve extracted compiler text and cache identity.",
+    "Bound guest read-only dashboard RPCs and concurrent polling to prevent abandoned SSH reads accumulating.",
+    "Report integration stages and allow bounded command timeout configuration."
+  ],
+  "remaining": {
+    "unit": "game/stage_scene_events_001_026",
+    "function": "fn_8012E5C4",
+    "status": "blocked",
+    "bytes": 1928,
+    "mismatched_bytes": 10,
+    "reason": "Earlier zero-distance diagnostic conflicts with the established int-return ABI of fn_800F93A4.",
+    "candidate": "/work/build/GVJE08/harness/artifacts/game/stage_scene_events_001_026/fn_8012E5C4/attempt-1-recovery-20261107.checkpoint/scratch/game/stage_scene_events_001_026/fn_8012E5C4/experiments/5d471ab681ee462489eb7f6e6bd03125/result.json",
+    "next_step": "Audit shared return ABI or test scheduling hints retaining the current int-return prototype."
+  },
+  "promotions": [
+    {
+      "unit": "audio/stream_and_sound_support",
+      "function": "fn_80124E84",
+      "bytes": 284,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/stage_scene_menu_events",
+      "function": "fn_801831A4",
+      "bytes": 284,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/stage_event_services",
+      "function": "fn_8018B3E4",
+      "bytes": 284,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/actor_controllers_a0_a4",
+      "function": "fn_800A445C",
+      "bytes": 288,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/stage_lifecycle_support",
+      "function": "fn_800D9234",
+      "bytes": 288,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "audio/sound_debugger_body",
+      "function": "fn_80127150",
+      "bytes": 296,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/stage_scene_events_001_026",
+      "function": "fn_801353CC",
+      "bytes": 296,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/stage_actor_environment_events",
+      "function": "fn_80154B84",
+      "bytes": 296,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/stage_scene_events_91_f7",
+      "function": "fn_8016C560",
+      "bytes": 296,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/entity_pool_and_core_utilities",
+      "function": "fn_8019C5C0",
+      "bytes": 296,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/entity_pool_and_core_utilities",
+      "function": "fn_8019C998",
+      "bytes": 296,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/actor_controller_04_b5",
+      "function": "fn_8002A82C",
+      "bytes": 300,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/actor_controller_0b",
+      "function": "fn_8004A920",
+      "bytes": 348,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/actor_controllers_15_tail_16",
+      "function": "fn_800600F4",
+      "bytes": 348,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/stage_actor_controllers_26_4b",
+      "function": "fn_80075B10",
+      "bytes": 348,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/stage_actor_controllers_26_4b",
+      "function": "fn_8007B368",
+      "bytes": 348,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/stage_actor_controllers_26_4b",
+      "function": "fn_8007B8B4",
+      "bytes": 348,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/stage_actor_controllers_4d_74",
+      "function": "fn_80081484",
+      "bytes": 348,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/esp_effects_front",
+      "function": "fn_800C6D6C",
+      "bytes": 348,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/om_objects",
+      "function": "fn_800F7D5C",
+      "bytes": 348,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/player_actions_tail",
+      "function": "fn_8010C714",
+      "bytes": 348,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/player_actions_tail",
+      "function": "fn_8010F9EC",
+      "bytes": 348,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/player_actions_tail",
+      "function": "fn_8010FE0C",
+      "bytes": 348,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/stage_scene_events_91_f7",
+      "function": "fn_80166A88",
+      "bytes": 348,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/stage_event_services",
+      "function": "fn_8018AC50",
+      "bytes": 348,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/actor_model_render",
+      "function": "fn_801A5810",
+      "bytes": 348,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/actor_controllers_15_tail_16",
+      "function": "fn_80060548",
+      "bytes": 352,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/actor_controller_91_96_b9_front",
+      "function": "fn_8009A2F0",
+      "bytes": 352,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/actor_controller_a9_front",
+      "function": "fn_800B099C",
+      "bytes": 420,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/actor_controller_a9_front",
+      "function": "fn_800B0E1C",
+      "bytes": 436,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/actor_variant_actions",
+      "function": "fn_8004CA7C",
+      "bytes": 448,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/actor_controller_76_tail",
+      "function": "fn_8008D2B8",
+      "bytes": 448,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/actor_controller_a9_front",
+      "function": "fn_800AF2E4",
+      "bytes": 448,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/player_actions_tail",
+      "function": "fn_8010B7C4",
+      "bytes": 452,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/stage_event_027_sequence",
+      "function": "fn_8013EAD8",
+      "bytes": 452,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/actor_controller_0b",
+      "function": "fn_80047F78",
+      "bytes": 648,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/actor_controller_0d_front",
+      "function": "fn_8004F710",
+      "bytes": 648,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/actor_controllers_1a_25_and_aliases",
+      "function": "fn_8006AF50",
+      "bytes": 648,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/stage_actor_controllers_26_4b",
+      "function": "fn_80074284",
+      "bytes": 648,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/actor_controllers_91_tail_9f",
+      "function": "fn_8009D4CC",
+      "bytes": 648,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/stage_scene_events_91_f7",
+      "function": "fn_80179054",
+      "bytes": 648,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/esp_effects_front",
+      "function": "fn_800C609C",
+      "bytes": 652,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/player_actions_tail",
+      "function": "fn_8010DBB8",
+      "bytes": 868,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/stage_scene_events_001_026",
+      "function": "fn_801343AC",
+      "bytes": 964,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/etask_stage_control",
+      "function": "fn_800D7A54",
+      "bytes": 968,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/stage_scene_events_001_026",
+      "function": "fn_801354F4",
+      "bytes": 972,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/stage_scene_events_91_f7",
+      "function": "fn_80161128",
+      "bytes": 2064,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/upgrade_shop",
+      "function": "fn_8011D850",
+      "bytes": 3112,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/stage_scene_events_91_f7",
+      "function": "fn_80179FB0",
+      "bytes": 3748,
+      "previous_status": "submitted",
+      "previous_review": "approved"
+    },
+    {
+      "unit": "game/esp_effects_front",
+      "function": "fn_800C52FC",
+      "bytes": 252,
+      "previous_status": "blocked",
+      "previous_review": "unreviewed"
+    },
+    {
+      "unit": "game/actor_controller_0d_front",
+      "function": "fn_8004EBD4",
+      "bytes": 720,
+      "previous_status": "blocked",
+      "previous_review": "unreviewed"
+    },
+    {
+      "unit": "game/actor_controller_0d_front",
+      "function": "fn_8004DB70",
+      "bytes": 800,
+      "previous_status": "blocked",
+      "previous_review": "unreviewed"
+    },
+    {
+      "unit": "game/actor_common_actions_14_16",
+      "function": "fn_80040494",
+      "bytes": 1192,
+      "previous_status": "blocked",
+      "previous_review": "unreviewed"
+    },
+    {
+      "unit": "game/actor_common_actions_tail",
+      "function": "fn_80017C78",
+      "bytes": 1252,
+      "previous_status": "blocked",
+      "previous_review": "unreviewed"
+    },
+    {
+      "unit": "game/actor_common_actions_12_13",
+      "function": "fn_8003FF48",
+      "bytes": 1356,
+      "previous_status": "blocked",
+      "previous_review": "unreviewed"
+    },
+    {
+      "unit": "game/actor_common_actions_tail",
+      "function": "fn_80016FC0",
+      "bytes": 1480,
+      "previous_status": "blocked",
+      "previous_review": "unreviewed"
+    },
+    {
+      "unit": "game/actor_common_actions_front",
+      "function": "fn_8001171C",
+      "bytes": 1700,
+      "previous_status": "blocked",
+      "previous_review": "unreviewed"
+    },
+    {
+      "unit": "game/actor_common_actions_tail",
+      "function": "fn_80015F7C",
+      "bytes": 1724,
+      "previous_status": "blocked",
+      "previous_review": "unreviewed"
+    },
+    {
+      "unit": "game/actor_common_actions_tail",
+      "function": "fn_80017588",
+      "bytes": 1776,
+      "previous_status": "blocked",
+      "previous_review": "unreviewed"
+    },
+    {
+      "unit": "game/actor_common_actions_tail",
+      "function": "fn_8001815C",
+      "bytes": 1824,
+      "previous_status": "blocked",
+      "previous_review": "unreviewed"
+    },
+    {
+      "unit": "game/actor_common_actions_31_37_support",
+      "function": "fn_8005C608",
+      "bytes": 1828,
+      "previous_status": "blocked",
+      "previous_review": "unreviewed"
+    },
+    {
+      "unit": "game/save_load_menu",
+      "function": "fn_8011828C",
+      "bytes": 2356,
+      "previous_status": "blocked",
+      "previous_review": "unreviewed"
+    },
+    {
+      "unit": "game/actor_common_actions_tail",
+      "function": "fn_8001560C",
+      "bytes": 2416,
+      "previous_status": "blocked",
+      "previous_review": "unreviewed"
+    },
+    {
+      "unit": "game/actor_common_actions_tail",
+      "function": "fn_80016638",
+      "bytes": 2440,
+      "previous_status": "blocked",
+      "previous_review": "unreviewed"
+    },
+    {
+      "unit": "game/actor_common_actions_31_37_support",
+      "function": "fn_8005BA48",
+      "bytes": 3008,
+      "previous_status": "blocked",
+      "previous_review": "unreviewed"
+    },
+    {
+      "unit": "game/actor_model_render",
+      "function": "fn_801A6D74",
+      "bytes": 288,
+      "previous_status": "blocked",
+      "previous_review": "rejected"
+    },
+    {
+      "unit": "game/stage_event_services",
+      "function": "fn_8018B024",
+      "bytes": 348,
+      "previous_status": "submitted",
+      "previous_review": "rejected"
+    }
+  ],
+  "evidence": {
+    "directory": "scratch/recovery-2026-11-07",
+    "verified_receipt": "scratch/recovery-2026-11-07/verified.json",
+    "run_id": "90614e2c592740deabf647f8db7d7ea4",
+    "all_historical_receipts_preserved": true,
+    "permuter_audit": {
+      "checked_sessions": 303,
+      "unregistered_exact_checks": [
+        {
+          "unit": "dolphin/os_exi",
+          "function": "fn_801C15C0",
+          "check": "/work/build/GVJE08/permuter/dolphin/os_exi/fn_801C15C0/compiler-profile-import-check-9d874578/last-check.json",
+          "receipt": {
+            "status": "MATCH",
+            "source": "/work/build/GVJE08/permuter/dolphin/os_exi/fn_801C15C0/compiler-profile-import-check-9d874578/base.c",
+            "expected_size": 96,
+            "actual_size": 96,
+            "mismatched_bytes": 0,
+            "source_sha256": "b8deb5324d68431eb3cf131f2557aff8fde2f1b5263a6c8ea429b211113f7428",
+            "target_sha256": "dcbe84892e609c3376986f3f5a4ae586c2616e2c17f361e8ace1f98a1208e365",
+            "actual_sha256": "dcbe84892e609c3376986f3f5a4ae586c2616e2c17f361e8ace1f98a1208e365",
+            "differences": []
+          },
+          "canonical_function": "OSInitMessageQueue",
+          "already_registered": true
+        }
+      ],
+      "additional_recoverable_matches": 0
+    }
+  },
+  "dashboard_totals_after_recovery": {
+    "code_bytes": 2046560,
+    "registered_bytes": 1586664,
+    "source_percent": 77.52834023923072,
+    "functions": 5652,
+    "registered_functions": 4371,
+    "inventory_functions": 4572,
+    "ready": 0,
+    "needs_deeper_work": 7,
+    "statuses": {
+      "unscaffolded": 1080,
+      "integrated": 4371,
+      "blocked": 77,
+      "claimed": 2,
+      "unclassified": 122
+    }
+  }
+}

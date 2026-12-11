@@ -1,0 +1,13 @@
+# DVD filesystem bootstrap and command queue
+
+The saved bootstrap candidate from fn_801CC6E4 attempt 1 emits the five disc ID format strings in one MWCC .data pool. Its 112 bytes, including alignment, exactly equal the referenced original object lbl_8024E7E8. The checker now resolves the pool through the split object's symbol and relocation metadata, requiring equal extent and contents, a unique referenced address, and relocation-free data. The pointer/size writes into the boot structure, read of the disk ID, logging and arena-high update identify __fstLoad in both MKDD and Wind Waker fstload.c. Canonical comparison matched all 360 bytes.
+
+The alarm handler at 0x801CCB6C uses the first 60 bytes of the 104-byte workspace at lbl_80318C48 for three 20-byte command descriptors. The rest stays available through the existing word view. External array and structure declarations both emitted 128 bytes. Defining the full named workspace let MWCC reproduce all 132 bytes, including both command-index reloads. The relocation adapter checks the compiled BSS object's name, extent and offset and requires the original instruction relocations to name the same workspace. Only the compiled text is used; the original split object supplies the live BSS. MKDD's corresponding file-local function is AlarmHandler in dvdlow.c.
+
+The canonical key for the bootstrap remains fn_801CC6E4. The SDK name __fstLoad is an address alias. Using that SDK identifier as the split symbol triggered dtk's built-in __fstLoad signature and changed neighboring generated DVD names. Retaining the existing split key preserves their established identities and task histories.
+
+## Remaining SI transfer and DVD read candidates
+
+The Wind Waker CompleteTransfer loop at 0x801C6B10 compiles to 760 of the original 764 bytes using the SIHandlerData view. Keeping an explicit pointer to inputBytes across the word copy restores the missing address calculation. The 764-byte candidate in scratch/endgame-si-dvd/transfer-best.c is eight bytes short of equality, all in register operands. The original keeps the field pointer in r6 and the word count in r7. The candidate interchanges them. Splitting the word and byte loops into inline helpers regressed the size. Preserve the two volatile MMIO reads and the post-copy length reload.
+
+For DVDLowRead at 0x801CCDF0, reusing the IRQ workspace layout in the Wind Waker helpers yields 652 of 664 bytes. Attempt 3's existing experiment c50c42a392154213b63b7fe0ca70fa21 remains a better starting point at 664 bytes and 56 differences. It separates the time sample, last-read timestamp, and elapsed interval before the clock arithmetic. Both functions have SDK C counterparts and remain C targets.
