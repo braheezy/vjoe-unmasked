@@ -1906,6 +1906,21 @@
         "source": "src/game/upgrade_shop.c",
         "compiler": "prodg",
         "version": "3.9.3"
+      },
+      "fn_8011D850": {
+        "source": "src/game/upgrade_shop.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011EF08": {
+        "source": "src/game/upgrade_shop.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011E47C": {
+        "source": "src/game/upgrade_shop.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
       }
     }
   },
@@ -8631,6 +8646,146 @@
         "source": "src/game/disc_loader_and_loading_display.c",
         "compiler": "prodg",
         "version": "3.9.3"
+      },
+      "fn_8000BF14": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000ACA4": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000AE3C": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000B460": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000B650": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000AD18": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000ADC4": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000B350": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000C14C": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000B844": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000B3CC": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000B5AC": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000B6C4": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000BD5C": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000A8D8": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000B780": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000C078": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000B4BC": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000BE1C": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000BF5C": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000C398": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000B8B8": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000C1A8": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000AE90": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000A99C": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000B110": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000BA48": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000AD08": {
+        "source": "src/game/disc_loader_and_loading_display.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
       }
     }
   },
@@ -8662,6 +8817,136 @@
         "version": "3.9.3"
       },
       "fn_80009194": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80007A40": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80007A84": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80007AC8": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8000831C": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800086A4": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800092BC": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80009314": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800081F4": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80007FE8": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80008AAC": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80008278": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800090C0": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800091D4": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80008D30": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80008C38": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80008F38": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80008E1C": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80008058": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80008360": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80009728": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80009384": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80007B0C": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80008B30": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80008980": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800086F0": {
+        "source": "src/game/save_card_service.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80008820": {
         "source": "src/game/save_card_service.c",
         "compiler": "prodg",
         "version": "3.9.3"
@@ -20598,6 +20883,101 @@
         "source": "src/game/save_load_menu.c",
         "compiler": "prodg",
         "version": "3.9.3"
+      },
+      "fn_80119B30": {
+        "source": "src/game/save_load_menu.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80119788": {
+        "source": "src/game/save_load_menu.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011930C": {
+        "source": "src/game/save_load_menu.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801197F8": {
+        "source": "src/game/save_load_menu.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801198BC": {
+        "source": "src/game/save_load_menu.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011A244": {
+        "source": "src/game/save_load_menu.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011A15C": {
+        "source": "src/game/save_load_menu.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80119F50": {
+        "source": "src/game/save_load_menu.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011A03C": {
+        "source": "src/game/save_load_menu.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011A328": {
+        "source": "src/game/save_load_menu.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011960C": {
+        "source": "src/game/save_load_menu.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011A63C": {
+        "source": "src/game/save_load_menu.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801193A0": {
+        "source": "src/game/save_load_menu.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80119B94": {
+        "source": "src/game/save_load_menu.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80118BC0": {
+        "source": "src/game/save_load_menu.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011A884": {
+        "source": "src/game/save_load_menu.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_80119984": {
+        "source": "src/game/save_load_menu.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011828C": {
+        "source": "src/game/save_load_menu.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8011A468": {
+        "source": "src/game/save_load_menu.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
       }
     }
   },
@@ -20732,6 +21112,25 @@
       }
     }
   },
+  "game/pad_input": {
+    "functions": {
+      "fn_800F8D34": {
+        "source": "src/game/pad_input.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F9330": {
+        "source": "src/game/pad_input.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800F8D7C": {
+        "source": "src/game/pad_input.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
   "game/transform_helpers": {
     "functions": {
       "fn_800F8AB4": {
@@ -20751,6 +21150,115 @@
       },
       "fn_800F8B00": {
         "source": "src/game/transform_helpers.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
+  "game/title_menu_control": {
+    "functions": {
+      "fn_8019D9AC": {
+        "source": "src/game/title_menu_control.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019DA00": {
+        "source": "src/game/title_menu_control.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019E94C": {
+        "source": "src/game/title_menu_control.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019DF60": {
+        "source": "src/game/title_menu_control.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A3C94": {
+        "source": "src/game/title_menu_control.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019FC6C": {
+        "source": "src/game/title_menu_control.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019DE58": {
+        "source": "src/game/title_menu_control.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A2458": {
+        "source": "src/game/title_menu_control.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019DCEC": {
+        "source": "src/game/title_menu_control.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A0CB8": {
+        "source": "src/game/title_menu_control.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019E2AC": {
+        "source": "src/game/title_menu_control.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019DFFC": {
+        "source": "src/game/title_menu_control.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019E5D8": {
+        "source": "src/game/title_menu_control.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A3084": {
+        "source": "src/game/title_menu_control.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019FD74": {
+        "source": "src/game/title_menu_control.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A0520": {
+        "source": "src/game/title_menu_control.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A3430": {
+        "source": "src/game/title_menu_control.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A256C": {
+        "source": "src/game/title_menu_control.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019E9A4": {
+        "source": "src/game/title_menu_control.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A0E98": {
+        "source": "src/game/title_menu_control.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_8019DA58": {
+        "source": "src/game/title_menu_control.c",
         "compiler": "prodg",
         "version": "3.9.3"
       }
@@ -20981,6 +21489,25 @@
       },
       "fn_80051CE4": {
         "source": "src/game/actor_common_actions_17_19_38.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      }
+    }
+  },
+  "game/progressive_scan_prompt": {
+    "functions": {
+      "fn_801A411C": {
+        "source": "src/game/progressive_scan_prompt.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A3D84": {
+        "source": "src/game/progressive_scan_prompt.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801A4044": {
+        "source": "src/game/progressive_scan_prompt.c",
         "compiler": "prodg",
         "version": "3.9.3"
       }

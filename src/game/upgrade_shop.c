@@ -434,17 +434,411 @@ return_row:
     }
 }
 
-INCLUDE_ASM(fn_8011D850)
+extern int fn_8011FADC(void *);
+
+extern int fn_800F93F8(int);
+
+extern void fn_800C5430(int);
+
+extern float func_801B5D1C(float);
+
+extern unsigned short lbl_80204F72[];
+
+extern unsigned short lbl_802D945C[];
+
+typedef struct UpgradeShopPurchasePlayer {
+    unsigned char pad[0xe6];
+    short capacity;
+    unsigned char pade8[6];
+    unsigned char capacity_level, lives_level, costume;
+    unsigned char padf1;
+    short lives;
+    unsigned int flags;
+    int currency;
+    short meter, health;
+} UpgradeShopPurchasePlayer;
+
+typedef struct UpgradeShopPurchaseEntry {
+    unsigned char item;
+    unsigned char pad1;
+    unsigned short values[7];
+} UpgradeShopPurchaseEntry;
+
+typedef struct UpgradeShopPurchaseEffectState {
+    unsigned char pad[4];
+    float rate, target;
+    unsigned char padc[8];
+    unsigned char mode;
+} UpgradeShopPurchaseEffectState;
+
+typedef struct UpgradeShopPurchaseGlobal {
+    unsigned char pad[0xfb8];
+    unsigned char *entries[64];
+} UpgradeShopPurchaseGlobal;
+
+void fn_8011D850(void *object)
 {
-#include "asm/nonmatchings/game/upgrade_shop/fn_8011D850.s"
+    unsigned char *shop = object;
+    int state = shop[0x92];
+    unsigned char *input = lbl_8026E940;
+    unsigned char *global = lbl_802C6280;
+    unsigned char *effect;
+    unsigned int row;
+    unsigned int zero;
+    /* Preserve the two byte promotions and the original r9 allocation. */
+    register unsigned int level asm("r9");
+    unsigned int item;
+    UpgradeShopPurchaseEffectState *effect_state;
+    UpgradeShopPurchaseEntry *entry_table;
+    unsigned short (*text_table)[6];
+    float position[3];
+
+    switch (state) {
+    case 0:
+        effect = *(unsigned char **)(shop + 0x168);
+        if (effect) {
+            effect[0x10b] = 0;
+            *(float *)(effect + 0xa8) = *(float *)(effect + 0xac) = *(float *)(effect + 0xb0) = 168.0f;
+        }
+        fn_8011F3CC(shop, shop[0xcc], 1);
+        shop[0x93] = 1;
+        position[0] = 264.0f;
+        position[1] = 400.0f;
+        position[2] = 0.0f;
+        effect = fn_800C5228(65, 50, position, 11);
+        if (effect) {
+            *(unsigned int *)(effect + 0xd0) |= 0x2000;
+            if (shop[0x93]) {
+                effect[0xd7] = 1;
+                effect[0x24d] = 1;
+                *(float *)(effect + 0xa8) = *(float *)(effect + 0xac) = *(float *)(effect + 0xb0) = 100.0f;
+            }
+            effect[0x10b] = 0;
+        }
+        *(unsigned char **)(shop + 0x15c) = effect;
+        position[0] = 358.0f;
+        position[1] = 400.0f;
+        position[2] = 0.0f;
+        effect = fn_800C5228(66, 50, position, 11);
+        if (effect) {
+            *(unsigned int *)(effect + 0xd0) |= 0x2000;
+            if (shop[0x93] == 0) {
+                effect[0xd7] = 1;
+                effect[0x24d] = 1;
+                *(float *)(effect + 0xa8) = *(float *)(effect + 0xac) = *(float *)(effect + 0xb0) = 100.0f;
+            }
+            effect[0x10b] = 0;
+        }
+        *(unsigned char **)(shop + 0x160) = effect;
+        ++shop[0x92];
+        /* fall through */
+    case 1:
+        if (*(unsigned int *)(input + 0x18) & 0x100) {
+            if (shop[0x93] == 0) {
+                if (fn_8011FADC(shop)) {
+                    fn_80129D10(1, 5);
+                    ++shop[0x92];
+                } else {
+                    fn_80129D10(1, 6);
+                    shop[0x92] = 4;
+                }
+                break;
+            } else {
+                goto cancel;
+            }
+        } else if (*(unsigned int *)(input + 0x18) & 0x200) {
+cancel:
+            fn_80129D10(1, 4);
+            shop[0x91] = 0;
+            shop[0x92] = 0;
+            shop[0x93] = 0;
+            effect = *(unsigned char **)(shop + 0x168);
+            if (effect) {
+                effect[0x10b] = 16;
+                *(float *)(effect + 0xa8) = *(float *)(effect + 0xac) = *(float *)(effect + 0xb0) = 255.0f;
+            }
+            row = shop[0xcc];
+            if (row > 6)
+                row = 6;
+            row += 5;
+            effect = ((UpgradeShopInputObject *)shop)->entries[row];
+            if (effect)
+                *(float *)(effect + 0x98) = 1.0f;
+            fn_8011F3CC(shop, shop[0xcc], 0);
+            effect = *(unsigned char **)(shop + 0x15c);
+            if (effect)
+                fn_8019CAC0(effect);
+            zero = 0;
+            *(unsigned char **)(shop + 0x15c) = (void *)zero;
+            effect = *(unsigned char **)(shop + 0x160);
+            if (effect)
+                fn_8019CAC0(effect);
+            goto clear_second_prompt;
+        } else if (*(unsigned int *)(input + 0x18) & 0x30003) {
+            fn_80129D10(1, 3);
+            effect = *(unsigned char **)(shop + 0x15c);
+            if (effect)
+                fn_8019CAC0(effect);
+            effect = *(unsigned char **)(shop + 0x160);
+            if (effect)
+                fn_8019CAC0(effect);
+            shop[0x93] ^= 1;
+            *(float *)(shop + 0xb0) = 0.0f;
+            position[0] = 264.0f;
+            position[1] = 400.0f;
+            position[2] = 0.0f;
+            effect = fn_800C5228(65, 50, position, 11);
+            if (effect) {
+                *(unsigned int *)(effect + 0xd0) |= 0x2000;
+                if (shop[0x93]) {
+                    effect[0xd7] = 1;
+                    effect[0x24d] = 1;
+                    *(float *)(effect + 0xa8) = *(float *)(effect + 0xac) = *(float *)(effect + 0xb0) = 100.0f;
+                }
+                effect[0x10b] = 0;
+            }
+            *(unsigned char **)(shop + 0x15c) = effect;
+            position[0] = 358.0f;
+            position[1] = 400.0f;
+            position[2] = 0.0f;
+            effect = fn_800C5228(66, 50, position, 11);
+            if (effect) {
+                *(unsigned int *)(effect + 0xd0) |= 0x2000;
+                if (shop[0x93] == 0) {
+                    effect[0xd7] = 1;
+                    effect[0x24d] = 1;
+                    *(float *)(effect + 0xa8) = *(float *)(effect + 0xac) = *(float *)(effect + 0xb0) = 100.0f;
+                }
+                effect[0x10b] = 0;
+            }
+            *(unsigned char **)(shop + 0x160) = effect;
+        }
+        if (shop[0x93] == 0) {
+            effect = *(unsigned char **)(shop + 0x15c);
+            if (effect) {
+                *(float *)(shop + 0xb0) += 0.2f;
+                while (*(float *)(shop + 0xb0) >= 3.1415927f)
+                    *(float *)(shop + 0xb0) -= 6.2831855f;
+                while (*(float *)(shop + 0xb0) <= -3.1415927f)
+                    *(float *)(shop + 0xb0) += 6.2831855f;
+                *(float *)(effect + 0x98) += func_801B5D1C(*(float *)(shop + 0xb0)) * 0.01f;
+            }
+        } else {
+            effect = *(unsigned char **)(shop + 0x160);
+            if (effect) {
+                *(float *)(shop + 0xb0) += 0.2f;
+                while (*(float *)(shop + 0xb0) >= 3.1415927f)
+                    *(float *)(shop + 0xb0) -= 6.2831855f;
+                while (*(float *)(shop + 0xb0) <= -3.1415927f)
+                    *(float *)(shop + 0xb0) += 6.2831855f;
+                *(float *)(effect + 0x98) += func_801B5D1C(*(float *)(shop + 0xb0)) * 0.01f;
+            }
+        }
+        break;
+    case 2:
+        item = *(unsigned char *)lbl_802D93B8[shop[0xcc]];
+        switch (item) {
+        case 0:
+            fn_800F93F8(1);
+            break;
+        case 1:
+            ((UpgradeShopPurchasePlayer *)lbl_803381B0)->flags |= 0x2000;
+            ((UpgradeShopPurchasePlayer *)lbl_803381B0)->health += 10;
+            if (((UpgradeShopPurchasePlayer *)lbl_803381B0)->health > 99)
+                ((UpgradeShopPurchasePlayer *)lbl_803381B0)->health = 99;
+            break;
+        case 2:
+            ((UpgradeShopPurchasePlayer *)lbl_803381B0)->flags |= 8;
+            ((UpgradeShopPurchasePlayer *)lbl_803381B0)->meter += 10;
+            if (((UpgradeShopPurchasePlayer *)lbl_803381B0)->meter > 99)
+                ((UpgradeShopPurchasePlayer *)lbl_803381B0)->meter = 99;
+            break;
+        case 3:
+            fn_800C5430(lbl_802D93B8[3][2]);
+            lbl_802D93B8[3][2] = 27;
+            ((UpgradeShopPurchasePlayer *)lbl_803381B0)->flags |= 16;
+            break;
+        case 4:
+            fn_800C5430(lbl_802D93B8[4][2]);
+            lbl_802D93B8[4][2] = 30;
+            ((UpgradeShopPurchasePlayer *)lbl_803381B0)->flags |= 512;
+            break;
+        case 5:
+            fn_800C5430(lbl_802D93B8[5][2]);
+            lbl_802D93B8[5][2] = 31;
+            ((UpgradeShopPurchasePlayer *)lbl_803381B0)->flags |= 128;
+            break;
+        case 6:
+            break;
+        case 7:
+            fn_800C5430(lbl_802D93B8[7][2]);
+            lbl_802D93B8[7][2] = 33;
+            ((UpgradeShopPurchasePlayer *)lbl_803381B0)->flags |= 1024;
+            break;
+        case 8:
+            fn_800C5430(lbl_802D93B8[8][2]);
+            lbl_802D93B8[8][2] = 34;
+            ((UpgradeShopPurchasePlayer *)lbl_803381B0)->flags |= 2048;
+            break;
+        case 9:
+            fn_800C5430(lbl_802D93B8[9][2]);
+            lbl_802D93B8[9][2] = 37;
+            ((UpgradeShopPurchasePlayer *)lbl_803381B0)->flags |= 4096;
+            break;
+        case 10:
+            position[0] = ((UpgradeShopPurchasePlayer *)lbl_803381B0)->capacity * 28 + 90;
+            position[1] = 24.0f;
+            position[2] = 0.0f;
+            effect = fn_800C5228(214, 50, position, 9);
+            if (effect) {
+                effect[0x10b] = 0;
+                *(unsigned int *)(effect + 0xd0) |= 0x2000;
+                effect[0xd7] = 2;
+                effect[0x24d] = 2;
+            }
+            ((UpgradeShopPurchaseGlobal *)global)->entries[((UpgradeShopPurchasePlayer *)lbl_803381B0)->capacity + 16] = effect;
+            ++((UpgradeShopPurchasePlayer *)lbl_803381B0)->capacity;
+            fn_800F93F8(15);
+            fn_800C5430(lbl_802D93B8[10][2]);
+            ++lbl_803381B0[0xee];
+            if (lbl_803381B0[0xee] > 9)
+                lbl_803381B0[0xee] = 9;
+            {
+                register unsigned char *player asm("r9") = lbl_803381B0;
+                level = player[0xee];
+            }
+            if ((unsigned char)level != 0) {
+                if ((unsigned char)level == 7)
+                    lbl_802D93B8[10][2] = 413;
+                else if ((unsigned char)level == 8)
+                    lbl_802D93B8[10][2] = 47;
+                else if ((unsigned char)level == 9)
+                    lbl_802D93B8[10][2] = 48;
+                else {
+                    lbl_802D93B8[10][2] = (unsigned char)level + 406;
+                }
+            } else
+                lbl_802D93B8[10][2] = 22;
+            if (((UpgradeShopPurchasePlayer *)lbl_803381B0)->capacity > 14)
+                *lbl_802D945C = 38;
+            break;
+        case 11:
+            fn_800C5430(lbl_802D93B8[11][2]);
+            lbl_802D93B8[11][2] = 39;
+            ((UpgradeShopPurchasePlayer *)lbl_803381B0)->flags |= 16384;
+            break;
+
+        case 12:
+            ++((UpgradeShopPurchasePlayer *)lbl_803381B0)->lives;
+            fn_8011F7FC(global);
+            fn_800C5430(lbl_802D93B8[12][2]);
+            ++lbl_803381B0[0xef];
+            if (lbl_803381B0[0xef] > 4)
+                lbl_803381B0[0xef] = 4;
+            {
+                register unsigned char *player asm("r9") = lbl_803381B0;
+                level = player[0xef];
+            }
+            if ((unsigned char)level != 0) {
+                if ((unsigned char)level > 3)
+                    lbl_802D93B8[12][2] = 417;
+                else {
+                    lbl_802D93B8[12][2] = (unsigned char)level + 413;
+                }
+            } else
+                lbl_802D93B8[12][2] = 63;
+            break;
+        case 13:
+            lbl_803381B0[0xf0] = 1;
+            fn_800C5430(lbl_802D93B8[6][2]);
+            lbl_802D93B8[6][2] = *lbl_80204F72;
+            break;
+        case 14:
+            lbl_803381B0[0xf0] = 2;
+            fn_800C5430(lbl_802D93B8[6][2]);
+            lbl_802D93B8[6][2] = 32;
+            break;
+        }
+        fn_8011EF08(shop);
+        fn_8011F3CC(shop, shop[0xcc], 2);
+        if (item == 13) {
+            entry_table = (void *)lbl_802D93B8;
+            text_table = lbl_80204EC8;
+            entry_table[6].item = 14;
+            entry_table[6].values[0] = text_table[14][0];
+            entry_table[6].values[1] = text_table[14][1];
+            entry_table[6].values[2] = text_table[14][2];
+            entry_table[6].values[3] = text_table[14][3];
+            entry_table[6].values[4] = text_table[14][4];
+            entry_table[6].values[5] = text_table[14][5];
+        }
+        goto destroy_prompts;
+    case 3:
+        if (*(int *)(global + 0x28e8) == 0) {
+            if (shop[0x93] == 0) {
+                position[0] = 308.0f;
+                position[1] = 414.0f;
+                position[2] = 0.0f;
+                effect = fn_800C5228(467, 50, position, 11);
+                if (effect) {
+                    effect_state = (void *)(effect + 0x114);
+                    effect_state->mode = 10;
+                    effect_state->rate = 0.15f;
+                    effect_state->target = 1.0f;
+                    *(float *)(effect + 0x98) = 0.3f;
+                    *(unsigned int *)(effect + 0xd0) |= 0x2000;
+                }
+                ++shop[0x93];
+            }
+            if (*(unsigned int *)(input + 0x18) & 0x300) {
+                fn_80129D10(1, 4);
+                fn_800C5430(467);
+                shop[0x91] = 0;
+                shop[0x92] = 0;
+                shop[0x93] = 0;
+                effect = *(unsigned char **)(shop + 0x168);
+                if (effect) {
+                    effect[0x10b] = 16;
+                    *(float *)(effect + 0xa8) = *(float *)(effect + 0xac) = *(float *)(effect + 0xb0) = 255.0f;
+                }
+                row = shop[0xcc];
+                if (row > 6)
+                    row = 6;
+                row += 5;
+                effect = ((UpgradeShopInputObject *)shop)->entries[row];
+                if (effect)
+                    *(float *)(effect + 0x98) = 1.0f;
+                fn_8011F3CC(shop, shop[0xcc], 0);
+            }
+        }
+        break;
+    case 4:
+    case 5:
+    case 6:
+        if (shop[0x92] == 4)
+            fn_8011F3CC(shop, shop[0xcc], 3);
+        else if (shop[0x92] == 5)
+            fn_8011F3CC(shop, shop[0xcc], 4);
+        else
+            fn_8011F3CC(shop, shop[0xcc], 5);
+destroy_prompts:
+        effect = *(unsigned char **)(shop + 0x15c);
+        if (effect)
+            fn_8019CAC0(effect);
+        zero = 0;
+        *(unsigned char **)(shop + 0x15c) = (void *)zero;
+        effect = *(unsigned char **)(shop + 0x160);
+        if (effect)
+            fn_8019CAC0(effect);
+        shop[0x92] = 3;
+        shop[0x93] = 0;
+clear_second_prompt:
+        *(unsigned char **)(shop + 0x160) = (void *)zero;
+        break;
+    }
 }
 
 void fn_8011E478(void *shop) {
-}
-
-INCLUDE_ASM(fn_8011E47C)
-{
-#include "asm/nonmatchings/game/upgrade_shop/fn_8011E47C.s"
 }
 
 extern void *fn_800C5228(int, int, float *, int);
@@ -472,6 +866,150 @@ typedef struct UpgradeShopEntry {
 extern UpgradeShopEntry *lbl_802D939C[7];
 
 extern UpgradeShopEntry *lbl_802D9380[7];
+
+void fn_8011E47C(void *object)
+{
+    unsigned char *shop = object;
+    unsigned int i, j, offset = 0, row, selected;
+    unsigned int k;
+    UpgradeShopEntry *effect;
+    UpgradeShopState *state;
+    float position[3];
+
+    for (i = 0; lbl_802D93B8[i][2] != 0xffff; ++i) {
+        fn_800C5430(lbl_802D93B8[i][1]);
+        fn_800C5430(lbl_802D93B8[i][2]);
+        fn_800C5430(lbl_802D93B8[i][6]);
+    }
+    if (shop[0xcc] == 255) {
+        if (shop[0xcd] > 6) offset = shop[0xcd] - 6;
+        position[2] = 0.0f;
+
+        for (i = 0, j = offset, k = 0; i <= 6; ++j, ++i, ++k) {
+            position[0] = 162.0f;
+            position[1] = (float)(i * 30 + 76);
+            effect = fn_800C5228(lbl_802D93B8[j][6], 50, position, 17);
+            if (effect) effect->flags |= 0x2000;
+            lbl_802D939C[k] = effect;
+            position[0] = 96.0f;
+            position[1] = (float)(i * 30 + 76);
+            effect = fn_800C5228(lbl_802D93B8[j][2], 50, position, 18);
+            if (effect) {
+                state = &effect->state;
+                effect->flags |= 0x2000;
+                if (shop[0xce] == i) {
+                    effect->value_a8 = effect->value_ac = effect->value_b0 = 255.0f;
+                    state->mode = 4;
+                } else {
+                    effect->value_a8 = effect->value_ac = effect->value_b0 = 72.0f;
+                }
+            }
+            ((UpgradeShopEntry **)(shop + 0x16c))[i] = effect;
+            position[0] = 60.0f;
+            position[1] = (float)(i * 30 + 76);
+            effect = fn_800C5228(lbl_802D93B8[j][1], 50, position, 16);
+            if (effect) {
+                UpgradeShopState *icon_state = &effect->state;
+                effect->flags |= 0x2000;
+                effect->value_a8 = effect->value_ac = effect->value_b0 = 72.0f;
+                if (shop[0xce] == i) {
+                    effect->scale = 1.0f;
+                    icon_state->mode = 3;
+                } else {
+                    effect->scale = 0.7f;
+                }
+            }
+            lbl_802D9380[i] = effect;
+        }
+    } else {
+        unsigned int mode4, mode3;
+        if (shop[0xcc] > 6) offset = shop[0xcc] - 6;
+
+        position[2] = 0.0f;
+        for (i = 0, j = offset; i <= 6; ++j, ++i) {
+            position[0] = 162.0f;
+            position[1] = (float)(i * 30 + 76);
+            mode4 = 4;
+            mode3 = 3;
+            effect = fn_800C5228(lbl_802D93B8[j][6], 50, position, 17);
+            if (effect) effect->flags |= 0x2000;
+            lbl_802D939C[i] = effect;
+            position[0] = 96.0f;
+            position[1] = (float)(i * 30 + 76);
+            effect = fn_800C5228(lbl_802D93B8[j][2], 50, position, 18);
+            if (effect) {
+                UpgradeShopState *state = &effect->state;
+                effect->flags |= 0x2000;
+                selected = shop[0xcc];
+                if (selected > 6) selected = 6;
+                effect->value_a8 = effect->value_ac = effect->value_b0 = 72.0f;
+                if (selected == i) state->mode = 2;
+                else {
+                    row = shop[0xce];
+                    if (row != 255) {
+                        if (row <= 5 && row == i) {
+                            do {
+                                effect->value_a8 = effect->value_ac = effect->value_b0 = 255.0f;
+                                state->mode = mode4;
+                            } while (0);
+                        } else {
+                            if (row < shop[0xcc]) {
+                                if (row > 5) row = 5;
+                            } else if (row != 6) goto next_name;
+                            if (row == i) {
+                                effect->value_a8 = effect->value_ac = effect->value_b0 = 255.0f;
+                                state->mode = mode4;
+                            }
+                        }
+                    }
+                }
+            }
+next_name:
+            {
+                UpgradeShopEntry **end = (UpgradeShopEntry **)(shop + 0x16c) + 7;
+                unsigned int remaining = 7 - i;
+                *(end - remaining) = effect;
+            }
+            position[0] = 60.0f;
+            position[1] = (float)(i * 30 + 76);
+            effect = fn_800C5228(lbl_802D93B8[j][1], 50, position, 15);
+            if (effect) {
+                UpgradeShopState *state = &effect->state;
+                effect->flags |= 0x2000;
+                selected = shop[0xcc];
+                if (selected > 6) selected = 6;
+                if (selected != i) {
+                    effect->scale = 0.7f;
+                    ++*(unsigned short *)((unsigned char *)effect + 0x226);
+                    effect->value_a8 = effect->value_ac = effect->value_b0 = 72.0f;
+                    row = shop[0xce];
+                    if (row != 255) {
+                        if (row <= 5 && row == i) {
+                            effect->scale = 1.0f;
+                            state->mode = mode3;
+                        } else {
+                            if (row < shop[0xcc]) {
+                                if (row > 5) row = 5;
+                            } else if (row != 6) goto next_icon;
+                            if (row == i) {
+                                effect->scale = 1.0f;
+                                do {
+                                    state->mode = mode3;
+                                } while (0);
+                            }
+                        }
+                    }
+                } else {
+                    state->mode = 1;
+                    effect->scale = 0.7f;
+                }
+            }
+next_icon:
+            lbl_802D9380[i] = effect;
+        }
+    }
+    fn_8011F3CC(shop, shop[0xcc], 0);
+}
 
 void fn_8011E9C8(void *object)
 {
@@ -634,9 +1172,120 @@ void fn_8011EC30(void *object)
     }
 }
 
-INCLUDE_ASM(fn_8011EF08)
+void fn_8011EF08(void *object)
 {
-#include "asm/nonmatchings/game/upgrade_shop/fn_8011EF08.s"
+    typedef struct Shop {
+        unsigned char pad0[0xCC];
+        unsigned char selection;
+        unsigned char total;
+        unsigned char padce[0x16C - 0xCE];
+        UpgradeShopEntry *entries[7];
+    } Shop;
+    Shop *shop = object;
+    UpgradeShopEntry *effect;
+    int start = 0;
+    unsigned int i, k;
+    unsigned int selected;
+    float position[3];
+    for (i = 0; lbl_802D93B8[i][2] != 0xffff; ++i) {
+        fn_800C5430(lbl_802D93B8[i][1]);
+        fn_800C5430(lbl_802D93B8[i][2]);
+        fn_800C5430(lbl_802D93B8[i][6]);
+    }
+
+    if (shop->selection == 255) {
+        int row_idle;
+        unsigned int y_idle;
+        if (shop->total > 6) {
+            start = shop->total - 6;
+        }
+        position[2] = 0.0f;
+        row_idle = start;
+        for (i = 0; i <= 6; ++row_idle, ++i) {
+            y_idle = (i * 30) + 76;
+            position[0] = 162.0f;
+            position[1] = (float)y_idle;
+            effect = fn_800C5228(lbl_802D93B8[row_idle][6], 50, position, 17);
+            if (effect) {
+                effect->flags |= 0x2000;
+            }
+            lbl_802D939C[i] = effect;
+            position[0] = 96.0f;
+            position[1] = (float)y_idle;
+            effect = fn_800C5228(lbl_802D93B8[row_idle][2], 50, position, 18);
+            if (effect) {
+                effect->flags |= 0x2000;
+                effect->value_a8 = effect->value_ac = effect->value_b0 = 72.0f;
+            }
+            {
+                UpgradeShopEntry **end = shop->entries + 7;
+                unsigned int remaining = 7 - i;
+                *(end - remaining) = effect;
+            }
+            position[0] = 60.0f;
+            position[1] = (float)y_idle;
+            effect = fn_800C5228(lbl_802D93B8[row_idle][1], 50, position, 16);
+            if (effect) {
+                effect->flags |= 0x2000;
+                effect->scale = 0.7f;
+                effect->value_a8 = effect->value_ac = effect->value_b0 = 72.0f;
+            }
+            lbl_802D9380[i] = effect;
+        }
+    } else {
+        int row_selected;
+        unsigned int y_selected;
+        UpgradeShopEntry **slots_selected;
+        if (shop->selection > 6) {
+            start = shop->selection - 6;
+        }
+        position[2] = 0.0f;
+        row_selected = start;
+
+        for (i = 0, k = 0, slots_selected = shop->entries; i <= 6; ++row_selected, ++i, ++k) {
+            y_selected = i * 30u + 76u;
+            position[0] = 162.0f;
+            position[1] = (float)y_selected;
+            effect = fn_800C5228(lbl_802D93B8[row_selected][6], 50, position, 17);
+            if (effect) {
+                effect->flags |= 0x2000;
+            }
+            lbl_802D939C[k] = effect;
+            position[0] = 96.0f;
+            position[1] = (float)y_selected;
+            effect = fn_800C5228(lbl_802D93B8[row_selected][2], 50, position, 18);
+            if (effect) {
+                effect->flags |= 0x2000;
+                selected = shop->selection;
+                if (selected > 6) {
+                    selected = 6;
+                }
+                if (selected == i) {
+                    effect->value_a8 = effect->value_ac = effect->value_b0 = 255.0f;
+                } else {
+                    effect->value_a8 = effect->value_ac = effect->value_b0 = 72.0f;
+                }
+            }
+            slots_selected[i] = effect;
+            position[0] = 60.0f;
+            position[1] = (float)(i * 30u + 76u);
+            effect = fn_800C5228(lbl_802D93B8[row_selected][1], 50, position, 15);
+            if (effect) {
+                effect->flags |= 0x2000;
+                selected = shop->selection;
+                if (selected > 6) {
+                    selected = 6;
+                }
+                if (selected != i) {
+                    ++*(unsigned short *)((unsigned char *)effect + 0x226);
+                    effect->value_a8 = effect->value_ac = effect->value_b0 = 72.0f;
+                    effect->scale = 0.7f;
+                }
+            }
+            lbl_802D9380[i] = effect;
+        }
+    }
+    fn_8011F3CC(shop, shop->selection, 0);
 }
 
 extern void *fn_800C5228(int, int, float *, int);
