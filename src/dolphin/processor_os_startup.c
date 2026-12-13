@@ -2,7 +2,7 @@
 
 INCLUDE_ASM(func_801BD648)
 {
-#include "asm/nonmatchings/dolphin/processor_os_startup/func_801BD648.s"
+#include "asm/generated/dolphin/processor_os_startup/func_801BD648.s"
 }
 
 extern unsigned int func_801BD628(void);

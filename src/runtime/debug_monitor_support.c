@@ -2,17 +2,17 @@
 
 INCLUDE_ASM(func_801B03C8)
 {
-#include "asm/nonmatchings/runtime/debug_monitor_support/func_801B03C8.s"
+#include "asm/generated/runtime/debug_monitor_support/func_801B03C8.s"
 }
 
 INCLUDE_ASM(func_801B04B8)
 {
-#include "asm/nonmatchings/runtime/debug_monitor_support/func_801B04B8.s"
+#include "asm/generated/runtime/debug_monitor_support/func_801B04B8.s"
 }
 
 INCLUDE_ASM(func_801B051C)
 {
-#include "asm/nonmatchings/runtime/debug_monitor_support/func_801B051C.s"
+#include "asm/generated/runtime/debug_monitor_support/func_801B051C.s"
 }
 
 void fn_801B076C(void)
@@ -29,7 +29,7 @@ void fn_801B0894(void) {
 
 INCLUDE_ASM(func_801B0D5C)
 {
-#include "asm/nonmatchings/runtime/debug_monitor_support/func_801B0D5C.s"
+#include "asm/generated/runtime/debug_monitor_support/func_801B0D5C.s"
 }
 
 
@@ -42,7 +42,7 @@ unsigned int fn_801B1D74(void)
 
 INCLUDE_ASM(func_801B1FD8)
 {
-#include "asm/nonmatchings/runtime/debug_monitor_support/func_801B1FD8.s"
+#include "asm/generated/runtime/debug_monitor_support/func_801B1FD8.s"
 }
 
 void func_801B25B0(void)
@@ -117,7 +117,7 @@ void func_801B25B0(void)
 
 INCLUDE_ASM(func_801B2674)
 {
-#include "asm/nonmatchings/runtime/debug_monitor_support/func_801B2674.s"
+#include "asm/generated/runtime/debug_monitor_support/func_801B2674.s"
 }
 
 
@@ -166,7 +166,7 @@ INCLUDE_ASM(func_801B2674)
 
 INCLUDE_ASM(func_801B2700)
 {
-#include "asm/nonmatchings/runtime/debug_monitor_support/func_801B2700.s"
+#include "asm/generated/runtime/debug_monitor_support/func_801B2700.s"
 }
 
 extern void func_801B2854(void) __attribute__((naked));
@@ -207,17 +207,17 @@ void func_801B2854(void)
 
 INCLUDE_ASM(func_801B289C)
 {
-#include "asm/nonmatchings/runtime/debug_monitor_support/func_801B289C.s"
+#include "asm/generated/runtime/debug_monitor_support/func_801B289C.s"
 }
 
 INCLUDE_ASM(func_801B2924)
 {
-#include "asm/nonmatchings/runtime/debug_monitor_support/func_801B2924.s"
+#include "asm/generated/runtime/debug_monitor_support/func_801B2924.s"
 }
 
 INCLUDE_ASM(func_801B2AE0)
 {
-#include "asm/nonmatchings/runtime/debug_monitor_support/func_801B2AE0.s"
+#include "asm/generated/runtime/debug_monitor_support/func_801B2AE0.s"
 }
 
 /*
@@ -236,7 +236,7 @@ void fn_801B2C7C(void)
 
 INCLUDE_ASM(func_801B2C80)
 {
-#include "asm/nonmatchings/runtime/debug_monitor_support/func_801B2C80.s"
+#include "asm/generated/runtime/debug_monitor_support/func_801B2C80.s"
 }
 
 void func_801B2CD4(void)
@@ -278,62 +278,62 @@ void func_801B2D00(void)
 
 INCLUDE_ASM(func_801B2D28)
 {
-#include "asm/nonmatchings/runtime/debug_monitor_support/func_801B2D28.s"
+#include "asm/generated/runtime/debug_monitor_support/func_801B2D28.s"
 }
 
 INCLUDE_ASM(func_801B2D3C)
 {
-#include "asm/nonmatchings/runtime/debug_monitor_support/func_801B2D3C.s"
+#include "asm/generated/runtime/debug_monitor_support/func_801B2D3C.s"
 }
 
 INCLUDE_ASM(func_801B2D7C)
 {
-#include "asm/nonmatchings/runtime/debug_monitor_support/func_801B2D7C.s"
+#include "asm/generated/runtime/debug_monitor_support/func_801B2D7C.s"
 }
 
 INCLUDE_ASM(func_801B2DB0)
 {
-#include "asm/nonmatchings/runtime/debug_monitor_support/func_801B2DB0.s"
+#include "asm/generated/runtime/debug_monitor_support/func_801B2DB0.s"
 }
 
 INCLUDE_ASM(func_801B2DEC)
 {
-#include "asm/nonmatchings/runtime/debug_monitor_support/func_801B2DEC.s"
+#include "asm/generated/runtime/debug_monitor_support/func_801B2DEC.s"
 }
 
 INCLUDE_ASM(func_801B2E1C)
 {
-#include "asm/nonmatchings/runtime/debug_monitor_support/func_801B2E1C.s"
+#include "asm/generated/runtime/debug_monitor_support/func_801B2E1C.s"
 }
 
 INCLUDE_ASM(func_801B2E6C)
 {
-#include "asm/nonmatchings/runtime/debug_monitor_support/func_801B2E6C.s"
+#include "asm/generated/runtime/debug_monitor_support/func_801B2E6C.s"
 }
 
 INCLUDE_ASM(func_801B2EDC)
 {
-#include "asm/nonmatchings/runtime/debug_monitor_support/func_801B2EDC.s"
+#include "asm/generated/runtime/debug_monitor_support/func_801B2EDC.s"
 }
 
 INCLUDE_ASM(func_801B2F44)
 {
-#include "asm/nonmatchings/runtime/debug_monitor_support/func_801B2F44.s"
+#include "asm/generated/runtime/debug_monitor_support/func_801B2F44.s"
 }
 
 INCLUDE_ASM(func_801B2FA8)
 {
-#include "asm/nonmatchings/runtime/debug_monitor_support/func_801B2FA8.s"
+#include "asm/generated/runtime/debug_monitor_support/func_801B2FA8.s"
 }
 
 INCLUDE_ASM(func_801B3018)
 {
-#include "asm/nonmatchings/runtime/debug_monitor_support/func_801B3018.s"
+#include "asm/generated/runtime/debug_monitor_support/func_801B3018.s"
 }
 
 INCLUDE_ASM(func_801B3080)
 {
-#include "asm/nonmatchings/runtime/debug_monitor_support/func_801B3080.s"
+#include "asm/generated/runtime/debug_monitor_support/func_801B3080.s"
 }
 
 

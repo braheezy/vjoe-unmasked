@@ -61,7 +61,7 @@ Saved relationships and raw data:
 [`shared-data-xrefs.json`](artifacts/shared-data-xrefs.json),
 [`referenced-data.json`](artifacts/referenced-data.json),
 [`function-pointer-xrefs.json`](artifacts/function-pointer-xrefs.json),
-[`tables.json`](artifacts/tables.json). These retain addresses and actual
+local table data in `artifacts/tables.json`. These retain addresses and actual
 referencing instructions rather than just adjacency-based associations.
 
 ## Observed actor interface and callers

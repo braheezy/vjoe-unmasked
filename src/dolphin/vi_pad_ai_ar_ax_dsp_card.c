@@ -2987,7 +2987,7 @@ void fn_801D1480(s16 interrupt, OSContext* context)
 
 INCLUDE_ASM(fn_801D152C)
 {
-#include "asm/nonmatchings/dolphin/vi_pad_ai_ar_ax_dsp_card/fn_801D152C.s"
+#include "asm/generated/dolphin/vi_pad_ai_ar_ax_dsp_card/fn_801D152C.s"
 }
 
 extern OSTime fn_801C3FC0(void);
@@ -5202,7 +5202,7 @@ BOOL fn_801D6924(AXFXHiState *rv, float coloration, float time, float mix,
 
 INCLUDE_ASM(fn_801D6CC0)
 {
-#include "asm/nonmatchings/dolphin/vi_pad_ai_ar_ax_dsp_card/fn_801D6CC0.s"
+#include "asm/generated/dolphin/vi_pad_ai_ar_ax_dsp_card/fn_801D6CC0.s"
 }
 
 typedef struct AXFXReverbHIDelayLine {
@@ -5499,7 +5499,7 @@ BOOL fn_801D7908(AXFXStdWork* work, float coloration, float time, float mix, flo
 
 INCLUDE_ASM(fn_801D7AF0)
 {
-#include "asm/nonmatchings/dolphin/vi_pad_ai_ar_ax_dsp_card/fn_801D7AF0.s"
+#include "asm/generated/dolphin/vi_pad_ai_ar_ax_dsp_card/fn_801D7AF0.s"
 }
 
 void fn_801D7EA4(void *work)
@@ -5589,12 +5589,12 @@ BOOL fn_801D8058(SDKReverbStdWork *reverb)
 
 INCLUDE_ASM(fn_801D80F8)
 {
-#include "asm/nonmatchings/dolphin/vi_pad_ai_ar_ax_dsp_card/fn_801D80F8.s"
+#include "asm/generated/dolphin/vi_pad_ai_ar_ax_dsp_card/fn_801D80F8.s"
 }
 
 INCLUDE_ASM(fn_801D8290)
 {
-#include "asm/nonmatchings/dolphin/vi_pad_ai_ar_ax_dsp_card/fn_801D8290.s"
+#include "asm/generated/dolphin/vi_pad_ai_ar_ax_dsp_card/fn_801D8290.s"
 }
 
 typedef struct AXFXChorusInitView {
@@ -6029,7 +6029,7 @@ int fn_801D94BC(AXFXReverbQuadState* rv, float coloration, float time,
 
 INCLUDE_ASM(fn_801D96A4)
 {
-#include "asm/nonmatchings/dolphin/vi_pad_ai_ar_ax_dsp_card/fn_801D96A4.s"
+#include "asm/generated/dolphin/vi_pad_ai_ar_ax_dsp_card/fn_801D96A4.s"
 }
 
 typedef struct ReverbInitState {

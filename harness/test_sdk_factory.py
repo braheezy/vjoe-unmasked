@@ -8,6 +8,23 @@ from harness.decompctl import sdk_donor_hints
 
 
 class SDKFactoryTests(unittest.TestCase):
+    def test_dsp_program_sources_stay_in_private_snapshots(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            unit = 'dolphin/example'
+            asm = root / 'build/GVJE08/asm/dolphin/example.s'
+            asm.parent.mkdir(parents=True)
+            asm.write_text('.fn New, global\nblr\n.endfn New\n')
+            candidates = [dict(target=dict(unit=unit, name='New'), snapshot='c'*64,
+                               donor='mkdd', source=source)
+                          for source in ('libs/dolphin/os/OSAudioSystem.c', 'libs/dolphin/card/CARDUnlock.c')]
+            with patch('harness.sdk_factory.donor_units', return_value=[unit]):
+                changes, report = plan(root, scan={'candidates': candidates})
+            self.assertFalse(any(p.parts[0] == 'research' for p in changes))
+            hints = report['modules'][0]['donor_hints']['New']
+            self.assertEqual([h['source'] for h in hints], [c['source'] for c in candidates])
+            self.assertTrue(all('reference' not in h for h in hints))
+
     def test_hardware_is_excluded_but_normal_scalar_loops_are_admitted(self):
         self.assertEqual(assembly_requirements(['nofralloc','lwz r3,0(r3)','bdnz .L_loop','blr']),[])
         self.assertEqual(assembly_requirements(['psq_l f0,0(r3),0,0','mtspr GQR6,r3']),['mtspr','psq_l'])
@@ -52,7 +69,7 @@ class SDKFactoryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary)
             for path,data in [('src/dolphin/example.c','source'),('config/GVJE08/functions.json','{}'),
-                              ('asm/nonmatchings/dolphin/example/Fn.s','li r3, 1\nblr\n')]:
+                              ('asm/generated/dolphin/example/Fn.s','li r3, 1\nblr\n')]:
                 p=root/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(data)
             row=dict(unit='dolphin/example',function='Fn',compiler='mwcc',version='1.2.5n')
             with patch('harness.trivial.subprocess.run',return_value=subprocess.CompletedProcess([],0)) as compiled:
@@ -76,7 +93,7 @@ class SDKFactoryTests(unittest.TestCase):
     def test_empty_sdk_body_does_not_invent_no_argument_abi(self):
         from harness.trivial import try_template
         with tempfile.TemporaryDirectory() as temporary:
-            root=Path(temporary);p=root/'asm/nonmatchings/dolphin/example/Fn.s'
+            root=Path(temporary);p=root/'asm/generated/dolphin/example/Fn.s'
             p.parent.mkdir(parents=True);p.write_text('blr\n')
             with patch('harness.trivial.subprocess.run') as compiled:
                 self.assertIsNone(try_template(root,root,dict(unit='dolphin/example',function='Fn',compiler='mwcc',version='1.2.5n')))

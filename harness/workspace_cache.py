@@ -71,7 +71,7 @@ class WorkspaceCache:
                 # The include-asm scaffold contains thousands of unrelated
                 # files. A worker needs the assigned unit's original asm only;
                 # generated split asm remains available via build/.
-                if path.parts[:2] == ("asm", "nonmatchings"):
+                if path.parts[:2] == ("asm", "generated"):
                     continue
                 if path.parts[0] in {"build", "scratch", "out", "commit-plans", ".git"}:
                     continue
@@ -119,18 +119,10 @@ class WorkspaceCache:
                                cwd=self.root, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
                 registered = True
                 subprocess.run(["git", "read-tree", head], cwd=workspace, check=True)
-                unit_parts = Path(row["unit"]).parts
-                indexed = subprocess.check_output(
-                    ["git", "ls-files", "-z", "--", "asm/nonmatchings"], cwd=workspace)
-                omitted = [name for name in indexed.split(b"\0") if name and
-                           Path(name.decode()).parts[2:2 + len(unit_parts)] != unit_parts]
-                if omitted:
-                    subprocess.run(["git", "update-index", "--skip-worktree", "-z", "--stdin"],
-                                   cwd=workspace, input=b"\0".join(omitted) + b"\0", check=True)
             shutil.copytree(tree, workspace, dirs_exist_ok=True, symlinks=True)
-            unit_asm = self.root / "asm/nonmatchings" / row["unit"]
+            unit_asm = self.root / "asm/generated" / row["unit"]
             if unit_asm.is_dir():
-                shutil.copytree(unit_asm, workspace / "asm/nonmatchings" / row["unit"], symlinks=True)
+                shutil.copytree(unit_asm, workspace / "asm/generated" / row["unit"], symlinks=True)
             for name, (kind, contents, mode) in overlays.items():
                 target = workspace / name
                 target.unlink(missing_ok=True)

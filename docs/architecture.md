@@ -6,6 +6,8 @@ ledger is independent of these build inputs.
 
 1. The configuration script generates a Ninja graph for the selected version.
    The split tool uses dtk to create assembly, objects and linker metadata.
+   The build extracts function listings into the ignored `asm/generated/`
+   directory. The factory uses those files for discovery and review.
 2. The [manifest](../config/GVJE08/functions.json) selects definitions from
    source files. The relinker extracts each function with the declarations and
    marked context it needs. The original listing remains a reference.

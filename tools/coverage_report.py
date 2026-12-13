@@ -25,12 +25,16 @@ def check(root):
     compiled = [name for unit in json.loads((config / "functions.json").read_text()).values()
                 for name in unit["functions"]]
     retained = []
+    listings = root / "asm/generated"
+    have_listings = listings.is_dir()
     for unit, rows in json.loads((config / "retained_assembly.json").read_text()).items():
         for name, record in rows.items():
-            path = root / "asm/nonmatchings" / unit / (name + ".s")
-            if hashlib.sha256(path.read_bytes()).hexdigest() != record["assembly_sha256"]:
+            path = listings / unit / (name + ".s")
+            if have_listings and hashlib.sha256(path.read_bytes()).hexdigest() != record["assembly_sha256"]:
                 raise ValueError(f"Changed retained listing: {unit}/{name}")
             retained.append(name)
+    if retained and not have_listings:
+        print("Inventory only. Run task vm-build to generate and check retained listings.")
     records = compiled + retained
     for group in (symbols, records):
         duplicates = sorted(k for k, count in Counter(group).items() if count > 1)

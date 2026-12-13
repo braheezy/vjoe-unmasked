@@ -23,7 +23,7 @@ class ConcurrentBatchTests(unittest.TestCase):
         (config/'splits.txt').write_text('Sections:\n\t.text type:code\nredhot/movie:\n\t.text start:0x80000000 end:0x80000010\n')
         (config/'symbols.txt').write_text(''.join(f'fn_{i} = .text:0x{0x80000000+4*i:08X}; // type:function size:0x4\n' for i in range(4)))
         (config/'functions.json').write_text('{}')
-        asm=self.root/'asm/nonmatchings/redhot/movie';asm.mkdir(parents=True)
+        asm=self.root/'asm/generated/redhot/movie';asm.mkdir(parents=True)
         for i in range(4):(asm/f'fn_{i}.s').write_text('blr\n')
         q=Queue(default_db(self.root));q.sync(self.root);q.close()
         store=Store(self.root);store.poll('base',2,'match');store.close()

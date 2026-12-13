@@ -16,8 +16,10 @@ set includes C++, inline PowerPC and compiler-specific constraints.
   Preserve the original ISO, extracted files and assembly listings.
 - Keep generated outputs, archives, private runner state and scratch files out
   of Git. Preserve research generators, reports, split proposals, sources and
-  compact verification receipts. The checked-in nonmatching listings remain
-  part of build validation and inventory discovery.
+  compact verification receipts. Run `task vm-build` before factory discovery.
+  It regenerates the ignored `asm/generated/` listings from the local split
+  and checks retained assembly hashes. Never commit generated disassembly,
+  table dumps or donor sources containing DSP programs.
 - Retain assembly only for established contracts. Do not convert a failed
   match into an assembly decision or change a recorded decision automatically.
 - Use [matching procedures](docs/matching.md) for the journal and region

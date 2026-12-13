@@ -389,7 +389,7 @@ def source_relpath(unit: str) -> Path:
 
 
 def asm_relpath(unit: str, function: str) -> Path:
-    return Path("asm") / "nonmatchings" / unit / f"{function}.s"
+    return Path("asm") / "generated" / unit / f"{function}.s"
 
 
 def load_discovered_tasks(root: Path, unit_filter: str | None = None) -> list[dict[str, Any]]:
@@ -408,7 +408,7 @@ def load_discovered_tasks(root: Path, unit_filter: str | None = None) -> list[di
     retained = load(root)
     profiles = {}
     function_profiles = configuration().get("functions", {})
-    asm_root = root / "asm" / "nonmatchings"
+    asm_root = root / "asm" / "generated"
     paths = (asm_root / unit_filter).glob("*.s") if unit_filter else asm_root.glob("**/*.s")
     for asm_path in sorted(paths):
         relative = asm_path.relative_to(asm_root)
@@ -1152,6 +1152,12 @@ def _create_worker_workspace(root: Path, row: sqlite3.Row) -> Path:
         if source.is_file() or source.is_symlink():
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, destination, follow_symlinks=False)
+
+    # Git does not carry local listings. Uncached workspaces can span units
+    # during donor review and region promotion and need independent copies.
+    listings = root / "asm/generated"
+    if listings.is_dir():
+        shutil.copytree(listings, workspace / "asm/generated", dirs_exist_ok=True)
 
     build = root / "build"
     worker_build = workspace / "build"

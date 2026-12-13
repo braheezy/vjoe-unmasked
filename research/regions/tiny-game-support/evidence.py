@@ -16,8 +16,9 @@ for unit in load_split_units(ROOT/'config/GVJE08/splits.txt'):
     for line in p.read_text().splitlines():
         m=re.match(r'\.fn (\S+),',line)
         if m: current=m[1]
-        if re.search(r'\bbl? (?:'+'|'.join(names)+r')$',line):
-            refs.append(dict(unit=unit,caller=current,instruction=line))
+        call = re.match(r'/\* ([0-9A-F]{8}) [^*]+\*/\s*(bl? (\w+))$', line)
+        if call and call[3] in names:
+            refs.append(dict(unit=unit, caller=current, address='0x'+call[1], instruction=call[2]))
 output=Path(__file__).resolve().parent
 (output/'xrefs.json').write_text(json.dumps(refs,indent=2)+'\n')
 dol=(ROOT/'out/P-GVJE/sys/main.dol').read_bytes()

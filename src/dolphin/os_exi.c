@@ -587,7 +587,7 @@ extern OSExceptionHandler* lbl_80338274;
 
 INCLUDE_ASM(fn_801BE05C)
 {
-#include "asm/nonmatchings/dolphin/os_exi/fn_801BE05C.s"
+#include "asm/generated/dolphin/os_exi/fn_801BE05C.s"
 }
 
 OSExceptionHandler func_801BE060(OSException exception, OSExceptionHandler handler)
@@ -930,7 +930,7 @@ void func_801BF1A0(u16 error, OSContext* context, ...)
 
 INCLUDE_ASM(func_801BF640)
 {
-#include "asm/nonmatchings/dolphin/os_exi/func_801BF640.s"
+#include "asm/generated/dolphin/os_exi/func_801BF640.s"
 }
 
 extern volatile OSContext* __OSCurrentContext : 0x800000D4;
@@ -945,7 +945,7 @@ OSContext* OSGetCurrentContext(void) {
 
 INCLUDE_ASM(func_801BF808)
 {
-#include "asm/nonmatchings/dolphin/os_exi/func_801BF808.s"
+#include "asm/generated/dolphin/os_exi/func_801BF808.s"
 }
 
 void func_801BF810(register OSContext* context) {
@@ -965,7 +965,7 @@ void func_801BF810(register OSContext* context) {
 
 INCLUDE_ASM(func_801BF834)
 {
-#include "asm/nonmatchings/dolphin/os_exi/func_801BF834.s"
+#include "asm/generated/dolphin/os_exi/func_801BF834.s"
 }
 
 extern char lbl_8024C0A8[];

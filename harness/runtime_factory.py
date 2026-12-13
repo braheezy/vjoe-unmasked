@@ -67,7 +67,7 @@ def execute(root):
         try:
             for segment in segments:
                 unit=segment['unit']
-                if (root/'src'/(unit+'.c')).exists() or (root/'asm/nonmatchings'/unit).exists():
+                if (root/'src'/(unit+'.c')).exists() or (root/'asm/generated'/unit).exists():
                     raise ValueError('Refusing to overwrite existing unit '+unit)
                 config['units'][unit]=('game-c' if segment['category']=='game_c' else
                     'dolphin-sdk' if segment['category']=='sdk' else 'sn-runtime-c')
@@ -87,7 +87,7 @@ def execute(root):
                     reason=(assembly_only_reason(unit,name) or ('Executable/alignment gap retained as original assembly' if name.startswith('gap_') else exclusions(lines)))
                     if reason:
                         excluded.append(dict(function=name,reason=reason));continue
-                    snippet=Path('asm/nonmatchings')/unit/(name+'.s')
+                    snippet=Path('asm/generated')/unit/(name+'.s')
                     target=root/snippet;target.parent.mkdir(parents=True,exist_ok=True)
                     created.append(snippet);target.write_text('\n'.join(lines)+'\n')
                     text+=f'\nINCLUDE_ASM({name})\n{{\n#include "{snippet.as_posix()}"\n}}\n'

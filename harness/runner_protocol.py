@@ -79,7 +79,6 @@ def snapshot(root, destination, job):
     git(root, 'bundle', 'create', str(destination/'repository.bundle'), 'HEAD')
     names = git(root, 'ls-files', '-z', '--cached', '--others', '--exclude-standard').split(b'\0')
     files = []
-    task_unit = (job.get('task') or {}).get('unit')
     for raw in sorted(set(names)):
         if not raw:
             continue
@@ -94,11 +93,9 @@ def snapshot(root, destination, job):
             continue
         if path.parts[0] == '.codex' and path.parts[1:2] != ('agents',):
             continue
-        # Each job needs its unit's original assembly, not thousands of other
-        # functions' scaffold files. Shared sources, headers and config remain.
-        if task_unit and path.parts[:2] == ('asm', 'nonmatchings'):
-            if path.parent.as_posix() != 'asm/nonmatchings/' + task_unit:
-                continue
+        # Both runner types split their own verified DOL before discovery.
+        if path.parts[0] == 'asm':
+            continue
         if path.parts[:2] == ('research', 'regions') and 'artifacts' in path.parts:
             continue
         source = root/name

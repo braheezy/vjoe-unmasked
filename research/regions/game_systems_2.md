@@ -65,10 +65,6 @@ the original DOL to address that limitation for this decision.
 Artifacts:
 
 - [Complete function inventory](game_systems_2/artifacts/functions.csv)
-- [Instructions, calls, references, and neighbor inventory](game_systems_2/artifacts/inventory.json)
-- [Original region assembly](game_systems_2/artifacts/region.s)
-- [Relevant callee and boundary assembly](game_systems_2/artifacts/related.s)
-- [Original table bytes](game_systems_2/artifacts/tables.json)
 - [Static function pointer uses](game_systems_2/artifacts/function-pointer-xrefs.json)
 - [Reproducible assembly/DOL analysis](game_systems_2/artifacts/analyze.py)
 

@@ -8,7 +8,7 @@ Donor paths are content-addressed snapshots or downloaded archives, without thei
 own .git directory. Git in those directories discovers the parent project and
 does not identify the donor revision. Verify source hashes against the supplied
 snapshot manifest and compiler receipts instead.
-When context.scaffold is present, new asm/nonmatchings files are expected
+When context.scaffold is present, new asm/generated files are expected
 coordinator-generated scaffold, not agent changes to the oracle. Verify their
 hashes and exact text against the corresponding existing build/GVJE08/asm
 function and scaffold.json. Use the explicit context.original_assembly paths

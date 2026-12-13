@@ -6,6 +6,11 @@ orig/
 
 # Generated build output and downloaded tools
 build/
+/asm/generated/
+/asm/nonmatchings/
+# Local donor snapshots containing DSP programs.
+/research/sdk/factory/references/**/CARDUnlock.c
+/research/sdk/factory/references/**/OSAudioSystem.c
 .ninja_deps
 .ninja_log
 *.TMP

@@ -50,7 +50,10 @@ def plan(root, units=None, scan=None):
             hint['resolved_calls']=[dict(call,canonical_name=canonical_names.get(call['address']))
                                     for call in hint['resolved_calls']]
         identity = item.get('snapshot','')
-        if re.fullmatch('[a-f0-9]{64}',identity):
+        # These donor units contain embedded DSP programs. Keep the source
+        # identity for local lookup without copying the programs into Git.
+        if (re.fullmatch('[a-f0-9]{64}', identity)
+                and Path(item['source']).name not in {'CARDUnlock.c', 'OSAudioSystem.c'}):
             from harness.donor_sources import verified_snapshot, digest
             if identity not in snapshots:snapshots[identity] = verified_snapshot(root,identity)
             directory, manifest = snapshots[identity]
@@ -80,7 +83,7 @@ def plan(root, units=None, scan=None):
             if instructions:
                 excluded.append(dict(function=name,reason='Hardware/assembly adapter required',instructions=instructions))
                 continue
-            snippet = Path('asm/nonmatchings')/unit/f'{name}.s'
+            snippet = Path('asm/generated')/unit/f'{name}.s'
             body = '\n'.join(lines)+'\n'
             if (root/snippet).exists() and (root/snippet).read_text() != body:
                 raise ValueError(f'Existing snippet differs: {snippet}')

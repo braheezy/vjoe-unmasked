@@ -42,7 +42,7 @@ def add_replacement(
     if function in asm_names:
         raise ValueError(f"{function}: still has INCLUDE_ASM in {source}")
 
-    snippet = Path("asm") / "nonmatchings" / unit / f"{function}.s"
+    snippet = Path("asm") / "generated" / unit / f"{function}.s"
     if not snippet.exists():
         raise ValueError(f"{snippet}: nonmatching asm snippet does not exist")
 

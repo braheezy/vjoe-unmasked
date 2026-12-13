@@ -33,7 +33,7 @@ def try_template(root, workspace, row):
     scratch = workspace / "scratch" / unit / f"{name}.c"
     if scratch.exists():
         return None  # Never overwrite a restored experiment.
-    instructions = asm_instructions(workspace / "asm/nonmatchings" / unit / f"{name}.s")
+    instructions = asm_instructions(workspace / "asm/generated" / unit / f"{name}.s")
     # SDK no-op APIs can still take unused float/integer parameters. The body
     # alone cannot establish their signature; let the worker inspect callers.
     if (row['compiler'] == 'mwcc' or unit.startswith('runtime/')) and instructions == ['blr']:

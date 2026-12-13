@@ -13,11 +13,11 @@ from harness.review_recovery import inaccessible_review
 
 
 class RunnerRuntimeTests(unittest.TestCase):
-    def test_snapshot_keeps_assigned_unit_assembly_and_shared_context(self):
+    def test_snapshot_excludes_local_assembly_and_keeps_shared_context(self):
         from harness.runner_protocol import snapshot
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp)/'root';root.mkdir()
-            names=['asm/nonmatchings/game/a/fn.s','asm/nonmatchings/game/b/other.s',
+            names=['asm/generated/game/a/fn.s','asm/generated/game/b/other.s',
                 'src/game/b.c','include/shared.h','config/GVJE08/functions.json',
                 'research/regions/a/report.md','research/regions/a/artifacts/huge.json']
             for name in names:
@@ -30,7 +30,7 @@ class RunnerRuntimeTests(unittest.TestCase):
             with patch('harness.runner_protocol.git',side_effect=git):
                 snapshot(root,destination,{'task':{'unit':'game/a'}})
             files=json.loads((destination/'job.json').read_text())['files']
-            self.assertIn(names[0],files)
+            self.assertNotIn(names[0],files)
             self.assertNotIn(names[1],files)
             for name in names[2:6]:self.assertIn(name,files)
             self.assertNotIn(names[6],files)

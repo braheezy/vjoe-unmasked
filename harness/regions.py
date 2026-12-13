@@ -47,7 +47,7 @@ def scope(root, unit):
     ranges = [r for r in code_ranges(root) if r['unit'] == unit]
     if len(ranges) != 1 or ranges[0]['section'] != '.text':
         raise ValueError('Region preparation requires one existing .text span')
-    if (root/'src'/(unit+'.c')).exists() or (root/'asm/nonmatchings'/unit).exists():
+    if (root/'src'/(unit+'.c')).exists() or (root/'asm/generated'/unit).exists():
         raise ValueError('Existing source must be preserved; choose an unscaffolded region')
     if any(r.unit==unit for r in load_function_replacements(root/'config/GVJE08/functions.json')):
         raise ValueError('Existing C replacements require a separate ownership migration')
@@ -172,7 +172,7 @@ def recover_transaction(root,directory):
     for relative,expected in journal['created'].items():
         rel = Path(relative)
         allowed = {Path('src')/(u+'.c') for u in journal['admitted_units']}
-        snippet = any(rel.parent==Path('asm/nonmatchings')/u and rel.suffix=='.s'
+        snippet = any(rel.parent==Path('asm/generated')/u and rel.suffix=='.s'
                       for u in journal['admitted_units'])
         if rel.is_absolute() or '..' in rel.parts or (rel not in allowed and not snippet):
             raise ValueError('Invalid interrupted region transaction path')
@@ -198,7 +198,7 @@ def recover_transaction(root,directory):
         target = root/relative
         target.unlink(missing_ok=True)
         parent = target.parent
-        while parent not in (root/'src',root/'asm/nonmatchings',root):
+        while parent not in (root/'src',root/'asm/generated',root):
             try:
                 parent.rmdir()
             except OSError:
@@ -231,7 +231,7 @@ def apply_plan(root,directory,plan,bounds,report):
     replacement = split_text(original.decode(),bounds,segments,report).encode()
     for segment in segments:
         if segment['unit'] != bounds['unit'] and ((root/'src'/(segment['unit']+'.c')).exists()
-                                               or (root/'asm/nonmatchings'/segment['unit']).exists()):
+                                               or (root/'asm/generated'/segment['unit']).exists()):
             raise ValueError(f"Existing files must be preserved: {segment['unit']}")
     # Generate candidate snippets/source from the immutable original disassembly
     # in a staging directory before any canonical edits.
@@ -248,7 +248,7 @@ def apply_plan(root,directory,plan,bounds,report):
         selected = directory/(unit.replace('/','_')+'.s')
         selected.write_text(''.join(f".fn {f['name']}, global\n"+'\n'.join(blocks[f['name']][1:])+
                                    f"\n.endfn {f['name']}\n" for f in segment['functions']))
-        write_unit(unit,selected,staged/'src',staged/'asm/nonmatchings')
+        write_unit(unit,selected,staged/'src',staged/'asm/generated')
     for path in staged.glob('**/*'):
         if path.is_file():
             relative=path.relative_to(staged)

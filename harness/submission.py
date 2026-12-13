@@ -41,7 +41,7 @@ def reserve(root, run_id, unit, function):
     try:
         q.connection.execute('BEGIN IMMEDIATE')
         row = q.get(unit, function)
-        if not (root/'asm/nonmatchings'/row['unit']/f"{row['function']}.s").is_file():
+        if not (root/'asm/generated'/row['unit']/f"{row['function']}.s").is_file():
             raise ValueError('Choose a function prepared for supported C matching')
         if row['status'] not in {'ready', 'blocked'} or row['focused_run_id'] or row['compiler'] not in {'prodg', 'mwcc'}:
             raise ValueError('This function already has active work or a pending submission; other functions can be submitted independently')

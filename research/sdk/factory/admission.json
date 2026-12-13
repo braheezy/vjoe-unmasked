@@ -868,8 +868,7 @@
             "snapshot": "2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f",
             "exact": null,
             "identity_ambiguous": false,
-            "assembly_helpers": [],
-            "reference": "research/sdk/factory/references/mkdd/2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f/libs/dolphin/os/OSAudioSystem.c"
+            "assembly_helpers": []
           }
         ],
         "func_801BF1A0": [
@@ -2767,8 +2766,7 @@
             "snapshot": "2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f",
             "exact": null,
             "identity_ambiguous": false,
-            "assembly_helpers": [],
-            "reference": "research/sdk/factory/references/mkdd/2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f/libs/dolphin/card/CARDUnlock.c"
+            "assembly_helpers": []
           }
         ],
         "fn_801E64B8": [
@@ -2779,8 +2777,7 @@
             "snapshot": "2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f",
             "exact": null,
             "identity_ambiguous": false,
-            "assembly_helpers": [],
-            "reference": "research/sdk/factory/references/mkdd/2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f/libs/dolphin/card/CARDUnlock.c"
+            "assembly_helpers": []
           }
         ],
         "fn_801E6528": [
@@ -2791,8 +2788,7 @@
             "snapshot": "2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f",
             "exact": null,
             "identity_ambiguous": false,
-            "assembly_helpers": [],
-            "reference": "research/sdk/factory/references/mkdd/2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f/libs/dolphin/card/CARDUnlock.c"
+            "assembly_helpers": []
           }
         ],
         "fn_801E684C": [

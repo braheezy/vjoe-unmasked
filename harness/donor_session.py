@@ -46,7 +46,7 @@ def verify(root, units):
 
 
 def stub(unit, name):
-    return f'INCLUDE_ASM({name})\n{{\n#include "asm/nonmatchings/{unit}/{name}.s"\n}}\n'
+    return f'INCLUDE_ASM({name})\n{{\n#include "asm/generated/{unit}/{name}.s"\n}}\n'
 
 
 def scaffold(workspace, candidates):
@@ -60,7 +60,7 @@ def scaffold(workspace, candidates):
             source.parent.mkdir(parents=True, exist_ok=True)
             source.write_text(text)
             added.append((unit, name))
-        snippet = workspace/'asm/nonmatchings'/unit/f'{name}.s'
+        snippet = workspace/'asm/generated'/unit/f'{name}.s'
         if not snippet.exists():
             lines = extract_functions(workspace/'build/GVJE08/asm'/f'{unit}.s')[name]
             snippet.parent.mkdir(parents=True, exist_ok=True)
@@ -102,7 +102,7 @@ def recover_transaction(root, directory):
     for name, hashes in entries.items():
         path = Path(name)
         allowed = path == MANIFEST or any(path == Path('src')/f'{u}.c' or
-                     path.parent == Path('asm/nonmatchings')/u and path.suffix == '.s' for u in journal['units'])
+                     path.parent == Path('asm/generated')/u and path.suffix == '.s' for u in journal['units'])
         if journal.get('renames'):
             allowed = allowed or path in {SYMBOLS, ALIASES} or (
                 path.parts[0] in {'src', 'include', 'asm'} and path.suffix in {'.c', '.cpp', '.h', '.s', '.inc'})
@@ -284,7 +284,7 @@ def reviewed_proposal(directory):
     if not imports:
         raise ValueError('No reviewed imports to resume')
     allowed = {MANIFEST} | {Path('src')/f'{i["unit"]}.c' for i in imports}
-    allowed |= {Path('asm/nonmatchings')/i['unit']/f'{i["function"]}.s' for i in imports}
+    allowed |= {Path('asm/generated')/i['unit']/f'{i["function"]}.s' for i in imports}
     proposed = code_snapshot(directory/'proposed')
     if MANIFEST not in proposed or proposed.keys() - allowed:
         raise ValueError('Saved proposal contains files outside its reviewed scope')
@@ -463,7 +463,7 @@ def execute(root, record):
                 source.write_text(text.replace(block, '').rstrip()+'\n')
         after = code_snapshot(workspace)
         paths = {Path('src')/f'{u}.c' for u, _ in names} | {MANIFEST}
-        paths |= {Path('asm/nonmatchings')/u/f'{n}.s' for u, n in names}
+        paths |= {Path('asm/generated')/u/f'{n}.s' for u, n in names}
         proposed = {p:after[p] for p in paths if after.get(p) != baseline.get(p)}
         proposed[MANIFEST] = after[MANIFEST]
         for path, data in proposed.items():

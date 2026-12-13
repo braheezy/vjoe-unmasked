@@ -51,7 +51,7 @@ to this GameCube build before relying on its names, xrefs, or decompiler output.
 Do not assume the host's Ghidra connection exists inside the VM. Available local
 inputs include `build/GVJE08/asm/<unit>.s`, split ELF objects under
 `build/GVJE08/obj/`, the original DOL at `out/P-GVJE/sys/main.dol`, and the
-checked-in symbol map. Generated `asm/nonmatchings/` snippets cover only units
+checked-in symbol map. Generated `asm/generated/` snippets cover only units
 already prepared for the factory.
 
 Continue until every part of the requested region has an explicit disposition

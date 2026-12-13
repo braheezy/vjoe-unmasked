@@ -98,10 +98,8 @@ python3 research/regions/unknown_game_systems_2-d821ca77/analyze.py
 It writes only this session's artifacts:
 
 - [Function inventory](artifacts/functions.csv).
-- [Calls, xrefs, and original instruction hashes](artifacts/inventory.json).
-- [All scoped assembly](artifacts/region.s).
-- [Related and boundary assembly](artifacts/related.s).
-- [Decoded original tables and strings](artifacts/tables.json).
+- Local outputs from [the analysis script](analyze.py) include the instruction
+  inventory, scoped and related assembly, and decoded tables.
 - [Compiler receipts index](artifacts/compiler-probes.json).
 
 The prior entity/shop divisions are already applied and outside this session.

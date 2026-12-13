@@ -79,7 +79,7 @@ def relative_to(path: Path, start: Path) -> str:
 
 
 def asm_path(unit: str, function: str) -> Path:
-    return Path("asm") / "nonmatchings" / unit / f"{function}.s"
+    return Path("asm") / "generated" / unit / f"{function}.s"
 
 
 def split_asm_path(unit: str) -> Path:
@@ -95,11 +95,11 @@ def resolve_unit(function: str, unit: str | None = None) -> str:
         return unit
 
     matches = sorted(
-        path.parent.relative_to(Path("asm") / "nonmatchings").as_posix()
-        for path in (Path("asm") / "nonmatchings").glob(f"**/{function}.s")
+        path.parent.relative_to(Path("asm") / "generated").as_posix()
+        for path in (Path("asm") / "generated").glob(f"**/{function}.s")
     )
     if not matches:
-        raise ValueError(f"{function}: no asm snippet found under asm/nonmatchings")
+        raise ValueError(f"{function}: no asm snippet found under asm/generated")
     if len(matches) > 1:
         choices = ", ".join(matches)
         raise ValueError(f"{function}: found in multiple units: {choices}; pass --unit")

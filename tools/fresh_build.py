@@ -34,7 +34,7 @@ def compile_unit(replacements):
 
 
 def rebuild(work, jobs):
-    for folder in ("src", "include", "tools", "config", "asm"):
+    for folder in ("src", "include", "tools", "config"):
         shutil.copytree(ROOT / folder, work / folder, ignore=shutil.ignore_patterns("__pycache__"))
     for folder in ("build/native-tools", "build/tools/compilers"):
         shutil.copytree(ROOT / folder, work / folder)

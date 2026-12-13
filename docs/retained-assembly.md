@@ -1,5 +1,8 @@
 # Retained assembly
 
+Run `task vm-build` to generate the local listings before opening the factory.
+The retained decisions and listing digests are versioned in the registry.
+Generating the listings never changes those decisions or their digests.
 
 `config/GVJE08/retained_assembly.json` records explicit decisions to keep a
 function in its original assembly form. Each entry needs a reason, supporting

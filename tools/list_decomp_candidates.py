@@ -77,7 +77,7 @@ def candidates_for_unit(
         if replacement.unit == unit
     }
 
-    asm_dir = Path("asm") / "nonmatchings" / unit
+    asm_dir = Path("asm") / "generated" / unit
     if not asm_dir.exists():
         raise ValueError(f"{asm_dir}: asm directory does not exist")
 

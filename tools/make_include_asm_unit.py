@@ -10,7 +10,7 @@ FUNCTION_RE = re.compile(r"^\.fn\s+([^,\s]+)")
 COMMENTED_INSTRUCTION_RE = re.compile(r"^/\*\s*[0-9A-F]{8}\s+[0-9A-F]{8}\s+(?:[0-9A-F]{2}\s+){3}[0-9A-F]{2}\s*\*/\s*(.*)$")
 
 
-def extract_functions(asm_path: Path) -> dict[str, list[str]]:
+def extract_functions(asm_path: Path, *, keep_comments: bool = False) -> dict[str, list[str]]:
     functions: dict[str, list[str]] = {}
     current_name: str | None = None
     current_lines: list[str] = []
@@ -29,7 +29,7 @@ def extract_functions(asm_path: Path) -> dict[str, list[str]]:
             current_name = None
             current_lines = []
             continue
-        if line.startswith("#"):
+        if line.startswith("#") and not keep_comments:
             continue
 
         instruction = COMMENTED_INSTRUCTION_RE.match(line)
@@ -64,7 +64,7 @@ def write_unit(unit: str, asm_path: Path, src_dir: Path, snippets_dir: Path) -> 
             [
                 f"INCLUDE_ASM({name})",
                 "{",
-                f'#include "asm/nonmatchings/{unit}/{name}.s"',
+                f'#include "asm/generated/{unit}/{name}.s"',
                 "}",
                 "",
             ]
@@ -77,7 +77,7 @@ def main() -> None:
     parser.add_argument("unit", help="unit path, for example redhot/movie")
     parser.add_argument("--asm", required=True, type=Path, help="source dtk assembly file")
     parser.add_argument("--src-dir", default=Path("src"), type=Path)
-    parser.add_argument("--snippets-dir", default=Path("asm/nonmatchings"), type=Path)
+    parser.add_argument("--snippets-dir", default=Path("asm/generated"), type=Path)
     args = parser.parse_args()
 
     write_unit(args.unit, args.asm, args.src_dir, args.snippets_dir)

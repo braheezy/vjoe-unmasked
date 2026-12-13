@@ -7,6 +7,7 @@ import shlex
 from pathlib import Path
 
 from tools.function_manifest import load_function_replacements
+from tools.generate_listings import LISTINGS, inventory
 
 ROOT = Path(__file__).resolve().parent
 VERSIONS = ("GVJE08",)
@@ -40,8 +41,10 @@ def write_build_ninja(version: str, *, output: Path = Path("build/build.ninja"),
     symbols = Path(config["symbols"])
     replacements = load_function_replacements(ROOT / manifest)
     sources = sorted({replacement.source for replacement in replacements})
-    snippets = sorted(Path("asm/nonmatchings") / replacement.unit / f"{replacement.name}.s"
-                      for replacement in replacements)
+    snippets = " ".join(sorted((LISTINGS / unit / f"{name}.s").as_posix()
+                               for unit, names in inventory(ROOT, version).items()
+                               for name in names))
+    retained = f"config/{version}/retained_assembly.json"
     dtk, wibo = Path("build/native-tools/dtk"), Path("build/native-tools/wibo")
     compilers = Path("build/tools/compilers")
     split_config = Path("build") / version / "config.json"
@@ -83,6 +86,9 @@ def write_build_ninja(version: str, *, output: Path = Path("build/build.ninja"),
         "rule split_dol",
         f"  command = python3 tools/split_dol.py --dtk {q(dtk)} --config $in --out-dir $out_dir --max-memory-gb 12 --no-update",
         "  description = SPLIT $in", "  restat = 1", "",
+        "rule listings",
+        "  command = python3 tools/generate_listings.py $version",
+        "  description = GENERATE local assembly listings", "  restat = 1", "",
         "rule link_elf",
         "  command = python3 tools/relink.py relink",
         "  description = RELINK $out", "",
@@ -96,21 +102,24 @@ def write_build_ninja(version: str, *, output: Path = Path("build/build.ninja"),
         "  command = python3 tools/relink.py prodg-versions",
         "  description = ProDG compiler versions", "",
         f"build {output.as_posix()}: configure configure.py | " + " ".join(
-            path.as_posix() for path in (config_path, splits, symbols, iso_checksum, dol_checksum, manifest)),
+            path.as_posix() for path in (config_path, splits, symbols, iso_checksum, dol_checksum, manifest))
+        + f" {retained} tools/generate_listings.py",
         "",
         f"build {stamps}/iso.stamp: verify_iso tools/verify_iso.py {iso_checksum} | {iso}", "",
         f"build {stamps}/dol.stamp: verify_dol tools/verify_dol.py {dol_checksum} | {dol}", "",
         *downloads,
         f"build {split_config}: split_dol {config_path} | tools/split_dol.py {dtk} {splits} {symbols} {dol}",
         f"  out_dir = build/{version}", "",
+        f"build {snippets}: listings {split_config} | {stamps}/dol.stamp {manifest} {retained} tools/generate_listings.py tools/make_include_asm_unit.py",
+        f"build listings: phony {snippets}", "",
         f"build {elf} {linked_dol}: link_elf {split_config} {' '.join(relink_dependencies)} | {compilers} {wibo} {dtk}", "",
         f"build {diff_stamp}: dol_diff {elf} | {dtk} tools/write_diff_config.py {symbols}", "",
-        f"build {function_stamp}: function_check tools/check_replacements.py tools/function_manifest.py tools/compiler_config.py config/{version}/compiler.json {manifest} {' '.join(source.as_posix() for source in sources)} {' '.join(snippet.as_posix() for snippet in snippets)} | {output} {split_config}",
+        f"build {function_stamp}: function_check tools/check_replacements.py tools/function_manifest.py tools/compiler_config.py config/{version}/compiler.json {manifest} {' '.join(source.as_posix() for source in sources)} | {output} {split_config} listings",
         f"  manifest = {manifest}", f"  splits = {splits}", "",
         f"build function-check: phony {function_stamp}",
         f"build setup: phony {stamps}/iso.stamp {stamps}/dol.stamp",
         f"build check: phony {stamps}/iso.stamp {stamps}/dol.stamp",
-        f"build split: phony {split_config}",
+        f"build split: phony {split_config} listings",
         f"build relink: phony {linked_dol}",
         f"build diff: phony {diff_stamp}",
         "build prodg-versions: prodg_versions",

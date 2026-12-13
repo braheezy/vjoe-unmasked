@@ -22,11 +22,17 @@ dashboard, Codex login or LAN runner is required for an ordinary build.
 
 | Command | Checks |
 | --- | --- |
-| `task coverage` | Symbol inventory, duplicate decisions and retained listing hashes on the host |
+| `task coverage` | Symbol inventory and duplicate decisions, plus retained listing hashes when local listings exist |
 | `task vm-build` | Replacement validation, incremental relink and dtk comparison |
 | `task vm-check` | The same build plus ISO and DOL verification |
 | `task vm-fresh` | Private rebuild from empty split output and compiler cache, then byte comparison |
 | `task replacement-bytes UNIT=runtime/scalar_math` | All relocated functions in one unit |
+
+The split step generates per-function assembly in `asm/generated/` from the
+local executable. It also checks the hashes in `retained_assembly.json`.
+Run `task vm-build` before using the dashboard or matching tools. Inside the VM,
+`ninja -f build/build.ninja listings` restores missing files. Keep this
+directory out of source control.
 
 For a fresh build, install the toolchain with an ordinary build first.
 `task vm-fresh JOBS=3` copies only source inputs and installed tools to a

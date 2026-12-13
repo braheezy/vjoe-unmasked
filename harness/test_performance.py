@@ -94,7 +94,7 @@ int second(void) {
             (root/'config/GVJE08').mkdir(parents=True)
             (root/'config/GVJE08/symbols.txt').write_text('fn_a = .text:0x80000000; // size:0x4\n')
             for unit in ('game/a', 'game/b'):
-                directory = root/'asm/nonmatchings'/unit
+                directory = root/'asm/generated'/unit
                 directory.mkdir(parents=True)
                 (directory/'fn_a.s').write_text('nofralloc\nblr\n')
             with patch('harness.decompctl.asm_instructions', return_value=['blr']) as read:
@@ -193,7 +193,7 @@ int second(void) {
             asm = root/'build/GVJE08/asm/game/a.s'
             asm.parent.mkdir(parents=True)
             asm.write_text('.fn fn_a, global\nblr\n')
-            snippet = root/'asm/nonmatchings/game/a/fn_a.s'
+            snippet = root/'asm/generated/game/a/fn_a.s'
             snippet.parent.mkdir(parents=True)
             snippet.write_text('blr\n')
             replacement = FunctionReplacement('game/a', 'fn_a', Path('src/game/a.c'), 'prodg', '3.9.3')
@@ -212,7 +212,7 @@ int second(void) {
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             for name, content in [('src/game/a.c', 'original'), ('config/GVJE08/functions.json', '{}'),
-                                  ('asm/nonmatchings/game/a/fn.s', 'blr\n')]:
+                                  ('asm/generated/game/a/fn.s', 'blr\n')]:
                 p = root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(content)
             row = dict(unit='game/a',function='fn',compiler='prodg',version='3.9.3')
             with patch('harness.trivial.subprocess.run', side_effect=[subprocess.CompletedProcess([],0), subprocess.CompletedProcess([],1)]) as run:

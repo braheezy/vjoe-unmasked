@@ -7431,17 +7431,17 @@ void fn_801F17F0(void *decoder, int channel, void *destination)
 
 INCLUDE_ASM(fn_801F1908)
 {
-#include "asm/nonmatchings/dolphin/gx/fn_801F1908.s"
+#include "asm/generated/dolphin/gx/fn_801F1908.s"
 }
 
 INCLUDE_ASM(fn_801F1A2C)
 {
-#include "asm/nonmatchings/dolphin/gx/fn_801F1A2C.s"
+#include "asm/generated/dolphin/gx/fn_801F1A2C.s"
 }
 
 INCLUDE_ASM(fn_801F1B40)
 {
-#include "asm/nonmatchings/dolphin/gx/fn_801F1B40.s"
+#include "asm/generated/dolphin/gx/fn_801F1B40.s"
 }
 
 typedef struct MovieBlockComponent {

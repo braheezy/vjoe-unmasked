@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import re
 import sys
 from pathlib import Path
@@ -128,7 +130,7 @@ def validate_replacement(
     errors: list[str] = []
     source = root / replacement.source
     asm_unit = root / "build" / "GVJE08" / "asm" / f"{replacement.unit}.s"
-    snippet = root / "asm" / "nonmatchings" / replacement.unit / f"{replacement.name}.s"
+    snippet = root / "asm" / "generated" / replacement.unit / f"{replacement.name}.s"
 
     if replacement.unit not in units:
         errors.append(f"{replacement.unit}.{replacement.name}: unit is not in splits.txt")
@@ -154,7 +156,7 @@ def validate_replacement(
         errors.append(f"{replacement.unit}.{replacement.name}: function missing in {asm_unit}")
 
     if not snippet.exists():
-        errors.append(f"{replacement.unit}.{replacement.name}: nonmatching snippet missing: {snippet}")
+        errors.append(f"{replacement.unit}.{replacement.name}: generated listing missing: {snippet}")
 
     return errors
 
@@ -213,6 +215,15 @@ def main() -> int:
     inspection = Inspection()
 
     errors: list[str] = []
+    registry = args.manifest.with_name("retained_assembly.json")
+    if registry.exists():
+        for unit, rows in json.loads(registry.read_text()).items():
+            if args.unit and unit != args.unit:
+                continue
+            for name, record in rows.items():
+                path = root / "asm/generated" / unit / (name + ".s")
+                if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != record["assembly_sha256"]:
+                    errors.append(f"{unit}.{name}: missing or changed retained listing")
     for replacement in replacements:
         errors.extend(validate_replacement(replacement, root=root, units=units, inspection=inspection))
     errors.extend(validate_sources(root=root, replacements=replacements, inspection=inspection, unit_filter=args.unit))

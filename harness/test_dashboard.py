@@ -34,7 +34,7 @@ class DashboardFixture:
         (config / 'functions.json').write_text(json.dumps({'redhot/movie': {'functions': {'fn_done': {'source':'src/redhot/movie.c','compiler':'prodg','version':'3.9.3'}}}}))
         (config / 'compiler.json').write_text(json.dumps(dict(compiler='prodg',version='3.9.3',flags=['-c','-O3'],profiles={},units={})))
         for unit, names in [('redhot/movie', ['fn_done', 'fn_ready', 'fn_blocked']), ('redhot/snd_seq2', ['fn_cpp'])]:
-            directory = self.root / 'asm/nonmatchings' / unit
+            directory = self.root / 'asm/generated' / unit
             directory.mkdir(parents=True)
             for name in names:
                 (directory / f'{name}.s').write_text('blr\n')

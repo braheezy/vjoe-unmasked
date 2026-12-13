@@ -19,7 +19,7 @@ def assembly_path(root, unit, function):
         raise ValueError('Unit and function are required')
     if Path(unit).is_absolute() or '..' in Path(unit).parts or '/' in function or '\\' in function or function in ('.', '..'):
         raise ValueError('Invalid function path')
-    base = Path(root) / 'asm/nonmatchings'
+    base = Path(root) / 'asm/generated'
     path = base / unit / (function + '.s')
     if not path.resolve().is_relative_to(base.resolve()):
         raise ValueError('Assembly listing must be inside the project')

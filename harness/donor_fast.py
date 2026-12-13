@@ -325,14 +325,14 @@ def prepare(root, directory, report, donors, unit, stop, stage):
     proposed.update({Path('src')/f'{u}.c':(workspace/'src'/f'{u}.c').read_bytes() for u in affected})
     for item in imports:
         u,name=item['unit'],item['function']
-        path=Path('asm/nonmatchings')/u/f'{name}.s'
+        path=Path('asm/generated')/u/f'{name}.s'
         if not (root/path).exists():
             proposed[path]= ('\n'.join(extract_functions(root/'build/GVJE08/asm'/f'{u}.s')[name])+'\n').encode()
             baseline[path]=None
     scaffold=[]
     for path,data in proposed.items():
         if path.parts[0]!='asm':continue
-        unit=path.parent.relative_to('asm/nonmatchings').as_posix()
+        unit=path.parent.relative_to('asm/generated').as_posix()
         expected=('\n'.join(extract_functions(root/'build/GVJE08/asm'/f'{unit}.s')[path.stem])+'\n').encode()
         if data!=expected or (root/path).exists():
             raise ValueError(f'SDK scaffold must be a new exact original assembly copy: {path}')
@@ -357,7 +357,7 @@ def prepared_proposal(directory):
     allowed={MANIFEST}
     for item in report['imports']:
         allowed.add(Path('src')/(item['unit']+'.c'))
-        allowed.add(Path('asm/nonmatchings')/item['unit']/(item['function']+'.s'))
+        allowed.add(Path('asm/generated')/item['unit']/(item['function']+'.s'))
     proposed=code_snapshot(directory/'proposed')
     if proposed.keys()!=baseline.keys() or proposed.keys()-allowed:
         raise ValueError('Saved proposal scope changed')

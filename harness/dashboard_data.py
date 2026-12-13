@@ -148,8 +148,8 @@ def project_snapshot(root: Path, *, ledger_view: tuple | None = None) -> dict:
                     load_function_replacements(root / "config/GVJE08/functions.json")}
     from harness.attention import attention_by_task
     attention = attention_by_task(root, ledger, replacements)
-    scaffold = {(p.parent.relative_to(root / "asm/nonmatchings").as_posix(), p.stem)
-                for p in (root / "asm/nonmatchings").glob("**/*.s")}
+    scaffold = {(p.parent.relative_to(root / "asm/generated").as_posix(), p.stem)
+                for p in (root / "asm/generated").glob("**/*.s")}
     open_keys = {b["key"] for b in blockers if b["status"] == "open"}
     dependencies = {}
     for link in links:
@@ -271,7 +271,7 @@ def task_detail(root: Path, unit: str, name: str) -> dict:
         raise ValueError("Unknown function")
     history = attempt_history(root, unit, name)
     directory = artifacts(root, unit, name)
-    snippet = root / "asm/nonmatchings" / unit / f"{name}.s"
+    snippet = root / "asm/generated" / unit / f"{name}.s"
     assembly = text_file(snippet, 2_000_000)
     if not assembly:
         lines = text_file(root / "build/GVJE08/asm" / f"{unit}.s", 10_000_000).splitlines()

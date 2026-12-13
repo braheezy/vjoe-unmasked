@@ -27,7 +27,7 @@ class RetainedAssemblyTests(DashboardFixture, unittest.TestCase):
 
     def test_changed_assembly_invalidates_acceptance(self):
         q=Queue(default_db(self.root));self.accept(q)
-        (self.root/'asm/nonmatchings/redhot/movie/fn_blocked.s').write_text('nop\nblr\n')
+        (self.root/'asm/generated/redhot/movie/fn_blocked.s').write_text('nop\nblr\n')
         self.assertIsNone(valid_record(self.root,'redhot/movie','fn_blocked'))
         q.sync(self.root);self.assertEqual(q.get('redhot/movie','fn_blocked')['status'],'blocked');q.close()
 
@@ -67,7 +67,7 @@ class RetainedAssemblyTests(DashboardFixture, unittest.TestCase):
 
     def test_runtime_acceptance_reopening_does_not_enable_c_dispatch(self):
         unit='runtime/debug_monitor_support';name='fn_801B26A0'
-        p=self.root/'asm/nonmatchings'/unit/(name+'.s');p.parent.mkdir(parents=True);p.write_text('blr\n')
+        p=self.root/'asm/generated'/unit/(name+'.s');p.parent.mkdir(parents=True);p.write_text('blr\n')
         q=Queue(default_db(self.root))
         with q.connection:q.connection.execute("INSERT INTO tasks(unit,function,size,kind,compiler,version,status,updated_at) VALUES(?,?,4,'leaf','unclassified','','blocked','now')",(unit,name))
         change(self.root,q,unit=unit,function=name,reason='Runtime patch slot',evidence='Established ABI report')

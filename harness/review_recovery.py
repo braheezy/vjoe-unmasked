@@ -100,7 +100,7 @@ def replacement_from_patch(patch, unit, function):
     hunk = patch[patch.index("@@ "):].splitlines(keepends=True)[1:]
     before = "".join(line[1:] for line in hunk if line.startswith((" ", "-")))
     after = "".join(line[1:] for line in hunk if line.startswith((" ", "+")))
-    snippet = re.escape(f"asm/nonmatchings/{unit}/{function}.s")
+    snippet = re.escape(f"asm/generated/{unit}/{function}.s")
     pattern = re.compile(rf"INCLUDE_ASM\({re.escape(function)}\)\s*\{{\s*#include \"{snippet}\"\s*\}}")
     original = pattern.search(before)
     if not original:

@@ -23,7 +23,7 @@ class AdmissionTests(unittest.TestCase):
         from unittest.mock import patch
         from harness.trivial import try_template
         with tempfile.TemporaryDirectory() as temporary:
-            root=Path(temporary);p=root/'asm/nonmatchings/runtime/example/Fn.s'
+            root=Path(temporary);p=root/'asm/generated/runtime/example/Fn.s'
             p.parent.mkdir(parents=True);p.write_text('blr\n')
             with patch('harness.trivial.subprocess.run') as run:
                 self.assertIsNone(try_template(root,root,dict(unit='runtime/example',function='Fn',compiler='prodg',version='3.9.3')))
@@ -46,7 +46,7 @@ class AdmissionTests(unittest.TestCase):
             config=root/'config/GVJE08';config.mkdir(parents=True)
             (config/'symbols.txt').write_text('fn_801B26AC = .text:0x801B26AC; // type:function size:0x4\n')
             (config/'functions.json').write_text('{}')
-            asm=root/'asm/nonmatchings/runtime/debug_monitor_support/fn_801B26AC.s'
+            asm=root/'asm/generated/runtime/debug_monitor_support/fn_801B26AC.s'
             asm.parent.mkdir(parents=True);asm.write_text('blr\n')
             self.assertEqual(load_discovered_tasks(root),[])
 
