@@ -138,11 +138,15 @@ class FocusedTests(DashboardFixture, unittest.TestCase):
         recover(self.root,record['id'],'redhot/movie','fn_blocked')
         q=Queue(default_db(self.root));self.assertEqual(q.get('redhot/movie','fn_blocked')['status'],'blocked');q.close()
 
-    def test_role_selects_stronger_model_and_extra_reasoning(self):
+    def test_focus_uses_project_model_and_reasoning(self):
+        import tomllib
         from harness.agent_roles import role_arguments
-        args=role_arguments(Path(__file__).resolve().parents[1],'decomp_focus')
-        self.assertEqual(args[args.index('--model')+1],'gpt-6-astra')
-        self.assertIn('model_reasoning_effort="xhigh"',args)
+        root = Path(__file__).resolve().parents[1]
+        role = tomllib.loads((root / '.codex/agents/decomp_focus.toml').read_text())
+        args = role_arguments(root, 'decomp_focus')
+        self.assertEqual(args[args.index('--model') + 1], role['model'])
+        self.assertIn(f'model_reasoning_effort="{role["model_reasoning_effort"]}"', args)
+        self.assertIn('agents.enabled=false', args)
 
     def test_source_lock_is_reentrant_and_serializes_other_processes(self):
         import subprocess, sys

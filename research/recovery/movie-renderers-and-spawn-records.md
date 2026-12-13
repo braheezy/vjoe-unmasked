@@ -1,5 +1,8 @@
 # Movie renderers and spawn records
 
+> [Final outcomes](index.md) cover the completed build. Intermediate distances below refer to earlier candidates.
+
+
 Three blocked functions have fresh factory checkpoints under ProDG 3.9.3 at `-O3`. Each count compares the complete relocated function against retail. All three candidates have the original function size.
 
 | Function | Bytes | Differing bytes, previous → current | Factory attempt | Experiment |

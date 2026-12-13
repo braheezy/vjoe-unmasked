@@ -1,5 +1,8 @@
 # Blocked-function audit, November 25
 
+> [Final outcomes](index.md) cover the completed build. Intermediate distances below refer to earlier candidates.
+
+
 Surveyed the full 71-entry blocked ledger after the SN monitor retention. The
 monitor entry was already investigated separately. The title-menu saved exact
 candidate went directly to the normal submission checks; the other 69 entries

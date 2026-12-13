@@ -1,0 +1,56 @@
+version: "3"
+
+tasks:
+  vm-migrate:
+    desc: Copy existing host queue and evidence into the VM once
+    cmds:
+      - python3 tools/vm.py --name "{{default "vjoe-factory" .VM}}" migrate
+
+  decomp-inventory:
+    desc: Sync asm functions into the Codex decompilation queue
+    cmds:
+      - python3 tools/vm.py --name "{{default "vjoe-factory" .VM}}" exec -- python3 harness/decompctl.py inventory
+
+  decomp-status:
+    desc: Show Codex decompilation queue status
+    cmds:
+      - python3 tools/vm.py --name "{{default "vjoe-factory" .VM}}" exec -- python3 harness/decompctl.py status
+
+  decomp-preflight:
+    desc: Check guest Codex login, worktrees, compilers, and the native baseline
+    cmds:
+      - python3 tools/vm.py --name "{{default "vjoe-factory" .VM}}" exec -- python3 harness/decompctl.py preflight
+
+  decomp-run:
+    desc: Claim and run one isolated Codex decompilation worker
+    cmds:
+      - python3 tools/vm.py --name "{{default "vjoe-factory" .VM}}" exec -- python3 harness/decompctl.py run {{if .UNIT}}--unit "{{.UNIT}}"{{end}} {{if .FUNC}}--function "{{.FUNC}}"{{end}} {{if .TIMEOUT}}--agent-timeout-seconds "{{.TIMEOUT}}"{{end}}
+
+  decomp-run-many:
+    desc: Run several isolated Codex decompilation workers in parallel
+    cmds:
+      - python3 tools/vm.py --name "{{default "vjoe-factory" .VM}}" exec -- python3 harness/decompctl.py run-many --workers "{{default "2" .WORKERS}}" {{if .UNIT}}--unit "{{.UNIT}}"{{end}} {{if .TIMEOUT}}--agent-timeout-seconds "{{.TIMEOUT}}"{{end}}
+
+  decomp-factory:
+    desc: Drain the dispatchable decompilation queue autonomously
+    cmds:
+      - python3 tools/vm.py --name "{{default "vjoe-factory" .VM}}" exec -- python3 harness/decompctl.py factory --workers "{{default "2" .WORKERS}}" {{if .UNIT}}--unit "{{.UNIT}}"{{end}} {{if .MAX_TASKS}}--max-tasks "{{.MAX_TASKS}}"{{end}} {{if .MAX_ATTEMPTS}}--max-attempts "{{.MAX_ATTEMPTS}}"{{end}} {{if .MAX_STAGNANT}}--max-stagnant-attempts "{{.MAX_STAGNANT}}"{{end}} {{if .MAX_BLOCKERS}}--max-blocker-investigations "{{.MAX_BLOCKERS}}"{{end}} {{if .BLOCKER_TIMEOUT}}--blocker-timeout-seconds "{{.BLOCKER_TIMEOUT}}"{{end}} {{if .TIMEOUT}}--agent-timeout-seconds "{{.TIMEOUT}}"{{end}} {{if .WEEKLY_REMAINING_MIN}}--weekly-remaining-min "{{.WEEKLY_REMAINING_MIN}}"{{end}}
+
+  decomp-dashboard:
+    desc: Open the local factory dashboard server
+    cmds:
+      - python3 harness/dashboard.py --port "{{default "8765" .PORT}}"
+
+  decomp-review:
+    desc: Run a read-only Codex review for a submitted patch
+    requires:
+      vars: [UNIT, FUNC]
+    cmds:
+      - python3 tools/vm.py --name "{{default "vjoe-factory" .VM}}" exec -- python3 harness/decompctl.py review "{{.UNIT}}" "{{.FUNC}}" {{if .TIMEOUT}}--agent-timeout-seconds "{{.TIMEOUT}}"{{end}}
+
+  decomp-recover:
+    desc: Recover interrupted factory claims for one worker owner
+    requires:
+      vars: [OWNER]
+    cmds:
+      - python3 tools/vm.py --name "{{default "vjoe-factory" .VM}}" exec -- python3 harness/decompctl.py recover --owner "{{.OWNER}}"

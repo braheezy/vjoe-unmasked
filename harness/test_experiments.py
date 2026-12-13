@@ -46,8 +46,8 @@ class ExperimentTests(unittest.TestCase):
                 VALUES (?,?,4,'tiny','prodg','3.9.3','ready','now')
             """, (unit, function))
 
-    def claim(self):
-        row = self.queue.claim(unit=self.unit, function=self.function, owner="test",
+    def claim(self, queue=None):
+        row = (queue or self.queue).claim(unit=self.unit, function=self.function, owner="test",
                                compiler="prodg", worktree_root=self.root / "worktrees")
         workspace = Path(row["worktree_path"])
         workspace.mkdir(parents=True)
@@ -64,9 +64,9 @@ class ExperimentTests(unittest.TestCase):
             finish_experiment(experiment, actual)
         return experiment
 
-    def capture(self, row, kind="codegen", next_experiment="Shorten the temporary lifetime.", dependencies=None):
+    def capture(self, row, kind="codegen", next_experiment="Shorten the temporary lifetime.", dependencies=None, queue=None):
         return capture_worker_result(
-            root=self.root, queue=self.queue, row=row,
+            root=self.root, queue=queue or self.queue, row=row,
             result={"unit": row["unit"], "function": row["function"], "status": "blocked",
                     "byte_check": "BLOCKED", "summary": "Candidate needs work.", "experiments": ["Tried a pointer local."],
                     "failure_kind": kind, "next_experiment": next_experiment, "dependencies": dependencies or []},
@@ -225,16 +225,17 @@ class ExperimentTests(unittest.TestCase):
                                   agent_timeout_seconds=60, sandbox="danger-full-access", approval="never",
                                   skip_review=True, skip_byte_check=False, skip_final_check=True)
         calls = []
-        def run_many(args, root, db):
-            row, workspace = self.claim()
+        def worker(args, root, queue):
+            row, workspace = self.claim(queue)
+            args._worker_row = row
             calls.append(row["attempts"])
             self.candidate(workspace, actual=b"\x4e\x80\x00\x21")
-            self.capture(row)
+            self.capture(row, queue=queue)
             shutil.rmtree(workspace)
             return 1
         with patch.object(Queue, "sync", return_value=1), \
              patch("harness.decompctl.ensure_worker_cli"), \
-             patch("harness.decompctl.run_many", side_effect=run_many), \
+             patch("harness.decompctl.run_worker", side_effect=worker), \
              contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(run_factory(args, self.root, self.queue.path), 0)
         self.assertEqual(calls, [1, 2, 3])
@@ -260,14 +261,15 @@ class ExperimentTests(unittest.TestCase):
                                   max_stagnant_attempts=2, codex="codex", model=None, owner="test",
                                   agent_timeout_seconds=60, sandbox="danger-full-access", approval="never",
                                   skip_review=True, skip_byte_check=False, skip_final_check=True)
-        def run_many(args, root, db):
-            row, workspace = self.claim()
+        def worker(args, root, queue):
+            row, workspace = self.claim(queue)
+            args._worker_row = row
             self.candidate(workspace, actual=b"\x4e\x80\x00\x21")
-            self.capture(row)
+            self.capture(row, queue=queue)
             return 1
         with patch.object(Queue, "sync", return_value=1), \
              patch("harness.decompctl.ensure_worker_cli"), \
-             patch("harness.decompctl.run_many", side_effect=run_many) as runner, \
+             patch("harness.decompctl.run_worker", side_effect=worker) as runner, \
              contextlib.redirect_stdout(io.StringIO()):
             run_factory(args, self.root, self.queue.path)
         self.assertEqual(runner.call_count, 1)
@@ -307,7 +309,7 @@ class ExperimentTests(unittest.TestCase):
         try:
             import os
             os.chdir(workspace)
-            with patch.object(helper, "ensure_tool"), patch.object(helper, "compile_prodg_source"), \
+            with patch.object(helper, "ensure_tool"), patch.object(helper, "compile_c_source"), \
                  patch.object(helper, "read_function_metadata", return_value={"fn_test": {"offset": 0, "size": 4}}), \
                  patch.object(helper, "read_asm_text_base", return_value=0x80000000), \
                  patch.object(helper, "read_symbol_addresses", return_value={}), \
@@ -326,7 +328,9 @@ class ExperimentTests(unittest.TestCase):
         connection.executescript("""
             CREATE TABLE tasks (
                 unit TEXT, function TEXT, size INTEGER, kind TEXT, compiler TEXT,
-                version TEXT, status TEXT, owner TEXT, claimed_at TEXT, attempts INTEGER,
+                version TEXT,
+                status TEXT CHECK (status IN ('ready', 'claimed', 'submitted', 'integrated', 'blocked')),
+                owner TEXT, claimed_at TEXT, attempts INTEGER,
                 updated_at TEXT, worktree_path TEXT, artifact_path TEXT, result_path TEXT,
                 last_failure TEXT, PRIMARY KEY (unit,function)
             );

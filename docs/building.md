@@ -1,0 +1,71 @@
+# Building GVJE08
+
+Use the GameCube release of Viewtiful Joe, game ID `GVJE08`, revision 0.
+Supply your own `Viewtiful-Joe.iso` at the checkout root and its extracted
+executable at `out/P-GVJE/sys/main.dol`. See the [input checksums](../config/GVJE08/checksum.sha)
+and [DOL hash](../config/GVJE08/build.sha1). The build does not extract the ISO.
+
+## macOS with Lima
+
+Install Lima, QEMU and Go Task. From the checkout root run
+
+```sh
+task coverage
+task vm-up
+task vm-check
+```
+
+The first build installs the pinned tools. The default VM is `vjoe-factory`.
+The VM shares this checkout at `/work` and mounts its own output directory at
+`/work/build`. Use `task vm-ssh` to inspect that directory. No factory ledger,
+dashboard, Codex login or LAN runner is required for an ordinary build.
+
+| Command | Checks |
+| --- | --- |
+| `task coverage` | Symbol inventory, duplicate decisions and retained listing hashes on the host |
+| `task vm-build` | Replacement validation, incremental relink and dtk comparison |
+| `task vm-check` | The same build plus ISO and DOL verification |
+| `task vm-fresh` | Private rebuild from empty split output and compiler cache, then byte comparison |
+| `task replacement-bytes UNIT=runtime/scalar_math` | All relocated functions in one unit |
+
+For a fresh build, install the toolchain with an ordinary build first.
+`task vm-fresh JOBS=3` copies only source inputs and installed tools to a
+temporary directory. Three processes populate that directory's new cache.
+The normal relink checks the cache entries and applies relocations. Use
+`JOBS=1` for serial compilation. The temporary directory is discarded on exit.
+Keep the checkout idle during the snapshot.
+
+## Native x86-64 Linux
+
+From the checkout root, use `python3 tools/build.py check` for the regular
+build and `python3 tools/fresh_build.py --jobs 3` for the independent rebuild.
+The [VM provisioning file](../vm/lima.yaml) lists the Linux dependencies.
+
+The regular outputs are `build/GVJE08/main.elf` and `build/GVJE08/main.dol`.
+The expected DOL has 2,452,928 bytes and SHA-1
+`d146bb1d3ee33a3350a5c22117f64b65cd19296d`. For an explicit comparison
+inside the VM or on Linux run
+
+```sh
+cmp out/P-GVJE/sys/main.dol build/GVJE08/main.dol
+```
+
+See [build architecture](architecture.md), [compiler profiles](compilers.md),
+[matching](matching.md), [cleanup](cleanup.md) and [factory operations](factory/operations.md).
+
+## Optional PowerPC reducer regression
+
+Install QEMU with the PowerPC system emulator on the host. To exercise the
+double and float kernels after rebuilding, copy the linked DOL to a new
+ignored path on the shared mount and run the comparison from the checkout root.
+
+```sh
+mkdir -p scratch
+task vm-exec -- cp build/GVJE08/main.dol scratch/reducer-check.dol
+python3 tools/check_reducers.py scratch/reducer-check.dol
+```
+
+This runs 49,756 calls across the wrapper and direct kernel paths on emulated
+PPC750s. It compares quotients, output buffers, FPSCR and preserved CR fields
+for all four rounding modes. It complements the byte comparison. Only run it
+with trusted local game builds.

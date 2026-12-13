@@ -6,12 +6,15 @@ vars:
 env:
   VJOE_VM: '{{default "vjoe-factory" .VM}}'
 
-tasks:
-  vm-migrate:
-    desc: Copy existing host queue and evidence into the VM once
-    cmds:
-      - python3 tools/vm.py --name "{{default "vjoe-factory" .VM}}" migrate
+includes:
+  matching:
+    taskfile: ./tasks/matching.yml
+    flatten: true
+  factory:
+    taskfile: ./tasks/factory.yml
+    flatten: true
 
+tasks:
   vm-up:
     desc: Create/start the local build VM and mount this project
     cmds:
@@ -68,103 +71,22 @@ tasks:
     cmds:
       - python3 tools/vm.py --name "{{default "vjoe-factory" .VM}}" exec -- python3 tools/versions.py
 
-  objdiff:
-    desc: Open objdiff for a function, e.g. task objdiff fn_800EC8E8
-    silent: true
-    cmds:
-      - '{{if .CLI_ARGS}}python3 tools/decomp_function.py open-objdiff "{{.CLI_ARGS}}" {{if .UNIT}}--unit "{{.UNIT}}"{{end}} --version "{{.VERSION}}" --force{{else}}true{{end}}'
-
-  fn_*:
-    desc: Internal wildcard used by task objdiff fn_800EC8E8
-    cmds:
-      - python3 tools/decomp_function.py open-objdiff "{{.ALIAS}}" {{if .UNIT}}--unit "{{.UNIT}}"{{end}} --version "{{.VERSION}}" --force
-
-  objdiff-build:
-    desc: Build an existing objdiff sandbox target
-    requires:
-      vars: [UNIT, FUNC]
-    cmds:
-      - python3 tools/decomp_function.py objdiff-build "{{.UNIT}}" "{{.FUNC}}" --version "{{.VERSION}}"
-      - tools/print_scratch_paths.sh "{{.UNIT}}" "{{.FUNC}}"
-
-  try:
-    desc: Compile and byte-compare one scratch function
-    requires:
-      vars: [UNIT, FUNC]
-    cmds:
-      - python3 tools/decomp_function.py try "{{.UNIT}}" "{{.FUNC}}" --version "{{.VERSION}}"
-
-  promote:
-    desc: Promote a matched scratch function into src
-    requires:
-      vars: [UNIT, FUNC]
-    cmds:
-      - python3 tools/decomp_function.py promote "{{.UNIT}}" "{{.FUNC}}" --version "{{.VERSION}}"
-
-  candidates:
-    desc: List likely next decomp candidates for a unit
-    requires:
-      vars: [UNIT]
-    cmds:
-      - python3 tools/list_decomp_candidates.py "{{.UNIT}}"
-
-  candidate-snippets:
-    desc: List candidates with simple generated C snippets
-    requires:
-      vars: [UNIT]
-    cmds:
-      - python3 tools/list_decomp_candidates.py "{{.UNIT}}" --snippets
-
   replacement-bytes:
     desc: Byte-check registered replacements without full DOL diff
     cmds:
       - python3 tools/vm.py --name "{{default "vjoe-factory" .VM}}" exec -- python3 tools/build.py replacement-bytes {{if .UNIT}}--unit "{{.UNIT}}"{{end}} {{if .FUNC}}--function "{{.FUNC}}"{{end}}
 
-  decomp-inventory:
-    desc: Sync asm functions into the Codex decompilation queue
+  coverage:
+    desc: Check function coverage and retained assembly listing hashes
     cmds:
-      - python3 tools/vm.py --name "{{default "vjoe-factory" .VM}}" exec -- python3 harness/decompctl.py inventory
+      - python3 tools/coverage_report.py
 
-  decomp-status:
-    desc: Show Codex decompilation queue status
+  vm-fresh:
+    desc: Recompile from an empty cache in a private VM directory and compare the entire DOL
     cmds:
-      - python3 tools/vm.py --name "{{default "vjoe-factory" .VM}}" exec -- python3 harness/decompctl.py status
+      - python3 tools/vm.py --name "{{default "vjoe-factory" .VM}}" exec -- python3 tools/fresh_build.py --jobs "{{default "3" .JOBS}}"
 
-  decomp-preflight:
-    desc: Check guest Codex login, worktrees, compilers, and the native baseline
+  vm-cleanup:
+    desc: Preview factory cleanup in the VM. Pass explicit groups and --apply to archive and remove
     cmds:
-      - python3 tools/vm.py --name "{{default "vjoe-factory" .VM}}" exec -- python3 harness/decompctl.py preflight
-
-  decomp-run:
-    desc: Claim and run one isolated Codex decompilation worker
-    cmds:
-      - python3 tools/vm.py --name "{{default "vjoe-factory" .VM}}" exec -- python3 harness/decompctl.py run {{if .UNIT}}--unit "{{.UNIT}}"{{end}} {{if .FUNC}}--function "{{.FUNC}}"{{end}} {{if .TIMEOUT}}--agent-timeout-seconds "{{.TIMEOUT}}"{{end}}
-
-  decomp-run-many:
-    desc: Run several isolated Codex decompilation workers in parallel
-    cmds:
-      - python3 tools/vm.py --name "{{default "vjoe-factory" .VM}}" exec -- python3 harness/decompctl.py run-many --workers "{{default "2" .WORKERS}}" {{if .UNIT}}--unit "{{.UNIT}}"{{end}} {{if .TIMEOUT}}--agent-timeout-seconds "{{.TIMEOUT}}"{{end}}
-
-  decomp-factory:
-    desc: Drain the dispatchable decompilation queue autonomously
-    cmds:
-      - python3 tools/vm.py --name "{{default "vjoe-factory" .VM}}" exec -- python3 harness/decompctl.py factory --workers "{{default "2" .WORKERS}}" {{if .UNIT}}--unit "{{.UNIT}}"{{end}} {{if .MAX_TASKS}}--max-tasks "{{.MAX_TASKS}}"{{end}} {{if .MAX_ATTEMPTS}}--max-attempts "{{.MAX_ATTEMPTS}}"{{end}} {{if .MAX_STAGNANT}}--max-stagnant-attempts "{{.MAX_STAGNANT}}"{{end}} {{if .MAX_BLOCKERS}}--max-blocker-investigations "{{.MAX_BLOCKERS}}"{{end}} {{if .BLOCKER_TIMEOUT}}--blocker-timeout-seconds "{{.BLOCKER_TIMEOUT}}"{{end}} {{if .TIMEOUT}}--agent-timeout-seconds "{{.TIMEOUT}}"{{end}} {{if .WEEKLY_REMAINING_MIN}}--weekly-remaining-min "{{.WEEKLY_REMAINING_MIN}}"{{end}}
-
-  decomp-dashboard:
-    desc: Open the local factory dashboard server
-    cmds:
-      - python3 harness/dashboard.py --port "{{default "8765" .PORT}}"
-
-  decomp-review:
-    desc: Run a read-only Codex review for a submitted patch
-    requires:
-      vars: [UNIT, FUNC]
-    cmds:
-      - python3 tools/vm.py --name "{{default "vjoe-factory" .VM}}" exec -- python3 harness/decompctl.py review "{{.UNIT}}" "{{.FUNC}}" {{if .TIMEOUT}}--agent-timeout-seconds "{{.TIMEOUT}}"{{end}}
-
-  decomp-recover:
-    desc: Recover interrupted factory claims for one worker owner
-    requires:
-      vars: [OWNER]
-    cmds:
-      - python3 tools/vm.py --name "{{default "vjoe-factory" .VM}}" exec -- python3 harness/decompctl.py recover --owner "{{.OWNER}}"
+      - python3 tools/vm.py --name "{{default "vjoe-factory" .VM}}" exec -- python3 tools/cleanup.py {{.CLI_ARGS}}

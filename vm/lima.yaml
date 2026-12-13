@@ -34,7 +34,7 @@ provision:
       #!/bin/bash
       set -euo pipefail
       export DEBIAN_FRONTEND=noninteractive
-      packages=(ca-certificates curl ninja-build python3 unzip git rsync file)
+      packages=(ca-certificates curl ninja-build python3 unzip zstd git rsync file)
       missing=()
       for package in "${packages[@]}"; do
         if [[ "$(dpkg-query -W -f '${Status}' "$package" 2>/dev/null || true)" != "install ok installed" ]]; then

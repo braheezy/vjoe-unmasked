@@ -95,7 +95,10 @@ def compile_candidate(session, source, output):
     return bytes(text)
 
 def preprocess_source(input_file, include_dir, compiler):
-    preprocessed = subprocess.check_output(['cpp','-P','-nostdinc','-DPERMUTER',
+    # Apple's cpp wrapper misparses separate -I arguments. Use the compiler
+    # driver's preprocessor on macOS and preserve the VM command verbatim.
+    cpp = ['cc', '-E'] if sys.platform == 'darwin' else ['cpp']
+    preprocessed = subprocess.check_output([*cpp,'-P','-nostdinc','-DPERMUTER',
         '-I',str(include_dir),'-I',str(ROOT/'include'),str(input_file)],text=True)
     # The permuter preserves MWCC's scoped code-generation directives in its AST.
     if compiler == 'mwcc':

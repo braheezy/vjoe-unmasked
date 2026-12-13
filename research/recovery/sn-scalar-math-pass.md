@@ -1,5 +1,8 @@
 # Tangent and logarithms in the GX split
 
+> [Final outcomes](index.md) cover the completed build. Intermediate distances below refer to earlier candidates.
+
+
 Three math routines in the coarse `dolphin/gx` split compile byte-for-byte from C with ProDG 3.9.3 at `-O3`. Each has a function-specific `sn-runtime-c` assignment. Their definitions sit with the other SN routines above the CodeWarrior SDK declarations in `src/dolphin/gx.c`. This matters because the project extracts preceding declarations when it compiles each replacement.
 
 | Retail function | C behavior | Bytes |

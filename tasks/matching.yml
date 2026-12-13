@@ -1,0 +1,49 @@
+version: "3"
+
+tasks:
+  objdiff:
+    desc: Open objdiff for a function, e.g. task objdiff fn_800EC8E8
+    silent: true
+    cmds:
+      - '{{if .CLI_ARGS}}python3 tools/decomp_function.py open-objdiff "{{.CLI_ARGS}}" {{if .UNIT}}--unit "{{.UNIT}}"{{end}} --version "{{.VERSION}}" --force{{else}}true{{end}}'
+
+  fn_*:
+    desc: Internal wildcard used by task objdiff fn_800EC8E8
+    cmds:
+      - python3 tools/decomp_function.py open-objdiff "{{.ALIAS}}" {{if .UNIT}}--unit "{{.UNIT}}"{{end}} --version "{{.VERSION}}" --force
+
+  objdiff-build:
+    desc: Build an existing objdiff sandbox target
+    requires:
+      vars: [UNIT, FUNC]
+    cmds:
+      - python3 tools/decomp_function.py objdiff-build "{{.UNIT}}" "{{.FUNC}}" --version "{{.VERSION}}"
+      - tools/print_scratch_paths.sh "{{.UNIT}}" "{{.FUNC}}"
+
+  try:
+    desc: Compile and byte-compare one scratch function
+    requires:
+      vars: [UNIT, FUNC]
+    cmds:
+      - python3 tools/decomp_function.py try "{{.UNIT}}" "{{.FUNC}}" --version "{{.VERSION}}"
+
+  promote:
+    desc: Promote a matched scratch function into src
+    requires:
+      vars: [UNIT, FUNC]
+    cmds:
+      - python3 tools/decomp_function.py promote "{{.UNIT}}" "{{.FUNC}}" --version "{{.VERSION}}"
+
+  candidates:
+    desc: List likely next decomp candidates for a unit
+    requires:
+      vars: [UNIT]
+    cmds:
+      - python3 tools/list_decomp_candidates.py "{{.UNIT}}"
+
+  candidate-snippets:
+    desc: List candidates with simple generated C snippets
+    requires:
+      vars: [UNIT]
+    cmds:
+      - python3 tools/list_decomp_candidates.py "{{.UNIT}}" --snippets

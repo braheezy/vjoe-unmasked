@@ -192,7 +192,7 @@ class DecompctlTests(unittest.TestCase):
             finally:
                 queue.close()
 
-    def test_claim_serializes_workers_per_source_unit(self) -> None:
+    def test_claim_is_exclusive_per_function_within_one_unit(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             queue = Queue(root / "queue.sqlite3")
@@ -229,11 +229,20 @@ class DecompctlTests(unittest.TestCase):
                 )
                 self.assertEqual(second["unit"], "redhot/other")
 
-                with self.assertRaises(ValueError):
+                third = queue.claim(
+                    unit="redhot/movie",
+                    function=None,
+                    owner="worker-3",
+                    worktree_root=root / "worktrees",
+                    compiler="prodg",
+                )
+                self.assertEqual(third["function"], "fn_b")
+                self.assertNotEqual(first["worktree_path"], third["worktree_path"])
+                with self.assertRaisesRegex(ValueError, "no ready task"):
                     queue.claim(
                         unit="redhot/movie",
-                        function=None,
-                        owner="worker-3",
+                        function=first["function"],
+                        owner="worker-4",
                         worktree_root=root / "worktrees",
                         compiler="prodg",
                     )

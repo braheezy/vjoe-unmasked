@@ -1,5 +1,8 @@
 # Small-data conversions in the SN argument reducers
 
+> [Final outcomes](index.md) cover the completed build. Intermediate distances below refer to earlier candidates.
+
+
 The single- and double-precision reducers in `runtime/scalar_math` convert signed integers to floating point by flipping the sign bit, constructing a double and subtracting the bias with bit pattern `4330000080000000`. Both functions load that eight-byte constant relative to r13. Two independent instances appear in each function, in the medium-argument path and the chunking loop for large arguments.
 
 | Function | Retail bias | SDA21 relocation offsets in retail | ProDG 3.9.3 libm member | Bias relocation offsets in member |

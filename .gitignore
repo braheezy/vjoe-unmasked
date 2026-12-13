@@ -54,3 +54,6 @@ __pycache__/
 # Private LAN runner enrollment, input files, and downloaded exports.
 /runner-local/
 /runner/.env
+
+# Verified local cleanup archives and receipts, never distributed.
+/local-archives/
