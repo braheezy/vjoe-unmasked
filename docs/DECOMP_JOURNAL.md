@@ -75,7 +75,7 @@ caller argument setup.
 184-byte exact match; correcting the caller declaration and argument yielded
 the exact 1,008-byte caller. See
 [the ABI finding](research.md#shared-padding-and-actor-abi-findings--2026-10-10)
-and [integrated source](src/redhot/mvpl_sub.c).
+and [integrated source](../src/redhot/mvpl_sub.c).
 
 **Limits:** Preserve argument order and register classes, including mixed
 integer/float signatures. Check existing callees and callers; a guessed prototype
@@ -104,7 +104,7 @@ while a fixed prototype in `fn_800DD43C` omits it. Both declarations agree with
 the runtime implementation's pointer return and three integer/pointer inputs.
 
 **Evidence:** Fresh composed-source checks matched all 48 and 136 bytes,
-respectively. See [the shared-call report](research/blockers/shared-call-declarations-2026-10-26.md).
+respectively. See [the shared-call report](../research/blockers/shared-call-declarations-2026-10-26.md).
 
 **Limits:** This is historical C call behavior, not permission to hide ABI
 conflicts. Check the actual callee, default argument promotions, return type,
@@ -199,7 +199,7 @@ In `dolphin/os_exi`, the inline helper `CompleteTCTransfer` contains `#pragma pu
 
 **Finding:** An extern declaration with `__attribute__((naked))` suppresses both frame setup and return code. In `func_801B2854`, inline assembly saves LR before updating r1 and restores both on exit. ProDG still generates the four SDK calls and their arguments. An `"i"` operand for the handler with `%1@h` and `%1@l` preserves the monitor’s `lis`/`ori` address calculation.
 
-**Evidence:** The [November interrupt audit](research/recovery/sn-interrupt-closeout-2026-11-25.md) recorded 21 differing bytes. The [SNInitInterrupts replacement](src/runtime/debug_monitor_support.c) matches all 72 bytes after relocation. Its object has four REL24 calls and an ADDR16_HI/ADDR16_LO pair for `func_801B2C80`. Six PPC750 runs with stubbed SDK calls checked the arguments, back chain, return address and restored stack.
+**Evidence:** The [November interrupt audit](../research/recovery/sn-interrupt-closeout-2026-11-25.md) recorded 21 differing bytes. The [SNInitInterrupts replacement](../src/runtime/debug_monitor_support.c) matches all 72 bytes after relocation. Its object has four REL24 calls and an ADDR16_HI/ADDR16_LO pair for `func_801B2C80`. Six PPC750 runs with stubbed SDK calls checked the arguments, back chain, return address and restored stack.
 
 **Limits:** Check every instruction for spills, register saves and stack arguments before relying on a manual frame. This entry has no stack arguments or spills. Use the unadjusted high half only with a matching low-half operation such as `ori`. The compiler behavior is specific to this toolchain.
 
@@ -216,7 +216,7 @@ recover register allocation and scheduling that direct pointer arithmetic misses
 
 **Evidence:** `redhot/movie.fn_800E77E0`, 88 bytes, matched exactly with
 `EntryTable`, its entries at offset `0x660`, and a signed-short loop index.
-See [the integrated source](src/redhot/movie.c) and
+See [the integrated source](../src/redhot/movie.c) and
 [recovery evidence](research.md#legacy-movie-candidate-recovery).
 
 **Limits:** This is a source-shape clue, not permission to invent array bounds or
@@ -679,7 +679,7 @@ type, and ABI errors before source permutation.
 
 ### 2026-11-22 — Reusing donor GX bitfield writes
 
-For GXSetCopyClear (0x801EAE6C), the cached Wind Waker object already had the original register fields in all 26 instructions. When a donor opcode sequence aligns perfectly, compare the actual operand bits before permuting the current C. Compile the donor expression with its macro expansion and argument types intact. Here the donor reused one accumulator for all three BP writes, including the depth command. Porting that source and using the project's existing CodeWarrior profile reproduced all 104 relocated bytes. The previous separately computed depth temporary missed four register fields. See [the donor comparison](research/recovery/gx-donor-and-compiler-pass.md).
+For GXSetCopyClear (0x801EAE6C), the cached Wind Waker object already had the original register fields in all 26 instructions. When a donor opcode sequence aligns perfectly, compare the actual operand bits before permuting the current C. Compile the donor expression with its macro expansion and argument types intact. Here the donor reused one accumulator for all three BP writes, including the depth command. Porting that source and using the project's existing CodeWarrior profile reproduced all 104 relocated bytes. The previous separately computed depth temporary missed four register fields. See [the donor comparison](../research/recovery/gx-donor-and-compiler-pass.md).
 
 ### MWCC matrix functions can depend on preceding assembly
 

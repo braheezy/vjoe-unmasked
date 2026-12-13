@@ -33,8 +33,8 @@ def archive_report(root,workspace,directory,slug):
                 shutil.copy2(path,target)
         report=destination/'report.md'
         if report.is_file():
-            index=root/'research.md'
-            link=f'[{slug}]({report.relative_to(root).as_posix()})'
+            index=root/'docs/research.md'
+            link=f'[{slug}]({os.path.relpath(report, index.parent)})'
             current=index.read_text()
             if link not in current:
                 index.write_text(current+f'\n- Region preparation session: {link}.\n')

@@ -14,4 +14,4 @@ The ProDG 3.9.3 libsn.a reference-link receipt identifies the entire enclosing p
 | 801B3018 | SNDVDWriteSync_next | 104 |
 | 801B3080 | SNDVDWriteNoDMA_next | 164 |
 
-The func_801B2D28 attempt 6 checkpoint contains the archive extraction, link script, section hashes and target symbol table. See also the [prior frame experiments](endgame-recovery-2026-11-22.md) and [archive provenance](../../DECOMP_JOURNAL.md).
+The func_801B2D28 attempt 6 checkpoint contains the archive extraction, link script, section hashes and target symbol table. See also the [prior frame experiments](endgame-recovery-2026-11-22.md) and [archive provenance](../../docs/DECOMP_JOURNAL.md).

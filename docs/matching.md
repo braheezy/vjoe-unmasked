@@ -1,6 +1,6 @@
 # Matching and source maintenance
 
-Use the [compiler evidence](../research.md) and the [journal](../DECOMP_JOURNAL.md)
+Use the [compiler evidence](research.md) and the [journal](DECOMP_JOURNAL.md)
 before changing source. The original assembly and the pinned compiler settings
 remain authoritative. For local changes, work from the current source and
 compare one named replacement before checking its unit.
@@ -18,7 +18,7 @@ A source improvement must pass the same comparisons as a new match.
 
 ## Shared Decomp Journal
 
-Read [DECOMP_JOURNAL.md](../DECOMP_JOURNAL.md) for reusable codegen tricks, ABI
+Read [DECOMP_JOURNAL.md](DECOMP_JOURNAL.md) for reusable codegen tricks, ABI
 findings, and tooling traps before planning matching, dedicated, blocker, or
 region work. The compiler pin and original assembly remain authoritative.
 From a VM worktree, `python3 tools/decomp_journal.py show` reads the latest

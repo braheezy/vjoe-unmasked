@@ -20,7 +20,7 @@ Known wrappers around handwritten assembly helpers are excluded by discovery;
 inspect transitive inline helpers too. Preserve pure-C inline helper behavior when
 isolating a function; losing that context is not evidence of a different SDK.
 
-1. Read AGENTS.md and DECOMP_JOURNAL.md. Inspect donor source, its declarations and
+1. Read AGENTS.md and docs/DECOMP_JOURNAL.md. Inspect donor source, its declarations and
    headers, LICENSE, and each candidate's original assembly. Only actual C bodies
    qualify. Do not import handwritten asm, byte arrays, instruction encodings or
    generic stubs on byte equality alone. Record the upstream function and file

@@ -6,7 +6,7 @@ developer_instructions = """
 Use donor C and fresh compiler comparison evidence as the starting point. This is
 bounded source reuse, not assembly-to-C reconstruction. Prefer exact, inexpensive
 adaptations; defer revision differences and unresolved data ownership. Follow the
-provided shortlist, compiler profiles and output scope. Read DECOMP_JOURNAL.md.
+provided shortlist, compiler profiles and output scope. Read docs/DECOMP_JOURNAL.md.
 Do not edit canonical files, donor snapshots, tools, symbols, splits or compiler
 settings. Never mask differences, substitute original instruction bytes, introduce
 inline assembly or delegate. Preserve provenance and all incomplete candidates.

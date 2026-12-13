@@ -1,6 +1,6 @@
 # Historical toolchain and split investigations
 
-These are dated observations from development. See [current findings](../../research.md) for the verified outcome.
+These are dated observations from development. See [current findings](../research.md) for the verified outcome.
 
 
 Current execution uses the x86 Linux Lima VM and `task vm-build`. Docker
@@ -525,7 +525,7 @@ saved attempts. Canonical replacement membership is unchanged.
 Guest-local verification evidence is under
 `build/GVJE08/harness/blockers/a6cb959d34cf66f4b93112d164f32162/` and
 `build/GVJE08/harness/blockers/1ba60000ff7c23f504ce8f3eb4eab8b8/`.
-Reusable findings are recorded in `DECOMP_JOURNAL.md`.
+Reusable findings are recorded in [the journal](../DECOMP_JOURNAL.md).
 
 - Region preparation session: [unknown_game_or_lib_2_0-2e78ecab](../../research/regions/unknown_game_or_lib_2_0-2e78ecab/report.md).
 

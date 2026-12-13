@@ -134,10 +134,10 @@ def run_remote_worker(args, root, queue):
         # Findings use the same validated append helper as local workers.
         journal = received/'journal.jsonl'
         if journal.exists():
-            from tools.decomp_journal import add_entry
+            from tools.decomp_journal import add_entry, journal_path
             for line in journal.read_text().splitlines():
                 try:
-                    add_entry(root/'DECOMP_JOURNAL.md', json.loads(line))
+                    add_entry(journal_path(root), json.loads(line))
                 except (ValueError, OSError) as error:
                     print(f'Remote journal entry retained for inspection: {error}',flush=True)
         capture_worker_result(root=root,queue=queue,row=row,result=result,

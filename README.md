@@ -1,6 +1,6 @@
-# vjoe-unmasked-gc
+# vjoe-unmasked
 
-GameCube decomp scaffold for Viewtiful Joe.
+A byte-matching decomp for Viewtiful Joe on Gamecube.
 
 The project verifies the expected disc/DOL, splits `main.dol` into coarse
 assembly objects with `dtk`, and runs a function-matching factory in the local

@@ -13,7 +13,7 @@ research skill; it does not schedule factory jobs or perform bulk asm-to-C work.
 ## Establish the scope
 
 Find the project root using `AGENTS.md` and `config/GVJE08/config.yml`. Read the
-current splits, symbol map, relevant `research.md` findings, and any prior report
+current splits, symbol map, relevant `docs/research.md` findings, and any prior report
 for the portion. Resolve a supplied unit or address range to exact section
 bounds. If no portion was supplied, ask for it while inspecting the project.
 
@@ -86,7 +86,7 @@ Include:
 - Unresolved portions, compiler/language hypotheses, and specific next steps.
 - Whether the splits were proposed or applied, and any build verification result.
 
-Update the relevant research index or `research.md` with a short link to the
+Update the relevant research index or `docs/research.md` with a short link to the
 decision. End the session by explaining the chosen division and remaining
 uncertainty, not by offering only a list of possible future research tasks.
 

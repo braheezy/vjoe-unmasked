@@ -7,7 +7,7 @@
   ],
   "scope": "Game C code",
   "decision": "Use this configuration for game C matching. Keep the settings fixed during normal function work; investigate concrete compiler evidence before changing them. C++ and library configurations are not established by this choice.",
-  "evidence": "research.md#selected-game-c-compiler",
+  "evidence": "docs/research.md#selected-game-c-compiler",
   "profiles": {
     "dolphin-sdk": {
       "compiler": "mwcc",

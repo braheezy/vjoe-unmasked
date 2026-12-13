@@ -1,7 +1,7 @@
 # Identify a region and prepare a defensible factory admission plan
 
 Invoke the project skill `.agents/skills/identify-decomp-region/SKILL.md` and read
-AGENTS.md/research.md. This is a standalone research session. The user explicitly
+AGENTS.md and docs/research.md. This is a standalone research session. The user explicitly
 requests identification **and factory preparation** for the following region:
 
 ```json

@@ -3,11 +3,11 @@
 All sized functions in GVJE08 revision 0 have a compiled replacement or an
 explicit retained assembly decision. Run `task coverage` to check the inventory
 and `task vm-check` to verify the inputs and build. The
-[original checklist](docs/archive/early-progress.md) records an earlier milestone.
+[original checklist](archive/early-progress.md) records an earlier milestone.
 
 ## Remaining engineering work
 
-- [ ] Extend the [direct linking pilot](docs/architecture.md#replacing-the-patch-step)
+- [ ] Extend the [direct linking pilot](architecture.md#replacing-the-patch-step)
   to a unit with data. Check ownership and the complete linked DOL.
 - [ ] Investigate whether linker metadata can express the two startup fixes and
   the remaining small-data relocations. Preserve the current fixes until then.

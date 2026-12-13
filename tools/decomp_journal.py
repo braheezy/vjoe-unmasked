@@ -14,20 +14,20 @@ ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ('title', 'applies_to', 'finding', 'evidence', 'limits')
 
 
-def journal_path() -> Path:
-    primary = ROOT
-    git = ROOT/'.git'
+def journal_path(root: Path = ROOT) -> Path:
+    primary = root
+    git = root/'.git'
     if git.is_file():
         prefix, directory = git.read_text().strip().split(':', 1)
         if prefix != 'gitdir':
             raise ValueError('Unrecognized worktree Git directory')
-        gitdir = (ROOT/directory.strip()).resolve()
+        gitdir = (root/directory.strip()).resolve()
         common = gitdir/'commondir'
         if not common.is_file():
             raise ValueError('Cannot locate the primary checkout from this worktree')
         primary = (gitdir/common.read_text().strip()).resolve().parent
-    path = primary/'DECOMP_JOURNAL.md'
-    if not path.is_file() or path.is_symlink():
+    path = primary/'docs/DECOMP_JOURNAL.md'
+    if not path.is_file() or path.is_symlink() or path.parent.is_symlink():
         raise ValueError(f'Canonical shared journal missing: {path}')
     return path
 

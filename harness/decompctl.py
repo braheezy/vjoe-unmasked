@@ -1088,7 +1088,7 @@ def row_context(root: Path, row: sqlite3.Row) -> dict[str, Any]:
         "commands": commands,
         "rules": [
             "Use the original asm bytes as the exact-match oracle.",
-            "Do not edit TODO.md, the canonical checkout, or the manifest as worker output.",
+            "Do not edit docs/TODO.md, the canonical checkout, or the manifest as worker output.",
             "Do not run a full DOL build/diff from a worker; the coordinator owns final verification.",
             "Report blocked with the compiler mismatch and the next useful experiment.",
         ] + ([

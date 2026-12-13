@@ -13,4 +13,4 @@ Rehashing the original GVJE08 DOL reproduced both linked archive text hashes rec
 | 801B2DB0 | SNRead32 | Uses the same r4 convention. SNInitComm keeps the previous word in volatile r5 across its next SNRead32 call. |
 | 801B2DEC | SNWrite32 | Uses the same r4 convention, writes the word, issues command 0x35 and calls SNSync. |
 
-The five contiguous EXI primitives occupy 0x801B2D28–0x801B2E1C. Together with their callers they show the register usage of the original transport implementation. See the [archive provenance](../../DECOMP_JOURNAL.md) and [compiler comparisons](endgame-recovery-2026-11-22.md).
+The five contiguous EXI primitives occupy 0x801B2D28–0x801B2E1C. Together with their callers they show the register usage of the original transport implementation. See the [archive provenance](../../docs/DECOMP_JOURNAL.md) and [compiler comparisons](endgame-recovery-2026-11-22.md).

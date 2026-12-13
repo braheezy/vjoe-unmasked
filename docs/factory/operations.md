@@ -34,7 +34,7 @@ commit-plan skill remains the path for mixed tooling/research changes.
 `factory --unit <unit> --workers <n>` inside `/work`, for the automated loop.
 Workers return source-only patches and exact-match evidence under
 `build/GVJE08/harness/`; they do not update the canonical manifest or
-`TODO.md`. Review with `decompctl.py review` and integrate serially, optionally
+`docs/TODO.md`. Review with `decompctl.py review` and integrate serially, optionally
 with `--require-review`. Use ProDG 3.9.3 with `-lang=c++ -O3` for `redhot/snd_seq2`. Write ordinary function definitions and extern declarations for address-named symbols. The compiler adapter supplies C linkage.
 
 The factory pipelines matching, read-only review, and serial integration.

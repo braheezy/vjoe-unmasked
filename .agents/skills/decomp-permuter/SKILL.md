@@ -12,7 +12,7 @@ when the candidate has the right behavior and most instructions but differs
 in registers, temporary lifetimes, or source shape. Compiler, type, relocation,
 or missing-information errors need investigation before spending search time.
 
-Read project `AGENTS.md`, relevant `research.md`, the original assembly, and
+Read project `AGENTS.md`, relevant `docs/research.md`, the original assembly, and
 the preserved candidate/experiment notes. Use the compiler pinned in
 the unit's profile in `config/GVJE08/compiler.json`. The helper supports both
 ProDG game C and explicitly assigned CodeWarrior SDK C. No factory scheduling, shared blocker mutation,

@@ -15,5 +15,5 @@ experiments. The links below keep the evidence for each outcome together.
 | Runtime and hardware | Register contracts distinguish retained assembly from compiled functions that use inline instructions. | [Monitor contracts](sn-monitor-register-contracts.md), [context and DMA](sn-monitor-context-and-dma.md), [retention audit](retained-assembly-audit-2026-11-18.md) |
 
 For chronology, start with the [November audit](blocked-audit-2026-11-25.md).
-The [journal](../../DECOMP_JOURNAL.md) groups reusable findings by topic.
+The [journal](../../docs/DECOMP_JOURNAL.md) groups reusable findings by topic.
 Use [the build checks](../../docs/building.md) to reproduce current results.

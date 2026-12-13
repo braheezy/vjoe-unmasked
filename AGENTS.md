@@ -7,8 +7,8 @@ set includes C++, inline PowerPC and compiler-specific constraints.
 
 ## Before changing code
 
-- Read [research.md](research.md) before making compiler assumptions and
-  [DECOMP_JOURNAL.md](DECOMP_JOURNAL.md) before matching or region work.
+- Read [the research index](docs/research.md) before making compiler assumptions and
+  [the shared journal](docs/DECOMP_JOURNAL.md) before matching or region work.
   Keep the profile selected in config/GVJE08/compiler.json for each function.
   Compiler changes need concrete evidence. Preserve exact comparison rules.
 - Use [build verification](docs/building.md) and the [relink constraints](docs/architecture.md).
@@ -23,7 +23,7 @@ set includes C++, inline PowerPC and compiler-specific constraints.
 - Use [matching procedures](docs/matching.md) for the journal and region
   workflow. Use the project decomp-permuter skill for stubborn game candidates
   and identify-decomp-region for standalone region identification. Record new
-  compiler evidence in research.md. Use decomp.dev for quick probes when useful.
+  compiler evidence in docs/research.md. Use decomp.dev for quick probes when useful.
 
 ## Symbol names
 
