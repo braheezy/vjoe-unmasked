@@ -1827,12 +1827,442 @@ int fn_800E5104(int arg)
     return result;
 }
 
-INCLUDE_ASM(fn_800E518C)
+int fn_800E518C(void *arg, int destination)
 {
-#include "asm/nonmatchings/redhot/main_sub/fn_800E518C.s"
+    extern void *fn_800E8398(void *);
+    extern unsigned int fn_800E841C(void *);
+    extern unsigned int fn_800E8424(void *);
+    extern void func_801BEF2C(void *, unsigned int);
+    extern unsigned char *lbl_80337674;
+    extern const float lbl_80201F40[];
+    /* The scale is at lbl_802C6058, accessed through the base plus 8. */
+    extern float lbl_802C6050[];
+
+    struct Entry {
+        unsigned int flags;
+        unsigned short reserved, gain;
+        void *movie;
+        short left, top;
+    };
+    struct Entry *entry = arg;
+    void *movie = entry->movie;
+    unsigned char *u, *y, *v, *first_y, *frame;
+    unsigned int half_stride;
+    register unsigned int row_words asm("r19");
+    register unsigned int height asm("r23");
+    unsigned int width;
+    unsigned int stride;
+    int half_width;
+    register int pair_count asm("r16");
+    int left, top, row_pairs;
+    register int scaled_height asm("r18");
+    register unsigned int source_rows asm("r21"), output_rows asm("r17");
+    int duplicate;
+    unsigned int chroma_size;
+    int gain;
+    register int count asm("r11");
+    unsigned int pixels;
+    register unsigned int plane_size asm("r7");
+    unsigned int *dst, *out, *end;
+    unsigned int p0, p1, p2, p3;
+
+    if (!movie)
+        return 0;
+    frame = fn_800E8398(movie);
+    if (!frame)
+        return 0;
+
+    width = fn_800E841C(movie);
+    height = fn_800E8424(movie);
+    stride = *(unsigned short *)lbl_80337674;
+    half_stride = stride >> 1;
+    left = entry->left;
+    top = entry->top;
+    if (left < 0)
+        left = (stride - width) >> 1;
+    if (top < 0) {
+        top = (int)(((float)(int)*(unsigned short *)(lbl_80337674 + 2) -
+                     (float)height * lbl_802C6050[2]) *
+                    lbl_80201F40[0]);
+    }
+
+    dst = (unsigned int *)((unsigned int)destination + (unsigned int)left * 2);
+    chroma_size = width >> 1;
+    half_width = chroma_size;
+    scaled_height = (int)((float)height * lbl_802C6050[2]);
+    top *= stride;
+    top += (unsigned int)top;
+    dst = (unsigned int *)((unsigned int)dst + top);
+
+    /* The luma plane is followed by two quarter-size chroma planes. */
+    pixels = width * height;
+    u = frame + pixels;
+    y = frame;
+    chroma_size *= height >> 1;
+    v = u + chroma_size;
+    row_pairs = height >> 1;
+    gain = entry->gain;
+
+    /* End the vertical offset's use of r8 before testing the row count. */
+    asm("" : "+r"(scaled_height) : : "r8");
+    if (row_pairs > 0) {
+        row_words = half_stride;
+        pair_count = half_width;
+        plane_size = pixels;
+        count = row_pairs;
+        /* Keep the plane size and left offset live through the guard. */
+        asm volatile("" : "+r"(count) : "r"(plane_size), "r"(left) : "r26", "r25", "r24", "r10");
+        row_pairs = count;
+        source_rows = output_rows = 0;
+
+        do {
+            {
+                /* Advance two source lines. Keep the stride and width calculations
+                 * inside the loop as in the original converter. */
+                unsigned int source_step, output_step;
+                asm volatile("add %0,%5,%5\n\t"
+                             "add %1,%6,%6"
+                             : "=&r"(source_step), "=&r"(output_step), "+r"(pair_count), "+r"(width),
+                               "+r"(row_words)
+                             : "r"(height), "r"(scaled_height));
+                source_rows += source_step;
+                output_rows += output_step;
+            }
+            if (source_rows < output_rows) {
+                source_rows += height;
+                duplicate = 1;
+            } else
+                duplicate = 0;
+
+            first_y = y;
+            y += width;
+            out = dst;
+            end = out + pair_count;
+
+            while (out < end) {
+/* Pack Y0, Cb, Y1, Cr. The original clamps Cb when Cr is below 16. */
+#define LUMA(sample) (((((sample) - 16) * gain) >> 8) + 16)
+#define PACK_PAIR(result, row, i)                                                                      \
+    {                                                                                                  \
+        int even, cb, odd, cr;                                                                         \
+        even = LUMA((row)[2 * (i)]);                                                                   \
+        if (even < 16)                                                                                 \
+            even = 16;                                                                                 \
+        cb = (((u[i] - 128) * gain) >> 8) + 128;                                                       \
+        if (cb < 16)                                                                                   \
+            cb = 16;                                                                                   \
+        odd = LUMA((row)[2 * (i) + 1]);                                                                \
+        if (odd < 16)                                                                                  \
+            odd = 16;                                                                                  \
+        cr = (((v[i] - 128) * gain) >> 8) + 128;                                                       \
+        if (cr < 16)                                                                                   \
+            cb = 16;                                                                                   \
+        (result) = ((unsigned int)even << 24) | ((unsigned int)cb << 16) | ((unsigned int)odd << 8) |  \
+                   (unsigned int)cr;                                                                   \
+    }
+                PACK_PAIR(p0, first_y, 0);
+                PACK_PAIR(p1, first_y, 1);
+                PACK_PAIR(p2, first_y, 2);
+                PACK_PAIR(p3, first_y, 3);
+                out[0] = p0;
+                out[1] = p1;
+                out[2] = p2;
+                out[3] = p3;
+
+                PACK_PAIR(p0, y, 0);
+                PACK_PAIR(p1, y, 1);
+                PACK_PAIR(p2, y, 2);
+                PACK_PAIR(p3, y, 3);
+#undef PACK_PAIR
+#undef LUMA
+                out[row_words + 0] = p0;
+                out[row_words + 1] = p1;
+                out[row_words + 2] = p2;
+                out[row_words + 3] = p3;
+                if (duplicate) {
+                    out[row_words * 2 + 0] = p0;
+                    out[row_words * 2 + 1] = p1;
+                    out[row_words * 2 + 2] = p2;
+                    out[row_words * 2 + 3] = p3;
+                }
+                out += 4;
+                u += 4;
+                v += 4;
+                first_y += 8;
+                y += 8;
+            }
+
+            if (duplicate) {
+                func_801BEF2C(dst, width * 2);
+                func_801BEF2C(dst + row_words, width * 2);
+                func_801BEF2C(dst + row_words * 2, width * 2);
+                dst += row_words * 3;
+            } else {
+                func_801BEF2C(dst, width * 2);
+                func_801BEF2C(dst + row_words, width * 2);
+                dst += row_words * 2;
+            }
+        } while (--row_pairs > 0);
+    }
+    return 1;
 }
 
-INCLUDE_ASM(fn_800E58E8)
+int fn_800E58E8(void *arg, int address)
 {
-#include "asm/nonmatchings/redhot/main_sub/fn_800E58E8.s"
+    extern void *fn_800E8398(void *);
+    extern unsigned int fn_800E841C(void *);
+    extern unsigned int fn_800E8424(void *);
+    extern void func_801BEF2C(void *, unsigned int);
+    extern unsigned char *lbl_80337674;
+    extern float lbl_802C6050[];
+    extern float lbl_80201F58[];
+
+    struct Entry {
+        unsigned int flags;
+        unsigned short reserved, gain;
+        void *movie;
+        short left, top;
+    };
+    register unsigned int height asm("r16");
+    unsigned int destination = address;
+    int row_pairs;
+    struct Entry *entry = arg;
+    register unsigned char *y asm("r22"), *u asm("r21"), *v asm("r19");
+    register unsigned width asm("r14");
+    unsigned int stride;
+    register unsigned int chroma_size asm("r0");
+    register unsigned int flush_bytes asm("r18");
+    register unsigned int line_bytes asm("r17");
+    /* These row parameters spill across the cache flushes in the original. */
+    struct {
+        long row_words;
+        volatile int scaled;
+        unsigned half_width;
+        volatile int remaining;
+        unsigned double_stride;
+        volatile unsigned progress;
+    } state;
+    register unsigned int input_progress asm("r15");
+    register unsigned int output_progress asm("r0");
+    int rows, offset;
+    register unsigned int double_stride asm("r6"), zero asm("r8");
+    register int scaled_height asm("r10");
+
+    if (!entry->movie)
+        return 0;
+    y = fn_800E8398(entry->movie);
+    if (!y)
+        return 0;
+
+    width = fn_800E841C(entry->movie);
+    height = fn_800E8424(entry->movie);
+    stride = *(unsigned short *)lbl_80337674;
+    state.row_words = stride >> 1;
+    offset = entry->left;
+    if (offset < 0)
+        offset = (stride - width) >> 1;
+    destination += offset * 2;
+    offset = entry->top;
+    if (offset < 0)
+        offset = (int)(((float)(int)*(unsigned short *)(lbl_80337674 + 2) -
+                        (float)height * lbl_802C6050[2]) *
+                       lbl_80201F58[0]);
+    destination += offset * stride * 2;
+
+    /* Y is followed by the quarter-size Cb and Cr planes. */
+    chroma_size = width >> 1;
+    row_pairs = height >> 1;
+    state.half_width = chroma_size;
+    {
+        register unsigned int pixels asm("r8") = width * height;
+        u = y + pixels;
+    }
+    chroma_size *= row_pairs;
+    v = u + chroma_size;
+    scaled_height = (int)((float)height * lbl_802C6050[2]);
+    state.scaled = scaled_height;
+
+    rows = row_pairs;
+    if (rows > 0) {
+        double_stride = stride * 4;
+        state.double_stride = double_stride;
+        zero = 0;
+        state.progress = zero;
+        input_progress = 0;
+        do {
+            int repeat;
+            register int duplicate asm("r8");
+            register unsigned char *first_y asm("r26");
+            unsigned int *out, *end, *second, *third;
+
+            /* Keep the row steps inside the loop. Duplicate the second line
+             * when the scaled output has advanced past the input. */
+            {
+                unsigned int step;
+                asm volatile("add %0,%2,%2" : "=r"(step), "+r"(width) : "r"(height));
+                input_progress += step;
+            }
+            scaled_height = state.scaled;
+            {
+                register unsigned step asm("r9");
+                output_progress = state.progress;
+                asm("add %0,%1,%1" : "=r"(step) : "r"(scaled_height));
+                output_progress += step;
+            }
+            state.progress = output_progress;
+            asm volatile("" : "+r"(output_progress) : : "memory");
+            if (input_progress < output_progress) {
+                input_progress += height;
+                duplicate = 1;
+            } else
+                duplicate = 0;
+            repeat = duplicate;
+
+            first_y = y;
+            {
+                register unsigned int pairs asm("r8");
+                register unsigned int row_words asm("r9"), two_lines asm("r10");
+                register int next asm("r11");
+                row_words = state.row_words;
+                pairs = state.half_width;
+                next = rows - 1;
+                two_lines = state.double_stride;
+                {
+                    register unsigned row_size asm("r0") = pairs * 4;
+                    end = (unsigned int *)(destination + row_size);
+                }
+                asm("" : "+r"(first_y) : "r"(row_words));
+                line_bytes = row_words * 4;
+                state.remaining = next;
+
+                /* Advance to the second Y row and set up the output and flush size. */
+                asm("add %0,%0,%3\n\t"
+                    "mr %1,%4\n\t"
+                    "slwi %2,%3,1"
+                    : "+&r"(y), "=&r"(out), "=&r"(flush_bytes)
+                    : "r"(width), "r"(destination));
+
+                second = (unsigned int *)(destination + line_bytes);
+                third = (unsigned int *)(destination + two_lines);
+            }
+
+            /* Pack eight pixels from each row, sharing chroma across both rows. */
+            do {
+                unsigned int a, b, c, d;
+                unsigned int rowlow0, rowlow1, rowlow2, rowlow3;
+                unsigned int low0, low1, low2, low3;
+                unsigned int uv0, uv1, uv2, uv3;
+                a = first_y[0];
+                a <<= 24;
+                b = first_y[2];
+                b <<= 24;
+                c = first_y[4];
+                c <<= 24;
+                d = first_y[6];
+                d <<= 24;
+                low0 = first_y[1];
+                low0 <<= 8;
+                low1 = first_y[3];
+                low1 <<= 8;
+                low2 = first_y[5];
+                low2 <<= 8;
+                low3 = first_y[7];
+                low3 <<= 8;
+                uv0 = u[0];
+                uv0 <<= 16;
+                uv1 = u[1];
+                uv1 <<= 16;
+                uv2 = u[2];
+                uv2 <<= 16;
+                uv3 = u[3];
+                uv3 <<= 16;
+                uv0 |= v[0];
+                uv1 |= v[1];
+                uv2 |= v[2];
+                uv3 |= v[3];
+                a |= low0;
+                b |= low1;
+                c |= low2;
+                d |= low3;
+                a |= uv0;
+                b |= uv1;
+                c |= uv2;
+                d |= uv3;
+                out[0] = a;
+                out[1] = b;
+                out[2] = c;
+                out[3] = d;
+
+                a = y[0];
+                a <<= 24;
+                b = y[2];
+                b <<= 24;
+                c = y[4];
+                c <<= 24;
+                d = y[6];
+                d <<= 24;
+                rowlow0 = y[1];
+                rowlow0 <<= 8;
+                rowlow1 = y[3];
+                rowlow1 <<= 8;
+                rowlow2 = y[5];
+                rowlow2 <<= 8;
+                rowlow3 = y[7];
+                rowlow3 <<= 8;
+                a |= rowlow0;
+                b |= rowlow1;
+                c |= rowlow2;
+                d |= rowlow3;
+                a |= uv0;
+                b |= uv1;
+                c |= uv2;
+                d |= uv3;
+                second[0] = a;
+                second[1] = b;
+                second[2] = c;
+                second[3] = d;
+                if (repeat) {
+                    third[0] = a;
+                    third[1] = b;
+                    third[2] = c;
+                    third[3] = d;
+                }
+
+                out += 4;
+                third += 4;
+                second += 4;
+                u += 4;
+                v += 4;
+                first_y += 8;
+                y += 8;
+            } while (out < end);
+
+            if (repeat) {
+                func_801BEF2C((void *)destination, flush_bytes);
+                func_801BEF2C((void *)(destination + line_bytes), flush_bytes);
+                {
+                    register unsigned int third_offset asm("r0") = state.double_stride;
+                    func_801BEF2C((void *)(destination + third_offset), flush_bytes);
+                }
+                {
+                    register unsigned int row_words asm("r8") = state.row_words;
+                    register unsigned int advance asm("r0") = row_words * 12;
+                    destination += advance;
+                }
+            } else {
+                func_801BEF2C((void *)destination, flush_bytes);
+                func_801BEF2C((void *)(destination + line_bytes), flush_bytes);
+                {
+                    register unsigned int row_words asm("r8") = state.row_words;
+                    register unsigned int advance asm("r0") = row_words * 8;
+                    destination += advance;
+                }
+            }
+            {
+                register int next asm("r9") = state.remaining;
+                rows = next;
+            }
+        } while (rows > 0);
+    }
+    return 1;
 }

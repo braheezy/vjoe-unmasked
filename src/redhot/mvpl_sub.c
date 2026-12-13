@@ -1991,9 +1991,286 @@ void fn_800ED198(void* mvpl) {
     lbl_802255C8[*(u8*)((char*)mvpl + 0x90)](mvpl);
 }
 
-INCLUDE_ASM(fn_800ED1D0)
+void fn_800ED1D0(void *mvpl)
 {
-#include "asm/nonmatchings/redhot/mvpl_sub/fn_800ED1D0.s"
+    typedef struct Spawn {
+        int index;
+        u32 group, kind, id;
+        float x;
+        int alpha;
+        float y, z, angle;
+        u32 flags;
+        u8 variant, padding[3];
+    } Spawn;
+    typedef struct Position {
+        float x, y, z;
+    } Position;
+    typedef struct Two {
+        float a, b;
+    } Two;
+    typedef struct Camera {
+        u32 flags;
+        Position position;
+        u8 reserved[0x18];
+        u8 anchor[0x38];
+    } Camera;
+    typedef struct Bits {
+        u8 padding[0x144];
+        u32 bits[8];
+    } Bits;
+    extern void *memset_like();
+    extern void *fn_800F4758(void *);
+    extern void *fn_8009F350(void *);
+    extern void fn_800EA618(void *, void *, int);
+    extern const Position lbl_80202464;
+    extern const Two lbl_80202470[], lbl_80202478[];
+    extern const float lbl_80202480[], lbl_80202484[], lbl_80202488[], lbl_8020248C[];
+    extern const float lbl_80202490[], lbl_80202494[], lbl_80202498[], lbl_8020249C[], lbl_802024A0[];
+    Spawn backup[2], boxes[2], objects[2];
+    union {
+        Spawn wings[2];
+        Position camera_position;
+    } workspace;
+    Two positive, negative;
+    char *child;
+    char *actor = mvpl;
+    register unsigned group asm("r28");
+
+    /* Keep the second wing address live across the box and object setup. */
+    register Spawn *last asm("r20");
+    memset_like(boxes, 0, sizeof(Spawn));
+    boxes[0].index = -1;
+    boxes[0].group = 0x47;
+    boxes[0].kind = 0x1b;
+    boxes[0].id = *(u8 *)(actor + 0x95);
+    boxes[0].alpha = 255;
+    boxes[0].flags = 0x1000202;
+    boxes[0].variant = 255;
+    {
+        register unsigned int id asm("r9");
+        unsigned int kind;
+        register Spawn *box asm("r3") = &boxes[1];
+        register int zero asm("r4") = 0, size asm("r5") = sizeof(Spawn);
+        asm("la %0,%1" : "=b"(last) : "m"(workspace.wings[1]), "b"(box));
+        memset_like(box, zero, size);
+        id = *(u8 *)(actor + 0x95);
+        asm("li %0,0x24" : "=r"(kind));
+        boxes[1].index = -1;
+        boxes[1].group = 0x47;
+        boxes[1].id = id;
+        boxes[1].kind = kind;
+        boxes[1].alpha = 255;
+        boxes[1].flags = 0x1000202;
+        boxes[1].variant = 255;
+    }
+    __builtin_memcpy(backup, boxes, sizeof(backup));
+
+    {
+        int kind = 0x2c;
+        memset_like(objects, 0, sizeof(Spawn));
+        objects[0].index = -1;
+        objects[0].group = 0x47;
+        objects[0].kind = kind;
+        objects[0].id = *(u8 *)(actor + 0x95);
+        objects[0].alpha = 255;
+        objects[0].flags = 0x1000202;
+        objects[0].variant = 255;
+        memset_like(&objects[1], 0, sizeof(Spawn));
+        objects[1].index = -1;
+        objects[1].group = 0x47;
+        objects[1].kind = 0x5b;
+        objects[1].id = *(u8 *)(actor + 0x95);
+        objects[1].alpha = 255;
+        objects[1].flags = 0x1000202;
+        objects[1].variant = 255;
+    }
+    __builtin_memcpy(boxes, objects, sizeof(boxes));
+
+    group = 0x47;
+    memset_like(workspace.wings, 0, sizeof(Spawn));
+    {
+        register int clear asm("r4"), length asm("r5");
+        register u32 id asm("r11") = *(u8 *)(actor + 0x95);
+        register int value asm("r0") = 0x30;
+        workspace.wings[0].index = -1;
+        workspace.wings[0].kind = value;
+        value = 0x4202;
+        workspace.wings[0].id = id;
+        /* Interleave the group and flags stores with the fill byte and
+         * length arguments for clearing the second spawn record. */
+        asm("stw %4,%0\n\t"
+            "li %1,0\n\t"
+            "stw %5,%2\n\t"
+            "li %3,%6"
+            : "=m"(workspace.wings[0].group), "=&r"(clear), "=m"(workspace.wings[0].flags),
+              "=&r"(length)
+            : "r"(group), "r"(value), "i"(sizeof(Spawn)));
+        workspace.wings[0].alpha = 255;
+        workspace.wings[0].z = 145.0f;
+        workspace.wings[0].variant = 255;
+        memset_like(last, clear, length);
+    }
+    workspace.wings[1].group = group;
+    workspace.wings[1].kind = 0x31;
+    workspace.wings[1].id = *(u8 *)(actor + 0x95);
+    workspace.wings[1].alpha = 255;
+    workspace.wings[1].variant = 255;
+    workspace.wings[1].index = -1;
+    workspace.wings[1].z = 145.0f;
+    workspace.wings[1].flags = 0x202;
+    __builtin_memcpy(objects, workspace.wings, sizeof(objects));
+
+    *(u32 *)(actor + 0x8c) |= 0x40;
+    *(Position *)(actor + 0x7ac) = *(Position *)(actor + 0x60);
+    workspace.camera_position = lbl_80202464;
+    positive = lbl_80202470[0];
+    negative = lbl_80202478[0];
+    if (((Bits *)lbl_803381B0)->bits[*(u8 *)(actor + 0x95) >> 5] &
+        (0x80000000u >> (*(u8 *)(actor + 0x95) & 31)))
+        *(u32 *)(actor + 0x17c) &= 0x87b7ffff;
+    else
+        *(u32 *)(actor + 0x17c) &= 0xf85bffff;
+
+    switch (*(u8 *)(actor + 0x94)) {
+    case 0x1c:
+        *(float *)(actor + 0x60) -= lbl_80202484[0];
+        *(float *)(actor + 0x64) -= lbl_80202488[0];
+        *(float *)(actor + 0x68) -= lbl_8020248C[0];
+        child = fn_800F4758(&boxes[0]);
+        if (child) {
+            fn_800EA618(child + 0x250, actor, 0);
+            *(char **)(actor + 0x80c) = child;
+        }
+        child = fn_800F4758(&backup[0]);
+        if (child) {
+            fn_800EA618(child + 0x250, actor, 0);
+            *(char **)(actor + 0x810) = child;
+        }
+        backup[0].z = lbl_80202490[0];
+        child = fn_800F4758(&backup[0]);
+        if (child) {
+            fn_800EA618(child + 0x250, actor, 0);
+            *(char **)(actor + 0x814) = child;
+        }
+        {
+            register unsigned int id asm("r0");
+            register unsigned int offset asm("r7");
+            register Camera *table asm("r0");
+            register Camera *camera asm("r3");
+            register int mode asm("r5");
+
+            id = *(u8 *)(actor + 0x95);
+            *(short *)(actor + 0xa2) = id;
+            offset = id * sizeof(Camera);
+            workspace.camera_position.z = lbl_80202494[0];
+            asm("li %0,0" : "=r"(mode) : "r"(offset));
+            table = *(Camera **)((char *)lbl_803381B0 + 0x1ddc);
+            camera = (Camera *)((char *)table + offset);
+            asm("" : "+b"(camera) : : "r0");
+            camera->position = workspace.camera_position;
+            fn_800EA618(camera->anchor, actor, mode);
+        }
+        if (((Bits *)lbl_803381B0)->bits[*(u8 *)(actor + 0x95) >> 5] &
+            (0x80000000u >> (*(u8 *)(actor + 0x95) & 31)))
+            objects[0].y = positive.b;
+        else
+            objects[0].y = positive.a;
+        objects[0].angle = lbl_80202498[0];
+        child = fn_8009F350(objects);
+        if (child) {
+            *(float *)(child + 0x7ac) = positive.a;
+            fn_800EA618(child + 0x250, actor, 0);
+            if (((Bits *)lbl_803381B0)->bits[*(u8 *)(actor + 0x95) >> 5] &
+                (0x80000000u >> (*(u8 *)(actor + 0x95) & 31)))
+                *(u32 *)(child + 0x790) &= ~0x4000;
+            *(char **)(child + 0x1060) = actor;
+            *(char **)(actor + 0x818) = child;
+        }
+        if (((Bits *)lbl_803381B0)->bits[*(u8 *)(actor + 0x95) >> 5] &
+            (0x80000000u >> (*(u8 *)(actor + 0x95) & 31)))
+            objects[1].y = negative.b;
+        else
+            objects[1].y = negative.a;
+        objects[1].angle = lbl_80202498[0];
+        child = fn_8009F350(&objects[1]);
+        if (child) {
+            *(float *)(child + 0x7ac) = negative.a;
+            fn_800EA618(child + 0x250, actor, 0);
+            *(char **)(actor + 0x81c) = child;
+        }
+        break;
+    case 0x23:
+        *(float *)(actor + 0x60) = lbl_80202488[0];
+        *(float *)(actor + 0x64) = lbl_80202488[0];
+        *(float *)(actor + 0x68) = lbl_80202488[0];
+        child = fn_800F4758(&boxes[1]);
+        if (child) {
+            fn_800EA618(child + 0x250, actor, 0);
+            *(char **)(actor + 0x80c) = child;
+        }
+        child = fn_800F4758(&backup[1]);
+        if (child) {
+            fn_800EA618(child + 0x250, actor, 0);
+            *(char **)(actor + 0x810) = child;
+        }
+        backup[1].z = lbl_80202490[0];
+        child = fn_800F4758(&backup[1]);
+        if (child) {
+            fn_800EA618(child + 0x250, actor, 0);
+            *(char **)(actor + 0x814) = child;
+        }
+        {
+            register unsigned int id asm("r0");
+            register unsigned int offset asm("r7");
+            register Camera *table asm("r0");
+            register Camera *camera asm("r3");
+            register int mode asm("r5");
+
+            id = *(u8 *)(actor + 0x95);
+            *(short *)(actor + 0xa2) = id;
+            offset = id * sizeof(Camera);
+            workspace.camera_position.z = lbl_8020249C[0];
+            asm("li %0,0" : "=r"(mode) : "r"(offset));
+            table = *(Camera **)((char *)lbl_803381B0 + 0x1ddc);
+            camera = (Camera *)((char *)table + offset);
+            asm("" : "+b"(camera) : : "r0");
+            camera->position = workspace.camera_position;
+            fn_800EA618(camera->anchor, actor, mode);
+        }
+        if (((Bits *)lbl_803381B0)->bits[*(u8 *)(actor + 0x95) >> 5] &
+            (0x80000000u >> (*(u8 *)(actor + 0x95) & 31)))
+            objects[0].y = positive.b;
+        else
+            objects[0].y = positive.a;
+        objects[0].angle = lbl_802024A0[0];
+        child = fn_8009F350(objects);
+        if (child) {
+            *(float *)(child + 0x7ac) = positive.a;
+            fn_800EA618(child + 0x250, actor, 0);
+            if (((Bits *)lbl_803381B0)->bits[*(u8 *)(actor + 0x95) >> 5] &
+                (0x80000000u >> (*(u8 *)(actor + 0x95) & 31)))
+                *(u32 *)(child + 0x790) &= ~0x4000;
+            *(char **)(child + 0x1060) = actor;
+            *(char **)(actor + 0x818) = child;
+        }
+        if (((Bits *)lbl_803381B0)->bits[*(u8 *)(actor + 0x95) >> 5] &
+            (0x80000000u >> (*(u8 *)(actor + 0x95) & 31)))
+            objects[1].y = negative.b;
+        else
+            objects[1].y = negative.a;
+        objects[1].angle = lbl_802024A0[0];
+        child = fn_8009F350(&objects[1]);
+        if (child) {
+            *(float *)(child + 0x7ac) = negative.a;
+            fn_800EA618(child + 0x250, actor, 0);
+            *(char **)(actor + 0x81c) = child;
+        }
+        break;
+    }
+    *(u8 *)(actor + 0x90) = 1;
+    if (((Bits *)lbl_803381B0)->bits[*(u8 *)(actor + 0x95) >> 5] &
+        (0x80000000u >> (*(u8 *)(actor + 0x95) & 31)))
+        *(u8 *)(actor + 0x92) = 2;
 }
 
 void fn_800ED9EC(void* mvpl) {

@@ -8,7 +8,7 @@ extern u32* lbl_80337674;
 extern MovieStateHandler lbl_80223B04[];
 extern void fn_801D0E9C(void*);
 extern void fn_8019C444(void*);
-extern void fn_800E7168(void*, int, int, float, float, int, void*, void*, int, void*, void*, void*, int);
+extern void fn_800E7168(void*, float, float, int, int, int, void*, void*, int, void*, void*, void*, int);
 
 void movie_audio_callback(u32* audio) {
     extern void* fn_800E8564(void*);
@@ -90,55 +90,55 @@ void fn_800E5ED0(void* movie) {
     extern char lbl_8022348C[], lbl_8022356C[], lbl_80223570[], lbl_80223730[];
     extern char lbl_802237F8[], lbl_802238D8[], lbl_802238DC[], lbl_80223A9C[];
     if (((u8*)movie)[0x94] == 0)
-        fn_800E7168(movie, 3, 9, 29.0f, -5.0f, lbl_80337680,
+        fn_800E7168(movie, 29.0f, -5.0f, 3, 9, lbl_80337680,
             lbl_8022348C, lbl_8022356C, lbl_80337684, lbl_80223570, lbl_80223730,
             *(void**)((char*)movie + 0x250), 2);
     if (((u8*)movie)[0x94] == 1)
-        fn_800E7168(movie, 9, 9, 21.0f, -16.0f, lbl_80337680,
+        fn_800E7168(movie, 21.0f, -16.0f, 9, 9, lbl_80337680,
             lbl_8022348C, lbl_8022356C, lbl_80337684, lbl_80223570, lbl_80223730,
             *(void**)((char*)movie + 0x250), 2);
     if (((u8*)movie)[0x94] == 2)
-        fn_800E7168(movie, 5, 9, -5.0f, 17.0f, 0,
+        fn_800E7168(movie, -5.0f, 17.0f, 5, 9, 0,
             lbl_8022348C, lbl_8022356C, 0, lbl_80223570, lbl_80223730,
             *(void**)((char*)movie + 0x250), 0);
     if (((u8*)movie)[0x94] == 3)
-        fn_800E7168(movie, 9, 9, -4.0f, -11.0f, 0,
+        fn_800E7168(movie, -4.0f, -11.0f, 9, 9, 0,
             lbl_8022348C, lbl_8022356C, 0, lbl_80223570, lbl_80223730,
             *(void**)((char*)movie + 0x250), 0);
     if (((u8*)movie)[0x94] == 4)
-        fn_800E7168(movie, 7, 5, -9.0f, 1.0f, lbl_80337688,
+        fn_800E7168(movie, -9.0f, 1.0f, 7, 5, lbl_80337688,
             lbl_802237F8, lbl_802238D8, lbl_8033768C, lbl_802238DC, lbl_80223A9C,
             *(void**)((char*)movie + 0x250), 2);
     if (((u8*)movie)[0x94] == 5)
-        fn_800E7168(movie, 2, 7, 15.0f, -7.0f, 0,
+        fn_800E7168(movie, 15.0f, -7.0f, 2, 7, 0,
             lbl_802237F8, lbl_802238D8, 0, lbl_802238DC, lbl_80223A9C,
             *(void**)((char*)movie + 0x250), 4);
     if (((u8*)movie)[0x94] == 6)
-        fn_800E7168(movie, 3, 9, 34.0f, -8.0f, lbl_80337680,
+        fn_800E7168(movie, 34.0f, -8.0f, 3, 9, lbl_80337680,
             lbl_8022348C, lbl_8022356C, lbl_80337684, lbl_80223570, lbl_80223730,
             *(void**)((char*)movie + 0x250), 4);
     if (((u8*)movie)[0x94] == 7)
-        fn_800E7168(movie, 9, 9, 21.0f, -16.0f, lbl_80337680,
+        fn_800E7168(movie, 21.0f, -16.0f, 9, 9, lbl_80337680,
             lbl_8022348C, lbl_8022356C, lbl_80337684, lbl_80223570, lbl_80223730,
             *(void**)((char*)movie + 0x250), 2);
     if (((u8*)movie)[0x94] == 8)
-        fn_800E7168(movie, 3, 9, 34.0f, -8.0f, lbl_80337680,
+        fn_800E7168(movie, 34.0f, -8.0f, 3, 9, lbl_80337680,
             lbl_8022348C, lbl_8022356C, lbl_80337684, lbl_80223570, lbl_80223730,
             *(void**)((char*)movie + 0x250), 4);
     if (((u8*)movie)[0x94] == 9)
-        fn_800E7168(movie, 3, 9, 29.0f, -5.0f, lbl_80337680,
+        fn_800E7168(movie, 29.0f, -5.0f, 3, 9, lbl_80337680,
             lbl_8022348C, lbl_8022356C, lbl_80337684, lbl_80223570, lbl_80223730,
             *(void**)((char*)movie + 0x250), 2);
     if (((u8*)movie)[0x94] == 10)
-        fn_800E7168(movie, 3, 9, 50.0f, -10.0f, 0,
+        fn_800E7168(movie, 50.0f, -10.0f, 3, 9, 0,
             lbl_8022348C, lbl_8022356C, lbl_80337684, lbl_80223570, lbl_80223730,
             *(void**)((char*)movie + 0x250), 0);
     if (((u8*)movie)[0x94] == 11)
-        fn_800E7168(movie, 9, 9, 40.0f, -15.0f, 0,
+        fn_800E7168(movie, 40.0f, -15.0f, 9, 9, 0,
             lbl_8022348C, lbl_8022356C, lbl_80337684, lbl_80223570, lbl_80223730,
             *(void**)((char*)movie + 0x250), 0);
     if (((u8*)movie)[0x94] == 12)
-        fn_800E7168(movie, 3, 9, 80.0f, -10.0f, 0,
+        fn_800E7168(movie, 80.0f, -10.0f, 3, 9, 0,
             lbl_8022348C, lbl_8022356C, lbl_80337684, lbl_80223570, lbl_80223730,
             *(void**)((char*)movie + 0x250), 0);
     if (((u8*)movie)[0x94] == 2)
@@ -202,11 +202,11 @@ void fn_800E6680(void* movie) {
     extern char lbl_80201FF8[];
     extern char lbl_80223B20[], lbl_80223C00[], lbl_80223C04[], lbl_80223DC4[];
     if (*(float*)((char*)movie + 0x78) > *(float*)lbl_80201FF8) {
-        fn_800E7168(movie, 9, 9, 21.0f, -16.0f, 4,
+        fn_800E7168(movie, 21.0f, -16.0f, 9, 9, 4,
             lbl_80223B20, lbl_80223C00, 0, lbl_80223C04, lbl_80223DC4,
             *(void**)((char*)movie + 0x250), 2);
     } else {
-        fn_800E7168(movie, 9, 9, 21.0f, -16.0f, 4,
+        fn_800E7168(movie, 21.0f, -16.0f, 9, 9, 4,
             lbl_80223B20, lbl_80223C00, 8, lbl_80223C04, lbl_80223DC4,
             *(void**)((char*)movie + 0x250), 2);
     }
@@ -239,8 +239,8 @@ void fn_800E67D4(void) {
 
 void fn_800E67D8(void* movie) {
     extern char lbl_80223E48[], lbl_80223F28[], lbl_80223F2C[], lbl_802240EC[];
-    extern void fn_800E7168(void*, int, int, float, float, int, void*, void*, int, void*, void*, void*, int);
-    fn_800E7168(movie, 5, 9, -6.0f, 18.0f, 0, lbl_80223E48, lbl_80223F28, 0, lbl_80223F2C,
+    extern void fn_800E7168(void*, float, float, int, int, int, void*, void*, int, void*, void*, void*, int);
+    fn_800E7168(movie, -6.0f, 18.0f, 5, 9, 0, lbl_80223E48, lbl_80223F28, 0, lbl_80223F2C,
         lbl_802240EC, *(void**)((char*)movie + 0x250), 1);
     *(u32*)((char*)movie + 0x8c) &= ~0x100;
 }
@@ -268,9 +268,9 @@ void fn_800E68AC(void) {
 void fn_800E68B0(void* movie) {
     extern unsigned char lbl_80202010[], lbl_80202014[];
     extern unsigned char lbl_80224170[], lbl_80224250[], lbl_80224254[], lbl_80224414[];
-    extern void fn_800E7168(void*, int, int, float, float, int, void*, void*, int, void*, void*, void*, int);
+    extern void fn_800E7168(void*, float, float, int, int, int, void*, void*, int, void*, void*, void*, int);
     void* handle = *(void**)((u8*)movie + 0x250);
-    fn_800E7168(movie, 9, 9, -5.0f, -12.0f, 0, lbl_80224170, lbl_80224250, 0,
+    fn_800E7168(movie, -5.0f, -12.0f, 9, 9, 0, lbl_80224170, lbl_80224250, 0,
                 lbl_80224254, lbl_80224414, handle, 1);
     *(u32*)((u8*)movie + 0x8c) &= ~0x100;
 }
@@ -297,8 +297,8 @@ void fn_800E6984(void) {
 
 void fn_800E6988(void* movie) {
     extern char lbl_80224498[], lbl_80224578[], lbl_8022457C[], lbl_8022473C[];
-    extern void fn_800E7168(void*, int, int, float, float, int, void*, void*, int, void*, void*, void*, int);
-    fn_800E7168(movie, 7, 5, -9.0f, 1.0f, 4,
+    extern void fn_800E7168(void*, float, float, int, int, int, void*, void*, int, void*, void*, void*, int);
+    fn_800E7168(movie, -9.0f, 1.0f, 7, 5, 4,
         lbl_80224498, lbl_80224578, 8, lbl_8022457C, lbl_8022473C,
         *(void**)((char*)movie + 0x250), 2);
     *(u32*)((char*)movie + 0x8C) &= ~0x100;
@@ -327,8 +327,8 @@ void fn_800E6A5C(void) {
 void fn_800E6A60(void* movie) {
  extern char lbl_80202020[], lbl_80202024[];
  extern char lbl_80224A64[], lbl_802247C0[], lbl_802248A0[], lbl_802248A4[];
- extern void fn_800E7168(void*, int, int, float, float, int, void*, void*, int, void*, void*, void*, int);
- fn_800E7168(movie, 2, 7, 15.0f, -7.0f, 0, lbl_802247C0, lbl_802248A0, 0, lbl_802248A4, lbl_80224A64, *(void**)((char*)movie+0x250), 4);
+ extern void fn_800E7168(void*, float, float, int, int, int, void*, void*, int, void*, void*, void*, int);
+ fn_800E7168(movie, 15.0f, -7.0f, 2, 7, 0, lbl_802247C0, lbl_802248A0, 0, lbl_802248A4, lbl_80224A64, *(void**)((char*)movie+0x250), 4);
  *(u32*)((char*)movie+0x8c) &= ~0x100;
 }
 
@@ -354,9 +354,9 @@ void fn_800E6B34(void) {
 
 void fn_800E6B38(void* movie) {
     extern unsigned char lbl_80224AE8[], lbl_80224BC8[], lbl_80224BCC[], lbl_80224D8C[];
-    extern void fn_800E7168(void*, int, int, float, float, int, void*, void*, int, void*, void*, void*, int);
+    extern void fn_800E7168(void*, float, float, int, int, int, void*, void*, int, void*, void*, void*, int);
     void* resource = *(void**)((char*)movie + 0x250);
-    fn_800E7168(movie, 3, 9, 34.0f, -8.0f, 4, lbl_80224AE8, lbl_80224BC8, 8, lbl_80224BCC,
+    fn_800E7168(movie, 34.0f, -8.0f, 3, 9, 4, lbl_80224AE8, lbl_80224BC8, 8, lbl_80224BCC,
                 lbl_80224D8C, resource, 4);
 }
 
@@ -386,7 +386,7 @@ extern unsigned char lbl_802250B4[], lbl_80224E10[], lbl_80224EF0[], lbl_80224EF
 
 void fn_800E6BF8(void* arg0) {
     void* resource = *(void**)((unsigned char*)arg0 + 0x250);
-    fn_800E7168(arg0, 9, 9, 21.0f, -16.0f, 4, lbl_80224E10, lbl_80224EF0, 8, lbl_80224EF4,
+    fn_800E7168(arg0, 21.0f, -16.0f, 9, 9, 4, lbl_80224E10, lbl_80224EF0, 8, lbl_80224EF4,
         lbl_802250B4, resource, 2);
 }
 
@@ -423,7 +423,7 @@ extern float lbl_80202038;
 extern float lbl_8020203C;
 
 void fn_800E6CB8(void* arg0) {
-    fn_800E7168(arg0, 3, 9, 34.0f, -8.0f, 4, lbl_80225138, lbl_80225218, 8,
+    fn_800E7168(arg0, 34.0f, -8.0f, 3, 9, 4, lbl_80225138, lbl_80225218, 8,
                 lbl_8022521C, lbl_802253DC, *(void**)((char*)arg0 + 0x250),
                 4);
 }
@@ -568,9 +568,168 @@ void fn_800E7120(void* movie) {
                 *(void**)((char*)movie + 0xC8));
 }
 
-INCLUDE_ASM(fn_800E7168)
+void fn_800E7168(void *arg, float x, float y, int columns, int height_arg, int count, void *entries,
+                 void *ids, int num_extra, void *extra_entries, void *unused, void *context, int mode)
 {
-#include "asm/nonmatchings/redhot/movie/fn_800E7168.s"
+    typedef struct State7168 {
+        float f0, f4, x, y, f10, f14, f18;
+        char pad1c[12];
+        u8 columns, rows, b2a, last_column, b2c, b2d;
+        char pad2e[2];
+        void *cells;
+        u32 cell_bytes;
+        void *models;
+        void *model_end;
+        float f40, f44, f48, f4c, f50, f54, f58, f5c;
+    } State7168;
+    typedef struct Item7168 {
+        char pad[0x28];
+        u32 w28;
+        void *p2c;
+        u32 w30;
+    } Item7168;
+    extern const float lbl_80202040[], lbl_80202044[], lbl_80202048[], lbl_8020204C[], lbl_80202050[],
+        lbl_80202054[], lbl_80202058[];
+    extern void fn_800EA618(void *, void *, int);
+    extern void memset_like(void *, int, u32, ...);
+    extern void *fn_800DD9A0(void *, void *);
+    extern void *fn_8019D610(void *, int);
+    register void *movie asm("r28") = arg;
+    u32 item_count = count, extra_count = num_extra;
+    char *base;
+    State7168 *state;
+    Item7168 *item;
+    register u32 bytes asm("r8");
+    register u32 offset asm("r10");
+    unsigned short model_count;
+    void *model_data;
+    short i;
+    register int rows asm("r22");
+    register u32 signed_height asm("r0");
+    register u32 cell_count asm("r8");
+    register u32 base44 asm("r11");
+    register u32 base48 asm("r10");
+    register u32 base4c asm("r7");
+    register u32 base50 asm("r9");
+    register u32 base54 asm("r11");
+    register u32 base58 asm("r6");
+    register float param44 asm("fr0");
+    register float param48 asm("fr10");
+    register float param4C asm("fr11");
+    register float param50 asm("fr9");
+    register float param54 asm("fr12");
+    register float param58 asm("fr13");
+    register u32 last_column asm("r9");
+    register u32 clear asm("r0");
+    register char *cells asm("r11");
+    void *resource;
+    u32 id;
+    if ((*(float *)((char *)movie + 0x78)) > lbl_80202040[0])
+        extra_count = 0;
+    rows = height_arg;
+    i = 0;
+    /* Keep the flags update ahead of the byte store. */
+    (*(volatile u32 *)((char *)movie + 0x8c)) = ((*(u32 *)((char *)movie + 0x8c)) & ~0x40000) | 0x40;
+    (*(volatile u8 *)((char *)movie + 0x2c1)) = 2;
+    (*(u8 *)((char *)movie + 0x90)) = 1;
+    (*(u32 *)((char *)movie + 0x178)) |= 0x20000;
+    fn_800EA618((char *)movie + 0x250, context, mode);
+    base = (*(void **)((char *)movie + 0x78c));
+    (*(void **)((char *)movie + 0x770)) = base;
+    memset_like(base, 0, 0x6a0);
+
+    /* ProDG interleaves the default float loads with the buffer layout.
+     * Each cell takes eight bytes. Multiply the signed low bytes of the
+     * dimensions, then round the byte count up to a 32-byte boundary. */
+    asm volatile("extsb %0,%4\n\t"
+                 "extsb %1,%5\n\t"
+                 "lis %2,%6@ha\n\t"
+                 "mullw %1,%1,%0\n\t"
+                 "lfs %3,%6@l(%2)"
+                 : "=&r"(signed_height), "=&r"(cell_count), "=&b"(base44), "=f"(param44)
+                 : "r"(rows), "r"(columns), "i"(lbl_80202044));
+    asm volatile("lis %0,%5@ha\n\t"
+                 "lis %1,%6@ha\n\t"
+                 "lis %2,%7@ha\n\t"
+                 "lis %3,%8@ha\n\t"
+                 "lis %4,%9@ha"
+                 : "=b"(base48), "=b"(base4c), "=b"(base50), "=b"(base54), "=b"(base58)
+                 : "i"(lbl_80202048), "i"(lbl_8020204C), "i"(lbl_80202050), "i"(lbl_80202054),
+                   "i"(lbl_80202058));
+    asm volatile("lwz %0,%2\n\t"
+                 "li %1,0"
+                 : "=b"(state), "=r"(clear)
+                 : "m"(*(void **)((char *)movie + 0x770)));
+    asm volatile("lfs %0,%8@l(%4)\n\t"
+                 "slwi %1,%5,3\n\t"
+                 "lfs %2,%9@l(%6)\n\t"
+                 "addi %3,%7,-1"
+                 : "=f"(param50), "=r"(bytes), "=f"(param48), "=r"(last_column)
+                 : "b"(base50), "r"(cell_count), "b"(base48), "b"(columns), "i"(lbl_80202050),
+                   "i"(lbl_80202048));
+    asm volatile("lfs %0,lbl_8020204C@l(%4)\n\t"
+                 "addi %1,%5,31\n\t"
+                 "lfs %2,lbl_80202054@l(%6)\n\t"
+                 "clrrwi %1,%1,5\n\t"
+                 "lfs %3,lbl_80202058@l(%7)"
+                 : "=f"(param4C), "=r"(offset), "=f"(param54), "=f"(param58)
+                 : "b"(base4c), "b"(bytes), "b"(base54), "b"(base58));
+    asm volatile("addi %0,%1,0x6a0" : "=b"(cells) : "b"(base));
+
+    state->x = x;
+    state->y = y;
+    state->f4 = param44;
+    state->f10 = param44;
+    state->f14 = param44;
+    state->f18 = param44;
+
+    state->columns = columns;
+    state->rows = rows;
+    state->b2a = clear;
+    state->last_column = last_column;
+    state->b2c = clear;
+    state->b2d = clear;
+
+    state->f44 = param48;
+    state->f4c = param50;
+    state->f48 = param4C;
+    state->f54 = param54;
+    state->f58 = param58;
+    state->f5c = param50;
+    state->cells = cells;
+    offset += 0x6a0;
+    state->cell_bytes = bytes;
+
+    model_data = *(void **)((char *)*(void **)((char *)movie + 0xc8) + 4);
+    state->models = base + offset;
+    model_count = *(unsigned short *)((char *)model_data + 0x38);
+    offset += ((model_count * 12 + 31) & ~31);
+    state->model_end = base + offset;
+
+    if ((u32)i < item_count) {
+        /* Keep both dimensions live through the last default store. */
+        asm("" : : "r"(columns), "r"(rows));
+        do {
+            item = fn_800DD9A0(movie, (char *)entries + i * 0x38);
+            resource = fn_8019D610((*(void **)((char *)context + 0x84)), ((u8 *)ids)[i]);
+            id = ((u8 *)ids)[i];
+            item->w28 = 0;
+            item->w30 = id;
+            item->p2c = resource;
+        } while ((u32)++i < item_count);
+    }
+    i = 0;
+    if ((u32)i < extra_count) {
+        state = (State7168 *)((char *)state + 0x660);
+        do {
+            item = fn_800DD9A0(movie, (char *)extra_entries + i * 0x38);
+            ((void **)state)[i] = item;
+            item->w30 = -2;
+            item->w28 = 0;
+            item->p2c = context;
+            i++;
+        } while ((u32)i < extra_count);
+    }
 }
 
 void fn_800E73B0(void* movie, int count, void* positions) {

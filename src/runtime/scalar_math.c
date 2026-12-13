@@ -125,10 +125,680 @@ vertical: {
     }
 }
 
-INCLUDE_ASM(func_801B45C0)
+#pragma push /* func_801B45C0 context */
+__attribute__((section(".sdata2"))) extern const double lbl_803387C8[2];
+__attribute__((section(".sdata2"))) extern const double lbl_803387D8[2];
+__attribute__((section(".sdata2"))) extern const double lbl_803387E8[2];
+
+double func_801B45C0(double x, double arg_y)
 {
-#include "asm/nonmatchings/runtime/scalar_math/func_801B45C0.s"
+    /*
+     * ====================================================
+     * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+     *
+     * Developed at SunPro, a Sun Microsystems, Inc. business.
+     * Permission to use, copy, modify, and distribute this
+     * software is freely granted, provided that this notice
+     * is preserved.
+     * ====================================================
+     */
+
+    /* fdlibm power core reconstructed against the original linked assembly.
+     * Integer words preserve the IEEE-754 exceptional cases and split precision. */
+
+    extern double func_801B4DD8(double);
+    extern double func_801B535C(double);
+    extern double func_801B5DF8(double, int);
+    extern const double lbl_80337958, lbl_80337960, lbl_80337968;
+    extern const double lbl_80337970, lbl_80337978, lbl_80337980;
+    extern const double lbl_80337988, lbl_80337990, lbl_80337998;
+    extern const double lbl_803379A0, lbl_803379A8, lbl_803379B0;
+    extern const double lbl_803379B8, lbl_803379C0, lbl_803379C8;
+    extern const double lbl_803379D0, lbl_803379D8, lbl_803379E0;
+    extern const double lbl_803379E8, lbl_803379F0;
+    extern const double lbl_80337A00, lbl_80337A08, lbl_80337A10;
+    extern const double lbl_80337A18, lbl_80337A20, lbl_80337A28;
+    extern const double lbl_80337A30, lbl_80337A38, lbl_80337A40;
+    extern const double lbl_80337A48, lbl_80337A50, lbl_80337A58, lbl_80337A60;
+
+    register double y asm("fr29") = arg_y;
+    typedef union {
+        double d;
+        unsigned long long u;
+        unsigned w[2];
+    } WordPair;
+    double z, ax;
+    register double unity asm("fr4");
+    register double z_h asm("fr11");
+    register double p_h asm("fr7"), p_l asm("fr2");
+    register double y1 asm("fr0");
+    register double t1 asm("fr8");
+    register double t2 asm("fr1");
+    double s;
+    register double u asm("fr31");
+    register double v asm("fr2");
+    register double t asm("fr5");
+    int i, j, k, n, sign, yisint;
+    int hx, hy, ix, iy;
+    unsigned lx, ly;
+
+    asm("" : "+f"(y));
+    do {
+        union {
+            double d;
+            unsigned long long u;
+            int w[2];
+        } b;
+        double copy = x;
+        asm("" : "+f"(copy));
+        b.d = copy;
+        asm("" : "+r"(b.u));
+        hx = b.w[0];
+        lx = b.w[1];
+    } while (0);
+    {
+        register union {
+            double d;
+            unsigned long long u;
+            int w[2];
+        } pair asm("r11");
+        register double copy asm("fr13") = y;
+        asm("" : "+f"(copy));
+        pair.d = copy;
+        asm("" : "+r"(pair.u));
+        ly = pair.w[1];
+        hy = pair.w[0];
+    }
+    asm("clrlwi %0,%1,1" : "=r"(ix) : "r"(hx), "r"(ly), "r"(hy));
+    asm("" : "+r"(hy) : "r"(ix));
+    iy = hy & 0x7fffffff;
+    if ((iy | ly) == 0)
+        return lbl_80337958;
+    {
+        register int nan_high asm("r11") = 0x7ff00000;
+        asm("" : "+r"(nan_high));
+        if (ix > nan_high || ({
+                register unsigned eq asm("r9") = ((ix) == nan_high);
+                unsigned nz;
+                asm("" : : "r"(eq));
+                nz = (int)(lx) < 0 ? -(lx) : (lx);
+                nz = -nz;
+                nz >>= 31;
+                eq & nz;
+            }) ||
+            iy > nan_high || ({
+                register unsigned eq asm("r9") = ((iy) == nan_high);
+                unsigned nz;
+                asm("" : : "r"(eq));
+                nz = (int)(ly) < 0 ? -(ly) : (ly);
+                nz = -nz;
+                nz >>= 31;
+                eq & nz;
+            }))
+            return x + y;
+    }
+    /* For negative bases classify y as nonintegral, odd or even. */
+    asm("li %0,0" : "=r"(yisint), "+r"(iy));
+    if (hx < 0) {
+        if (iy >= 0x43400000)
+            yisint = 2;
+        else if (iy >= 0x3ff00000) {
+            k = (iy >> 20) - 0x3ff;
+            if (k > 20) {
+                j = ly >> (52 - k);
+                if (((unsigned)j << (52 - k)) == ly)
+                    yisint = 2 - (j & 1);
+            } else if (ly == 0) {
+                j = iy >> (20 - k);
+                if ((j << (20 - k)) == iy)
+                    yisint = 2 - (j & 1);
+            }
+        }
+    }
+
+    if (ly == 0) {
+        if (iy == 0x7ff00000) {
+            if (((ix - 0x3ff00000) | lx) == 0)
+                return y - y;
+            else if (ix >= 0x3ff00000) {
+                register double result asm("fr1") = lbl_80337960;
+                if (hy >= 0)
+                    result = y;
+                return result;
+            } else {
+                register double result asm("fr1") = lbl_80337960;
+                if (hy < 0)
+                    result = -y;
+                return result;
+            }
+        }
+        if (iy == 0x3ff00000) {
+            if (hy < 0)
+                return lbl_80337958 / x;
+            else
+                return x;
+        }
+        if (hy == 0x40000000)
+            return x * x;
+        if (hy == 0x3fe00000) {
+            if (hx >= 0)
+                return func_801B4DD8(x);
+        }
+    }
+    ax = func_801B535C(x);
+    if (lx == 0) {
+        if (((ix == 0x7ff00000) | (ix == 0)) || ix == 0x3ff00000) {
+            z = ax;
+            if (hy < 0)
+                z = lbl_80337958 / z;
+            if (hx < 0) {
+                if (((ix - 0x3ff00000) | yisint) == 0)
+                    z = (z - z) / (z - z);
+                else if (yisint == 1)
+                    z = -z;
+            }
+            return z;
+        }
+    }
+    {
+        register int top asm("r9") = ((unsigned)hx >> 31);
+        sign = top;
+        asm("" : "+r"(top));
+        if (((top - 1) | yisint) == 0)
+            return (x - x) / (x - x);
+    }
+    if (iy > 0x41e00000) {
+        if (iy > 0x43f00000) {
+            if (ix <= 0x3fefffff) {
+                double result = lbl_80337960, inf = lbl_80337968;
+                if (hy < 0)
+                    result = inf;
+                return result;
+            }
+            if (ix >= 0x3ff00000) {
+                double result = lbl_80337960, inf = lbl_80337968;
+                if (hy > 0)
+                    result = inf;
+                return result;
+            }
+        }
+        if (ix < 0x3fefffff) {
+            double result = lbl_80337960, inf = lbl_80337968;
+            if (hy < 0)
+                result = inf;
+            return result;
+        }
+        if (ix > 0x3ff00000) {
+            double result = lbl_80337960, inf = lbl_80337968;
+            if (hy > 0)
+                result = inf;
+            return result;
+        }
+        /* For x close to one, keep the two terms of log2(x) separate. */
+        {
+            register double u asm("fr31"), v asm("fr2");
+            register double unit asm("fr7") = lbl_80337958;
+            register double quarterTerm asm("fr13") = lbl_80337970;
+            register double residual asm("fr0");
+            register double factor asm("fr12");
+            register double correction asm("fr11");
+            register double invHi asm("fr10");
+            register double invLo asm("fr8");
+            register double square asm("fr9");
+
+            t = x - unit;
+            /* Load 1/3, 1/2 and 1/ln(2) before the split coefficients. */
+            asm("lfd %0,%3\n\tlfd %1,%4\n\tlfd %2,%5"
+                : "=f"(residual), "=f"(factor), "=f"(correction)
+                : "m"(lbl_80337978), "m"(lbl_80337980), "m"(lbl_80337998), "f"(quarterTerm));
+            quarterTerm = t * quarterTerm;
+            asm("lfd %0,%2\n\tlfd %1,%3"
+                : "=f"(invHi), "=f"(invLo)
+                : "m"(lbl_80337988), "m"(lbl_80337990), "f"(quarterTerm));
+            asm("" : "+f"(quarterTerm) : "f"(invHi), "f"(invLo));
+
+            /* t^2 * (1/2 - t * (1/3 - t/4)) */
+            square = t * t;
+            residual = residual - quarterTerm;
+            asm("" : "+f"(residual));
+            u = t * invHi;
+            residual = t * residual;
+            factor = factor - residual;
+            asm("" : "+f"(factor));
+            residual = square * factor;
+            correction = residual * correction;
+            v = t * invLo - correction;
+            t1 = u + v;
+            do {
+                union {
+                    double d;
+                    int w[2];
+                } b;
+                b.d = t1;
+                b.w[1] = 0;
+                t1 = b.d;
+            } while (0);
+            residual = t1 - u;
+            asm("" : "+f"(residual));
+            t2 = v - residual;
+            asm("" : "+f"(t2), "+f"(unit));
+            unity = unit;
+        }
+    } else {
+        register double threeVal asm("fr10");
+        register double ss asm("fr30");
+        register double s2 asm("fr3");
+        register double s_h asm("fr9");
+        register double s_l asm("fr12");
+        register double t_h asm("fr5");
+        double t_l;
+        n = 0;
+        if (ix < 0x00100000) {
+            ax *= lbl_803379A0;
+            n -= 53;
+            ix = ({
+                union {
+                    double d;
+                    int w[2];
+                } b;
+                b.d = ax;
+                b.w[0];
+            });
+        }
+        {
+            /* Extract the exponent and choose the reduction point (1 or 1.5). */
+            register int exp asm("r9");
+            register int adj asm("r11");
+            register int cut asm("r0") = 0x3988e;
+            j = ix & 0x000fffff;
+            asm("srawi %0,%1,20" : "=r"(exp) : "r"(ix), "r"(cut), "r"(j) : "cc");
+            asm("" : "+r"(n) : "r"(exp));
+            adj = n - 0x3ff;
+            n = adj + exp;
+            asm("oris %0,%1,0x3ff0" : "=r"(ix) : "r"(j), "r"(n));
+            if (j <= cut)
+                k = 0;
+            else if (j < 0xbb67a)
+                k = 1;
+            else {
+                k = 0;
+                n += 1;
+                ix -= 0x00100000;
+            }
+        }
+        do {
+            union {
+                double d;
+                int w[2];
+            } b;
+            b.d = ax;
+            b.w[0] = ix;
+            ax = b.d;
+        } while (0);
+        {
+            register double bpval asm("fr12") = lbl_803387C8[k];
+            register double denom asm("fr0") = ax + bpval;
+            asm("" : "+f"(denom));
+            u = ax - bpval;
+            unity = lbl_80337958;
+            asm("" : "+f"(denom) : "f"(u));
+            v = unity / denom;
+        }
+        ss = u * v;
+        {
+            register double copy asm("fr13") = ss;
+            WordPair split;
+
+            /* Truncate the ratio through a register pair, preserving the full ratio. */
+            split.d = copy;
+            asm("" : "+r"(split.u));
+            split.w[1] = 0;
+            s_h = split.d;
+            t_h = lbl_80337960;
+            do {
+                union {
+                    double d;
+                    int w[2];
+                } b;
+                b.d = t_h;
+                b.w[0] = (((ix >> 1) | 0x20000000) + 0x00080000 + (k << 18));
+                t_h = b.d;
+            } while (0);
+        }
+        {
+            register double coeff asm("fr13");
+            register double c5 asm("fr11");
+            register double dist asm("fr12");
+            register double c4 asm("fr8"), c3 asm("fr7");
+            register double c2 asm("fr6");
+            register double c1 asm("fr5");
+
+            /* Interleave the logarithm coefficients with the low part of the ratio. */
+            dist = t_h - lbl_803387C8[k];
+            asm("lfd %0,%2\n\tlfd %1,%3"
+                : "=f"(c5), "=f"(coeff)
+                : "m"(lbl_803379B0), "m"(lbl_803379A8), "f"(dist));
+            asm("" : "+f"(ss) : "f"(c5));
+            s2 = ss * ss;
+            asm("lfd %0,%2\n\tlfd %1,%3"
+                : "=f"(c4), "=f"(c3)
+                : "m"(lbl_803379B8), "m"(lbl_803379C0), "f"(s2));
+            asm("" : "+f"(dist) : "f"(c3));
+            t_l = ax - dist;
+            asm("lfd %0,%1" : "=f"(c2) : "m"(lbl_803379C8), "f"(t_l));
+            dist = s_h * t_h;
+            asm("lfd %0,%2\n\tlfd %1,%3"
+                : "=f"(threeVal), "=f"(c1)
+                : "m"(lbl_803379D8), "m"(lbl_803379D0), "f"(c2));
+            asm("" : "+f"(coeff) : "f"(c1));
+            coeff = c5 + s2 * coeff;
+            asm("fmul %0,%1,%0" : "+f"(t_l) : "f"(s_h), "f"(coeff));
+            asm("" : "+f"(coeff) : "f"(t_l));
+            coeff = c4 + s2 * coeff;
+            asm("" : "+f"(dist) : "f"(coeff));
+            /* Reuse c5 for the sum of the split and full ratios, c4 for ss^4. */
+            s_l = u - dist;
+            asm("fadd %0,%1,%2" : "=f"(c5) : "f"(s_h), "f"(ss), "f"(s_l));
+            coeff = c3 + s2 * coeff;
+            asm("" : "+f"(s_l) : "f"(c5));
+            s_l -= t_l;
+            asm("" : "+f"(s2) : "f"(s_l));
+            c4 = s2 * s2;
+            asm("" : "+f"(coeff) : "f"(c4));
+            coeff = c2 + s2 * coeff;
+            s_l = v * s_l;
+            coeff = c1 + s2 * coeff;
+            {
+                register double poly asm("fr2");
+                register double rem asm("fr0");
+
+                poly = c4 * coeff;
+                poly += s_l * c5;
+                s2 = s_h * s_h;
+                t_h = s2 + threeVal + poly;
+                do {
+                    union {
+                        double d;
+                        int w[2];
+                    } b;
+                    b.d = t_h;
+                    b.w[1] = 0;
+                    t_h = b.d;
+                } while (0);
+
+                /* Subtract the rounded high terms before scaling the remainder. */
+                threeVal = (t_h - threeVal) - s2;
+                u = s_h * t_h;
+                asm("" : "+f"(threeVal) : "f"(u));
+                rem = poly - threeVal;
+                /* Round this product separately from the following multiply-add. */
+                rem = rem * ss;
+                asm("" : "+f"(rem));
+                v = s_l * t_h + rem;
+                p_h = u + v;
+                do {
+                    union {
+                        double d;
+                        int w[2];
+                    } b;
+                    b.d = p_h;
+                    b.w[1] = 0;
+                    p_h = b.d;
+                } while (0);
+            }
+            {
+                register double delta asm("fr0") = p_h - u;
+                register double scale asm("fr12"), correction asm("fr13");
+                register const double *lower asm("r11"), *upper asm("r10");
+                register double head asm("fr10"), tail asm("fr9");
+
+                /* Load the split scale and select the low and high log corrections. */
+                asm("lfd %0,%3\n\tlfd %1,%4\n\tla %2,%5"
+                    : "=f"(scale), "=f"(correction), "=b"(lower)
+                    : "m"(lbl_803379F0), "m"(lbl_803379E8), "m"(lbl_803387E8[0]), "f"(delta));
+                asm("fsub %0,%1,%2" : "=f"(p_l) : "f"(v), "f"(delta), "f"(scale));
+                asm("lfdx %0,%2,%3\n\tla %1,%4"
+                    : "=f"(tail), "=b"(upper)
+                    : "b"(lower), "r"(k * 8), "m"(lbl_803387D8[0]), "m"(lower[k]), "f"(p_l));
+
+                /* Keep the 0x4330 high word for the signed conversion in a
+                 * base register until the upper table load. The bias is 2^52 + 2^31. */
+                t = (double)n;
+                asm("" : "+f"(p_l) : "f"(tail));
+                asm("fmul %0,%2,%0\n\tlfd %1,%3"
+                    : "+f"(scale), "=f"(z_h)
+                    : "f"(p_l), "m"(lbl_803379E0));
+                z_h = p_h * z_h;
+                asm("" : "+f"(scale) : "f"(z_h));
+                correction = p_h * correction + scale;
+                asm("lfdx %0,%1,%2"
+                    : "=f"(head)
+                    : "b"(upper), "r"(k * 8), "m"(upper[k]), "f"(z_h), "b"(0x43300000));
+                asm("" : "+f"(t));
+                correction += tail;
+                {
+                    register double sum asm("fr0") = ((z_h + correction) + head) + t;
+                    asm("" : "+f"(sum));
+                    t1 = sum;
+                }
+                /* Do not reuse the zero word from the previous split. */
+                asm("" : : : "r10");
+                do {
+                    union {
+                        double d;
+                        int w[2];
+                    } b;
+                    b.d = t1;
+                    b.w[1] = 0;
+                    t1 = b.d;
+                } while (0);
+                {
+                    register double rounded asm("fr0") = ((t1 - t) - head) - z_h;
+                    asm("" : "+f"(rounded));
+                    t2 = correction - rounded;
+                }
+            }
+        }
+    }
+    {
+        register double neg asm("fr0");
+        int negative = ((sign - 1) | (yisint - 1)) == 0;
+
+        s = unity;
+        asm("lfd %0,%1" : "=f"(neg) : "m"(lbl_80337A00));
+        if (negative)
+            s = neg;
+    }
+
+    /* Split y at the word boundary for y * log2(abs(x)). */
+    {
+        register WordPair parts asm("r9");
+        register double copy asm("fr0") = y;
+
+        asm("" : "+f"(copy));
+        parts.d = copy;
+        asm("" : "+r"(parts.u));
+        parts.w[1] = 0;
+        asm("" : "+r"(parts.u));
+        y1 = parts.d;
+        asm("" : "+f"(y1));
+    }
+    {
+        register double low asm("fr12");
+        register double product asm("fr13");
+        /* Form y - y1 before multiplying y by the low log term. */
+        asm("fsub %0,%2,%3\n\tfmul %1,%2,%4" : "=&f"(low), "=f"(product) : "f"(y), "f"(y1), "f"(t2));
+        p_l = low * t1 + product;
+        p_h = y1 * t1;
+    }
+    /* Check the overflow and underflow boundaries before rounding. */
+    z = p_l + p_h;
+    do {
+        union {
+            double d;
+            unsigned long long u;
+            int w[2];
+        } b;
+        double copy = z;
+        asm("" : "+f"(copy));
+        b.d = copy;
+        asm("" : "+r"(b.u));
+        j = b.w[0];
+        i = b.w[1];
+    } while (0);
+    {
+        register double scale asm("fr0");
+        if (j >= 0x40900000) {
+            if (((j - 0x40900000) | i) != 0) {
+                scale = lbl_80337A08;
+                asm("" : "+f"(scale));
+                goto limit;
+            } else {
+                register double err asm("fr13") = z - p_h;
+                register double limitVal asm("fr0") = p_l + lbl_80337A10;
+                asm("" : "+f"(err));
+                if (limitVal > err) {
+                    scale = lbl_80337A08;
+                    goto limit;
+                }
+            }
+        } else if ((j & 0x7fffffff) >= 0x4090cc00) {
+            if (((j - 0xc090cc00) | i) != 0 || p_l <= z - p_h) {
+                scale = lbl_80337A18;
+                goto limit;
+            }
+        }
+        goto finite;
+    limit:
+        return s * scale * scale;
+    }
+finite:
+    {
+        /* Remove the integral part before evaluating the exponential. */
+        register int shift asm("r9");
+        i = j & 0x7fffffff;
+        asm("" : "+r"(i));
+        asm("srawi %0,%2,20\n\tli %1,0" : "=r"(shift), "=r"(n) : "r"(i), "r"(j));
+        if (i > 0x3fe00000) {
+            shift -= 0x3ff;
+            n = j + (0x00100000 >> (shift + 1));
+            k = ((n & 0x7fffffff) >> 20) - 0x3ff;
+            t = lbl_80337960;
+            do {
+                union {
+                    double d;
+                    int w[2];
+                } b;
+                b.d = t;
+                b.w[0] = (n & ~(0x000fffff >> k));
+                t = b.d;
+            } while (0);
+            n = ((n & 0x000fffff) | 0x00100000) >> (20 - k);
+            {
+                /* Select the signed exponent while removing its integral part. */
+                register int mask asm("r9") = (~j) >> 31;
+                int neg, pos;
+
+                neg = -n;
+                pos = n & mask;
+                p_h -= t;
+                mask = neg & ~mask;
+                n = pos | mask;
+            }
+        }
+    }
+    t = p_l + p_h;
+    do {
+        union {
+            double d;
+            int w[2];
+        } b;
+        b.d = t;
+        b.w[1] = 0;
+        t = b.d;
+    } while (0);
+    {
+        register double u asm("fr31"), v asm("fr2");
+        register double hi asm("fr11") = lbl_80337A20;
+        register double lo asm("fr12") = lbl_80337A30;
+        register double ln asm("fr10") = lbl_80337A28;
+        register double coeff asm("fr13");
+        register double c4 asm("fr9");
+        register double c3 asm("fr8");
+        register double c2 asm("fr7");
+        register double c1 asm("fr6");
+        register double delta asm("fr0");
+        register double den asm("fr11");
+
+        /* Reuse f7 after p_h and f11 after the high part of ln(2). */
+        delta = t - p_h;
+        lo = t * lo;
+        asm("lfd %0,%2\n\tlfd %1,%3"
+            : "=f"(coeff), "=f"(c4)
+            : "m"(lbl_80337A38), "m"(lbl_80337A40), "f"(lo));
+        asm("" : "+f"(delta) : "f"(c4));
+        delta = p_l - delta;
+        asm("lfd %0,%1" : "=f"(c3) : "m"(lbl_80337A48), "f"(delta));
+        asm("" : "+f"(hi) : "f"(c3));
+        u = t * hi;
+        asm("lfd %0,%2\n\tlfd %1,%3"
+            : "=f"(c2), "=f"(c1)
+            : "m"(lbl_80337A50), "m"(lbl_80337A58), "f"(u));
+        asm("" : "+f"(delta) : "f"(c1));
+        v = delta * ln + lo;
+        asm("lfd %0,%1" : "=f"(den) : "m"(lbl_80337A60), "f"(v));
+        z = u + v;
+        t = z * z;
+
+        /* Interleave the rounding correction with the polynomial in z^2. */
+        delta = z - u;
+        coeff = c4 + t * coeff;
+        asm("" : "+f"(delta) : "f"(coeff));
+        delta = v - delta;
+        asm("" : "+f"(coeff) : "f"(delta));
+        coeff = c3 + t * coeff;
+        asm("" : "+f"(delta) : "f"(coeff));
+        lo = delta + z * delta;
+        asm("" : "+f"(coeff) : "f"(lo));
+        coeff = c2 + t * coeff;
+        coeff = c1 + t * coeff;
+        coeff = t * coeff;
+        t1 = z - coeff;
+        delta = z * t1;
+        den = t1 - den;
+        delta = delta / den;
+        v = delta - lo;
+        coeff = v - z;
+        z = unity - coeff;
+    }
+    j = ({
+        union {
+            double d;
+            int w[2];
+        } b;
+        b.d = z;
+        b.w[0];
+    });
+    /* Delay the exponent shift until both words of z have been read. */
+    asm("" : "+r"(n) : "f"(z));
+    asm("" : "+r"(n) : "f"(z));
+    asm("" : "+r"(n) : "f"(z));
+    j = (int)((unsigned)j + ((unsigned)n << 20));
+    if ((j >> 20) <= 0)
+        z = func_801B5DF8(z, n);
+    else
+        do {
+            union {
+                double d;
+                int w[2];
+            } b;
+            b.d = z;
+            b.w[0] = j;
+            z = b.d;
+        } while (0);
+    return s * z;
 }
+#pragma pop
 
 double func_801B4DD8(double x)
 {
@@ -1704,17 +2374,1086 @@ double func_801B6934(double x, double y)
     return copy;
 }
 
-INCLUDE_ASM(func_801B698C)
+#pragma push /* func_801B698C context */
+__attribute__((section(".sdata2"))) extern const int lbl_80339098[4];
+__attribute__((section(".sdata2"))) extern const double lbl_803390A8[8];
+
+/* @(#)k_rem_pio2.c 5.1 93/09/24 */
+/*
+ * ====================================================
+ * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Developed at SunPro, a Sun Microsystems, Inc. business.
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ * ====================================================
+ */
+
+int func_801B698C(double *x, double *y, int e0, int nx, int precision, const int *ipio2)
 {
-#include "asm/nonmatchings/runtime/scalar_math/func_801B698C.s"
+    extern double func_801B5DF8(double, int);
+    extern double func_801B7218(double);
+    extern const double lbl_80337CB0;
+    register double trimZero asm("fr13");
+    register int prec asm("r19") = precision;
+    register int jv asm("r22");
+    register int carry asm("r7");
+    int jz, jx, jp, jk, n, iq[20], i, j, k, m, q0, ih;
+    double z, fw, f[20], fq[20], q[20];
+
+    double *qbase;
+    int *iqbase;
+
+    /* Initial number of expansion terms for this precision. */
+    jk = lbl_80339098[prec];
+    jp = jk;
+
+    /* determine jx,jv,q0, note that 3>q0 */
+    jx = nx - 1;
+    {
+        register int quot asm("r11");
+        register int nonnegative asm("r0");
+        quot = (e0 - 3) / 24;
+        nonnegative = (~quot) >> 31;
+        asm("la %0,%1" : "=b"(qbase) : "m"(q[0]), "r"(nonnegative));
+        asm("" : "+r"(nonnegative) : "r"(qbase));
+        jv = quot & nonnegative;
+    }
+    asm("la %0,%1" : "=b"(iqbase) : "m"(iq[0]), "r"(jv));
+    asm("" : "+r"(jv));
+    q0 = e0 - 24 * (jv + 1);
+
+    /* set up f[0] to f[jx+jk] where f[jx+jk] = ipio2[jv+jk] */
+    j = jv - jx;
+    m = jx + jk;
+    if (m >= 0) {
+        /* The first index can be negative. Form the byte address in
+           unsigned arithmetic and load only nonnegative indices. */
+        unsigned off = (unsigned)j * sizeof(int);
+        unsigned addr;
+        unsigned base = (unsigned)ipio2;
+        double *dst;
+        int left = m + 1;
+
+        /* Schedule the two constant loads before forming the table address. */
+        asm("" : "+r"(off));
+        addr = off + base;
+        asm("" : "+r"(addr));
+        asm("" : "+r"(addr));
+        asm("la %0,%1" : "=b"(dst) : "m"(f[0]), "r"(addr));
+        do {
+            register int next asm("r5");
+            register int idx asm("r9");
+
+            /* CTR holds the signed table index across both store paths. */
+            asm("mfctr %0" : "=r"(idx) : "c"(j));
+            *dst = (idx < 0) ? 0.0 : (double)*(const int *)addr;
+            asm("mfctr %0" : "=r"(next) : "c"(j));
+            asm("" : "+r"(next), "+r"(addr), "+r"(dst));
+            next++;
+            dst++;
+            addr += sizeof(int);
+            asm("mtctr %1" : "=c"(j)
+                : "r"(next), "r"(addr), "r"(dst));
+        } while (--left);
+    }
+
+    /* compute q[0],q[1],...q[jk] */
+    {
+        register double zeroTerm asm("fr12");
+        register double *dst asm("r10");
+        i = 0;
+        if (i <= jk) {
+            asm("lfd %0,%1" : "=f"(zeroTerm) : "m"(lbl_80337CB0));
+            asm("mr %0,%1" : "=b"(dst) : "r"(qbase), "f"(zeroTerm));
+            do {
+                int next;
+                register int off asm("r5");
+                register double acc asm("fr1");
+                /* Keep the input-count test ahead of the accumulator reset. */
+                asm("" : "+f"(zeroTerm) : "r"(jx));
+                asm("fmr %0,%3\n\tslwi %1,%4,3\n\taddi %2,%4,1"
+                    : "=f"(acc), "=&r"(off), "=r"(next)
+                    : "f"(zeroTerm), "b"(i) : "r7", "r6");
+                for (j = 0, fw = acc; j <= jx; j++)
+                    fw += x[j] * f[jx + i - j];
+                asm("stfdx %1,%2,%3"
+                    : "=m"(*(double *)((unsigned)dst + off))
+                    : "f"(fw), "b"(dst), "r"(off));
+                i = next;
+            } while (i <= jk);
+        }
+    }
+
+    jz = jk;
+recompute:
+    /* Extract digits in reverse order. Seed CTR and load qbase[jz] using
+       the same index. The loop then walks back from qbase[jz - 1]. */
+    {
+        int offset;
+
+        i = 0;
+        asm("slwi %1,%3,3\n\t"
+            "mtctr %3\n\t"
+            "lfdx %2,%4,%1"
+            : "=c"(j), "=&r"(offset), "=f"(z)
+            : "r"(jz), "b"(qbase)
+            : "memory");
+        if (jz > 0) {
+            unsigned addr;
+
+            /* The final decrement is only an integer address update. */
+            asm("add %0,%1,%2" : "=r"(addr)
+                : "r"(offset - (int)sizeof(double)), "r"(qbase));
+            do {
+                register double scaled asm("fr12") = z * (1.0 / 16777216.0);
+                asm("" : "+f"(scaled));
+                asm("" : "+f"(scaled));
+                asm("" : "+f"(scaled));
+                asm("" : "+f"(scaled) : "f"(z));
+                fw = (double)(int)scaled;
+                iqbase[i] = (int)(z - 16777216.0 * fw);
+                z = *(double *)addr + fw;
+                addr -= sizeof(double);
+                i++;
+            } while (--j > 0);
+        }
+    }
+
+    /* Keep jx live in r29 across digit extraction. */
+    asm("" : : "r"(jx));
+    asm("" : : "r"(jx));
+    asm("" : : "r"(jx));
+    /* Free r24 for the sign test saved across the convolution.
+       Only CR3 and CR4 need restoring on return. */
+    asm("" : "+r"(jz) : : "r24");
+
+    /* compute n */
+    z = func_801B5DF8(z, (int)q0);       /* actual value of z */
+    asm("" : : "f"(z));
+    {
+        register double whole asm("fr1");
+        register double factor asm("fr13");
+        double octets = func_801B7218(z * 0.125);
+        factor = 8.0;
+        whole = factor * octets;
+        ih = 0;
+        z -= whole;
+    }
+    n = (int)z;
+    z -= (double)n;
+    if (q0 > 0) { /* need iqbase[jz-1] to determine n */
+        i = (*(int *)((unsigned)iqbase + ((unsigned)(jz - 1) << 2)) >> (24 - q0));
+        n += i;
+        *(int *)((unsigned)iqbase + ((unsigned)(jz - 1) << 2)) -= i << (24 - q0);
+        ih = *(int *)((unsigned)iqbase + ((unsigned)(jz - 1) << 2)) >> (23 - q0);
+    } else if (q0 == 0)
+        ih = *(int *)((unsigned)iqbase + ((unsigned)(jz - 1) << 2)) >> 23;
+    else if (z >= 0.5)
+        ih = 2;
+
+    if (ih > 0) { /* q > 0.5 */
+        register int rounded asm("r23");
+
+        /* Test the digit count before incrementing the quotient.
+           Keep ih live until the carry loop is set up. */
+        rounded = n;
+        asm("" : "+r"(rounded));
+        n = rounded + 1;
+        asm("li %0,0" : "=r"(carry) : "r"(n));
+        if (jz > 0) {
+            int offset;
+            register int *read asm("r10");
+            int mask = 0xff0000;
+            register int radix asm("r6");
+
+            /* Form the 24-bit radix and its mask together. */
+            asm("mr %0,%1" : "=b"(read) : "r"(iqbase));
+            asm("lis %1,256\n\tori %0,%0,65535"
+                : "+r"(mask), "=&r"(radix) : "r"(ih));
+            asm("li %0,0\n\tmr %1,%2"
+                : "=&b"(offset), "=r"(i) : "r"(jz), "r"(mask));
+            do {
+                int *digit = (int *)(offset + (unsigned int)iqbase);
+                j = *(int *)(offset + (unsigned)read);
+                if (carry == 0) {
+                    if (j != 0) {
+                        carry = 1;
+                        *digit = radix - j;
+                    }
+                } else
+                    *digit = mask - j;
+                asm("" : "+r"(offset));
+                offset += sizeof(int);
+            } while (--i);
+        }
+        if (q0 > 0) { /* rare case: chance is 1 in 12 */
+            switch (q0) {
+            case 1:
+                *(int *)((unsigned)iqbase + ((unsigned)(jz - 1) << 2)) &= 0x7fffff;
+                break;
+            case 2:
+                *(int *)((unsigned)iqbase + ((unsigned)(jz - 1) << 2)) &= 0x3fffff;
+                break;
+            }
+        }
+        if (ih == 2) {
+            z = 1.0 - z;
+            if (carry != 0)
+                z -= func_801B5DF8(1.0, (int)q0);
+        }
+    }
+
+    /* check if recomputation is needed */
+    {
+        register double zero asm("fr0");
+        int needScan;
+        asm("lfd %0,%1" : "=f"(zero) : "m"(lbl_80337CB0));
+        needScan = (z == zero);
+        asm("fmr %0,%1" : "=f"(trimZero) : "f"(zero));
+        if (needScan) {
+            register int bits asm("r6");
+            /* OR the extra digits iqbase[jp..jz-1] into CTR, starting at zero. */
+            asm volatile(
+                "addi 8,%1,-1\n\t"
+                "li 0,0\n\t"
+                "cmpw 8,%2\n\t"
+                "mtctr 0\n\t"
+                "blt 2f\n\t"
+                "slwi 0,8,2\n\t"
+                "add 9,0,%3\n\t"
+                "1:\n\t"
+                "lwz 0,0(9)\n\t"
+                "addi 8,8,-1\n\t"
+                "mfctr 5\n\t"
+                "cmpw 8,%2\n\t"
+                "or 5,5,0\n\t"
+                "addi 9,9,-4\n\t"
+                "mtctr 5\n\t"
+                "bge 1b\n\t"
+                "2:\n\t"
+                "mfctr %0"
+                : "=r"(bits)
+                : "r"(jz), "r"(jp), "b"(iqbase)
+                : "r0", "r5", "r8", "r9", "ctr", "cr0", "memory");
+            if (bits == 0) {
+                for (k = 1; iqbase[jk - k] == 0; k++)
+                    ; /* k = no. of terms needed */
+
+                {
+                    /* Keep the new length separate from the loop bound. */
+                    int limit;
+                    register int last asm("r6");
+                    int needTerms;
+
+                    limit = jz + k;
+                    i = jz + 1;
+                    needTerms = i <= limit;
+                    asm("mr %0,%1" : "=&r"(last) : "r"(limit));
+
+                    if (needTerms) {
+                        /* Extend f[jx+i] with ipio2[jv+i], then accumulate
+                           q[i] = sum(x[j] * f[jx+i-j]). The signed conversion
+                           uses ProDG's stack temporary and the 0x4330 bias.
+                           Keep the jx test before the accumulator reset. */
+                        extern const double lbl_80337CA8;
+                        asm volatile(
+                            "la 3,%1\n\t"
+                            "lfd 11,%2\n\t"
+                            "lfd 12,lbl_80337CB0@sda21(0)\n\t"
+                            "mr 24,3\n\t"
+                            "lis 31,0x4330\n\t"
+                            "mr 7,%3\n\t"
+                            "mr 12,%4\n\t"
+                            "1:\n\t"
+                            "add 0,%5,%0\n\t"
+                            "slwi 0,0,2\n\t"
+                            "add 9,%6,%0\n\t"
+                            "lwzx 11,%7,0\n\t"
+                            "cmpwi %6,0\n\t"
+                            "slwi 9,9,3\n\t"
+                            "addi 4,%0,1\n\t"
+                            "xoris 11,11,0x8000\n\t"
+                            "fmr 1,12\n\t"
+                            "stw 11,572(1)\n\t"
+                            "slwi 5,%0,3\n\t"
+                            "stw 31,568(1)\n\t"
+                            "lfd 0,568(1)\n\t"
+                            "fsub 0,0,11\n\t"
+                            "stfdx 0,3,9\n\t"
+                            "blt 3f\n\t"
+                            "addi 0,%6,1\n\t"
+                            "add 9,9,24\n\t"
+                            "mtctr 0\n\t"
+                            "mr 11,%8\n\t"
+                            "2:\n\t"
+                            "lfd 13,0(11)\n\t"
+                            "lfd 0,0(9)\n\t"
+                            "addi 11,11,8\n\t"
+                            "addi 9,9,-8\n\t"
+                            "fmadd 1,13,0,1\n\t"
+                            "bdnz 2b\n\t"
+                            "3:\n\t"
+                            "mr %0,4\n\t"
+                            "stfdx 1,7,5\n\t"
+                            "cmpw %0,12\n\t"
+                            "ble 1b"
+                            : "+&b"(i)
+                            : "m"(f[0]), "m"(lbl_80337CA8), "r"(qbase), "r"(last),
+                              "r"(jv), "b"(jx), "b"(ipio2), "r"(x)
+                            : "r0", "r3", "r4", "r5", "r7", "r9", "r11", "r12", "r24", "r31",
+                              "fr0", "fr1", "fr11", "fr12", "fr13", "ctr", "cr0", "memory");
+                    }
+                    jz = last;
+                }
+                goto recompute;
+            }
+        }
+    }
+
+    /* chop off 0.0 terms */
+    if (z == trimZero) {
+        jz -= 1;
+        q0 -= 24;
+        while (*(int *)((unsigned)iqbase + ((unsigned)jz << 2)) == 0) {
+            jz--;
+            q0 -= 24;
+        }
+    } else { /* break z into 24-bit if necessary */
+        z = func_801B5DF8(z, -(int)q0);
+        asm("" : : "f"(z));
+        if (z >= 16777216.0) {
+            double scaled = z * (1.0 / 16777216.0);
+            register int low asm("r11");
+            register int high asm("r10");
+            double packed;
+            register double fraction asm("fr0");
+            /* Delay the conversion until the digit and exponent updates. */
+            asm("" : "+f"(scaled));
+            asm("" : "+f"(scaled));
+            asm("" : "+f"(scaled));
+            asm("addi %0,%0,24" : "+r"(q0), "+f"(scaled));
+            fw = (double)(int)scaled;
+            asm("" : "+f"(fw));
+            packed = 16777216.0 * fw;
+            asm("" : "+f"(packed));
+            asm("" : "+f"(packed));
+            fraction = z - packed;
+            low = (int)fraction;
+            /* Keep the two digit conversions in separate registers. */
+            asm("" : "+r"(low) : : "fr12");
+            high = (int)fw;
+            *(int *)((unsigned)iqbase + ((unsigned)jz << 2)) = low;
+            jz += 1;
+            *(int *)((unsigned)iqbase + ((unsigned)jz << 2)) = high;
+        } else {
+            register double converted asm("fr0");
+            int digit;
+            int offset;
+            asm("fctiwz %0,%1" : "=f"(converted) : "f"(z));
+            offset = jz * 4;
+            asm("" : "+r"(offset) : "f"(converted));
+            /* Reuse ProDG's conversion temporary at 568..575 in the
+               640-byte frame. The saved CR starts at 576. */
+            asm("stfd %1,568(1)\n\t"
+                "lwz %0,572(1)"
+                : "=r"(digit)
+                : "f"(converted), "r"(offset)
+                : "memory");
+            *(int *)(offset + (unsigned int)iqbase) = digit;
+        }
+    }
+
+    /* convert integer "bit" chunk to floating-point value */
+    fw = func_801B5DF8(1.0, (int)q0);
+    for (i = jz; i >= 0; i--) {
+        double digit = fw * (double)iqbase[i];
+        fw *= (1.0 / 16777216.0);
+        /* Advance the weight before storing the previous product. */
+        asm("" : : : "memory");
+        qbase[i] = digit;
+    }
+
+    /* compute lbl_803390A8[0,...,jp]*qbase[jz,...,0] */
+    if ((i = jz) >= 0) {
+        register double *terms asm("r25") = qbase;
+        asm("" : : "r"(qbase));
+        asm volatile(
+            "mr 3,%1\n\t"
+            /* Each descending i produces one more term of the expansion. */
+            "3:\n\t"
+            "li 6,0\n\t"
+            "lfd 1,%4\n\t"
+            "cmpw 6,%3\n\t"
+            "addi 4,%0,-1\n\t"
+            "subf 7,%0,%2\n\t"
+            "la 11,%5\n\t"
+            "bgt 2f\n\t"
+            "cmpw 6,7\n\t"
+            "mr 5,7\n\t"
+            "bgt 2f\n\t"
+            "slwi 0,%0,3\n\t"
+            "la 10,%6\n\t"
+            "add 9,0,3\n\t"
+            /* Accumulate the products for 0 <= k <= min(jp, jz - i). */
+            "1:\n\t"
+            "addi 6,6,1\n\t"
+            "lfd 13,0(10)\n\t"
+            "lfd 0,0(9)\n\t"
+            "cmpw 6,%3\n\t"
+            "addi 10,10,8\n\t"
+            "addi 9,9,8\n\t"
+            "fmadd 1,13,0,1\n\t"
+            "bgt 2f\n\t"
+            "cmpw 6,5\n\t"
+            "ble 1b\n\t"
+            /* Store fq[jz - i] and test the next index. */
+            "2:\n\t"
+            "mr. %0,4\n\t"
+            "slwi 0,7,3\n\t"
+            "stfdx 1,11,0\n\t"
+            "bge 3b"
+            : "+&r"(i)
+            : "b"(terms), "r"(jz), "r"(jp), "m"(lbl_80337CB0),
+              "m"(fq[0]), "m"(lbl_803390A8[0])
+            : "r0", "r3", "r4", "r5", "r6", "r7", "r9", "r10", "r11",
+              "fr0", "fr1", "fr13", "cr0", "memory");
+    }
+
+    /* Compress the expansion to the requested precision. */
+    asm("" : : : "cr4");
+    switch (prec) {
+    case 0:
+        asm("lfd %0,%1" : "=f"(fw) : "m"(lbl_80337CB0) : "memory");
+        for (i = jz; i >= 0; i--)
+            fw += fq[i];
+        y[0] = (ih == 0) ? fw : -fw;
+        break;
+    case 1:
+    case 2:
+        {
+            register double sum asm("fr1");
+            /* Sum fq[jz] through fq[0], with the sign test before the zero load. */
+            asm volatile(
+                "mr. 8,%1\n\t"
+                "lfd %0,%2\n\t"
+                "blt 2f\n\t"
+                "la 9,%3\n\t"
+                "slwi 0,8,3\n\t"
+                "add 9,9,0\n\t"
+                "1:\n\t"
+                "lfd 0,0(9)\n\t"
+                "addic. 8,8,-1\n\t"
+                "addi 9,9,-8\n\t"
+                "fadd %0,%0,0\n\t"
+                "bge 1b\n\t"
+                "2:"
+                : "=&f"(sum)
+                : "r"(jz), "m"(lbl_80337CB0), "m"(fq[0])
+                : "r0", "r8", "r9", "fr0", "cr0", "memory");
+            fw = sum;
+        }
+        y[0] = (ih == 0) ? fw : -fw;
+        fw = fq[0] - fw;
+        for (i = 1; i <= jz; i++)
+            fw += fq[i];
+        y[1] = (ih == 0) ? fw : -fw;
+        break;
+    case 3:
+        for (i = jz; i > 0; i--) {
+            fw = fq[i - 1] + fq[i];
+            fq[i] += fq[i - 1] - fw;
+            fq[i - 1] = fw;
+        }
+        for (i = jz; i > 1; i--) {
+            fw = fq[i - 1] + fq[i];
+            fq[i] += fq[i - 1] - fw;
+            fq[i - 1] = fw;
+        }
+        {
+            register double first asm("fr13");
+            fw = 0.0;
+            i = jz;
+            asm("lfd %0,%1" : "=f"(first) : "m"(fq[0]) : "memory");
+            if (i >= 2) {
+                /* Sum fq[jz] through fq[2], leaving the two high terms intact. */
+                asm volatile(
+                    "la 9,%2\n\t"
+                    "slwi 0,%1,3\n\t"
+                    "add 9,9,0\n\t"
+                    "1:\n\t"
+                    "addi %1,%1,-1\n\t"
+                    "lfd 0,0(9)\n\t"
+                    "cmpwi %1,1\n\t"
+                    "addi 9,9,-8\n\t"
+                    "fadd %0,%0,0\n\t"
+                    "bgt 1b"
+                    : "+f"(fw), "+&r"(i)
+                    : "m"(fq[0])
+                    : "r0", "r9", "fr0", "cr0", "memory");
+            }
+            if (ih == 0) {
+                register double mid asm("fr0");
+                asm("lfd %0,%1\n\tstfd %2,16(%4)\n\tstfd %3,0(%4)"
+                    : "=&f"(mid)
+                    : "m"(fq[1]), "f"(fw), "f"(first), "b"(y) : "memory");
+                y[1] = mid;
+            } else {
+                double head = -first, last = -fw, middle = -fq[1];
+                asm("" : "+f"(head), "+f"(middle), "+f"(last));
+                y[2] = last;
+                y[1] = middle;
+                y[0] = head;
+            }
+        }
+    }
+    return n & 7;
 }
+#pragma pop
 
 
 
-INCLUDE_ASM(func_801B7384)
+#pragma push /* func_801B7384 context */
+__attribute__((section(".sdata2"))) extern const int lbl_80339110[];
+__attribute__((section(".sdata2"))) extern const float lbl_8033911C[];
+
+/* kf_rem_pio2.c -- float version of k_rem_pio2.c
+ * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.
+ */
+
+/*
+ * ====================================================
+ * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Developed at SunPro, a Sun Microsystems, Inc. business.
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ * ====================================================
+ */
+
+int func_801B7384(float *x, float *y, int e0, int nx, int precision, const int *ipio2)
 {
-#include "asm/nonmatchings/runtime/scalar_math/func_801B7384.s"
+    extern float func_801B7CE8(float x, int n);
+    extern float func_801B7C10(float x);
+    extern const float lbl_80337D00;
+    register float trimZero asm("fr13");
+    register int prec asm("r18") = precision;
+    register int jv asm("r21");
+    int digitByte;
+    register int carry asm("r10");
+    int jz, jx, jp, jk, n, iq[20], i, j, k, m, q0, ih;
+    float z, fw, f[20], fq[20], q[20];
+
+    float *qbase;
+    int *iqbase;
+
+    /* Initial number of expansion terms for this precision. */
+    jk = lbl_80339110[prec];
+    jp = jk;
+
+    /* determine jx,jv,q0, note that 3>q0 */
+    jx = nx - 1;
+    asm("" : "+r"(jx) : "r"(jk));
+    {
+        register int quot asm("r9");
+        register int nonnegative asm("r0");
+        quot = e0 - 3;
+        quot = (int)((unsigned)quot + ((unsigned)(quot >> 31) >> 29)) >> 3;
+        nonnegative = ~quot;
+        asm("" : "+r"(nonnegative));
+        nonnegative >>= 31;
+        jv = quot & nonnegative;
+    }
+
+    /* set up f[0] to f[jx+jk] where f[jx+jk] = ipio2[jv+jk] */
+    j = jv - jx;
+    asm("la %0,%1" : "=b"(qbase) : "m"(q[0]), "r"(j));
+    /* Set q0 = e0 - 8 * (jv + 1) just before forming the digit base. */
+    asm("subf %0,%2,%3\n\tla %1,%4"
+        : "=r"(q0), "=b"(iqbase)
+        : "r"(8 * (jv + 1)), "r"(e0), "m"(iq[0]));
+    m = jx + jk;
+    if (m >= 0) {
+        /* The first index can be negative. Form the byte address in
+           unsigned arithmetic and load only nonnegative indices. */
+        unsigned off = (unsigned)j * sizeof(int);
+        unsigned addr;
+        unsigned base = (unsigned)ipio2;
+        float *dst;
+        int left = m + 1;
+
+        /* Schedule the two constant loads before forming the table address. */
+        asm("" : "+r"(off));
+        addr = off + base;
+        asm("" : "+r"(addr));
+        asm("" : "+r"(addr));
+        asm("la %0,%1" : "=b"(dst) : "m"(f[0]), "r"(addr));
+        do {
+            register int next asm("r6");
+            register int idx asm("r9");
+
+            /* CTR holds the signed table index across both store paths. */
+            asm("mfctr %0" : "=r"(idx) : "c"(j));
+            *dst = (idx < 0) ? 0.0f : (float)*(const int *)addr;
+            asm("mfctr %0" : "=r"(next) : "c"(j));
+            asm("" : "+r"(next), "+r"(addr), "+r"(dst));
+            next++;
+            dst++;
+            addr += sizeof(int);
+            asm("mtctr %1" : "=c"(j)
+                : "r"(next), "r"(addr), "r"(dst));
+        } while (--left);
+    }
+
+    /* compute q[0],q[1],...q[jk] */
+    {
+        register float zeroTerm asm("fr12");
+        register float *dst asm("r10");
+        i = 0;
+        if (i <= jk) {
+            asm("lfs %0,%1" : "=f"(zeroTerm) : "m"(lbl_80337D00));
+            asm("mr %0,%1" : "=b"(dst) : "r"(qbase), "f"(zeroTerm));
+            do {
+                int next;
+                register int off asm("r6");
+                register float acc asm("fr1");
+                /* Keep the input-count test ahead of the accumulator reset. */
+                asm("" : "+f"(zeroTerm) : "r"(jx));
+                asm("fmr %0,%3\n\tslwi %1,%4,2\n\taddi %2,%4,1"
+                    : "=f"(acc), "=&r"(off), "=r"(next)
+                    : "f"(zeroTerm), "b"(i) : "r7");
+                for (j = 0, fw = acc; j <= jx; j++)
+                    fw += x[j] * f[jx + i - j];
+                asm("stfsx %1,%2,%3"
+                    : "=m"(*(float *)((unsigned)dst + off))
+                    : "f"(fw), "b"(dst), "r"(off));
+                i = next;
+            } while (i <= jk);
+        }
+    }
+
+    jz = jk;
+recompute:
+    /* Extract digits in reverse order. Seed CTR and load qbase[jz] using
+       the same index. The loop then walks back from qbase[jz - 1]. */
+    {
+        int offset;
+
+        i = 0;
+        asm("slwi %1,%4,2\n\t"
+            "mr %3,%1\n\t"
+            "mtctr %4\n\t"
+            "lfsx %2,%5,%1"
+            : "=c"(j), "=&r"(offset), "=f"(z), "=&r"(digitByte)
+            : "r"(jz), "b"(qbase)
+            : "memory");
+        if (jz > 0) {
+            unsigned addr;
+
+            /* The final decrement is only an integer address update. */
+            asm("add %0,%1,%2" : "=r"(addr)
+                : "r"(digitByte - (int)sizeof(float)), "r"(qbase));
+            do {
+                float scaled = z * (1.0f / 256.0f);
+                asm("" : "+f"(scaled));
+                asm("" : "+f"(scaled));
+                asm("" : "+f"(scaled) : "f"(z));
+                fw = (float)(int)scaled;
+                iqbase[i] = (int)(z - 256.0f * fw);
+                z = *(float *)addr + fw;
+                addr -= sizeof(float);
+                i++;
+            } while (--j > 0);
+        }
+    }
+
+    /* Keep jx live in r29 across digit extraction. */
+    asm("" : : "r"(jx));
+    asm("" : : "r"(jx));
+    asm("" : : "r"(jx));
+    /* Free r25 for the sign test saved across the convolution.
+       Only CR3 and CR4 need restoring on return. */
+    asm("" : "+r"(jz) : : "r25");
+
+    /* compute n */
+    z = func_801B7CE8(z, (int)q0);                     /* actual value of z */
+    asm("" : : "f"(z));
+    {
+        float whole = (float)8.0 * func_801B7C10(z * (float)0.125); /* trim off integer >= 8 */
+        ih = 0;
+        asm("" : "+f"(whole));
+        z -= whole;
+    }
+    n = (int)z;
+    z -= (float)n;
+    if (q0 > 0) { /* need iqbase[jz-1] to determine n */
+        i = (*(int *)((unsigned)iqbase + ((unsigned)(jz - 1) << 2)) >> (8 - q0));
+        n += i;
+        *(int *)((unsigned)iqbase + ((unsigned)(jz - 1) << 2)) -= i << (8 - q0);
+        ih = *(int *)((unsigned)iqbase + ((unsigned)(jz - 1) << 2)) >> (7 - q0);
+    } else if (q0 == 0)
+        ih = *(int *)((unsigned)iqbase + ((unsigned)(jz - 1) << 2)) >> 8;
+    else if (z >= (float)0.5)
+        ih = 2;
+
+    if (ih > 0) { /* q > 0.5 */
+        register int rounded asm("r24");
+
+        /* Test the digit count before incrementing the quotient.
+           Keep ih live until the carry loop is set up. */
+        rounded = n;
+        asm("" : "+r"(rounded));
+        n = rounded + 1;
+        asm("li %0,0" : "=r"(carry) : "r"(n));
+        if (jz > 0) {
+            int offset;
+            register int *read asm("r11");
+            int half = ih;
+
+            asm("mr %0,%1" : "=b"(read) : "r"(iqbase));
+            asm("" : "+r"(half));
+            asm("li %0,0\n\tmr %1,%2"
+                : "=&b"(offset), "=r"(i) : "r"(jz), "r"(half));
+            do {
+                int *digit = (int *)(offset + (unsigned int)iqbase);
+                j = *(int *)(offset + (unsigned)read);
+                if (carry == 0) {
+                    if (j != 0) {
+                        carry = 1;
+                        *digit = 0x100 - j;
+                    }
+                } else
+                    *digit = 0xff - j;
+                asm("" : "+r"(offset));
+                offset += sizeof(int);
+            } while (--i);
+        }
+        if (q0 > 0) { /* rare case: chance is 1 in 12 */
+            switch (q0) {
+            case 1:
+                *(int *)((unsigned)iqbase + ((unsigned)(jz - 1) << 2)) &= 0x7f;
+                break;
+            case 2:
+                *(int *)((unsigned)iqbase + ((unsigned)(jz - 1) << 2)) &= 0x3f;
+                break;
+            }
+        }
+        if (ih == 2) {
+            z = 1.0f - z;
+            if (carry != 0)
+                z -= func_801B7CE8(1.0f, (int)q0);
+        }
+    }
+
+    /* check if recomputation is needed */
+    {
+        register float zero asm("fr0");
+        int needScan;
+        asm("lfs %0,%1" : "=f"(zero) : "m"(lbl_80337D00));
+        needScan = (z == zero);
+        asm("fmr %0,%1" : "=f"(trimZero) : "f"(zero));
+        if (needScan) {
+            register int bits asm("r7");
+            /* OR the extra digits iqbase[jp..jz-1] into CTR, starting at zero. */
+            asm volatile(
+                "addi 8,%1,-1\n\t"
+                "li 0,0\n\t"
+                "cmpw 8,%2\n\t"
+                "mtctr 0\n\t"
+                "blt 2f\n\t"
+                "slwi 0,8,2\n\t"
+                "add 9,0,%3\n\t"
+                "1:\n\t"
+                "lwz 0,0(9)\n\t"
+                "addi 8,8,-1\n\t"
+                "mfctr 6\n\t"
+                "cmpw 8,%2\n\t"
+                "or 6,6,0\n\t"
+                "addi 9,9,-4\n\t"
+                "mtctr 6\n\t"
+                "bge 1b\n\t"
+                "2:\n\t"
+                "mfctr %0"
+                : "=r"(bits)
+                : "r"(jz), "r"(jp), "b"(iqbase)
+                : "r0", "r6", "r8", "r9", "ctr", "cr0", "memory");
+            if (bits == 0) {
+                for (k = 1; iqbase[jk - k] == 0; k++)
+                    ; /* k = no. of terms needed */
+
+                {
+                    /* Keep the new length separate from the loop bound. */
+                    int limit;
+                    register int last asm("r7");
+                    int needTerms;
+
+                    limit = jz + k;
+                    i = jz + 1;
+                    needTerms = i <= limit;
+                    asm("mr %0,%1" : "=&r"(last) : "r"(limit));
+
+                    if (needTerms) {
+                        /* Extend f[jx+i] with ipio2[jv+i], then accumulate
+                           q[i] = sum(x[j] * f[jx+i-j]). The signed conversion
+                           uses ProDG's stack temporary and the 0x4330 bias.
+                           Keep the jx test before the accumulator reset. */
+                        extern const double lbl_80337CF8;
+                        asm volatile(
+                            "la 4,%1\n\t"
+                            "lfd 12,%2\n\t"
+                            "lfs 11,lbl_80337D00@sda21(0)\n\t"
+                            "mr 25,4\n\t"
+                            "lis 31,0x4330\n\t"
+                            "mr 12,%3\n\t"
+                            "mr 3,%4\n\t"
+                            "1:\n\t"
+                            "add 0,%5,%0\n\t"
+                            "slwi 0,0,2\n\t"
+                            "add 9,%6,%0\n\t"
+                            "lwzx 11,%7,0\n\t"
+                            "cmpwi %6,0\n\t"
+                            "slwi 9,9,2\n\t"
+                            "addi 5,%0,1\n\t"
+                            "xoris 11,11,0x8000\n\t"
+                            "fmr 1,11\n\t"
+                            "stw 11,340(1)\n\t"
+                            "slwi 6,%0,2\n\t"
+                            "stw 31,336(1)\n\t"
+                            "lfd 0,336(1)\n\t"
+                            "fsub 0,0,12\n\t"
+                            "frsp 0,0\n\t"
+                            "stfsx 0,4,9\n\t"
+                            "blt 3f\n\t"
+                            "addi 10,%6,1\n\t"
+                            "add 9,9,25\n\t"
+                            "mtctr 10\n\t"
+                            "mr 11,%8\n\t"
+                            "2:\n\t"
+                            "lfs 13,0(11)\n\t"
+                            "lfs 0,0(9)\n\t"
+                            "addi 11,11,4\n\t"
+                            "addi 9,9,-4\n\t"
+                            "fmadds 1,13,0,1\n\t"
+                            "bdnz 2b\n\t"
+                            "3:\n\t"
+                            "mr %0,5\n\t"
+                            "stfsx 1,12,6\n\t"
+                            "cmpw %0,3\n\t"
+                            "ble 1b"
+                            : "+&b"(i)
+                            : "m"(f[0]), "m"(lbl_80337CF8), "r"(qbase), "r"(last),
+                              "r"(jv), "b"(jx), "b"(ipio2), "r"(x)
+                            : "r0", "r3", "r4", "r5", "r6", "r9", "r10", "r11",
+                              "r12", "r25", "r31", "fr0", "fr1", "fr11", "fr12", "fr13", "ctr", "cr0", "memory");
+                    }
+                    jz = last;
+                }
+                goto recompute;
+            }
+        }
+    }
+
+    /* chop off 0.0f terms */
+    if (z == trimZero) {
+        jz -= 1;
+        q0 -= 8;
+        while (*(int *)((unsigned)iqbase + ((unsigned)jz << 2)) == 0) {
+            jz--;
+            q0 -= 8;
+        }
+    } else { /* break z into 8-bit if necessary */
+        z = func_801B7CE8(z, -(int)q0);
+        asm("" : : "f"(z));
+        if (z >= 256.0f) {
+            register float integral asm("fr0");
+            float scaled = z * (1.0f / 256.0f);
+            register int low asm("r8");
+            register int high asm("r10");
+            /* Reserve f10 for the bias and issue the digit increment first. */
+            asm("" : "+f"(scaled) : : "fr11", "fr12");
+            asm("" : "+f"(scaled));
+            asm("" : "+f"(scaled));
+            asm("addi %0,%0,8" : "+r"(q0), "+f"(scaled));
+            fw = (float)(int)scaled;
+            {
+                float packed = 256.0f * fw;
+                float fraction;
+                integral = fw;
+                asm("" : "+f"(integral));
+                asm("" : "+f"(packed));
+                fraction = z - packed;
+                asm("" : "+f"(fraction));
+                asm("" : "+f"(fraction));
+                low = (int)fraction;
+                asm("" : "+r"(low) : : "fr12");
+            }
+            high = (int)integral;
+            asm("" : "+r"(high));
+            *(int *)((char *)iqbase + digitByte) = low;
+            jz += 1;
+            *(int *)((unsigned)iqbase + ((unsigned)jz << 2)) = high;
+        } else
+            *(int *)((char *)iqbase + digitByte) = (int)z;
+    }
+
+    /* convert integer "bit" chunk to floating-point value */
+    fw = func_801B7CE8(1.0f, (int)q0);
+    i = jz;
+    if (i >= 0) {
+        float *out;
+        register int *read asm("r7");
+
+        asm("mr %0,%1" : "=b"(read) : "r"(iqbase));
+        /* Copy the output base before setting up the conversion bias. */
+        asm("mr %0,%1" : "=r"(out) : "r"(qbase));
+        do {
+            float digit = fw * (float)read[i];
+            fw *= (1.0f / 256.0f);
+            asm("" : "+f"(digit));
+            out[i] = digit;
+        } while (--i >= 0);
+    }
+
+    /* compute lbl_8033911C[0,...,jp]*qbase[jz,...,0] */
+    {
+        register float *terms asm("r22") = qbase;
+        asm volatile(
+            "mr. 8,%1\n\t"
+            "blt 4f\n\t"
+            "mr 3,%0\n\t"
+            /* Each descending i produces one more term of the expansion. */
+            "3:\n\t"
+            "li 7,0\n\t"
+            "lfs 1,%3\n\t"
+            "cmpw 7,%2\n\t"
+            "addi 4,8,-1\n\t"
+            "subf 6,8,%1\n\t"
+            "la 11,%4\n\t"
+            "bgt 2f\n\t"
+            "cmpw 7,6\n\t"
+            "mr 5,6\n\t"
+            "bgt 2f\n\t"
+            "slwi 0,8,2\n\t"
+            "la 10,%5\n\t"
+            "add 9,0,3\n\t"
+            /* Accumulate the products for 0 <= k <= min(jp, jz - i). */
+            "1:\n\t"
+            "addi 7,7,1\n\t"
+            "lfs 13,0(10)\n\t"
+            "lfs 0,0(9)\n\t"
+            "cmpw 7,%2\n\t"
+            "addi 10,10,4\n\t"
+            "addi 9,9,4\n\t"
+            "fmadds 1,13,0,1\n\t"
+            "bgt 2f\n\t"
+            "cmpw 7,5\n\t"
+            "ble 1b\n\t"
+            /* Store fq[jz - i] and test the next index. */
+            "2:\n\t"
+            "mr. 8,4\n\t"
+            "slwi 0,6,2\n\t"
+            "stfsx 1,11,0\n\t"
+            "bge 3b\n\t"
+            "4:"
+            :
+            : "b"(terms), "r"(jz), "r"(jp), "m"(lbl_80337D00),
+              "m"(fq[0]), "m"(lbl_8033911C[0])
+            : "r0", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11",
+              "fr0", "fr1", "fr13", "cr0", "memory");
+    }
+
+    /* Compress the expansion to the requested precision. */
+    asm("" : : : "cr4");
+    switch (prec) {
+    case 0:
+        asm("lfs %0,%1" : "=f"(fw) : "m"(lbl_80337D00) : "memory");
+        for (i = jz; i >= 0; i--)
+            fw += fq[i];
+        y[0] = (ih == 0) ? fw : -fw;
+        break;
+    case 1:
+    case 2:
+        {
+            register float sum asm("fr1");
+            /* Sum fq[jz] through fq[0], with the sign test before the zero load. */
+            asm volatile(
+                "mr. 8,%1\n\t"
+                "lfs %0,%2\n\t"
+                "blt 2f\n\t"
+                "la 9,%3\n\t"
+                "slwi 0,8,2\n\t"
+                "add 9,9,0\n\t"
+                "1:\n\t"
+                "lfs 0,0(9)\n\t"
+                "addic. 8,8,-1\n\t"
+                "addi 9,9,-4\n\t"
+                "fadds %0,%0,0\n\t"
+                "bge 1b\n\t"
+                "2:"
+                : "=&f"(sum)
+                : "r"(jz), "m"(lbl_80337D00), "m"(fq[0])
+                : "r0", "r8", "r9", "fr0", "cr0", "memory");
+            fw = sum;
+        }
+        y[0] = (ih == 0) ? fw : -fw;
+        fw = fq[0] - fw;
+        for (i = 1; i <= jz; i++)
+            fw += fq[i];
+        y[1] = (ih == 0) ? fw : -fw;
+        break;
+    case 3:
+        for (i = jz; i > 0; i--) {
+            fw = fq[i - 1] + fq[i];
+            fq[i] += fq[i - 1] - fw;
+            fq[i - 1] = fw;
+        }
+        for (i = jz; i > 1; i--) {
+            fw = fq[i - 1] + fq[i];
+            fq[i] += fq[i - 1] - fw;
+            fq[i - 1] = fw;
+        }
+        {
+            register float first asm("fr13");
+            fw = 0.0;
+            i = jz;
+            asm("lfs %0,%1" : "=f"(first) : "m"(fq[0]) : "memory");
+            if (i >= 2) {
+                /* Sum fq[jz] through fq[2], leaving the two high terms intact. */
+                asm volatile(
+                    "la 9,%2\n\t"
+                    "slwi 0,%1,2\n\t"
+                    "add 9,9,0\n\t"
+                    "1:\n\t"
+                    "addi %1,%1,-1\n\t"
+                    "lfs 0,0(9)\n\t"
+                    "cmpwi %1,1\n\t"
+                    "addi 9,9,-4\n\t"
+                    "fadds %0,%0,0\n\t"
+                    "bgt 1b"
+                    : "+f"(fw), "+&r"(i)
+                    : "m"(fq[0])
+                    : "r0", "r9", "fr0", "cr0", "memory");
+            }
+            if (ih == 0) {
+                register float mid asm("fr0");
+                asm("lfs %0,%1\n\tstfs %2,8(%4)\n\tstfs %3,0(%4)"
+                    : "=&f"(mid)
+                    : "m"(fq[1]), "f"(fw), "f"(first), "b"(y) : "memory");
+                y[1] = mid;
+            } else {
+                float head = -first, last = -fw, middle = -fq[1];
+                asm("" : "+f"(head), "+f"(middle), "+f"(last));
+                y[2] = last;
+                y[1] = middle;
+                y[0] = head;
+            }
+        }
+    }
+    return n & 7;
 }
+#pragma pop
 
 extern const float lbl_80337D20, lbl_80337D24;
 

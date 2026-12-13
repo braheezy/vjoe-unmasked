@@ -933,3 +933,27 @@ In the SI/DVD split, PSMTXRotRad, C_MTXLookAt, and C_MTXLightPerspective all mat
 **Evidence:** In runtime/scalar_math.c, func_801B65E4 uses 256.0f and func_801B60EC uses 16777216.0. Both functions matched all 848 and 868 bytes respectively in fresh scratch and promoted checks. In the float loop, also keeping the base pointer live at the top of the loop resolved the remaining base and cursor register swap.
 
 **Limits:** Check the actual conversion and constants in the target first. Unsigned conversions can use a different bias. This is a compiler-specific scheduling technique and does not identify historical source.
+
+
+<!-- finding: e6eea2f142a4f7924330aadeb0c1484b545382b467d38ae66445b5a00c526425 -->
+## 2026-12-12 — Keep SDK calls in C inside a ProDG monitor entry with a hand-built frame
+
+**Applies to:** ProDG 3.9.3 -O3 PowerPC entries with verified manual stack linkage and ordinary C calls.
+
+**Finding:** An extern declaration with `__attribute__((naked))` suppresses both frame setup and return code. In `func_801B2854`, inline assembly saves LR before updating r1 and restores both on exit. ProDG still generates the four SDK calls and their arguments. An `"i"` operand for the handler with `%1@h` and `%1@l` preserves the monitor’s `lis`/`ori` address calculation.
+
+**Evidence:** The [November interrupt audit](research/recovery/sn-interrupt-closeout-2026-11-25.md) recorded 21 differing bytes. The [SNInitInterrupts replacement](src/runtime/debug_monitor_support.c) matches all 72 bytes after relocation. Its object has four REL24 calls and an ADDR16_HI/ADDR16_LO pair for `func_801B2C80`. Six PPC750 runs with stubbed SDK calls checked the arguments, back chain, return address and restored stack.
+
+**Limits:** Check every instruction for spills, register saves and stack arguments before relying on a manual frame. This entry has no stack arguments or spills. Use the unadjusted high half only with a matching low-half operation such as `ori`. The compiler behavior is specific to this toolchain.
+
+
+<!-- finding: 6de373a2991591804a6bb40071364b992e72789e50adc763bed8213b972ee83b -->
+## 2026-12-12 — Match MWCC loop counter types to the callee before permuting registers
+
+**Applies to:** CodeWarrior GC/1.3 -O4,p with nested inlined loops and several pointers live across calls.
+
+**Finding:** Use the project’s actual callee prototype in the search. Try matching the induction variable to its parameter type even when `int` and `s32` have the same width. If a large inline helper stays out of line, a locally scoped `#pragma inline_max_size(1000)` can expose its local variables to the caller’s register allocator.
+
+**Evidence:** In `src/dolphin/gx.c`, `fn_801F2F40` passes `channel` to `fn_801F20A8` as `s32`. Changing only `channel` from `s32` to `int` kept the 520-byte length but changed 75 bytes. Removing only the inline size pragma produced 548 bytes of text. The `s32` version with the pragma and four inline input instructions matched all 520 bytes.
+
+**Limits:** These measurements use the extracted source and the movie decoder profile. The size limit is sufficient for this helper. Other limits and source shapes can change inlining and allocation.

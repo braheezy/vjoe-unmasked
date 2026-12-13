@@ -169,9 +169,40 @@ INCLUDE_ASM(func_801B2700)
 #include "asm/nonmatchings/runtime/debug_monitor_support/func_801B2700.s"
 }
 
-INCLUDE_ASM(func_801B2854)
+extern void func_801B2854(void) __attribute__((naked));
+
+void func_801B2854(void)
 {
-#include "asm/nonmatchings/runtime/debug_monitor_support/func_801B2854.s"
+    typedef struct OSContext OSContext;
+    typedef void (*MonitorInterruptHandler)(short interrupt, OSContext *context);
+    extern unsigned int fn_801C1104(unsigned int mask);
+    extern unsigned int fn_801C118C(unsigned int mask);
+    extern MonitorInterruptHandler fn_801C0D88(short interrupt, MonitorInterruptHandler handler);
+    extern void func_801B2C80(short interrupt, OSContext *context);
+    MonitorInterruptHandler handler;
+
+    /* SNInitInterrupts uses a hand-built eight-byte frame. Save the link
+     * in the caller's linkage area before installing the back chain. */
+    asm volatile("mflr 0\n\t"
+                 "stw 0,4(1)\n\t"
+                 "stwu 1,-8(1)"
+                 : : : "r0", "r3", "memory");
+    fn_801C1104(0x18000u);
+    fn_801C1104(0x40u);
+
+    /* The monitor forms the handler address with high and low halves,
+     * combining the low half with OR to avoid sign extension. */
+    asm("lis %0,%1@h\n\t"
+        "ori %0,%0,%1@l"
+        : "=r"(handler) : "i"(func_801B2C80) : "r3");
+    fn_801C0D88(25, handler);
+    fn_801C118C(0x40u);
+
+    asm volatile("lwz 0,12(1)\n\t"
+                 "addi 1,1,8\n\t"
+                 "mtlr 0\n\t"
+                 "blr"
+                 : : : "r0", "memory");
 }
 
 INCLUDE_ASM(func_801B289C)

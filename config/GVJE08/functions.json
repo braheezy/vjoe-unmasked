@@ -520,6 +520,11 @@
         "source": "src/redhot/movie.c",
         "compiler": "prodg",
         "version": "3.9.3"
+      },
+      "fn_800E7168": {
+        "source": "src/redhot/movie.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
       }
     }
   },
@@ -1394,6 +1399,11 @@
         "source": "src/redhot/mvpl_sub.c",
         "compiler": "prodg",
         "version": "3.9.3"
+      },
+      "fn_800ED1D0": {
+        "source": "src/redhot/mvpl_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
       }
     }
   },
@@ -1829,6 +1839,16 @@
         "version": "3.9.3"
       },
       "fn_800E259C": {
+        "source": "src/redhot/main_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E518C": {
+        "source": "src/redhot/main_sub.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_800E58E8": {
         "source": "src/redhot/main_sub.c",
         "compiler": "prodg",
         "version": "3.9.3"
@@ -7401,6 +7421,11 @@
         "source": "src/game/screen_effects_tail.c",
         "compiler": "prodg",
         "version": "3.9.3"
+      },
+      "fn_801AE72C": {
+        "source": "src/game/screen_effects_tail.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
       }
     }
   },
@@ -12133,6 +12158,21 @@
         "version": "1.3"
       },
       "fn_801F6518": {
+        "source": "src/dolphin/gx.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801F5620": {
+        "source": "src/dolphin/gx.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "fn_801F2F40": {
+        "source": "src/dolphin/gx.c",
+        "compiler": "mwcc",
+        "version": "1.3"
+      },
+      "fn_801F5AD8": {
         "source": "src/dolphin/gx.c",
         "compiler": "prodg",
         "version": "3.9.3"
@@ -26074,6 +26114,11 @@
         "source": "src/runtime/debug_monitor_support.c",
         "compiler": "prodg",
         "version": "3.9.3"
+      },
+      "func_801B2854": {
+        "source": "src/runtime/debug_monitor_support.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
       }
     }
   },
@@ -27006,6 +27051,21 @@
         "version": "3.9.3"
       },
       "func_801B60EC": {
+        "source": "src/runtime/scalar_math.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B45C0": {
+        "source": "src/runtime/scalar_math.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B698C": {
+        "source": "src/runtime/scalar_math.c",
+        "compiler": "prodg",
+        "version": "3.9.3"
+      },
+      "func_801B7384": {
         "source": "src/runtime/scalar_math.c",
         "compiler": "prodg",
         "version": "3.9.3"

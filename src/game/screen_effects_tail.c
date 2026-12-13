@@ -1750,9 +1750,356 @@ void fn_801AE510(int index)
     }
 }
 
-INCLUDE_ASM(fn_801AE72C)
+void fn_801AE72C(int index)
 {
-#include "asm/nonmatchings/game/screen_effects_tail/fn_801AE72C.s"
+    extern unsigned char *lbl_803381B0;
+    extern unsigned char lbl_802C6280[];
+    extern int fn_800E28FC(int, unsigned int, unsigned int, unsigned int, unsigned int);
+    extern int fn_8019D630(void);
+    extern void fn_8019D768(float *, float *);
+    extern void fn_8019D8A4(float *);
+    extern void fn_801C85D8(float *, char, float);
+    extern void fn_801C8A50(float *, float *, float *);
+    extern void fn_801C8CA8(float *, float *, float);
+    extern void fn_801EA754(int, int, unsigned short);
+    struct Vector {
+        float x, y, z;
+    };
+    struct Player {
+        unsigned char pad0[0x60];
+        struct Vector position __attribute__((aligned(16)));
+        unsigned char pad6c[0x84 - 0x6c];
+        unsigned char *model;
+    };
+    struct Particle {
+        short x, y, width, height, phase, speed;
+        unsigned char padc[0x18 - 0xc];
+        float matrix[12];
+        unsigned int color;
+    };
+    struct State {
+        unsigned int flags;
+        struct Vector origin;
+        unsigned char pad10[0xfe - 0x10];
+        short timer;
+        unsigned char pad100[0x2fda4 - 0x100];
+        struct Particle particles[256];
+    };
+    struct Context {
+        unsigned char pad0[0xa98];
+        unsigned int enabled[1], active[1], prior[1];
+    };
+    struct Port {
+        unsigned char reserved[0x8000];
+        union {
+            unsigned short half;
+            unsigned int word;
+        } data;
+    };
+    float offsets[4][3];
+    float vertices[6][3];
+    struct Vector position __attribute__((aligned(16)));
+    struct Vector origin;
+    float cx, cy, scale;
+    int alpha;
+    short left, top, right, bottom;
+    short s0, t0, s1, t1;
+    unsigned short count;
+    short i, j;
+    struct Particle *p;
+
+    if ((((struct Context *)lbl_803381B0)->active[index >> 5] &
+         ~((struct Context *)lbl_803381B0)->prior[index >> 5]) &
+        (0x80000000U >> (index & 31)))
+        ((struct State *)lbl_80338248)->timer = 0;
+    if (((struct State *)lbl_80338248)->timer == 30)
+        fn_800E28FC(0x14000000, 0, -1, 30, 0);
+    if (((struct State *)lbl_80338248)->timer >= 60) {
+        ((struct Context *)lbl_803381B0)->enabled[index >> 5] &= ~(0x80000000U >> (index & 31));
+        ((struct Context *)lbl_803381B0)->enabled[0] &= ~0x10000U;
+        fn_800E28FC(0x14000000, -1, 0, 30, 0);
+        return;
+    }
+    ++((struct State *)lbl_80338248)->timer;
+    if (((struct State *)lbl_80338248)->flags & 1) {
+        origin = ((struct State *)lbl_80338248)->origin;
+    } else {
+        struct Vector projected;
+        position = ((struct Player *)lbl_802C6280)->position;
+        position.y += *(float *)(((struct Player *)lbl_802C6280)->model + 0x64);
+        projected = position;
+        fn_8019D768(&projected.x, &origin.x);
+    }
+    fn_8019D8A4(&origin.x);
+
+    cx = origin.x / 512.0f * 10.0f;
+    cy = origin.y / 448.0f * 10.0f;
+    fn_801A94E0();
+    alpha = ((struct State *)lbl_80338248)->timer << 4;
+    if (alpha > 255)
+        alpha = 255;
+    {
+        /* Keep r7 reserved for the fifth setup argument. */
+        register int setup_zero asm("r7") = 0;
+        int mask = -256;
+        fn_801A9614(0, alpha | mask, 4, 5, 0, 0);
+    }
+    left = 0;
+    top = 0;
+    right = 512;
+    bottom = 448;
+    s0 = ((float)left + cx) * 256.0f / 512.0f;
+    t0 = ((float)top + cy) * 256.0f / 448.0f;
+    s1 = ((float)right - (10.0f - cx)) * 256.0f / 512.0f;
+    t1 = ((float)bottom - (10.0f - cy)) * 256.0f / 448.0f;
+    fn_801A9AE4(left, top, right, bottom, s0, t0, s1, t1);
+    fn_801A9614(4, 0, 4, 5, 0, 3);
+
+    count = ((struct State *)lbl_80338248)->timer * 16;
+    if (count > 60)
+        count = 60;
+    scale = (float)((struct State *)lbl_80338248)->timer / 60.0f * 1.5f;
+    if (scale > 1.0f)
+        scale = 1.0f;
+
+    for (i = 0; i < count; ++i) {
+        if (i >= 256)
+            break;
+        p = &((struct State *)lbl_80338248)->particles[i];
+        if (p->phase >= 512 || i == ((struct State *)lbl_80338248)->timer - 1 || ({
+                struct Context *context = (struct Context *)lbl_803381B0;
+                register int word asm("r9") = index >> 5;
+                (context->active[word] ^ context->prior[word]) & context->active[word] &
+                    (0x80000000U >> (index & 31));
+            })) {
+            unsigned int color;
+            p->color = 0;
+            if ((fn_8019D630() & 1) == 0) {
+                color = (unsigned int)fn_8019D630() << 24;
+                color |= 0x80000000U;
+                p->color |= color;
+            }
+            if ((fn_8019D630() & 1) == 0) {
+                color = (unsigned char)fn_8019D630() << 16;
+                color |= 0x800000U;
+                p->color |= color;
+            }
+            if ((fn_8019D630() & 1) == 0) {
+                color = (unsigned char)fn_8019D630() << 8;
+                color |= 0x8000U;
+                p->color |= color;
+            }
+            if (p->color == 0)
+                p->color = -256;
+            p->width = (fn_8019D630() * 2) % 500 + 250;
+            p->height = (fn_8019D630() * 2) % 60 + 30;
+            p->phase = 0;
+            p->speed = (fn_8019D630() & 15) | 16;
+            fn_801C85D8(p->matrix, 'z',
+                        (float)(((unsigned short)(signed char)fn_8019D630() * 2) % 360) * 3.1415927f /
+                            180.0f);
+        }
+
+        offsets[0][0] = 20.0f;
+        offsets[0][1] = 0.0f;
+        offsets[0][2] = 0.0f;
+        offsets[1][0] = (short)(p->width / 10) + 20;
+        offsets[1][1] = -p->height;
+        offsets[1][2] = 0.0f;
+        offsets[2][0] = (short)(p->width / 10) + 20;
+        offsets[2][1] = p->height;
+        offsets[2][2] = 0.0f;
+        offsets[3][0] = p->width + 20;
+        offsets[3][1] = 0.0f;
+        offsets[3][2] = 0.0f;
+        for (j = 0; j < 4; ++j) {
+            fn_801C8CA8(offsets[j], offsets[j], scale);
+            fn_801C8A50(p->matrix, offsets[j], vertices[j]);
+            vertices[j][0] += origin.x;
+            vertices[j][1] += origin.y;
+        }
+
+        if (p->phase <= 255)
+            alpha = p->phase;
+        else
+            alpha = 512 - p->phase;
+        if (alpha < 0)
+            alpha = 0;
+        if (alpha > 192)
+            alpha = 192;
+        p->phase += p->speed;
+
+        {
+            register float x asm("fr13"), y asm("fr0");
+            x = (vertices[0][0] + vertices[1][0] + vertices[2][0] + vertices[3][0]) * 0.25f;
+            y = (vertices[0][1] + vertices[1][1] + vertices[2][1] + vertices[3][1]) * 0.25f;
+            asm("" : "+f"(y) : "f"(x));
+            vertices[4][0] = x;
+            vertices[4][1] = y;
+        }
+        vertices[4][2] = 0.0f;
+
+/* Each strip writes s16 X, Y, Z followed by a packed color. Only the
+ * center vertex has the phase-dependent alpha. The two strips share
+ * the center and both ends of the particle.
+ *
+ * ProDG interleaves the conversions with writes to the GX FIFO. Keep
+ * the stfd/lwz pairs in its aligned conversion slot at sp+176 (low
+ * word at sp+180). This offset depends on the 304-byte stack frame.
+ * Each block returns the last Y to the next volatile FIFO write.
+ * Byte offsets for the other points are relative to vertices[0][0].
+ */
+#define EMIT_STRIP(secondY, endX, endY, port, convertEnd)\
+    "lfs 0," secondY "+%1\n\t"                \
+    "sth %8,%2\n\t"                           \
+    "clrlwi 9,9,16\n\t"                       \
+    "stfd %9,176(1)\n\t"                      \
+    "sth 9,%2\n\t"                            \
+    "fctiwz 12,0\n\t"                         \
+    "sth %3,%2\n\t"                           \
+    "lwz 10,180(1)\n\t"                       \
+    "mr 8,9\n\t"                              \
+    "stfd 12,176(1)\n\t"                      \
+    "lfs 0,48+%1\n\t"                         \
+    "clrlwi 10,10,16\n\t"                     \
+    "lwz 0,%4\n\t"                            \
+    "lwz 9,180(1)\n\t"                        \
+    "stw 0," port "\n\t"                      \
+    "fctiwz 11,0\n\t"                         \
+    "lfs 13,52+%1\n\t"                        \
+    "clrlwi 9,9,16\n\t"                       \
+    "sth 10,%2\n\t"                           \
+    "stfd 11,176(1)\n\t"                      \
+    "sth 9,%2\n\t"                            \
+    "fctiwz 12,13\n\t"                        \
+    "sth %3,%2\n\t"                           \
+    "mr 10,11\n\t"                            \
+    "lwz 8,180(1)\n\t"                        \
+    "mr 9,11\n\t"                             \
+    "stfd 12,176(1)\n\t"                      \
+    "lwz 0,%4\n\t"                            \
+    "clrlwi 8,8,16\n\t"                       \
+    "lfs 13," endX "+%1\n\t"                  \
+    "lwz 11,180(1)\n\t"                       \
+    "stw 0," port "\n\t"                      \
+    "sth 8,%2\n\t" convertEnd "lfs 0," endY "+%1\n\t"\
+    "sth 11,%2\n\t"                           \
+    "stfd 11,176(1)\n\t"                      \
+    "sth %3,%2\n\t"                           \
+    "fctiwz 12,0\n\t"                         \
+    "lwz 10,180(1)\n\t"                       \
+    "lwz 0,%4\n\t"                            \
+    "stfd 12,176(1)\n\t"                      \
+    "clrlwi 10,10,16\n\t"                     \
+    "or 0,0,%6\n\t"                           \
+    "lwz 9,180(1)\n\t"                        \
+    "stw 0," port "\n\t"                      \
+    "sth 10,%2\n\t"                           \
+    "clrlwi 9,9,16"
+
+        /* Strip 0, 1, center, 3. Prepare the second draw during conversion. */
+        {
+            short zero = 0;
+            volatile struct Port *fifo = (void *)0xcc000000;
+            register double tx asm("fr12"), vy asm("fr13");
+            register unsigned int y asm("r9"), x asm("r11");
+            register int qty asm("r5"), fmt asm("r4"), prim asm("r3");
+            prim = 0x98;
+            asm("li %0,0" : "=r"(fmt) : "r"(prim));
+            fn_801EA754(prim, fmt, 4);
+            {
+                register double vx asm("fr0"), ty asm("fr11");
+                asm("lfs 0,%2\n\t"
+                    "lfs %1,%3\n\t"
+                    "mr 9,11\n\t"
+                    "fctiwz %0,0"
+                    : "=f"(tx), "=f"(vy)
+                    : "m"(vertices[0][0]), "m"(vertices[0][1]), "m"(fifo->data.half)
+                    : "fr0", "r9");
+                prim = 0x98;
+                asm("stfd %1,176(1)\n\t"
+                    "fctiwz %0,%2"
+                    : "=f"(ty)
+                    : "f"(tx), "f"(vy), "m"(fifo->data.half)
+                    : "memory");
+                asm("lfs %0,%1"
+                    : "=f"(vx)
+                    : "m"(vertices[1][0]), "f"(ty), "r"(zero), "m"(fifo->data.half));
+                asm("" : "+f"(vx) : "m"(fifo->data.half));
+                asm("lwz %0,180(1)\n\t"
+                    "li %1,0"
+                    : "=r"(x), "=r"(fmt)
+                    : "f"(vx), "m"(fifo->data.word)
+                    : "memory");
+                asm("stfd %1,176(1)\n\t"
+                    "fctiwz %0,%2"
+                    : "=f"(vy)
+                    : "f"(ty), "f"(vx), "r"(x), "m"(fifo->data.half)
+                    : "memory");
+                asm("clrlwi %0,%0,16\n\t"
+                    "lwz %1,180(1)"
+                    : "+r"(x), "=r"(y)
+                    : "f"(vy), "m"(fifo->data.word)
+                    : "memory", "r5");
+            }
+            qty = 4;
+
+            asm(EMIT_STRIP("16", "36", "40", "%2", "fctiwz 11,13\n\tclrlwi 11,11,16\n\t")
+                : "=r"(y)
+                : "m"(vertices[0][0]), "m"(fifo->data.half), "r"(zero), "m"(p->color), "r"(qty),
+                  "r"(alpha), "0"(y), "r"(x), "f"(vy)
+                : "fr0", "fr11", "fr12", "r0", "r8", "r10", "fr13", "r11", "memory");
+            fifo->data.half = y;
+            fifo->data.half = zero;
+            fifo->data.word = p->color;
+
+            /* Strip 3, 2, center, 0. */
+            {
+                short zero = 0;
+                volatile struct Port *fifo = (void *)0xcc000000;
+                register double tx asm("fr12"), vy asm("fr13");
+                register unsigned int y asm("r9"), x asm("r11");
+                fn_801EA754(prim, fmt, qty);
+                {
+                    register double vx asm("fr0"), ty asm("fr11");
+                    asm("lfs 0,%2\n\t"
+                        "lfs %1,%3\n\t"
+                        "mr 9,11\n\t"
+                        "fctiwz %0,0"
+                        : "=f"(tx), "=f"(vy)
+                        : "m"(vertices[3][0]), "m"(vertices[3][1]), "m"(fifo->data.half)
+                        : "fr0", "r9");
+                    asm("stfd %1,176(1)\n\t"
+                        "fctiwz %0,%2"
+                        : "=f"(ty)
+                        : "f"(tx), "f"(vy), "m"(fifo->data.half)
+                        : "memory");
+                    asm("lfs %0,%1" : "=f"(vx) : "m"(vertices[2][0]), "f"(ty), "m"(fifo->data.half));
+                    asm("" : "+f"(vx) : "m"(fifo->data.half));
+                    asm("lwz %0,180(1)" : "=r"(x) : "f"(vx), "m"(fifo->data.word) : "memory");
+                    asm("stfd %1,176(1)\n\t"
+                        "fctiwz %0,%2"
+                        : "=f"(vy)
+                        : "f"(ty), "f"(vx), "r"(x), "m"(fifo->data.half)
+                        : "memory");
+                    asm("clrlwi %0,%0,16\n\t"
+                        "lwz %1,180(1)"
+                        : "+r"(x), "=r"(y)
+                        : "f"(vy), "m"(fifo->data.word), "r"(zero)
+                        : "memory");
+                }
+                asm(EMIT_STRIP("28", "0", "4", "%5", "clrlwi 11,11,16\n\tfctiwz 11,13\n\t")
+                    : "=r"(y)
+                    : "m"(vertices[0][0]), "m"(fifo->data.half), "r"(zero), "m"(p->color),
+                      "m"(fifo->data.word), "r"(alpha), "0"(y), "r"(x), "f"(vy)
+                    : "fr0", "fr11", "fr12", "r0", "r8", "r10", "fr13", "r11", "memory");
+                fifo->data.half = y;
+                fifo->data.half = zero;
+                fifo->data.word = p->color;
+            }
+        }
+#undef EMIT_STRIP
+    }
 }
 
 void fn_801AF0F8(void)
