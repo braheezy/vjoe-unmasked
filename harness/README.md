@@ -248,7 +248,7 @@ diff automatically after successful integrations.
 
 That one command runs this pipeline until the lane is exhausted:
 
-1. Inventory discovers every `asm/nonmatchings/**/*.s` function and records
+1. Inventory discovers every `asm/generated/**/*.s` function and records
    compiler metadata in SQLite.
 2. Worker processes claim ready tasks atomically, create isolated
    worktrees, and invoke `codex exec` with `task-result.json` as their output

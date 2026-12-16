@@ -38,6 +38,13 @@ build/
 /research/regions/**/*.elf
 /research/regions/**/*.dol
 /research/regions/**/*.log
+# Preserve reviewed SDK provenance and compiler verification receipts.
+!/research/regions/game_systems_2/artifacts/sdk-reference.json
+!/research/regions/unknown_game_systems_2-d821ca77/probes/fn_8011FD58/verification.log
+!/research/regions/unknown_pre_main_00_1-475c6856/artifacts/probe-history.json
+!/research/regions/unknown_pre_main_00_1-475c6856/probes/fn_8001887C/verification.log
+!/research/regions/unknown_pre_main_00_1-475c6856/probes/fn_8001EB18/verification.log
+!/research/regions/unknown_pre_main_00_1-475c6856/probes/fn_8001EDFC/verification.log
 
 # Local, frozen commit batches prepared for the user to execute.
 /commit-plans/

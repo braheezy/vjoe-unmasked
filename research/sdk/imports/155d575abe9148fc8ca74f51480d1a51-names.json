@@ -2,7 +2,7 @@
   "snapshot": {
     "donor": "mkdd",
     "snapshot": "04a102e3ddcf8ebbd76c26b5eb870b7b54d44a94e29a770422f4015076091f4c",
-    "source": "/Users/braheezy/code/vjoe/mkdd",
+    "source": "../mkdd",
     "license_sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
     "sources": {
       "libs/dolphin/os/OSInterrupt.c": "c76e5a43181da61b1dd2f11bc866e97f8a135ee142379689ffd54c3c00e735af",

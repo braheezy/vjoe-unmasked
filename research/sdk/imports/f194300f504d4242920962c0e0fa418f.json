@@ -3,7 +3,7 @@
     "mkdd": {
       "donor": "mkdd",
       "snapshot": "2f58d65b2df36fbcdebadc78732e8868a7222bd0619cbfa26aaad3ac4024027f",
-      "source": "/Users/braheezy/code/vjoe/mkdd",
+      "source": "../mkdd",
       "license_sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
       "sources": {
         "libs/dolphin/dvd/dvd.c": "4d5f9f496e6beb084747fced6710aec808f468d4b979812a0832fb57af2f8638"
@@ -12,7 +12,7 @@
     "tww": {
       "donor": "tww",
       "snapshot": "7a39a186f800b0d11ec3fb939fbf5d2b99742663652d0ccbfdc697eeaaf194a8",
-      "source": "/Users/braheezy/code/vjoe/unmasked-gc/scratch/tww-sdk-comparison/upstream",
+      "source": "scratch/tww-sdk-comparison/upstream",
       "license_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
       "sources": {
         "src/dolphin/gx/GXTexture.c": "b52092553f56941fcdbaafff97eb2a30b8b848b5b37eca31fa2cdebac1baabbe",

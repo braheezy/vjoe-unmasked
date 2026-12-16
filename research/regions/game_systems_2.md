@@ -24,7 +24,8 @@ without gaps or overlaps. The concrete replacement stanza is
 
 On 2026-10-09 PDT, `game/entity_lookup` (1 function) and
 `game/upgrade_shop` (17 functions) were applied to the canonical splits and
-scaffolded under `src/game/` and `asm/nonmatchings/game/`. The 18 functions
+scaffolded under `src/game/`. The build now generates their assembly listings
+under `asm/generated/game/`. The 18 functions
 were admitted to the factory queue using the pinned ProDG 3.9.3 `-O3` game C
 baseline. This is a working compiler hypothesis, not new proof of the original
 compiler. No functions were promoted to matched C by this operation.
@@ -64,8 +65,7 @@ the original DOL to address that limitation for this decision.
 
 Artifacts:
 
-- [Complete function inventory](game_systems_2/artifacts/functions.csv)
-- [Static function pointer uses](game_systems_2/artifacts/function-pointer-xrefs.json)
+- Local analysis outputs include `functions.csv` and `function-pointer-xrefs.json`.
 - [Reproducible assembly/DOL analysis](game_systems_2/artifacts/analyze.py)
 
 Run the analysis in `/work` with

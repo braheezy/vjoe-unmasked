@@ -427,13 +427,13 @@ handle it and `ninja -v docker-diff` passes.
 For first-pass function work, paste a single function body from:
 
 ```text
-asm/nonmatchings/<unit>/<function>.s
+asm/generated/<unit>/<function>.s
 ```
 
 Example:
 
 ```text
-asm/nonmatchings/redhot/movie/fn_800E5E2C.s
+asm/generated/redhot/movie/fn_800E5E2C.s
 ```
 
 The local snippets are useful for decomp.dev targets. They are not yet directly
