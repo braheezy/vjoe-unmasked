@@ -23,7 +23,7 @@ export function createObservatory(canvas, {motionButton, expandButton, openRun})
   const stage = canvas.parentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const tau = Math.PI * 2;
-  const palette = {cyan:[100,219,240], mint:[124,242,193], violet:[173,144,242], gold:[255,193,130], rose:[248,148,191]};
+  const palette = {cyan:[100,219,240], mint:[255,205,49], violet:[173,144,242], gold:[255,193,130], rose:[248,148,191]};
   const kinds = {factory:'cyan', focused:'rose', region:'violet', donor:'gold', submission:'mint', preflight:'cyan'};
   let width=1, height=1, ratio=1, time=0, last=0, raf=0, visible=true, stale=true;
   let hasData=false, reveal=0, sceneOpacity=1, sourceUnits=null, moduleNodes=[];
@@ -31,7 +31,7 @@ export function createObservatory(canvas, {motionButton, expandButton, openRun})
   stage.dataset.scene='loading';
   let paused = reduced.matches;
   try { paused = reduced.matches || localStorage.getItem('factory-observatory-paused') === 'true'; } catch {}
-  let units=[], runners=[], previousTotal=null, bursts=[], hitTargets=[];
+  let progress=null, units=[], runners=[], previousTotal=null, bursts=[], hitTargets=[];
   let pointer={x:0,y:0,inside:false}, drift={x:0,y:0};
   const backdrop = document.createElement('canvas');
   const sprites = Object.fromEntries(Object.entries(palette).map(([key, rgb]) => {
@@ -54,8 +54,8 @@ export function createObservatory(canvas, {motionButton, expandButton, openRun})
   }
   function geometry() {
     const narrow=width<700;
-    return {cx:width*(narrow ? .55 : .68)+drift.x*12, cy:height*(narrow ? .65 : .48)+drift.y*9,
-      r:Math.min(width*(narrow ? .31 : .235),height*.365)};
+    return {cx:width*(narrow ? .55 : .68)+drift.x*12, cy:height*(narrow ? .61 : .48)+drift.y*9,
+      r:Math.min(width*(narrow ? .27 : .235),height*.34)};
   }
   function project(x,y,z,g,spin=time*(.035-.013*coverage.decompile)) {
     const a=x*Math.cos(spin)+z*Math.sin(spin), b=-x*Math.sin(spin)+z*Math.cos(spin);
@@ -72,12 +72,26 @@ export function createObservatory(canvas, {motionButton, expandButton, openRun})
     const bounds=stage.getBoundingClientRect();width=Math.max(1,bounds.width);height=Math.max(1,bounds.height);
     ratio=Math.min(devicePixelRatio||1,1.75);canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
     backdrop.width=canvas.width;backdrop.height=canvas.height;
-    const b=backdrop.getContext('2d');b.scale(ratio,ratio);b.fillStyle='#080e1b';b.fillRect(0,0,width,height);
-    for (const [x,y,r,color] of [[.73,.4,.48,'#304564'],[.92,.78,.5,'#352344'],[.48,.9,.4,'#10393c']]) {
-      const glow=b.createRadialGradient(width*x,height*y,0,width*x,height*y,width*r);
-      glow.addColorStop(0,color);glow.addColorStop(1,'#080e1b00');b.globalAlpha=.45;b.fillStyle=glow;b.fillRect(0,0,width,height);
+    const b=backdrop.getContext('2d');b.scale(ratio,ratio);b.fillStyle='#301329';b.fillRect(0,0,width,height);
+    // Cache the printed speed lines and halftone screen at display resolution.
+    const {cx,cy,r}=geometry();
+    b.save();
+    b.translate(cx,cy);
+    for(let i=0;i<160;i++) {
+      b.rotate(tau/160);
+      b.fillStyle=['#831931','#c21c31','#57142d','#f34324'][i%4];
+      const reach=Math.hypot(width,height);
+      b.beginPath();
+      b.moveTo(r*(.55+seed(i)*.48),0);
+      b.lineTo(reach,-reach*.04);
+      b.lineTo(reach,reach*seed(i+50)*.04);
+      b.fill();
     }
-    b.globalAlpha=1;
+    b.restore();
+    b.fillStyle='#120c2299';
+    for(let y=0;y<height;y+=7) for(let x=y%2*3.5;x<width;x+=7) {
+      b.beginPath();b.arc(x,y,1.6,0,tau);b.fill();
+    }
     for(let i=0;i<320;i++) {
       const x=seed(i)*width,y=seed(i+400)*height,s=seed(i+800);
       b.fillStyle=`rgba(182,205,231,${.08+s*.34})`;b.beginPath();b.arc(x,y,s>.97?1.25:.3+s*.45,0,tau);b.fill();
@@ -101,6 +115,36 @@ export function createObservatory(canvas, {motionButton, expandButton, openRun})
     }
     glow(g.cx,g.cy,32*breath,'mint',.65);
   }
+  function emblem(g, fraction) {
+    ctx.save();
+    ctx.translate(g.cx,g.cy);
+    ctx.scale(g.r,g.r);
+    ctx.globalCompositeOperation='source-over';
+    ctx.lineCap='round';
+    // The inner ring measures the active dashboard metric.
+    for(const [radius,size,color,end] of [
+      [.5,.13,'#100914',1],[.5,.068,'#53405a',1],[.5,.068,'#ffca23',fraction],
+    ]) {
+      if(!end)continue;
+      ctx.beginPath();ctx.arc(0,0,radius,-tau/4,tau*(end-.25));
+      ctx.strokeStyle=color;ctx.lineWidth=size;ctx.stroke();
+    }
+    ctx.beginPath();
+    for(let i=0;i<24;i++) {
+      const a=i*tau/24+time*.06, r=i%2?.29:.42;
+      ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);
+    }
+    ctx.closePath();ctx.fillStyle='#ffbd22';ctx.fill();
+    ctx.strokeStyle='#130c16';ctx.lineWidth=.03;ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-.31,-.24);ctx.lineTo(-.08,-.19);ctx.lineTo(-.035,.07);
+    ctx.lineTo(.22,-.25);ctx.lineTo(.46,-.31);ctx.lineTo(.02,.32);
+    ctx.lineTo(-.14,.34);ctx.closePath();
+    ctx.lineJoin='round';ctx.lineWidth=.1;ctx.stroke();
+    ctx.strokeStyle='#fff3cd';ctx.lineWidth=.045;ctx.stroke();
+    ctx.fillStyle='#ed202a';ctx.fill();
+    ctx.restore();
+  }
   function draw() {
     ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
     ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(backdrop,0,0);ctx.setTransform(ratio,0,0,ratio,0,0);
@@ -114,10 +158,16 @@ export function createObservatory(canvas, {motionButton, expandButton, openRun})
       ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';return;
     }
     sceneOpacity=blend;ctx.globalAlpha=blend;g.r*=.92+.08*blend;
+    ctx.globalCompositeOperation='source-over';
+    ctx.beginPath();ctx.arc(g.cx,g.cy,g.r*1.055,0,tau);
+    ctx.fillStyle='#211534';ctx.fill();
+    ctx.lineWidth=6;ctx.strokeStyle='#110917';ctx.stroke();
+    ctx.lineWidth=2;ctx.strokeStyle='#ffa134';ctx.stroke();
+    ctx.globalCompositeOperation='lighter';
     const discovery=coverage.discovery, decompile=coverage.decompile;
     const light=Math.sqrt(decompile), haze=1-decompile;
     // Unidentified code is diffuse violet dust. Named regions bring density and
-    // structure; registered C brings clarity and mint light. Dust is atmospheric,
+    // structure; registered C brings clarity and gold light. Dust is atmospheric,
     // separate from the one-point-per-module constellation below.
     glow(g.cx,g.cy,g.r*(2.7-.7*discovery),'violet',.11*haze);
     glow(g.cx,g.cy,g.r*2,'mint',light*.18);
@@ -143,8 +193,9 @@ export function createObservatory(canvas, {motionButton, expandButton, openRun})
         const p=project(Math.cos(a)*radius,Math.sin(a)*.29+Math.sin(a*2+time*.08+band*.12)*ripple*2,Math.sin(a)*radius,g,.45);
         if(!i)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);
       }
-      const rgb=[Math.round(160-40*discovery),Math.round(142+48*discovery+45*decompile),Math.round(223-28*decompile)];
-      ctx.strokeStyle=`rgba(${rgb},${strength*(.025+.035*discovery+.035*light)})`;ctx.lineWidth=band===3?8-5*decompile:1;ctx.stroke();
+      ctx.strokeStyle=band===3?'#ffc329':'#ff4135';
+      ctx.globalAlpha=blend*strength*(band===3?.85:.4);
+      ctx.lineWidth=band===3?3:1;ctx.stroke();ctx.globalAlpha=blend;
     }
     // Meridians, parallels and a slowly revolving point cloud give depth without WebGL.
     for(let ring=0;ring<9;ring++) {
@@ -172,20 +223,15 @@ export function createObservatory(canvas, {motionButton, expandButton, openRun})
       const alpha=(p.z+1.6)/2.6;
       if(p.lit)glow(p.x,p.y,(p.complete?17:11)*p.scale*(1+light*.4),p.color,alpha*(.45+.4*light));
       ctx.fillStyle=`rgba(${palette[p.color]},${alpha*(p.lit ? .92 : .32)})`;
-      ctx.beginPath();ctx.arc(p.x,p.y,(p.complete?1.65:p.lit?1.1:.65)*p.scale,0,tau);ctx.fill();
-    }
-    // A quiet luminous heart: overlapping caustic petals, not a progress spinner.
-    glow(g.cx,g.cy,g.r*1.8,'cyan',.12+.1*discovery);glow(g.cx+g.r*.15,g.cy-g.r*.06,g.r*1.1,'violet',.14*haze);
-    for(let petal=0;petal<5;petal++) {
+      const size=(p.complete?4:p.lit?3:1.5)*p.scale;
       ctx.beginPath();
-      for(let i=0;i<=90;i++) {
-        const a=i/90*tau, r=.24+Math.sin(a*3+petal*.55+time*.22)*(.018+.037*haze);
-        const p=project(Math.cos(a)*r,Math.sin(a)*r,Math.sin(a*2+petal)*.22,g,time*.09+petal*.5);
-        if(!i)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);
+      for(let i=0;i<8;i++) {
+        const r=i%2?size*.32:size, a=i*tau/8;
+        ctx.lineTo(p.x+r*Math.cos(a),p.y+r*Math.sin(a));
       }
-      ctx.strokeStyle=`rgba(${palette[petal%2?'violet':'cyan']},.16)`;ctx.lineWidth=1;ctx.stroke();
+      ctx.fill();
     }
-    glow(g.cx,g.cy,30+light*48,'mint',.3+light*.55);
+    emblem(g,progress ?? decompile);
     // Exactly one satellite per live session. Trails stop on stale data/cooldown.
     hitTargets=[];
     runners.forEach((run,index) => {
@@ -240,7 +286,7 @@ export function createObservatory(canvas, {motionButton, expandButton, openRun})
       for(const key of ['discovery','decompile'])coverage[key]+=(targetCoverage[key]-coverage[key])*ease;
     }
     if(hasData && reveal<1) {
-      reveal=paused||reduced.matches ? 1 : Math.min(1,reveal+(moving?delta/2.4:0));
+      reveal=paused||reduced.matches ? 1 : Math.min(1,reveal+(moving?delta/.85:0));
       stage.dataset.scene=reveal===1?'live':'revealing';
     }
     last=now;draw();if(moving)raf=requestAnimationFrame(animate);
@@ -261,6 +307,7 @@ export function createObservatory(canvas, {motionButton, expandButton, openRun})
     update(data){
       if(!data.ready)return;
       targetCoverage=observatoryCoverage(data.units);
+      progress=data.progress ?? null;
       if(!hasData){hasData=true;coverage={...targetCoverage};stage.dataset.scene='revealing';}
       if(sourceUnits!==data.units) {
         sourceUnits=data.units;units=data.units.filter(u=>u.code_bytes>0);

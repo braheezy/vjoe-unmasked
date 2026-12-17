@@ -1,0 +1,80 @@
+.panel { margin-bottom: 24px }
+.panel-heading select { width: min(52%, 360px); margin: 0 }
+.observatory-topline { justify-content: flex-end }
+.observatory-copy > span { color: #acbcca; margin-left: 8px; font-size: 12px }
+.observatory-copy .button:disabled { opacity: .65; cursor: not-allowed }
+.observatory-intro { font: 15px/1.5 system-ui; color: #c1d3df }
+.observatory-reading-label, .observatory-tools .text-button {
+  font: 13px system-ui; text-transform: none; letter-spacing: normal
+}
+.observatory-metric { cursor: default }
+#scope { overflow-wrap: anywhere; font-size: 13px }
+#treemap { display: block; width: 100%; height: auto }
+.map-cell .cell-sub { fill: #e1ecf1 }
+.filters select { width: auto; flex: 0 1 auto }
+.filters input { flex: 1 }
+td:first-child { overflow-wrap: anywhere }
+td strong { color: #a3e3d2 }
+@media (max-width: 650px) {
+  .panel-heading { flex-wrap: wrap }
+  .filters select { flex: 1; min-width: 0 }
+  .table-scroll table { min-width: 0; table-layout: fixed }
+  th, td { padding: 10px 6px; overflow-wrap: anywhere }
+  th:first-child { width: 45% }
+  th:last-child { width: 22% }
+  .unit-name { white-space: normal }
+}
+.brand, .work-panel th { letter-spacing: normal; text-transform: none; font: 600 14px system-ui }
+.work-panel th { font-size: 12px }
+.observatory-intro { display: block }
+@media (max-width: 650px) {
+  .observatory-intro { font-size: 13px; margin: 12px 0 0 }
+  .work-panel .badge { white-space: normal }
+}
+#code-dialog { width: min(960px, 95vw) }
+#code-dialog h2, #code-link, #code-info { overflow-wrap: anywhere }
+.source-body { padding: 16px 20px }
+#code { background: #111018; padding: 16px; overflow: auto; max-height: 60vh; font: 13px/1.6 var(--mono); tab-size: 4 }
+#rows .function-name { white-space: normal; overflow-wrap: anywhere; max-width: 100% }
+@media (max-width: 480px) {
+  .page-heading { flex-direction: column; gap: 6px; align-items: flex-start }
+  .page-heading .muted { font-size: 12px }
+}
+
+/* Give the project history the full width of the board. */
+@media (min-width: 801px) {
+  .observatory-stage:not(.is-expanded) { height: 345px }
+  .observatory-copy { top: 21% }
+  .observatory-copy h2 { font-size: clamp(28px,3.3vw,47px) }
+  .observatory-reading { bottom: 42px }
+}
+.timeline .panel-heading { padding-block: 12px }
+.timeline select { max-width: 208px }
+.readout { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 14px 20px 0; align-items: baseline }
+#value { color: var(--accent); font-size: 20px; font-variant-numeric: tabular-nums }
+#revision { margin-left: auto }
+#change, .chart-note { color: var(--muted); font-size: 12px }
+.chart-note { margin: 0; padding: 0 20px 16px }
+#plot { display: block; width: 100%; height: 218px; cursor: crosshair; touch-action: pan-y }
+#plot text { fill: var(--muted); font: 11px var(--sans) }
+#plot:focus-visible { outline-offset: -3px }
+.workspace { margin-bottom: 24px }
+.workspace .panel { width: 100%; margin: 0; min-width: 0 }
+.tabs button[aria-pressed=true] { color: var(--accent); box-shadow: inset 0 -3px var(--accent) }
+#run-form { padding: 0 20px 16px }
+#run-fields summary { cursor: pointer; color: var(--paper) }
+#choose-run-unit, #unit-list button { overflow-wrap: anywhere; white-space: normal; max-width: 100% }
+#snapshots th { width: auto }
+#snapshots th:first-child { width: 33% }
+.map-browser { flex-wrap: wrap }
+.map-browser input, .map-browser select { width: auto; margin: 0 }
+@media (max-width: 800px) {
+  .stats { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .stats .stat:last-child { grid-column: 1/-1; min-height: auto }
+  .map-browser input { width: 100% }
+  .map-browser select { max-width: 100% }
+  .timeline .panel-heading { gap: 8px }
+  .timeline select { width: 100% }
+  #value { width: 100%; font-size: 17px }
+  #change, #revision { font-size: 11px }
+}

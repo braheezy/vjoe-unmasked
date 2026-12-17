@@ -113,3 +113,68 @@ main{max-width:1840px}.map-panel{grid-column:1/-1}.map-panel #treemap{aspect-rat
 .retained_asm{background:#718cb8}.badge.retained_asm{color:#c4d6f4;background:#2c3a53}.assembly-decision{border:1px solid #718cb8;border-radius:7px;padding:14px;margin-bottom:18px;background:#202b3b}.assembly-decision label{display:block;margin:12px 0}.assembly-decision summary{cursor:pointer}
 
 @media(min-width:1101px){.stats{grid-template-columns:repeat(5,minmax(0,1fr))}}#retained-count{color:#a8c0e8}
+
+/* Shared print treatment for the factory and public progress board. */
+:root {
+  --bg:#15121c; --panel:#211e2a; --raised:#302c3a; --line:#494252;
+  --text:#fff7e5; --muted:#bdb6c7; --accent:#ffcc31; --ink:#0e0b14;
+  --paper:#fff2ce; --red:#e12929; --display:Impact, Haettenschweiler, "Arial Black", system-ui, sans-serif;
+}
+body { background:radial-gradient(#37303e 1px,transparent 1.2px) 0 0/6px 6px,var(--bg) }
+.topbar {
+  background:linear-gradient(112deg,#d91e2b 0 24%,#ffcb28 24% 25%,transparent 25%),
+    repeating-linear-gradient(115deg,#1f1925 0 8px,#191520 8px 16px);
+  border-bottom:4px solid var(--ink); box-shadow:0 2px var(--paper)
+}
+.topbar .brand, .page-heading h1, .panel-heading h2, .observatory-copy h2, .button.primary {
+  font-family:var(--display); font-weight:1000; font-style:italic; text-transform:uppercase; letter-spacing:.005em
+}
+.topbar .brand { font-size:19px; color:var(--paper); text-shadow:2px 2px var(--ink); gap:10px }
+.brand-mark { background:var(--accent); color:var(--ink); text-shadow:none; border:2px solid; box-shadow:3px 3px var(--ink); transform:skew(-12deg) rotate(-6deg) }
+.brand-sub, .topbar .text-button { color:var(--paper) }
+.page-heading h1 { color:var(--paper); text-shadow:3px 3px #c32130,5px 5px var(--ink); font-size:clamp(26px,4vw,46px); line-height:1.15 }
+.panel, .stat, .factory-floor, dialog {
+  border:3px solid var(--ink); border-radius:3px; box-shadow:0 0 0 1px #65596b,5px 6px var(--ink)
+}
+.panel-heading, .dialog-heading { background:#2b2532; border-bottom:3px solid var(--ink) }
+.panel-heading h2 { font-size:22px; color:var(--paper); text-shadow:2px 2px var(--ink) }
+.panel-heading h2::before { content:""; display:inline-block; width:8px; height:.85em; background:var(--red); transform:skew(-16deg); margin-right:12px; box-shadow:4px 0 var(--accent) }
+.stat { border-top:4px solid var(--red) }
+.stat-label { color:var(--paper); font:italic 800 12px/1.25 var(--sans); letter-spacing:0 }
+.button, input, select { border-radius:3px }
+.button.primary, .observatory-copy .button {
+  background:var(--accent); color:var(--ink); border:2px solid var(--ink); border-radius:2px;
+  font:italic 900 14px var(--sans); box-shadow:3px 3px var(--ink); transform:skew(-6deg); text-transform:uppercase
+}
+.button.primary:hover:not(:disabled), .observatory-copy .button:hover:not(:disabled) { background:var(--paper); color:var(--ink) }
+.observatory-stage { border-block:5px solid var(--ink); background:#271127 }
+.observatory-stage::before, .observatory-stage::after {
+  content:""; position:absolute; inset:0 0 auto; height:7px; pointer-events:none;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 9px,#d8c5a3 9px 19px,var(--ink) 19px 26px)
+}
+.observatory-stage::after { inset:auto 0 0 }
+.observatory-vignette { background:linear-gradient(100deg,#160e20 0%,#251226bc 24%,transparent 55%),linear-gradient(0deg,#130b1bed,transparent 25%,transparent 80%,#150f20cb) }
+.observatory-copy { transform:rotate(-4deg); left:5%; top:24%; max-width:43% }
+.observatory-copy h2 {
+  font-size:clamp(30px,3.75vw,60px); line-height:1.1; color:var(--paper); letter-spacing:.005em; word-spacing:.06em;
+  -webkit-text-stroke:.075em var(--ink); paint-order:stroke fill;
+  text-shadow:3px 4px var(--ink),5px 7px #df202e,7px 9px var(--ink)
+}
+.observatory-copy h2 em { color:var(--accent); font-weight:inherit }
+.observatory-copy .observatory-intro { display:block; color:var(--paper); font:600 15px/1.4 var(--sans); margin:24px 0 18px }
+.observatory-tools .text-button, .observatory-bottomline, .observatory-reading-label, .observatory-wordmark {
+  font:600 12px var(--sans); color:var(--paper); letter-spacing:0; text-transform:none; text-shadow:1px 1px 3px #000
+}
+.observatory-reading strong { font:italic 950 32px/1 var(--display); letter-spacing:0; color:var(--accent); text-shadow:2px 2px var(--ink) }
+.observatory-metric { text-shadow:1px 1px 3px #000 }
+.observatory-copy .button:disabled { background:#342833; color:var(--paper); border-color:#9a8595; opacity:1 }
+@media(max-width:800px) {
+  .topbar { background:linear-gradient(112deg,#c71e2a 0 51%,#ffcb28 51% 53%,#191520 53%) }
+  .topbar .brand { font-size:15px }
+  .observatory-copy { top:68px; left:7%; max-width:88% }
+  .observatory-copy h2 { font-size:clamp(26px,7vw,38px) }
+  .observatory-copy .observatory-intro { font-size:13px; margin:18px 0 0 }
+  .observatory-reading strong { font-size:24px }
+  .observatory-reading-label,.observatory-bottomline,.observatory-tools .text-button { font-size:11px }
+  .observatory-vignette { background:linear-gradient(180deg,#180d20e0,transparent 48%,transparent 71%,#140b1df5 93%) }
+}

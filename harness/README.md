@@ -595,3 +595,34 @@ phase clocks. They are cumulative across slots, and lock-held clocks include
 nested phases: neither their sum nor historical worker/review totals is run wall
 time. Older records retain missing phase measurements rather than estimates.
 Changes to coordinator behavior take effect in newly launched processes.
+
+## Public progress dashboard
+
+Build and preview the GitHub Pages site from the repository root.
+
+```sh
+python3 harness/build_pages.py
+python3 -m http.server 8000 --bind 127.0.0.1 --directory build/pages
+```
+
+Open <http://127.0.0.1:8000/>. The export uses the symbol map, compiled and
+retained function manifests, and registered source files. Select a function
+in the map or table to load its unit's definitions on demand. The public
+viewer excludes generated assembly, private candidates and runner logs.
+The gold ring tracks named functions here and compiled bytes in the factory. Each sized function counts once.
+Names matching `fn_` or `func_` followed by eight hexadecimal digits count as
+address placeholders. The naming percentage measures symbol coverage, without
+judging whether a descriptive name is historically accurate.
+
+Select **GitHub Actions** under **Settings → Pages → Build and deployment**.
+The Progress dashboard workflow publishes the static export on pushes to
+`main` or a manual run on that branch. It requires no game files, factory
+database, or runner credentials. The batch button is disabled on Pages.
+
+The full-width progress graph uses the last first-parent commit for each
+Git author date. Use a full clone to include the entire timeline. Source
+bytes are the symbol sizes of registered compiled replacements at each
+revision. The other series count compiled functions and named sized symbols.
+The progress log links to the sampled revisions. Dates reflect commits and
+can group work completed over several days. The factory sidebar reuses the
+local batch fields in a disabled fieldset without a submission route.

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>Viewtiful Joe · Decomp Factory</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/app.js"></script>
 </head>
@@ -14,7 +15,7 @@
     <div class="connection"><span class="live-dot" id="connection-dot"></span><span id="connection">Connecting</span><span class="version">GVJE08</span></div>
   </header>
   <main>
-    <div class="page-heading"><div><p class="eyebrow">VIEWTIFUL JOE <span>GAMECUBE · US</span></p><h1>Every function, a little closer.</h1><p class="subtitle">Source coverage, compiler experiments, and the work in flight.</p></div><button class="button quiet" id="refresh">↻ Refresh</button></div>
+    <div class="page-heading"><div><h1>Viewtiful Joe</h1></div><button class="button quiet" id="refresh">↻ Refresh</button></div>
     <p class="compiler-summary muted" id="compiler-summary">Reading game C compiler settings…</p>
     <div id="error" class="notice error" role="alert" hidden></div>
     <div id="toast" class="notice" role="status" hidden></div>
@@ -22,9 +23,9 @@
       <div class="observatory-stage" id="observatory-stage">
         <canvas id="observatory-canvas" aria-hidden="true"></canvas>
         <div class="observatory-vignette" aria-hidden="true"></div>
-        <div class="observatory-topline"><span class="observatory-wordmark"><i aria-hidden="true">✦</i> THE OBSERVATORY <span> / LIVE</span></span><div class="observatory-tools"><button class="text-button" id="observatory-motion" aria-pressed="false">Pause motion</button><button class="text-button" id="observatory-expand" aria-expanded="false" aria-controls="observatory-stage">Expand ↗</button></div></div>
-        <div class="observatory-copy"><p class="eyebrow">FROM ASSEMBLY TO UNDERSTANDING</p><h2>Something beautiful,<br><em>taking shape.</em></h2><p class="observatory-intro">A constellation of recovered code.<br>One small discovery at a time.</p><button class="button" id="floor-launch" disabled>Set up a batch ↗</button></div>
-        <div class="observatory-reading"><span class="observatory-coordinate">GVJE08 · MAIN.DOL</span><div class="observatory-metric" title="Code bytes in named modules, outside unknown/ regions. Discovery gives the cloud density and structure; it does not imply factory readiness."><strong id="observatory-discovery">—<small>%</small></strong><span class="observatory-reading-label">discovered · density</span></div><div class="observatory-metric" title="Registered C replacement bytes divided by all code bytes. Decompilation gives the cloud mint light, clarity and calmer motion."><strong id="observatory-percent">—<small>%</small></strong><span class="observatory-reading-label">decompiled · light</span></div></div>
+        <div class="observatory-topline"><span class="observatory-wordmark"><i aria-hidden="true">✦</i> GVJE08</span><div class="observatory-tools"><button class="text-button" id="observatory-motion" aria-pressed="false">Pause motion</button><button class="text-button" id="observatory-expand" aria-expanded="false" aria-controls="observatory-stage">Expand ↗</button></div></div>
+        <div class="observatory-copy"><h2>Decomp<br><em>Factory</em></h2><p class="observatory-intro">Gold arc · compiled code bytes</p><button class="button" id="floor-launch" disabled>Set up a batch ↗</button></div>
+        <div class="observatory-reading"><span class="observatory-coordinate">GVJE08 · MAIN.DOL</span><div class="observatory-metric" title="Code bytes in named modules, outside unknown/ regions. Discovery gives the cloud density and structure; it does not imply factory readiness."><strong id="observatory-discovery">—<small>%</small></strong><span class="observatory-reading-label">Discovered</span></div><div class="observatory-metric" title="Registered C replacement bytes divided by all code bytes. Decompilation gives the cloud mint light, clarity and calmer motion."><strong id="observatory-percent">—<small>%</small></strong><span class="observatory-reading-label">Compiled</span></div></div>
         <div class="observatory-bottomline"><span id="observatory-key">Points are modules · orbiting lights are runners</span><span class="floor-sync"><i aria-hidden="true"></i><span id="floor-sync">Connecting…</span></span></div>
       </div>
       <div class="floor-heading"><span class="observatory-status-light" aria-hidden="true"></span><div class="floor-copy"><h3 id="floor-heading">Waiting for a fresh signal</h3><p id="floor-caption">Runner status updates automatically.</p></div><span class="observatory-landed" id="observatory-landed"></span></div>
@@ -46,7 +47,7 @@
     </section>
     <div class="workspace">
         <section class="panel map-panel" aria-labelledby="map-heading">
-          <div class="panel-heading"><div><p class="eyebrow">THE EXECUTABLE</p><h2 id="map-heading">Code map</h2></div><div class="map-breadcrumb"><button class="text-button" id="map-home">main.dol</button><span id="map-selection"></span></div></div>
+          <div class="panel-heading"><div><h2 id="map-heading">Code map</h2></div><div class="map-breadcrumb"><button class="text-button" id="map-home">main.dol</button><span id="map-selection"></span></div></div>
           <div class="map-browser" id="map-browser"><label class="search"><span class="sr-only">Filter code map by unit name</span><input id="map-search" type="search" placeholder="Find a unit…" autocomplete="off"></label><label><span class="sr-only">Units to show</span><select id="map-filter"><option value="all">All units</option><option value="blocked">Has blocked functions</option><option value="retained_asm">Has retained assembly</option><option value="stubborn">Needs deeper work</option><option value="ready">Ready for factory</option><option value="inventory">Factory inventory</option><option value="unprepared">Outside factory</option></select></label><button class="button quiet" id="browse-units">Browse units</button><button class="button quiet" id="scan-sdk-all">Scan all SDK modules</button><button class="text-button" id="reset-map">Clear filters</button></div>
           <div class="map-actions"><span id="unit-summary" class="muted"></span><button class="button quiet small" id="show-unit-blocked" hidden></button><button class="button quiet small" id="batch-map-unit" hidden>Use for batch</button><button class="button quiet small" id="research-map-region" hidden>Research and prepare region</button><button class="button quiet small" id="donor-map-unit" hidden>Import SDK matches</button><button class="button quiet small" id="unblock-unit" hidden></button></div>
           <div id="sdk-activity" class="sdk-activity" role="status" aria-live="polite" hidden></div>

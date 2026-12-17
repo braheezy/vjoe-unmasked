@@ -730,7 +730,7 @@ class Handler(BaseHTTPRequestHandler):
                 body = {"key": query.get("key", [""])[0]}
                 self.json(self.app.vm.request("blocker", body) if self.app.remote
                           else blocker_detail(self.app.root, body["key"]))
-            elif parsed.path in {"/", "/index.html", "/app.js", "/layout.js", "/analytics.js", "/observatory.js", "/factory-health.js", "/sdk-status.js", "/style.css"}:
+            elif parsed.path in {"/", "/index.html", "/app.js", "/layout.js", "/analytics.js", "/observatory.js", "/factory-health.js", "/sdk-status.js", "/favicon.svg", "/style.css"}:
                 path = STATIC / ("index.html" if parsed.path == "/" else parsed.path[1:])
                 self.send(200, path.read_bytes(), mimetypes.guess_type(path.name)[0] or "text/plain")
             else:

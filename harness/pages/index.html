@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Viewtiful Joe · Function progress</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./pages.css">
+  <script type="module" src="./pages.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark">VJ</span>Unmasked</a>
+    <a class="text-button" href="https://github.com/braheezy/vjoe-unmasked">View on GitHub ↗</a>
+  </header>
+  <main>
+    <div class="page-heading"><h1>Viewtiful Joe</h1><span class="muted">GameCube · US · GVJE08</span></div>
+    <p id="loading" role="status">Loading function inventory…</p>
+    <section class="factory-floor" hidden>
+      <div class="observatory-stage" id="stage">
+        <canvas id="observatory-canvas" aria-hidden="true"></canvas>
+        <div class="observatory-vignette" aria-hidden="true"></div>
+        <div class="observatory-topline">
+          <div class="observatory-tools">
+            <button class="text-button" id="motion" aria-pressed="false">Pause motion</button>
+            <button class="text-button" id="expand" aria-expanded="false" aria-controls="stage">Expand ↗</button>
+          </div>
+        </div>
+        <div class="observatory-copy">
+          <h2><em id="named"></em> of <span id="total"></span><br>functions named</h2>
+          <p class="observatory-intro" id="remaining"></p>
+          <button class="button" id="floor-launch" disabled>Set up a batch</button> <span>Local only</span>
+        </div>
+        <div class="observatory-bottomline"><span>Gold arc · functions named</span></div>
+        <div class="observatory-reading">
+          <div class="observatory-metric"><strong id="compiled"></strong><span class="observatory-reading-label">Compiled</span></div>
+          <div class="observatory-metric"><strong id="retained"></strong><span class="observatory-reading-label">Retained assembly</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="panel timeline" hidden aria-labelledby="trend-heading">
+      <div class="panel-heading"><h2 id="trend-heading">Source progress</h2>
+        <select id="metric" aria-label="Progress metric">
+          <option value="registered_bytes">Source bytes</option>
+          <option value="compiled">Compiled functions</option>
+          <option value="named">Named functions</option>
+        </select>
+      </div>
+      <div class="readout"><strong id="value"></strong><span id="change"></span>
+        <a id="revision" class="text-button"></a></div>
+      <svg id="plot" role="img" aria-label="Progress over time"></svg>
+      <p class="chart-note">Last commit per author date. Move over the line or use the arrow keys to inspect a snapshot.</p>
+    </section>
+    <section class="stats" hidden aria-label="Project totals">
+      <article class="stat"><span class="stat-label">Source coverage</span><strong id="coverage"></strong><div class="meter"><span id="coverage-meter"></span></div><small id="byte-count"></small></article>
+      <article class="stat"><span class="stat-label">Compiled functions</span><strong id="matched"></strong><small>Includes inline assembly</small></article>
+      <article class="stat"><span class="stat-label">Retained assembly</span><strong id="asm-count"></strong><small id="asm-size"></small></article>
+      <article class="stat"><span class="stat-label">Units</span><strong id="units-total"></strong><small id="units-named"></small></article>
+      <article class="stat"><span class="stat-label">Awaiting names</span><strong id="unnamed"></strong><small>Address placeholders</small></article>
+    </section>
+    <section class="panel map-panel" hidden>
+      <div class="panel-heading"><h2>Code map</h2>
+        <select id="unit" aria-label="Select unit"><option value="">All units</option></select>
+      </div>
+      <div class="map-browser">
+        <input class="search" id="map-search" type="search" placeholder="Find a unit…" aria-label="Filter units">
+        <select id="map-mode" aria-label="Map coloring"><option value="named">Naming progress</option><option value="source">Source coverage</option></select>
+        <button id="browse" class="button quiet">Browse units</button>
+        <button class="button quiet" disabled>Scan all SDK modules</button>
+        <button id="reset-map" class="text-button">Clear filters</button>
+      </div>
+      <div class="map-help"><span id="caption"></span><button class="text-button" id="home" hidden>All units</button></div>
+      <div class="map-wrap"><svg id="treemap" role="group" aria-label="Code size and naming progress"></svg></div>
+      <div class="legend" id="legend"><span><i class="integrated"></i>Named</span><span><i class="ready"></i>Address only</span>Area shows code size. Green width shows the share of functions named.</div>
+    </section>
+    <section class="workspace" hidden>
+      <div class="panel work-panel" id="functions">
+        <nav class="tabs" aria-label="Inventory views">
+          <button data-view="inventory" aria-pressed="true">Functions</button>
+          <button data-view="units" aria-pressed="false">Units</button>
+          <button data-view="snapshots" aria-pressed="false">Progress log</button>
+        </nav>
+        <div id="units" hidden>
+          <div class="filters"><input type="search" id="unit-filter" aria-label="Search units" placeholder="Search units…"></div>
+          <div class="table-scroll"><table><thead><tr><th>Unit</th><th>Named</th><th>Compiled</th></tr></thead><tbody id="unit-list"></tbody></table></div>
+        </div>
+        <div id="snapshots" hidden>
+          <div class="table-scroll"><table><thead><tr><th>Revision</th><th>Source bytes</th><th>Compiled</th><th>Named</th></tr></thead><tbody id="history-list"></tbody></table></div>
+        </div>
+        <div id="inventory">
+      <div class="panel-heading"><h2>Functions</h2><span id="scope"></span></div>
+      <div class="filters">
+        <input class="search" id="search" type="search" aria-label="Search functions, units or addresses" placeholder="Search function, unit or address…">
+        <select id="names" aria-label="Naming status"><option value="">All names</option><option value="named">Named</option><option value="unnamed">Address only</option></select>
+        <select id="status" aria-label="Implementation"><option value="all">All builds</option><option value="integrated">Compiled</option><option value="retained_asm">Retained ASM</option></select>
+      </div>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Function / unit</th><th>Build</th><th><button id="sort" class="text-button">Size ↓</button></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+      <div class="pagination"><span id="range" role="status"></span><div>
+        <button class="button quiet small" id="prev" aria-label="Previous page">←</button>
+        <button class="button quiet small" id="next" aria-label="Next page">→</button>
+      </div></div>
+        </div>
+      </div>
+      <aside class="side-column">
+        <section class="panel vm-panel">
+          <div class="panel-heading"><h2>Build VM</h2><span class="badge">Local only</span></div>
+          <div class="vm-actions"><button class="button" disabled>Start VM</button><button class="button quiet" disabled>Stop VM</button></div>
+        </section>
+        <section class="panel controls">
+          <div class="panel-heading"><h2>Run the factory</h2></div>
+          <p class="control-description">These are the local dashboard defaults. Batch execution is disabled on this public view.</p>
+          <details class="machine-pool"><summary>Worker machines</summary>
+            <label>Lima VM · concurrent functions<input type="number" value="2" disabled></label>
+            <button class="button quiet" disabled>Save machine limits</button>
+          </details>
+          <div id="run-form">
+            <fieldset id="run-fields" disabled><!-- batch fields --></fieldset>
+            <button class="button primary" id="start-run" disabled>▶ Start batch</button>
+          </div>
+          <div class="utility-actions"><button class="text-button" disabled>Check VM setup</button><button class="text-button" disabled>Sync inventory</button></div>
+        </section>
+      </aside>
+    </section>
+    <p class="subtitle">Counts include all sized functions in main.dol. Names like <code>fn_80003248</code> and <code>func_801BC720</code> are address placeholders. Compiled functions can include inline assembly.</p>
+  </main>
+  <dialog id="code-dialog" aria-labelledby="code-title">
+    <div class="dialog-heading">
+      <h2 id="code-title"></h2>
+      <form method="dialog"><button class="button quiet">Close</button></form>
+    </div>
+    <div class="source-body">
+      <p id="code-info"></p>
+      <a class="text-button" id="code-link" hidden></a>
+      <pre id="code" tabindex="0"></pre>
+    </div>
+  </dialog>
+</body>
+</html>
