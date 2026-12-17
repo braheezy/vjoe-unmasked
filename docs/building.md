@@ -1,22 +1,29 @@
 # Building GVJE08
 
 Use the GameCube release of Viewtiful Joe, game ID `GVJE08`, revision 0.
-Supply your own `Viewtiful-Joe.iso` at the checkout root and its extracted
-executable at `out/P-GVJE/sys/main.dol`. See the [input checksums](../config/GVJE08/checksum.sha)
-and [DOL hash](../config/GVJE08/build.sha1). The build does not extract the ISO.
+Install Go Task. Run `task setup` once, then `task decomp` from the checkout
+root with your own `Viewtiful-Joe.iso` there. On systems that package Go Task
+as `go-task`, use `go-task setup` and `go-task decomp`.
+
+Setup needs network access for missing packages and the pinned tools. It
+doesn't require game files. Decomp checks the [ISO hashes](../config/GVJE08/checksum.sha)
+and extracts `out/P-GVJE/sys/main.dol` if missing. It checks the
+[DOL hash](../config/GVJE08/build.sha1) and preserves an existing extraction.
+If that file differs, move it aside and retry. The build reuses cached objects
+and compares the rebuilt executable byte for byte with the original.
 
 ## macOS with Lima
 
-Install Lima, QEMU and Go Task. From the checkout root run
+Only Apple Silicon (arm64) is supported. Install Homebrew before setup.
+Setup installs missing Python, Lima, additional guest agents and QEMU packages.
+The x86-64 Linux guest runs the original tools under emulation. Both tasks
+start the VM if needed. Use `task vm-down` to stop it after a build.
 
-```sh
-task coverage
-task vm-up
-task vm-check
-```
-
-The first build installs the pinned tools. The default VM is `vjoe-factory`.
-The VM shares this checkout at `/work` and mounts its own output directory at
+The default VM is `vjoe-factory`.
+After verification, `task decomp` copies the rebuilt DOL back to
+`build/GVJE08/main.dol` on the Mac and compares it again before replacing
+any previous local build. The lower-level VM tasks keep their outputs in
+the guest. The VM shares this checkout at `/work` and mounts its own output directory at
 `/work/build`. Use `task vm-ssh` to inspect that directory. No factory ledger,
 dashboard, Codex login or LAN runner is required for an ordinary build.
 
@@ -43,9 +50,12 @@ Keep the checkout idle during the snapshot.
 
 ## Native x86-64 Linux
 
-From the checkout root, use `python3 tools/build.py check` for the regular
+Setup installs missing packages with apt, dnf or pacman. On other distributions
+install the [Linux dependencies](../vm/lima.yaml) yourself before setup.
+
+With the inputs already extracted, use `python3 tools/build.py check` for the regular
 build and `python3 tools/fresh_build.py --jobs 3` for the independent rebuild.
-The [VM provisioning file](../vm/lima.yaml) lists the Linux dependencies.
+
 
 The regular outputs are `build/GVJE08/main.elf` and `build/GVJE08/main.dol`.
 The expected DOL has 2,452,928 bytes and SHA-1

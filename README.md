@@ -18,8 +18,15 @@ Turning one set of symbols into enough set of symbols with 100% binary compatibi
 
 ## usage
 
-There is no game code or data in this repo. Using your copy of the game, a new binary is made, but with the C code (and some assembly blobs) in this repo, to create a binary that matches the original game, down to the last bit.
+Install [Go Task](https://taskfile.dev/) and put your own US GameCube ISO (`GVJE08`, revision 0) in the repo root as `Viewtiful-Joe.iso`. No need to mount it.
+
+On **Apple Silicon Macs (arm64 only)**, setup uses Homebrew to install Lima and QEMU and starts an x86-64 Linux VM. Some of the original build tools need x86. On **x86-64 Linux**, the build runs natively and setup may ask for sudo to install missing packages.
+
+From the repo root, run
 
 ```bash
-# TODO
+task setup
+task decomp
 ```
+
+Setup installs the dependencies and pinned toolchain. Decomp verifies the ISO, extracts the original executable, rebuilds it and checks that every byte matches. It prints both SHA-1 hashes and puts the verified executable in `build/GVJE08/main.dol` on your machine. See [build details](docs/building.md) for more.

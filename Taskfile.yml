@@ -15,6 +15,16 @@ includes:
     flatten: true
 
 tasks:
+  setup:
+    desc: Install dependencies and prepare the native Linux or Apple Silicon build
+    cmds:
+      - bash tools/bootstrap.sh setup
+
+  decomp:
+    desc: Verify Viewtiful-Joe.iso, extract main.dol, rebuild and compare
+    cmds:
+      - bash tools/bootstrap.sh decomp
+
   vm-up:
     desc: Create/start the local build VM and mount this project
     cmds:
