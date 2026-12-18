@@ -6,7 +6,7 @@ A byte-matching decompilation of [Viewtiful Joe](https://en.wikipedia.org/wiki/V
 
 ~99% of the original code is in C. 200 functions or so still assembly.
 
-You can see a small dashboard here:
+You can see a small dashboard here: http://braheezy.net/vjoe-unmasked/
 
 ## approach and why
 
