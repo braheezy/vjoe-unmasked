@@ -30,3 +30,7 @@ task decomp
 ```
 
 Setup installs the dependencies and pinned toolchain. Decomp verifies the ISO, extracts the original executable, rebuilds it and checks that every byte matches. It prints both SHA-1 hashes and puts the verified executable in `build/GVJE08/main.dol` on your machine. See [build details](docs/building.md) for more.
+
+## licensing
+
+Viewtiful Joe and its original game code belong to Capcom.
