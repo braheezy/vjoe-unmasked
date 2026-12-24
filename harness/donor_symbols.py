@@ -28,7 +28,7 @@ def require_targets_idle(queue, imports):
             raise CoordinatorBusy(f"Target has active work: {item['unit']}/{name}")
 
 
-def plan(root, imports):
+def plan(root, imports, *, include_generated=True):
     """Return file edits, supported identities and explicit reasons for skipped names."""
     text = (root/SYMBOLS).read_text()
     symbols = {m[1]:int(m[2], 16) for m in re.finditer(r'^(\w+)\s*=\s*\.\w+:0x([0-9A-Fa-f]+);', text, re.M)}
@@ -78,6 +78,8 @@ def plan(root, imports):
     changes[MANIFEST] = (json.dumps(manifest, indent=2)+'\n').encode()
     for base, suffixes in [('src', {'.c', '.cpp', '.h'}), ('include', {'.h', '.inc'}), ('asm', {'.s', '.inc'})]:
         for path in (root/base).rglob('*'):
+            if not include_generated and path.is_relative_to(root/'asm/generated'):
+                continue
             if not path.is_file() or path.suffix not in suffixes:
                 continue
             if path.is_symlink():

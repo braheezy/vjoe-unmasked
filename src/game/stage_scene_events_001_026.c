@@ -33,7 +33,7 @@ void fn_8012AA84(void *event)
 {
     extern unsigned char *lbl_803381B0;
     extern unsigned char lbl_802C6280[];
-    extern EntityLookupRecord *fn_8011C894(int);
+    extern EntityLookupRecord *findActiveEntityById(int);
     extern float fn_8019D704(void);
     extern int fn_8018A114(float *, int);
     extern void fn_80006D98(float, float, float);
@@ -57,7 +57,7 @@ void fn_8012AA84(void *event)
         }
     }
     if (*(unsigned int *)(lbl_803381B0 + 0x144) & 0x10000000U) {
-        unsigned char *object = (unsigned char *)fn_8011C894(0x9E);
+        unsigned char *object = (unsigned char *)findActiveEntityById(0x9E);
         if (object) {
             *(unsigned int *)(object + 0x7A8) &= ~0x20U;
             *(unsigned int *)(object + 0x8C) &= ~4U;
@@ -93,7 +93,7 @@ void fn_8012AA84(void *event)
     }
     fn_80006D98(lbl_8020657C[0], lbl_80206580[0], lbl_80206584[0]);
     if (*(unsigned int *)(lbl_803381B0 + 0xAB0) & 0x20U) {
-        unsigned char *object = (unsigned char *)fn_8011C894(0x1C0);
+        unsigned char *object = (unsigned char *)findActiveEntityById(0x1C0);
         if (object) {
             *(unsigned int *)(object + 0x7A8) &= ~2U;
             *(unsigned int *)(object + 0x8C) &= ~4U;
@@ -3065,7 +3065,7 @@ void fn_80131090(void *event)
   extern int fn_800F93A4(unsigned char *, unsigned int, unsigned int, int, unsigned int);
   extern int fn_80005378(int, int, float);
   extern void fn_8009FEC0(int, int, unsigned int);
-  extern EntityLookupRecord *fn_8011C894(int);
+  extern EntityLookupRecord *findActiveEntityById(int);
   extern void fn_80131AAC(void *, int);
   extern int fn_80129D10(int, int);
   extern int fn_8012A2E8(int, int, int);
@@ -3125,7 +3125,7 @@ void fn_80131090(void *event)
       fn_8009FEC0(0x6A, 3, 6);
       fn_8009FEC0(0x6B, 3, 6);
       fn_8009FEC0(0x93, 3, 6);
-      actor0 = (unsigned char *) fn_8011C894(0x204);
+      actor0 = (unsigned char *) findActiveEntityById(0x204);
       if (actor0)
       {
         *((unsigned int *) (actor0 + 0x8C)) |= 4;

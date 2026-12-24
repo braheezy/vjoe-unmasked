@@ -1,0 +1,3 @@
+interface:
+  display_name: "Name Decomp Symbols"
+  short_description: "Trace GVJE08 callers and verify readable symbol names"

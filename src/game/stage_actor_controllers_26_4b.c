@@ -2385,7 +2385,7 @@ void fn_80074E68(void* actor)
     extern void fn_800067D0(int, unsigned int, void*, void*, void*, void*, void*, void*);
     extern void* fn_800C513C(int, int, void*);
     extern void* fn_800F4758(void*);
-    extern struct EntityLookupRecord* fn_8011C894(int);
+    extern struct EntityLookupRecord* findActiveEntityById(int);
     extern void fn_800FE8C0(void*, int, int);
     extern const float lbl_801FC858[], lbl_801FC85C[];
     float position[3];
@@ -2405,9 +2405,9 @@ void fn_80074E68(void* actor)
         object = fn_800F4758(&descriptors.words[0]);
         if (object) {
             if ((*(unsigned int*)(lbl_803381B0 + 0xC8C) & 0xFFFF0000u) == 0x01010000u) {
-                effect = (unsigned char*)fn_8011C894(0x2DE);
+                effect = (unsigned char*)findActiveEntityById(0x2DE);
                 if (effect) *(unsigned int*)(effect + 0x8C) &= ~4u;
-                effect = (unsigned char*)fn_8011C894(0x2C4);
+                effect = (unsigned char*)findActiveEntityById(0x2C4);
                 if (effect) *(unsigned int*)(effect + 0x8C) |= 4u;
             }
             *(float*)(object + 0x60) = *(float*)(a + 0x19C);

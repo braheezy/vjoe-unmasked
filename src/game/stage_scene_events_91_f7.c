@@ -2,7 +2,7 @@
 
 struct EntityLookupRecord;
 
-extern struct EntityLookupRecord *fn_8011C894(int id);
+extern struct EntityLookupRecord *findActiveEntityById(int id);
 
 void fn_80161128(unsigned char *event)
 {
@@ -117,25 +117,25 @@ void fn_80161128(unsigned char *event)
             *(unsigned int *)(lbl_803381B0 + 0x124) |= 2;
         if (*(unsigned int *)(lbl_803381B0 + 0xa90) & 0x200)
             *(unsigned int *)(lbl_803381B0 + 0x124) |= 1;
-        object = (unsigned char *)fn_8011C894(0xaf);
+        object = (unsigned char *)findActiveEntityById(0xaf);
         *(unsigned int *)(object + 0x8c) &= ~4u;
-        object = (unsigned char *)fn_8011C894(0xb0);
+        object = (unsigned char *)findActiveEntityById(0xb0);
         *(unsigned int *)(object + 0x8c) &= ~4u;
-        object = (unsigned char *)fn_8011C894(0xb1);
+        object = (unsigned char *)findActiveEntityById(0xb1);
         *(unsigned int *)(object + 0x8c) &= ~4u;
-        object = (unsigned char *)fn_8011C894(0xb2);
+        object = (unsigned char *)findActiveEntityById(0xb2);
         *(unsigned int *)(object + 0x8c) &= ~4u;
         *(float *)(event + 0xa4) += delta;
         if (*(float *)(event + 0xa4) >= 30.0f) {
             if (!(*(unsigned int *)(lbl_803381B0 + 0x124) & 0x40)) {
-                object = (unsigned char *)fn_8011C894(0xaf);
+                object = (unsigned char *)findActiveEntityById(0xaf);
                 *(unsigned int *)(object + 0x8c) |= 4;
-                object = (unsigned char *)fn_8011C894(0xb1);
+                object = (unsigned char *)findActiveEntityById(0xb1);
                 *(unsigned int *)(object + 0x8c) |= 4;
             } else {
-                object = (unsigned char *)fn_8011C894(0xb0);
+                object = (unsigned char *)findActiveEntityById(0xb0);
                 *(unsigned int *)(object + 0x8c) |= 4;
-                object = (unsigned char *)fn_8011C894(0xb2);
+                object = (unsigned char *)findActiveEntityById(0xb2);
                 *(unsigned int *)(object + 0x8c) |= 4;
             }
             if (*(float *)(event + 0xa4) >= 60.0f)
@@ -9026,7 +9026,7 @@ void fn_801768A0(unsigned char *event)
 
 struct EntityLookupRecord;
 
-extern struct EntityLookupRecord *fn_8011C894(int id);
+extern struct EntityLookupRecord *findActiveEntityById(int id);
 
 void fn_80177620(unsigned char *event)
 {
@@ -9069,22 +9069,22 @@ void fn_80177620(unsigned char *event)
     if (second != 0)
         fn_800EA618(second + 0x250, first, 0);
 
-    lookup = (struct SceneEntity *)fn_8011C894(0x69);
+    lookup = (struct SceneEntity *)findActiveEntityById(0x69);
     lookup->flags &= ~4u;
-    lookup = (struct SceneEntity *)fn_8011C894(0x6a);
+    lookup = (struct SceneEntity *)findActiveEntityById(0x6a);
     lookup->flags &= ~4u;
-    lookup = (struct SceneEntity *)fn_8011C894(0x3f);
+    lookup = (struct SceneEntity *)findActiveEntityById(0x3f);
     lookup->flags |= 4;
-    lookup = (struct SceneEntity *)fn_8011C894(0x41);
+    lookup = (struct SceneEntity *)findActiveEntityById(0x41);
     lookup->flags |= 4;
     if (*(int *)(lbl_803381B0 + 0x144) < 0) {
-        lookup = (struct SceneEntity *)fn_8011C894(0x69);
+        lookup = (struct SceneEntity *)findActiveEntityById(0x69);
         lookup->flags |= 4;
-        lookup = (struct SceneEntity *)fn_8011C894(0x6a);
+        lookup = (struct SceneEntity *)findActiveEntityById(0x6a);
         lookup->flags |= 4;
-        lookup = (struct SceneEntity *)fn_8011C894(0x3f);
+        lookup = (struct SceneEntity *)findActiveEntityById(0x3f);
         lookup->flags &= ~4u;
-        lookup = (struct SceneEntity *)fn_8011C894(0x41);
+        lookup = (struct SceneEntity *)findActiveEntityById(0x41);
         lookup->flags &= ~4u;
         fn_8019CF9C(event);
         return;
@@ -9456,7 +9456,7 @@ advance:
 
 struct EntityLookupRecord;
 
-extern struct EntityLookupRecord *fn_8011C894(int id);
+extern struct EntityLookupRecord *findActiveEntityById(int id);
 
 void fn_801786F4(unsigned char *event)
 {
@@ -9502,13 +9502,13 @@ void fn_801786F4(unsigned char *event)
             fn_800050EC(0, 0, 0);
             fn_80004FF8(lbl_8020BF94[0], lbl_8020BF98[0], lbl_8020BF9C[0],
                         lbl_8020BFA0[0], lbl_8020BFA4[0], lbl_8020BFA8[0]);
-            object = (unsigned char *)fn_8011C894(0x69);
+            object = (unsigned char *)findActiveEntityById(0x69);
             *(unsigned int *)(object + 0x8c) |= 4;
-            object = (unsigned char *)fn_8011C894(0x6a);
+            object = (unsigned char *)findActiveEntityById(0x6a);
             *(unsigned int *)(object + 0x8c) |= 4;
-            object = (unsigned char *)fn_8011C894(0x3f);
+            object = (unsigned char *)findActiveEntityById(0x3f);
             *(unsigned int *)(object + 0x8c) &= ~4u;
-            object = (unsigned char *)fn_8011C894(0x41);
+            object = (unsigned char *)findActiveEntityById(0x41);
             *(unsigned int *)(object + 0x8c) &= ~4u;
             fn_80129D10(1, 2);
             fn_8018B180(0x100, 1);
@@ -10043,7 +10043,7 @@ void fn_801799C4(unsigned char *event)
                 break;
             }
         }
-        object = (unsigned char *)fn_8011C894(0x101);
+        object = (unsigned char *)findActiveEntityById(0x101);
         if (*(unsigned int *)(lbl_803381B0 + 0xa9c) & 0x01c00000)
             *(unsigned int *)(object + 0x8c) &= ~4u;
         else
@@ -10607,12 +10607,12 @@ typedef struct EntityLookupRecord {
     unsigned char tail[0x7c8 - 0x7ba];
 } EntityLookupRecord;
 
-extern EntityLookupRecord *fn_8011C894(int id);
+extern EntityLookupRecord *findActiveEntityById(int id);
 
 void fn_8017B0F8(unsigned char *event)
 {
     if (event[0x90] == 0) {
-        EntityLookupRecord *entity = fn_8011C894(0x30);
+        EntityLookupRecord *entity = findActiveEntityById(0x30);
         entity->flags &= ~4u;
         event[0x90]++;
     }

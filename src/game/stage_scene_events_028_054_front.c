@@ -23,7 +23,7 @@ void fn_8013F2AC(void *event)
     extern void fn_8018B500(int, int, int);
     extern void fn_8018E5C4(int, int, int);
     extern void fn_8018EC5C(int, int);
-    extern struct EntityLookupRecord *fn_8011C894(int);
+    extern struct EntityLookupRecord *findActiveEntityById(int);
     extern void fn_8019263C(void);
     extern void *fn_8009F3C4(int, int, int, int, float, int, float, float, float, unsigned int, int, int);
     extern void *fn_800F47C8(int, int, int, int, float, int, float, float, float, int, int);
@@ -83,14 +83,14 @@ void fn_8013F2AC(void *event)
             *(float *)(lbl_803381B0 + 0x52424) = -740.0f;
             fn_8018EC5C(0x17, 0);
             {
-                unsigned char *object = (unsigned char *)fn_8011C894(0xAB);
+                unsigned char *object = (unsigned char *)findActiveEntityById(0xAB);
                 if (object) {
                     *(unsigned int *)(object + 0x8C) &= ~4U;
                     *(unsigned int *)(object + 0x7A8) &= ~0x20U;
                 }
             }
             {
-                unsigned char *object = (unsigned char *)fn_8011C894(0xAC);
+                unsigned char *object = (unsigned char *)findActiveEntityById(0xAC);
                 if (object) {
                     *(unsigned int *)(object + 0x8C) &= ~4U;
                     *(unsigned int *)(object + 0x7A8) &= ~0x20U;
@@ -2942,7 +2942,7 @@ void fn_80145A60(void *event)
     extern void fn_8019CF9C(void *);
     extern void *fn_8009F3C4(int, int, int, int, float, int, float, float, float, unsigned int, int, int);
     extern void *fn_800F47C8(int, int, int, int, float, int, float, float, float, int, int);
-    extern struct EntityLookupRecord *fn_8011C894(int);
+    extern struct EntityLookupRecord *findActiveEntityById(int);
     extern void fn_800EA618(void *, void *, int);
     extern void fn_8018E5C4(int, int, int);
     extern void fn_800E9A04(int, float *, int);
@@ -2980,16 +2980,16 @@ void fn_80145A60(void *event)
             fn_8009F3C4(-1, 0x10140007, 0xA3, 0, 0.0f, 9,
                 0.0f, *(float *)(lbl_803381B0 + 0x524C4) + -6430.0f,
                 *(float *)(lbl_803381B0 + 0x524C8) + 17320.0f, 0x1000202, 255, 0);
-            second = (unsigned char *)fn_8011C894(0x234);
+            second = (unsigned char *)findActiveEntityById(0x234);
             if (second)
                 *(unsigned int *)(second + 0x2C4) |= 0x40000;
-            second = (unsigned char *)fn_8011C894(0x235);
+            second = (unsigned char *)findActiveEntityById(0x235);
             if (second)
                 *(unsigned int *)(second + 0x2C4) |= 0x40000;
-            second = (unsigned char *)fn_8011C894(0x236);
+            second = (unsigned char *)findActiveEntityById(0x236);
             if (second)
                 *(unsigned int *)(second + 0x2C4) |= 0x40000;
-            second = (unsigned char *)fn_8011C894(0x237);
+            second = (unsigned char *)findActiveEntityById(0x237);
             if (second)
                 *(unsigned int *)(second + 0x2C4) |= 0x40000;
             fn_800F47C8(-1, 0x47, 0xC5, 0, 0.0f, 9,
@@ -5642,7 +5642,7 @@ void fn_8014BE5C(void *event)
     extern unsigned char lbl_802C6280[];
     extern unsigned char *lbl_803381B0;
     extern void *fn_8009F3C4(int, int, int, int, float, int, float, float, float, unsigned int, int, int);
-    extern struct EntityLookupRecord *fn_8011C894(int);
+    extern struct EntityLookupRecord *findActiveEntityById(int);
     extern void fn_8009FEC0(int, int, unsigned int);
     extern void *fn_800F47C8(int, int, int, int, float, int, float, float, float, int, int);
     extern void fn_800EA618(void *, void *, int);
@@ -5672,10 +5672,10 @@ void fn_8014BE5C(void *event)
             if (!*(void **)(bytes + 0xD8))
                 break;
         }
-        object = (unsigned char *)fn_8011C894(0x2DE);
+        object = (unsigned char *)findActiveEntityById(0x2DE);
         if (object)
             *(unsigned int *)(object + 0x8C) |= 4;
-        object = (unsigned char *)fn_8011C894(0x2C4);
+        object = (unsigned char *)findActiveEntityById(0x2C4);
         if (object)
             *(unsigned int *)(object + 0x8C) &= ~4U;
         bytes[0x90]++;

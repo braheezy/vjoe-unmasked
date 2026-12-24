@@ -10,7 +10,7 @@ typedef struct EntityLookupRecord {
     unsigned short id;
     unsigned char tail[0x7c8 - 0x7ba];
 } EntityLookupRecord;
-extern EntityLookupRecord *fn_8011C894(int);
+extern EntityLookupRecord *findActiveEntityById(int);
 extern void *fn_8009F3C4(int, int, int, int, float, int, float, float, float, unsigned int, int, int);
 extern void *fn_800F47C8(int, int, int, int, float, int, float, float, float, int, int);
 extern int fn_80192AA0(int);
@@ -365,11 +365,11 @@ void fn_8017B1BC(void *object)
         fn_801920D0(8, lbl_802481A0, 0);
         fn_8000365C(fn_8011825C(0x3c));
         F(camera, 0x18) = -0.910000026f;
-        entity = fn_8011C894(0x34);
+        entity = findActiveEntityById(0x34);
         entity->flags &= ~4u;
-        entity = fn_8011C894(0x25);
+        entity = findActiveEntityById(0x25);
         entity->flags &= ~4u;
-        entity = fn_8011C894(0x16);
+        entity = findActiveEntityById(0x16);
         entity->flags &= ~4u;
         F(c, 0x60) = 340.0f;
         F(c, 0x64) = 800.0f;
@@ -386,11 +386,11 @@ void fn_8017B1BC(void *object)
         fn_800F93A4(player, 0xa8, 0, 0x0, 0);
         fn_8000365C(fn_8011825C(0x3e));
         F(camera, 0x18) = 2.1500001f;
-        entity = fn_8011C894(0x34);
+        entity = findActiveEntityById(0x34);
         entity->flags |= 4;
-        entity = fn_8011C894(0x25);
+        entity = findActiveEntityById(0x25);
         entity->flags |= 4;
-        entity = fn_8011C894(0x16);
+        entity = findActiveEntityById(0x16);
         entity->flags |= 4;
         event->counter = 0;
         event->state++;
@@ -480,13 +480,13 @@ void fn_8017B1BC(void *object)
     case 40:
         fn_800036DC(0);
         if (fn_8012A650()) {
-        entity = fn_8011C894(0x16);
+        entity = findActiveEntityById(0x16);
         entity->flags &= ~4u;
-        entity = fn_8011C894(0x25);
+        entity = findActiveEntityById(0x25);
         entity->flags &= ~4u;
-        entity = fn_8011C894(0x1f);
+        entity = findActiveEntityById(0x1f);
         entity->flags &= ~4u;
-        entity = fn_8011C894(0x19);
+        entity = findActiveEntityById(0x19);
         entity->flags &= ~4u;
         fn_8000365C(fn_8011825C(0x48));
         {
@@ -610,13 +610,13 @@ void fn_8017B1BC(void *object)
     case 60:
         if (fn_800037B4()) {
         fn_8000365C(fn_8011825C(0x54));
-        entity = fn_8011C894(0x16);
+        entity = findActiveEntityById(0x16);
         entity->flags |= 4;
-        entity = fn_8011C894(0x25);
+        entity = findActiveEntityById(0x25);
         entity->flags |= 4;
-        entity = fn_8011C894(0x1f);
+        entity = findActiveEntityById(0x1f);
         entity->flags |= 4;
-        entity = fn_8011C894(0x19);
+        entity = findActiveEntityById(0x19);
         entity->flags |= 4;
         F(a, 0x60) = 1380.0f;
         F(a, 0x64) = 2390.0f;
@@ -831,23 +831,23 @@ void fn_8017B1BC(void *object)
         F(c, 0x64) = 1420.0f;
         F(c, 0x68) = -297.0f;
         F(c, 0x70) = 0.0f;
-        entity = fn_8011C894(0x8);
+        entity = findActiveEntityById(0x8);
         entity->flags &= ~4u;
-        entity = fn_8011C894(0x9);
+        entity = findActiveEntityById(0x9);
         entity->flags &= ~4u;
-        entity = fn_8011C894(0xa);
+        entity = findActiveEntityById(0xa);
         entity->flags &= ~4u;
-        entity = fn_8011C894(0xb);
+        entity = findActiveEntityById(0xb);
         entity->flags &= ~4u;
-        entity = fn_8011C894(0xc);
+        entity = findActiveEntityById(0xc);
         entity->flags &= ~4u;
-        entity = fn_8011C894(0xd);
+        entity = findActiveEntityById(0xd);
         entity->flags &= ~4u;
-        entity = fn_8011C894(0xe);
+        entity = findActiveEntityById(0xe);
         entity->flags &= ~4u;
-        entity = fn_8011C894(0xf);
+        entity = findActiveEntityById(0xf);
         entity->flags &= ~4u;
-        entity = fn_8011C894(0x10);
+        entity = findActiveEntityById(0x10);
         entity->flags &= ~4u;
         event->counter = 0;
         event->state = 80;
@@ -879,23 +879,23 @@ void fn_8017B1BC(void *object)
         F(c, 0x64) = 1420.0f;
         F(c, 0x68) = -297.0f;
         F(c, 0x70) = 0.629999995f;
-        entity = fn_8011C894(0x8);
+        entity = findActiveEntityById(0x8);
         entity->flags |= 4;
-        entity = fn_8011C894(0x9);
+        entity = findActiveEntityById(0x9);
         entity->flags |= 4;
-        entity = fn_8011C894(0xa);
+        entity = findActiveEntityById(0xa);
         entity->flags |= 4;
-        entity = fn_8011C894(0xb);
+        entity = findActiveEntityById(0xb);
         entity->flags |= 4;
-        entity = fn_8011C894(0xc);
+        entity = findActiveEntityById(0xc);
         entity->flags |= 4;
-        entity = fn_8011C894(0xd);
+        entity = findActiveEntityById(0xd);
         entity->flags |= 4;
-        entity = fn_8011C894(0xe);
+        entity = findActiveEntityById(0xe);
         entity->flags |= 4;
-        entity = fn_8011C894(0xf);
+        entity = findActiveEntityById(0xf);
         entity->flags |= 4;
-        entity = fn_8011C894(0x10);
+        entity = findActiveEntityById(0x10);
         entity->flags |= 4;
         fn_8000365C(fn_8011825C(0x5c));
         event->counter = 0;
@@ -1079,22 +1079,22 @@ void fn_8017D8EC(void *event, int enabled)
     EntityLookupRecord *entity;
 
     if (enabled == 1) {
-        entity = fn_8011C894(3);
+        entity = findActiveEntityById(3);
         entity->flags |= 4;
-        entity = fn_8011C894(4);
+        entity = findActiveEntityById(4);
         entity->flags |= 4;
-        entity = fn_8011C894(5);
+        entity = findActiveEntityById(5);
         entity->flags |= 4;
-        entity = fn_8011C894(0x31);
+        entity = findActiveEntityById(0x31);
         entity->flags |= 4;
     } else {
-        entity = fn_8011C894(3);
+        entity = findActiveEntityById(3);
         entity->flags &= ~4u;
-        entity = fn_8011C894(4);
+        entity = findActiveEntityById(4);
         entity->flags &= ~4u;
-        entity = fn_8011C894(5);
+        entity = findActiveEntityById(5);
         entity->flags &= ~4u;
-        entity = fn_8011C894(0x31);
+        entity = findActiveEntityById(0x31);
         entity->flags &= ~4u;
     }
 }

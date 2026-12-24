@@ -1958,7 +1958,7 @@ void fn_80114B88(void) {
     extern void *fn_8009F3C4(int, int, int, int, float, int, float, float, float, unsigned int, int, int);
     extern void fn_8012A0E4(int channel, int sound);
     struct EntityLookupRecord;
-    extern struct EntityLookupRecord *fn_8011C894(int id);
+    extern struct EntityLookupRecord *findActiveEntityById(int id);
     extern float lbl_80204300[];
     extern float lbl_80204304[];
     extern float lbl_80204308[];
@@ -2052,7 +2052,7 @@ void fn_80114B88(void) {
             *(unsigned int *)(object + 0x7a8) |= 0x10;
     }
     fn_8012A0E4(0, 0);
-    object = (unsigned char *)fn_8011C894(0x204);
+    object = (unsigned char *)findActiveEntityById(0x204);
     if (object)
         *(unsigned int *)(object + 0x8c) &= ~4u;
 }

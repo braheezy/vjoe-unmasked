@@ -10,6 +10,7 @@ describe the evidence available when each experiment was run.
 | --- | --- |
 | How do I reproduce the result? | [Inputs and build checks](building.md) |
 | Why are split objects still needed? | [Relinker and data ownership](architecture.md) |
+| How do we choose and verify names? | [Naming workflow](../.agents/skills/name-decomp-symbols/SKILL.md) and [entity lookup example](../research/naming/entity-lookup.md) |
 | Which compiler applies here? | [Profiles](compilers.md) and [release controls](../research/compiler-probes/release-identification/README.md) |
 | Which source shapes have worked? | [Journal by topic](DECOMP_JOURNAL.md#topics) and [matching](matching.md) |
 | Where did the SDK sources come from? | [MKDD](../research/sdk/mkdd-comparison/imports.md), [Wind Waker](../research/sdk/tww-comparison/README.md) and [factory admission](../research/sdk/factory/README.md) |

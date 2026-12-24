@@ -8,15 +8,15 @@ typedef struct EntityLookupRecord {
 
 extern unsigned char *lbl_803381B0;
 
-EntityLookupRecord *fn_8011C894(int id)
+EntityLookupRecord *findActiveEntityById(int entity_id)
 {
     unsigned char *context = lbl_803381B0;
-    EntityLookupRecord *start = *(EntityLookupRecord **)(context + 0x0c);
-    EntityLookupRecord *current;
+    EntityLookupRecord *entities = *(EntityLookupRecord **)(context + 0x0c);
+    EntityLookupRecord *entity;
 
-    for (current = start; current < start + *(int *)(context + 0x40); ++current) {
-        if ((current->flags & 3) == 3 && current->id == id) {
-            return current;
+    for (entity = entities; entity < entities + *(int *)(context + 0x40); ++entity) {
+        if ((entity->flags & 3) == 3 && entity->id == entity_id) {
+            return entity;
         }
     }
     return 0;

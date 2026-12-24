@@ -323,25 +323,25 @@ void fn_80154970(void* actor)
         unsigned short id;
         unsigned char tail[0x7c8 - 0x7ba];
     } EntityLookupRecord;
-    extern EntityLookupRecord* fn_8011C894(int id);
+    extern EntityLookupRecord* findActiveEntityById(int id);
     extern void* fn_800F47C8(int, int, int, int, float, int, float, float, float, int, int);
     extern void fn_80154CAC(void);
     extern void fn_8019CF9C(void* actor);
     unsigned char* p = actor;
     EntityLookupRecord* object;
     if (!(*(unsigned int*)(lbl_803381B0 + 0x120) & 0x4000)) {
-        object = fn_8011C894(0x194);
+        object = findActiveEntityById(0x194);
         if (object) object->flags &= ~4u;
-        object = fn_8011C894(0x21c);
+        object = findActiveEntityById(0x21c);
         if (object) object->flags &= ~4u;
     } else {
-        object = fn_8011C894(0);
+        object = findActiveEntityById(0);
         if (object) object->flags &= ~4u;
-        object = fn_8011C894(0x21b);
+        object = findActiveEntityById(0x21b);
         if (object) object->flags &= ~4u;
-        object = fn_8011C894(0x194);
+        object = findActiveEntityById(0x194);
         if (object) object->flags |= 4;
-        object = fn_8011C894(0x21c);
+        object = findActiveEntityById(0x21c);
         if (object) object->flags |= 4;
     }
     fn_800F47C8(-1, 0x47, 0xa3, 0, 0.0f, 255,
@@ -373,7 +373,7 @@ void fn_80154B84(void* actor)
         unsigned short id;
         unsigned char tail[0x7c8 - 0x7ba];
     } EntityLookupRecord;
-    extern EntityLookupRecord* fn_8011C894(int id);
+    extern EntityLookupRecord* findActiveEntityById(int id);
     extern void fn_80154CAC(void);
     extern void fn_8019C7CC(void* entity);
     extern void fn_80005490(short index);
@@ -388,13 +388,13 @@ void fn_80154B84(void* actor)
 
     fn_80154CAC();
     *(unsigned int*)(lbl_803381B0 + 0x120) |= 0x4000;
-    entity = fn_8011C894(0x21b);
+    entity = findActiveEntityById(0x21b);
     if (entity) entity->flags &= ~4u;
-    entity = fn_8011C894(0x21c);
+    entity = findActiveEntityById(0x21c);
     if (entity) entity->flags |= 4;
-    entity = fn_8011C894(0x194);
+    entity = findActiveEntityById(0x194);
     if (entity) entity->flags |= 4;
-    entity = fn_8011C894(0);
+    entity = findActiveEntityById(0);
     if (entity) entity->flags &= ~4u;
     *(unsigned int*)(context - 0x20e0) &= ~1u;
     fn_8019C7CC(third);
@@ -507,7 +507,7 @@ void fn_80154E90(void* actor)
         unsigned short id;
         unsigned char tail[0x7c8 - 0x7ba];
     } EntityLookupRecord;
-    extern EntityLookupRecord* fn_8011C894(int);
+    extern EntityLookupRecord* findActiveEntityById(int);
     extern void fn_8012A478(void);
     extern int fn_8012A4B0(void);
     extern void fn_8012A368(int);
@@ -536,9 +536,9 @@ void fn_80154E90(void* actor)
     switch (p[0x93]) {
     case 0:
         if (++*(short*)(p + 0xa0) == 0x100) {
-            object = fn_8011C894(0x21b);
+            object = findActiveEntityById(0x21b);
             if (object) object->flags &= ~4u;
-            object = fn_8011C894(0x21c);
+            object = findActiveEntityById(0x21c);
             if (object) object->flags |= 4;
         }
         if (*(short*)(p + 0xa0) > 0x250) {
@@ -593,9 +593,9 @@ void fn_80154E90(void* actor)
     case 5:
         if (*(short*)(p + 0x9e) > 60) {
             *(unsigned int*)(context + 0xa98) &= ~0x100u;
-            object = fn_8011C894(0x194);
+            object = findActiveEntityById(0x194);
             if (object) object->flags |= 4;
-            object = fn_8011C894(0);
+            object = findActiveEntityById(0);
             if (object) object->flags &= ~4u;
         }
         if (++*(short*)(p + 0x9e) > 80) p[0x93]++;
@@ -3176,7 +3176,7 @@ void fn_8015AEB8(void* actor)
         unsigned short id;
         unsigned char tail[0x7c8 - 0x7ba];
     } EntityLookupRecord;
-    extern EntityLookupRecord* fn_8011C894(int id);
+    extern EntityLookupRecord* findActiveEntityById(int id);
     extern void* fn_8009F3C4(int, int, int, int, float, int, float, float, float,
                            unsigned int, int, int);
     extern void fn_800EA618(void*, void*, int);
@@ -3292,22 +3292,22 @@ void fn_8015AEB8(void* actor)
             *(unsigned int*)(lbl_803381B0 + 0x124) |= 2;
         if (*(unsigned int*)(lbl_803381B0 + 0xa90) & 0x04000000)
             *(unsigned int*)(lbl_803381B0 + 0x124) |= 1;
-        found = fn_8011C894(0x106);
+        found = findActiveEntityById(0x106);
         found->flags &= ~4u;
-        found = fn_8011C894(0x105);
+        found = findActiveEntityById(0x105);
         found->flags &= ~4u;
-        found = fn_8011C894(0x107);
+        found = findActiveEntityById(0x107);
         found->flags &= ~4u;
         *(float*)(p + 0xa4) += step;
         if (*(float*)(p + 0xa4) >= 30.0f) {
             do {
                 if (!(*(unsigned int*)(lbl_803381B0 + 0x128) & 0x20000000))
-                    found = fn_8011C894(0x105);
+                    found = findActiveEntityById(0x105);
                 else
-                    found = fn_8011C894(0x106);
+                    found = findActiveEntityById(0x106);
                 found->flags |= 4;
             } while (0);
-            found = fn_8011C894(0x107);
+            found = findActiveEntityById(0x107);
             found->flags |= 4;
             if (*(float*)(p + 0xa4) >= 60.0f) *(float*)(p + 0xa4) = 0.0f;
         }
@@ -4468,7 +4468,7 @@ void fn_8015DE80(void* actor)
         unsigned short id;
         unsigned char tail[0x7c8 - 0x7ba];
     } EntityLookupRecord;
-    extern EntityLookupRecord* fn_8011C894(int id);
+    extern EntityLookupRecord* findActiveEntityById(int id);
     extern void fn_8015E410(float* position);
     unsigned char* p = actor;
     unsigned char* context = lbl_803381B0;
@@ -4477,8 +4477,8 @@ void fn_8015DE80(void* actor)
     if (*(unsigned int*)(context + 0xa90) & 0x20000000u) return;
     switch (p[0x90]) {
     case 0:
-        a = fn_8011C894(1);
-        b = fn_8011C894(0x1af);
+        a = findActiveEntityById(1);
+        b = findActiveEntityById(0x1af);
         if (a) {
             a->flags &= ~4u;
             *(unsigned int*)((unsigned char*)a + 0x7a8) &= ~0x40u;
@@ -4487,8 +4487,8 @@ void fn_8015DE80(void* actor)
             b->flags &= ~4u;
             *(unsigned int*)((unsigned char*)b + 0x7a8) &= ~0x40u;
         }
-        a = fn_8011C894(0x18e);
-        b = fn_8011C894(0x18f);
+        a = findActiveEntityById(0x18e);
+        b = findActiveEntityById(0x18f);
         if (a) *(float*)((unsigned char*)a + 0x7bc) = 180.0f;
         if (b) *(float*)((unsigned char*)b + 0x7bc) = 180.0f;
         *(unsigned int*)(lbl_803381B0 + 0xa90) &= ~0xc0000000u;
@@ -4518,7 +4518,7 @@ void fn_8015E03C(void* actor)
         unsigned short id;
         unsigned char tail[0x7c8 - 0x7ba];
     } EntityLookupRecord;
-    extern EntityLookupRecord* fn_8011C894(int id);
+    extern EntityLookupRecord* findActiveEntityById(int id);
     extern int fn_8018A114(float*, int);
     extern void fn_8015E5D8(void*);
     extern void fn_8018E1F4(void*, int);
@@ -4571,8 +4571,8 @@ void fn_8015E03C(void* actor)
                 fn_8012A710((int*)(p + 0x1c4), 1, 16, 0, 0);
             }
         }
-        a = fn_8011C894(1);
-        b = fn_8011C894(0x1af);
+        a = findActiveEntityById(1);
+        b = findActiveEntityById(0x1af);
         if (a) ((unsigned char*)a)[0x277] = first ? 255 : 96;
         if (b) ((unsigned char*)b)[0x277] = second ? 255 : 96;
         if (*(unsigned int*)(lbl_803381B0 + 0xb4) % (unsigned int)(lbl_80209F08[0] / *(float*)(lbl_803381B0 + 0x52478)) >=
@@ -5306,7 +5306,7 @@ void fn_8015FF04(void* actor)
         unsigned short id;
         unsigned char tail[0x7c8 - 0x7ba];
     } EntityLookupRecord;
-    extern EntityLookupRecord* fn_8011C894(int);
+    extern EntityLookupRecord* findActiveEntityById(int);
     extern int fn_8018ADAC(void*, int);
     extern int fn_80190B90(void*, int, int);
     extern void fn_800FE8D8(void*, int, int, int, int);
@@ -5413,8 +5413,8 @@ void fn_8015FF04(void* actor)
         (*(unsigned int*)(context + 0xa90)) &= ~0x40000000u;
         (*(unsigned int*)(context + 0xa80)) = ((*(unsigned int*)(context + 0xa80))|0xc8000)&~0x30000u;
         (*(float*)((unsigned char*)fn_800F49B4(0x69) + 0xa4)) = 0.0f;
-        one = fn_8011C894(1);
-        two = fn_8011C894(0x1af);
+        one = findActiveEntityById(1);
+        two = findActiveEntityById(0x1af);
         if (one) {
             one->flags &= ~4u;
             (*(unsigned int*)((unsigned char*)one + 0x7a8)) &= ~0x40u;

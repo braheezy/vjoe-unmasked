@@ -69,5 +69,6 @@
   "fn_801EAE6C": "GXSetCopyClear",
   "__fstLoad": "fn_801CC6E4",
   "fn_801E436C": "CARDOpen",
-  "fn_801CE4D4": "VIConfigure"
+  "fn_801CE4D4": "VIConfigure",
+  "fn_8011C894": "findActiveEntityById"
 }

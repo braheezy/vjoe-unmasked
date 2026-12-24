@@ -1946,7 +1946,7 @@
   },
   "game/entity_lookup": {
     "functions": {
-      "fn_8011C894": {
+      "findActiveEntityById": {
         "source": "src/game/entity_lookup.c",
         "compiler": "prodg",
         "version": "3.9.3"

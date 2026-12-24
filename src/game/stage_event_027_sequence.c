@@ -26,7 +26,7 @@ extern int fn_80192AA0(int), fn_80192C20(int);
 
 extern void fn_800EA618(void *, void *, int);
 
-extern struct EntityLookupRecord *fn_8011C894(int);
+extern struct EntityLookupRecord *findActiveEntityById(int);
 
 extern void fn_8012A0E4(int, int);
 
@@ -79,7 +79,7 @@ void fn_8013C228(u8 *event)
 #define B(p,o) (*(u8 *)((u8 *)(p)+(o)))
 #define F(p,o) (*(float *)((u8 *)(p)+(o)))
 #define P(p,o) (*(u8 **)((u8 *)(p)+(o)))
-#define LOOK(id) ((u8 *)fn_8011C894(id))
+#define LOOK(id) ((u8 *)findActiveEntityById(id))
 #define PLAY(id) fn_8000365C(fn_8011825C(id))
 #define ACTION(p,n,f,b,s) fn_800F93A4(p,n,f,b,s)
 #define MOTION(p,n,f,b,s) fn_800E348C(p,n,f,b,s)
@@ -1037,63 +1037,63 @@ typedef struct Event027ToggleState {
     float timer;
 } Event;
 
-extern EntityLookupRecord *fn_8011C894(int id);
+extern EntityLookupRecord *findActiveEntityById(int id);
 
 void fn_8013ED90(int mode) {
     EntityLookupRecord *object;
     if (mode == 1) {
-        object = fn_8011C894(0x120);
+        object = findActiveEntityById(0x120);
         object->flags |= 4u;
-        object = fn_8011C894(0x121);
+        object = findActiveEntityById(0x121);
         object->flags |= 4u;
-        object = fn_8011C894(0x122);
+        object = findActiveEntityById(0x122);
         object->flags |= 4u;
-        object = fn_8011C894(0x123);
+        object = findActiveEntityById(0x123);
         object->flags |= 4u;
-        object = fn_8011C894(0x124);
+        object = findActiveEntityById(0x124);
         object->flags |= 4u;
-        object = fn_8011C894(0x125);
+        object = findActiveEntityById(0x125);
         object->flags |= 4u;
-        object = fn_8011C894(0x126);
+        object = findActiveEntityById(0x126);
         object->flags |= 4u;
-        object = fn_8011C894(0x127);
+        object = findActiveEntityById(0x127);
         object->flags |= 4u;
-        object = fn_8011C894(0x128);
+        object = findActiveEntityById(0x128);
         object->flags |= 4u;
-        object = fn_8011C894(0x129);
+        object = findActiveEntityById(0x129);
         object->flags |= 4u;
-        object = fn_8011C894(0x12a);
+        object = findActiveEntityById(0x12a);
         object->flags |= 4u;
-        object = fn_8011C894(0x12b);
+        object = findActiveEntityById(0x12b);
         object->flags |= 4u;
-        object = fn_8011C894(0x12c);
+        object = findActiveEntityById(0x12c);
         object->flags |= 4u;
     } else {
-        object = fn_8011C894(0x120);
+        object = findActiveEntityById(0x120);
         object->flags &= ~4u;
-        object = fn_8011C894(0x121);
+        object = findActiveEntityById(0x121);
         object->flags &= ~4u;
-        object = fn_8011C894(0x122);
+        object = findActiveEntityById(0x122);
         object->flags &= ~4u;
-        object = fn_8011C894(0x123);
+        object = findActiveEntityById(0x123);
         object->flags &= ~4u;
-        object = fn_8011C894(0x124);
+        object = findActiveEntityById(0x124);
         object->flags &= ~4u;
-        object = fn_8011C894(0x125);
+        object = findActiveEntityById(0x125);
         object->flags &= ~4u;
-        object = fn_8011C894(0x126);
+        object = findActiveEntityById(0x126);
         object->flags &= ~4u;
-        object = fn_8011C894(0x127);
+        object = findActiveEntityById(0x127);
         object->flags &= ~4u;
-        object = fn_8011C894(0x128);
+        object = findActiveEntityById(0x128);
         object->flags &= ~4u;
-        object = fn_8011C894(0x129);
+        object = findActiveEntityById(0x129);
         object->flags &= ~4u;
-        object = fn_8011C894(0x12a);
+        object = findActiveEntityById(0x12a);
         object->flags &= ~4u;
-        object = fn_8011C894(0x12b);
+        object = findActiveEntityById(0x12b);
         object->flags &= ~4u;
-        object = fn_8011C894(0x12c);
+        object = findActiveEntityById(0x12c);
         object->flags &= ~4u;
     }
 }
@@ -1101,18 +1101,18 @@ void fn_8013ED90(int mode) {
 void fn_8013F024(Event *event) {
     EntityLookupRecord *object;
     if (event->toggle != 0) {
-        object = fn_8011C894(0x4e);
+        object = findActiveEntityById(0x4e);
         object->flags &= ~4u;
-        object = fn_8011C894(0x142);
+        object = findActiveEntityById(0x142);
         object->flags &= ~4u;
-        object = fn_8011C894(0x244);
+        object = findActiveEntityById(0x244);
         object->flags &= ~4u;
     } else {
-        object = fn_8011C894(0x4e);
+        object = findActiveEntityById(0x4e);
         object->flags |= 4;
-        object = fn_8011C894(0x142);
+        object = findActiveEntityById(0x142);
         object->flags |= 4;
-        object = fn_8011C894(0x244);
+        object = findActiveEntityById(0x244);
         object->flags |= 4;
     }
     event->timer += 1.0f;

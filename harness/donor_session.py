@@ -124,7 +124,8 @@ def recover_transaction(root, directory):
         receipt = read_json(directory/'import-receipt-plan.json')
         if receipt:
             atomic_json(directory/'imported.json', receipt)
-            atomic_json(root/'research/sdk/imports'/f'{directory.name}.json', receipt)
+            archive = 'naming/verified' if receipt.get('kind') == 'function-renames' else 'sdk/imports'
+            atomic_json(root/'research'/archive/f'{directory.name}.json', receipt)
     else:
         restored = {}
         for name, hashes in entries.items():
@@ -195,8 +196,8 @@ def integrate(root, directory, baseline, proposed, imports, settings, stop, rece
     publish(root, directory, changes, units, receipt)
 
 
-def publish(root, directory, changes, units, receipt):
-    """Apply an already privately verified proposal under caller-owned locks."""
+def publish(root, directory, changes, units, receipt, *, verifier=None):
+    """Publish a reviewed proposal under caller-owned locks with crash recovery."""
     q = Queue(default_db(root))
     try:
         validate_queue(q, receipt.get('renames', []))
@@ -218,12 +219,16 @@ def publish(root, directory, changes, units, receipt):
     atomic_json(directory/'donor-transaction.json', journal)
     try:
         write_changes(root, changes)
-        verify(root, units)
+        if verifier is None:
+            verify(root, units)
+        else:
+            verifier(root, receipt)
         journal['verified'] = True
         atomic_json(directory/'donor-transaction.json', journal)
         recover_transaction(root, directory)
         for rename in receipt.get('renames', []):
-            print(f'SDK symbol {rename["old"]} -> {rename["name"]}', flush=True)
+            label = 'Symbol' if receipt.get('kind') == 'function-renames' else 'SDK symbol'
+            print(f'{label} {rename["old"]} -> {rename["name"]}', flush=True)
         for deferred in receipt.get('names_deferred', []):
             print(f'SDK name deferred for {deferred["function"]}: {deferred["reason"]}', flush=True)
     except BaseException:

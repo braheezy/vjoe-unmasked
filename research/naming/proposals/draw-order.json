@@ -1,0 +1,27 @@
+[
+  {
+    "old": "fn_800D31B8",
+    "name": "computeDrawOrder",
+    "evidence": "Projects the position difference onto a reference vector and quantizes depth into a bucket or returns -1. Actor setup and effects pass the result to the queue."
+  },
+  {
+    "old": "fn_800D3268",
+    "name": "enqueueDrawNode",
+    "evidence": "Rejects negative orders and inserts a callback node at the head of the selected bucket. Actor and effect callers supply their draw callbacks and flags."
+  },
+  {
+    "old": "fn_800D32AC",
+    "name": "runDrawPasses",
+    "evidence": "Selects a sequence of filtered queue ranges based on mode bits. fn_800E2230 invokes it immediately before clearing the draw queue."
+  },
+  {
+    "old": "fn_800D3440",
+    "name": "drawQueueRange",
+    "evidence": "Invokes callbacks between two bucket sentinels with include and exclude masks, visiting nodes with bit 16 set on the second pass. The pass driver supplies different ranges."
+  },
+  {
+    "old": "fn_800D3580",
+    "name": "resetDrawQueue",
+    "evidence": "Clears the 16-byte bucket heads and relinks them in descending order. Called after drawing in fn_800E2230 and from actor model rendering."
+  }
+]

@@ -336,7 +336,7 @@ void fn_80180B14(void *event)
     extern void fn_8000365C(void *);
     extern int fn_800F93A4(unsigned char *, unsigned int, unsigned int, int, unsigned int);
     extern int fn_800E348C(unsigned char *, unsigned int, unsigned int, int, unsigned int);
-    extern struct EntityLookupRecord *fn_8011C894(int);
+    extern struct EntityLookupRecord *findActiveEntityById(int);
     extern void fn_801836C0(void *, int);
     extern int fn_80005378(int, int, float);
     extern void *fn_800C5228(int, int, float *, int);
@@ -441,7 +441,7 @@ void fn_80180B14(void *event)
                 fn_800F93A4(argument, 0xE5, 0, 0, 10);
             }
             fn_800E348C(actor2, 0xE, 0, 0, 10);
-            lookup = (unsigned char *)fn_8011C894(0x30);
+            lookup = (unsigned char *)findActiveEntityById(0x30);
             if (lookup)
                 *(unsigned int *)(lookup + 0x8C) &= ~4u;
             fn_801836C0(event, 0);
@@ -815,7 +815,7 @@ void fn_80181C7C(void *event)
     extern unsigned char lbl_802C6280[];
     extern unsigned char *lbl_803381B0, *lbl_80338248;
     extern void fn_8018A344(int, int);
-    extern struct EntityLookupRecord *fn_8011C894(int);
+    extern struct EntityLookupRecord *findActiveEntityById(int);
     extern void fn_80182FD4(void);
     extern void fn_80183054(void *), fn_801830F4(void *), fn_801831A4(void *), fn_801832C0(void *);
     extern void *fn_8011825C(unsigned int);
@@ -856,33 +856,33 @@ void fn_80181C7C(void *event)
     case 0:
         fn_8018A344(1, 0);
         (*(unsigned int *)(lbl_803381B0 + 0xA70)) |= 0x2000;
-        temp = (unsigned char *)fn_8011C894(12);
+        temp = (unsigned char *)findActiveEntityById(12);
         if (temp) (*(unsigned int *)(temp + 0x8C)) &= ~4u;
-        temp = (unsigned char *)fn_8011C894(13);
+        temp = (unsigned char *)findActiveEntityById(13);
         if (temp) (*(unsigned int *)(temp + 0x8C)) &= ~4u;
-        temp = (unsigned char *)fn_8011C894(14);
+        temp = (unsigned char *)findActiveEntityById(14);
         if (temp) (*(unsigned int *)(temp + 0x8C)) &= ~4u;
-        temp = (unsigned char *)fn_8011C894(15);
+        temp = (unsigned char *)findActiveEntityById(15);
         if (temp) (*(unsigned int *)(temp + 0x8C)) &= ~4u;
-        temp = (unsigned char *)fn_8011C894(16);
+        temp = (unsigned char *)findActiveEntityById(16);
         if (temp) (*(unsigned int *)(temp + 0x8C)) &= ~4u;
-        temp = (unsigned char *)fn_8011C894(17);
+        temp = (unsigned char *)findActiveEntityById(17);
         if (temp) (*(unsigned int *)(temp + 0x8C)) &= ~4u;
-        temp = (unsigned char *)fn_8011C894(32);
+        temp = (unsigned char *)findActiveEntityById(32);
         if (temp) (*(unsigned int *)(temp + 0x8C)) &= ~4u;
-        temp = (unsigned char *)fn_8011C894(33);
+        temp = (unsigned char *)findActiveEntityById(33);
         if (temp) (*(unsigned int *)(temp + 0x8C)) &= ~4u;
-        temp = (unsigned char *)fn_8011C894(34);
+        temp = (unsigned char *)findActiveEntityById(34);
         if (temp) (*(unsigned int *)(temp + 0x8C)) &= ~4u;
-        temp = (unsigned char *)fn_8011C894(35);
+        temp = (unsigned char *)findActiveEntityById(35);
         if (temp) (*(unsigned int *)(temp + 0x8C)) &= ~4u;
-        temp = (unsigned char *)fn_8011C894(36);
+        temp = (unsigned char *)findActiveEntityById(36);
         if (temp) (*(unsigned int *)(temp + 0x8C)) &= ~4u;
-        temp = (unsigned char *)fn_8011C894(37);
+        temp = (unsigned char *)findActiveEntityById(37);
         if (temp) (*(unsigned int *)(temp + 0x8C)) &= ~4u;
-        temp = (unsigned char *)fn_8011C894(38);
+        temp = (unsigned char *)findActiveEntityById(38);
         if (temp) (*(unsigned int *)(temp + 0x8C)) &= ~4u;
-        temp = (unsigned char *)fn_8011C894(39);
+        temp = (unsigned char *)findActiveEntityById(39);
         if (temp) (*(unsigned int *)(temp + 0x8C)) &= ~4u;
         fn_80182FD4();
         fn_80183054(event);
@@ -890,7 +890,7 @@ void fn_80181C7C(void *event)
         fn_801831A4(event);
         fn_801832C0(event);
         (*(unsigned int *)(lbl_803381B0 + 0xA8C)) |= 0x02000000;
-        temp = (unsigned char *)fn_8011C894(48);
+        temp = (unsigned char *)findActiveEntityById(48);
         if (temp) (*(unsigned int *)(temp + 0x8C)) &= ~4u;
         ++bytes[0x91];
         break;
@@ -1074,7 +1074,7 @@ do {
     case 15:
         if ((*(float *)(bytes + 0xA4)) > 5219.2001953125f && ((*(unsigned int *)(actor + 0x174)) & 0x10000)) {
             fn_8000365C(fn_8011825C(0x4e));
-            temp = (unsigned char *)fn_8011C894(48);
+            temp = (unsigned char *)findActiveEntityById(48);
             if (temp) (*(unsigned int *)(temp + 0x8C)) |= 4;
             fn_801836C0(event, 1);
             (*(short *)(bytes + 0x9C)) = 0;

@@ -409,12 +409,17 @@ def load_discovered_tasks(root: Path, unit_filter: str | None = None) -> list[di
     profiles = {}
     function_profiles = configuration().get("functions", {})
     asm_root = root / "asm" / "generated"
+    alias_path = root / "config" / VERSION / "symbol_aliases.json"
+    aliases = json.loads(alias_path.read_text()) if alias_path.exists() else {}
     paths = (asm_root / unit_filter).glob("*.s") if unit_filter else asm_root.glob("**/*.s")
     for asm_path in sorted(paths):
         relative = asm_path.relative_to(asm_root)
         unit = relative.parent.as_posix()
         function = asm_path.stem
         from harness.runtime_policy import assembly_only_reason
+        # A split can leave the previous spelling's listing on disk.
+        if function in aliases and function not in symbols:
+            continue
         accepted = valid_record(root, unit, function, retained)
         if assembly_only_reason(unit,function) and not accepted:
             continue
